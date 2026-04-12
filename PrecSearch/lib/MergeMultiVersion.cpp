@@ -1,4 +1,4 @@
-// @Author: Guocheng - NUDT
+
 // Usage: Merge two version of IR's selected function into branches.
 // Input: Filename of the other version of IR, Merge parameters: --ir-multi=Another IR Name --function-multi=Function name
 // Current module must link to mvselect.bc
