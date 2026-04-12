@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 # Handle config.json & change_set
 
-# @Author: LinLanfeng, Guocheng —— NUDT
 
 import copy, json, re, random
 
