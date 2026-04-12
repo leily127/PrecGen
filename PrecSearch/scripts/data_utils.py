@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 # Handle run_history.csv
 
-# @Author: LinLanfeng, Guocheng —— NUDT
 
 import os, csv, decimal
 from decimal import Decimal, getcontext
