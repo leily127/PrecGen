@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# @Author: Guocheng —— NUDT
+
 
 ####################################
 # Build PerciTuner automatically   #
