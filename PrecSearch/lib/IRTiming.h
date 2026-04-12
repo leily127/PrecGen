@@ -1,4 +1,4 @@
-// @Author: Guocheng - NUDT
+
 
 #ifndef LLVM_IR_TIMING_H
 #define LLVM_IR_TIMING_H
