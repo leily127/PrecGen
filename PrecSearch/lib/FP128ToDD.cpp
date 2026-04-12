@@ -1,4 +1,4 @@
-// @Author: Qihaijun & Guocheng - NUDT
+
 
 #include "llvm/ADT/APFloat.h"
 #include "llvm/ADT/APInt.h"
