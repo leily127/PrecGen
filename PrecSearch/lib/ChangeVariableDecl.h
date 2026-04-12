@@ -1,4 +1,4 @@
-// @Author: Guocheng - NUDT
+
 
 #ifndef LLVM_CHANGE_VARIABLE_DECL_H
 #define LLVM_CHANGE_VARIABLE_DECL_H
