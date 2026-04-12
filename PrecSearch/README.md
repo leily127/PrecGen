@@ -1,11 +1,11 @@
-# Perci-Tuner
+# PrecSearch
 
-Perci-Tuner increases C program's runtime speed while keeping errors within an acceptable range, by reducing floating-point variables & C-Math function calls' precision.
-Perci-Tuner uses the New PassManager to be compatible with LLVM17, and features a modular design for easier expansion and modification.
+PrecSearch increases C program's runtime speed while keeping errors within an acceptable range, by reducing floating-point variables & C-Math function calls' precision.
+PrecSearch uses the New PassManager to be compatible with LLVM17, and features a modular design for easier expansion and modification.
 
 # User Manual
 
-First things first, install LLVM (recommended version: 17.0.6) build `-DCMAKE_BUILD_TYPE=Release` option, or Perci-Tuner might crash.
+First things first, install LLVM (recommended version: 17.0.6) build `-DCMAKE_BUILD_TYPE=Release` option, or PrecSearch might crash.
 
 ```sh
 git clone https://github.com/llvm/llvm-project.git
@@ -35,11 +35,11 @@ cmake --install build --prefix /path/to/install
 
 Add this into ~/.bashrc:
 
-`export PERCI_TUNER="/path/to/perci-tuner/"`
+`export PRECSEARCH="/path/to/precsearch/"`
 
 Then run `source ~/.bashrc` to enable it:
 
-## Build & Run Perci-Tuner
+## Build & Run PrecSearch
 
 `sh scripts/run.sh src_files... <command> [Optional Flags]`
 
@@ -54,7 +54,7 @@ Search all floating-point vars in IR if set to false, or search only __autofp va
 From Pass: print_config.
 
 ### --is-original(bool)
-Only enabled when --mxp=true. If set true, print result_var as hex format, or print relative error between result_var and env var: PERCI_TUNER_ORIGINAL_RESULT.
+Only enabled when --mxp=true. If set true, print result_var as hex format, or print relative error between result_var and env var: PRECSEARCH_ORIGINAL_RESULT.
 From Pass: record_result.
 
 ### --variable-config
