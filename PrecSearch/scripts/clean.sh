@@ -1,6 +1,5 @@
 #!/bin/bash
 
-# @Author: Guocheng —— NUDT
 
 ########################
 # Minimize Perci-Tuner #
