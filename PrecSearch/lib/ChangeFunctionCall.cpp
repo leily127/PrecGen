@@ -1,4 +1,4 @@
-// @Author: Guocheng - NUDT
+
 // Usage: Change CallInst according to json.
 // Input: Function's type config
 // Output: CallInst-changed IR
