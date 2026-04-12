@@ -1,4 +1,3 @@
-// @Author: Guocheng - NUDT
 
 #ifndef LLVM_CHANGE_FUNCTION_CALL_H
 #define LLVM_CHANGE_FUNCTION_CALL_H
