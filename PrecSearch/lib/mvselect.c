@@ -1,5 +1,5 @@
 /* Decide use which version IR by Environment Value.
- * Created by Xiaokang Fan on Feb 21 2025.
+
  */
 #include <stdlib.h>
 #include <string.h>
