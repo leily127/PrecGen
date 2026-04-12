@@ -1,4 +1,4 @@
-// @Author: Guocheng - NUDT
+
 
 #ifndef LLVM_MERGE_MULTI_VERSION_H
 #define LLVM_MERGE_MULTI_VERSION_H
