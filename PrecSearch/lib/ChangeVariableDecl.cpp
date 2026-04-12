@@ -1,4 +1,4 @@
-// @Author: Guocheng & Guosiyuan NUDT
+
 // Usage: Change variables' precision according to json.
 // Input: Variable's type config
 // Output: Precision-Changed IR (unrunnable because of incorrect casts)
