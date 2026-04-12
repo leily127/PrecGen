@@ -1,4 +1,4 @@
-// @Author: Guocheng - NUDT
+
 // Usage: Record program's clock cycles while running IR.
 // Output: ir_timing.txt
 
