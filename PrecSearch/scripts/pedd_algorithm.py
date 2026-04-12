@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 
-# @Author: Guocheng —— NUDT
 
 import math
 import config_utils, data_utils, transform, algorithm_utils
