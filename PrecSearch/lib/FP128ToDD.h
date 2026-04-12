@@ -1,4 +1,4 @@
-// @Author: Qihaijun & Guocheng - NUDT
+
 
 #ifndef FP128_TO_DD_H
 #define FP128_TO_DD_H
