@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 # (HiFPTuner)分层delta-debugging算法实现
-# @Author: LiLei —— NUDT
 
 import math
 import transform, config_utils, data_utils, algorithm_utils
