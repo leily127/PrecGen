@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 # Execute commands
 
-# @Author: LinLanfeng, Guocheng —— NUDT
 
 import sys
 import os
