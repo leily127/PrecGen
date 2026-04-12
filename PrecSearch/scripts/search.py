@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 
-# @Author: LinLanfeng, Guocheng —— NUDT
 
 import sys, json, os, time, copy
 import config_utils, data_utils, transform
