@@ -1,0 +1,211 @@
+{
+    "calls": {
+        "cheb_eval": null,
+        "compute_synchrotron_1": [
+            {
+                "column": 9,
+                "file": "Mix-Synchrotron_2_var_032.c",
+                "line": 41,
+                "type": "cheb_eval"
+            }
+        ],
+        "main": [
+            {
+                "column": 19,
+                "file": "Mix-Synchrotron_2_var_032.c",
+                "line": 52,
+                "type": "compute_synchrotron_1"
+            },
+            {
+                "column": 5,
+                "file": "Mix-Synchrotron_2_var_032.c",
+                "line": 54,
+                "type": "printf"
+            }
+        ]
+    },
+    "global": [
+        {
+            "file": "Mix-Synchrotron_2_var_032.c",
+            "isStatic": true,
+            "line": 17,
+            "name": "synchrotron1_cs",
+            "type": "cheb_series"
+        },
+        {
+            "file": "Mix-Synchrotron_2_var_032.c",
+            "isStatic": true,
+            "line": 12,
+            "name": "synchrotron1_data",
+            "type": "double[13]"
+        }
+    ],
+    "local": {
+        "cheb_eval": [
+            {
+                "column": 49,
+                "file": "Mix-Synchrotron_2_var_032.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 19,
+                "name": "cs",
+                "range": [],
+                "type": "const cheb_series*"
+            },
+            {
+                "column": 66,
+                "file": "Mix-Synchrotron_2_var_032.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 19,
+                "name": "x",
+                "range": [],
+                "type": "const double"
+            },
+            {
+                "column": 77,
+                "file": "Mix-Synchrotron_2_var_032.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 19,
+                "name": "val",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Synchrotron_2_var_032.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 21,
+                "name": "d",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Synchrotron_2_var_032.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 22,
+                "name": "dd",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Synchrotron_2_var_032.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 23,
+                "name": "y",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Synchrotron_2_var_032.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 24,
+                "name": "y2",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "Mix-Synchrotron_2_var_032.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 27,
+                "name": "temp",
+                "range": [],
+                "type": "double"
+            }
+        ],
+        "compute_synchrotron_1": [
+            {
+                "column": 37,
+                "file": "Mix-Synchrotron_2_var_032.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 36,
+                "name": "x",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "Mix-Synchrotron_2_var_032.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 39,
+                "name": "t",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "Mix-Synchrotron_2_var_032.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 40,
+                "name": "val",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 0,
+                "file": "Mix-Synchrotron_2_var_032.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 0,
+                "name": "ret.",
+                "range": [],
+                "type": "double"
+            }
+        ],
+        "main": [
+            {
+                "column": 12,
+                "file": "Mix-Synchrotron_2_var_032.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 48,
+                "name": "x",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Synchrotron_2_var_032.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 49,
+                "name": "result",
+                "range": [],
+                "type": "double"
+            }
+        ]
+    },
+    "structs": {
+        "cheb_series_struct": [
+            {
+                "member_index": 0,
+                "type": "double*"
+            },
+            {
+                "member_index": 1,
+                "type": "integer"
+            },
+            {
+                "member_index": 2,
+                "type": "double"
+            },
+            {
+                "member_index": 3,
+                "type": "double"
+            }
+        ]
+    }
+}

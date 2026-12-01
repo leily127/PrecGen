@@ -1,0 +1,302 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260329/dataset_round1/train/variants_1e-6_variant5_heun_adaptive/base_config.json",
+  "entity_count": 16,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_046be6220c54",
+      "path": "calls.deriv_heun[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant5_heun_adaptive.c",
+      "line": 10,
+      "column": 18,
+      "isParam": null,
+      "current_type": "f",
+      "allowed_types": [
+        "f"
+      ]
+    },
+    {
+      "id": "E_21cda2ffc0a1",
+      "path": "calls.deriv_heun[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant5_heun_adaptive.c",
+      "line": 10,
+      "column": 29,
+      "isParam": null,
+      "current_type": "f",
+      "allowed_types": [
+        "f"
+      ]
+    },
+    {
+      "id": "E_783d56b4b38a",
+      "path": "calls.deriv_heun[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant5_heun_adaptive.c",
+      "line": 11,
+      "column": 18,
+      "isParam": null,
+      "current_type": "f",
+      "allowed_types": [
+        "f"
+      ]
+    },
+    {
+      "id": "E_fca6fe4e0a56",
+      "path": "calls.deriv_heun[3].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant5_heun_adaptive.c",
+      "line": 11,
+      "column": 33,
+      "isParam": null,
+      "current_type": "f",
+      "allowed_types": [
+        "f"
+      ]
+    },
+    {
+      "id": "E_80214ee1f91b",
+      "path": "calls.f[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant5_heun_adaptive.c",
+      "line": 6,
+      "column": 36,
+      "isParam": null,
+      "current_type": "pow",
+      "allowed_types": [
+        "pow",
+        "powf",
+        "powl"
+      ]
+    },
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant5_heun_adaptive.c",
+      "line": 19,
+      "column": 16,
+      "isParam": null,
+      "current_type": "deriv_heun",
+      "allowed_types": [
+        "deriv_heun"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant5_heun_adaptive.c",
+      "line": 21,
+      "column": 5,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_8b1d2da65310",
+      "path": "local.deriv_heun[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "variant5_heun_adaptive.c",
+      "line": 8,
+      "column": 33,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_49068bf63649",
+      "path": "local.deriv_heun[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "h",
+      "file": "variant5_heun_adaptive.c",
+      "line": 9,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_2b5928479c84",
+      "path": "local.deriv_heun[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "k1",
+      "file": "variant5_heun_adaptive.c",
+      "line": 10,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_136b72c14a4a",
+      "path": "local.deriv_heun[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "k2",
+      "file": "variant5_heun_adaptive.c",
+      "line": 11,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ceb5835602d2",
+      "path": "local.deriv_heun[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "variant5_heun_adaptive.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_c750221853d6",
+      "path": "local.f[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "variant5_heun_adaptive.c",
+      "line": 6,
+      "column": 24,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_71dbfaaeac15",
+      "path": "local.f[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "variant5_heun_adaptive.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "acc",
+      "file": "variant5_heun_adaptive.c",
+      "line": 16,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "path": "local.main[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "variant5_heun_adaptive.c",
+      "line": 18,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    }
+  ]
+}

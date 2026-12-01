@@ -1,0 +1,388 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260329/dataset_round1/train/variants_1e-4_variant3_gauss_legendre/base_config.json",
+  "entity_count": 20,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_6ad729e17b0b",
+      "path": "calls.arclen_gl5[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant3_gauss_legendre.c",
+      "line": 30,
+      "column": 21,
+      "isParam": null,
+      "current_type": "funp",
+      "allowed_types": [
+        "funp"
+      ]
+    },
+    {
+      "id": "E_98da4008398d",
+      "path": "calls.arclen_gl5[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant3_gauss_legendre.c",
+      "line": 31,
+      "column": 21,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_c049d899a325",
+      "path": "calls.funp[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant3_gauss_legendre.c",
+      "line": 11,
+      "column": 14,
+      "isParam": null,
+      "current_type": "cos",
+      "allowed_types": [
+        "cos",
+        "cosf",
+        "cosl"
+      ]
+    },
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant3_gauss_legendre.c",
+      "line": 38,
+      "column": 43,
+      "isParam": null,
+      "current_type": "arclen_gl5",
+      "allowed_types": [
+        "arclen_gl5"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant3_gauss_legendre.c",
+      "line": 39,
+      "column": 5,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_6e0515e49bdb",
+      "path": "global[0].type",
+      "scope": "global",
+      "entity_mode": "var_type",
+      "name": "z",
+      "file": "variant3_gauss_legendre.c",
+      "line": 19,
+      "column": null,
+      "isParam": null,
+      "current_type": "",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e38adde9bc60",
+      "path": "global[1].type",
+      "scope": "global",
+      "entity_mode": "var_type",
+      "name": "w",
+      "file": "variant3_gauss_legendre.c",
+      "line": 16,
+      "column": null,
+      "isParam": null,
+      "current_type": "",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_7e4960953b91",
+      "path": "local.arclen_gl5[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "a",
+      "file": "variant3_gauss_legendre.c",
+      "line": 24,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_27916daf7a15",
+      "path": "local.arclen_gl5[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "b",
+      "file": "variant3_gauss_legendre.c",
+      "line": 24,
+      "column": 21,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_71418d5c0e32",
+      "path": "local.arclen_gl5[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "mid",
+      "file": "variant3_gauss_legendre.c",
+      "line": 25,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_9cd3064f7969",
+      "path": "local.arclen_gl5[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "half",
+      "file": "variant3_gauss_legendre.c",
+      "line": 26,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_c3ebe4b1bb2e",
+      "path": "local.arclen_gl5[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "s",
+      "file": "variant3_gauss_legendre.c",
+      "line": 27,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_1845bfe976b2",
+      "path": "local.arclen_gl5[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "variant3_gauss_legendre.c",
+      "line": 29,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_5b2a40d20116",
+      "path": "local.arclen_gl5[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "fp",
+      "file": "variant3_gauss_legendre.c",
+      "line": 30,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_40f62349d979",
+      "path": "local.arclen_gl5[7].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "variant3_gauss_legendre.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_3013a526bbfc",
+      "path": "local.funp[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "variant3_gauss_legendre.c",
+      "line": 6,
+      "column": 27,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_6c5b35cbfb12",
+      "path": "local.funp[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "d",
+      "file": "variant3_gauss_legendre.c",
+      "line": 7,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_92d0913d0117",
+      "path": "local.funp[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "s",
+      "file": "variant3_gauss_legendre.c",
+      "line": 8,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_f1b6aae4523a",
+      "path": "local.funp[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "variant3_gauss_legendre.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "acc",
+      "file": "variant3_gauss_legendre.c",
+      "line": 37,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    }
+  ]
+}

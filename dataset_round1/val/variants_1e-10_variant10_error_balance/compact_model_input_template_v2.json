@@ -1,0 +1,135 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-10"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n/* Variant 10: Choose h to balance truncation and rounding for derivative. */\n\nstatic double f(double x) { return pow(x, 1.5); }\n\nstatic double deriv_balanced(double x) {\n    double eps = 1e-16;\n    double fpp = 0.75 * pow(x, -0.5); /* second derivative of x^1.5 */\n    double h = sqrt(eps * fabs(x) / fabs(fpp));\n    return (f(x + h) - f(x - h)) / (2.0 * h);\n}\n\nint main(void) {\n    double acc = 0.0;\n    for (int i = 1; i < 500000; ++i) {\n        double x = 0.1 + 0.0001 * (i % 1000);\n        acc += deriv_balanced(x);\n    }\n    printf(\"%.13e\\n\", acc);\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_c455ef38d23c",
+      "kind": "call",
+      "func": "deriv_balanced",
+      "symbol": "pow",
+      "anchor": "double fpp = 0.75 * pow(x, -0.5); /* second"
+    },
+    {
+      "id": "E_6713372c0193",
+      "kind": "call",
+      "func": "deriv_balanced",
+      "symbol": "sqrt",
+      "anchor": "double h = sqrt(eps * fabs(x) / fab"
+    },
+    {
+      "id": "E_fa8e4d8fc937",
+      "kind": "call",
+      "func": "deriv_balanced",
+      "symbol": "f",
+      "anchor": "return (f(x + h) - f(x - h)) / ("
+    },
+    {
+      "id": "E_578844800c7b",
+      "kind": "call",
+      "func": "deriv_balanced",
+      "symbol": "f",
+      "anchor": "return (f(x + h) - f(x - h)) / (2.0 * h);"
+    },
+    {
+      "id": "E_80214ee1f91b",
+      "kind": "call",
+      "func": "f",
+      "symbol": "pow",
+      "anchor": "le f(double x) { return pow(x, 1.5); }"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "deriv_balanced",
+      "anchor": "acc += deriv_balanced(x);"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", acc);"
+    },
+    {
+      "id": "E_0d0774eee830",
+      "kind": "var",
+      "func": "deriv_balanced",
+      "symbol": "x",
+      "anchor": "e deriv_balanced(double x) {"
+    },
+    {
+      "id": "E_82ec0c157212",
+      "kind": "var",
+      "func": "deriv_balanced",
+      "symbol": "eps",
+      "anchor": "double eps = 1e-16;"
+    },
+    {
+      "id": "E_80460e6550c3",
+      "kind": "var",
+      "func": "deriv_balanced",
+      "symbol": "fpp",
+      "anchor": "double fpp = 0.75 * pow(x, -0.5"
+    },
+    {
+      "id": "E_489d6e1845f4",
+      "kind": "var",
+      "func": "deriv_balanced",
+      "symbol": "h",
+      "anchor": "double h = sqrt(eps * fabs(x) /"
+    },
+    {
+      "id": "E_8919d8556c71",
+      "kind": "var",
+      "func": "deriv_balanced",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_c750221853d6",
+      "kind": "var",
+      "func": "f",
+      "symbol": "x",
+      "anchor": "static double f(double x) { return pow(x, 1.5);"
+    },
+    {
+      "id": "E_71dbfaaeac15",
+      "kind": "var",
+      "func": "f",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "acc",
+      "anchor": "double acc = 0.0;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "x",
+      "anchor": "double x = 0.1 + 0.0001 * (i %"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

@@ -1,0 +1,722 @@
+{
+    "calls": {
+        "bench_ex34": [
+            {
+                "column": 45,
+                "file": "rosa_ex34.c",
+                "line": 68,
+                "type": "lcg_next"
+            },
+            {
+                "column": 45,
+                "file": "rosa_ex34.c",
+                "line": 69,
+                "type": "lcg_next"
+            },
+            {
+                "column": 45,
+                "file": "rosa_ex34.c",
+                "line": 70,
+                "type": "lcg_next"
+            },
+            {
+                "column": 47,
+                "file": "rosa_ex34.c",
+                "line": 71,
+                "type": "lcg_next"
+            },
+            {
+                "column": 47,
+                "file": "rosa_ex34.c",
+                "line": 72,
+                "type": "lcg_next"
+            },
+            {
+                "column": 47,
+                "file": "rosa_ex34.c",
+                "line": 73,
+                "type": "lcg_next"
+            },
+            {
+                "column": 20,
+                "file": "rosa_ex34.c",
+                "line": 80,
+                "type": "ex34"
+            }
+        ],
+        "ex34": [
+            {
+                "column": 27,
+                "file": "rosa_ex34.c",
+                "line": 20,
+                "type": "sqrt"
+            },
+            {
+                "column": 29,
+                "file": "rosa_ex34.c",
+                "line": 24,
+                "type": "sqrt"
+            },
+            {
+                "column": 29,
+                "file": "rosa_ex34.c",
+                "line": 28,
+                "type": "sqrt"
+            },
+            {
+                "column": 29,
+                "file": "rosa_ex34.c",
+                "line": 32,
+                "type": "sqrt"
+            },
+            {
+                "column": 30,
+                "file": "rosa_ex34.c",
+                "line": 35,
+                "type": "sqrt"
+            },
+            {
+                "column": 30,
+                "file": "rosa_ex34.c",
+                "line": 38,
+                "type": "sqrt"
+            }
+        ],
+        "lcg_next": null,
+        "main": [
+            {
+                "column": 14,
+                "file": "rosa_ex34.c",
+                "line": 90,
+                "type": "bench_ex34"
+            },
+            {
+                "column": 9,
+                "file": "rosa_ex34.c",
+                "line": 94,
+                "type": "printf"
+            }
+        ]
+    },
+    "global": null,
+    "local": {
+        "bench_ex34": [
+            {
+                "column": 35,
+                "file": "rosa_ex34.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 58,
+                "name": "iters",
+                "range": [],
+                "type": "uint64_t"
+            },
+            {
+                "column": 51,
+                "file": "rosa_ex34.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 58,
+                "name": "seed",
+                "range": [],
+                "type": "uint64_t"
+            },
+            {
+                "column": 14,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 59,
+                "name": "rng",
+                "range": [],
+                "type": "uint64_t"
+            },
+            {
+                "column": 12,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 60,
+                "name": "acc",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 61,
+                "name": "x0_base",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 62,
+                "name": "y0_base",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 63,
+                "name": "z0_base",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 64,
+                "name": "vx0_base",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 65,
+                "name": "vy0_base",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 66,
+                "name": "vz0_base",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 19,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 67,
+                "name": "i",
+                "range": [],
+                "type": "uint64_t"
+            },
+            {
+                "column": 16,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 74,
+                "name": "x0_v",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 75,
+                "name": "y0_v",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 76,
+                "name": "z0_v",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 77,
+                "name": "vx0_v",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 78,
+                "name": "vy0_v",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 79,
+                "name": "vz0_v",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 80,
+                "name": "r",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 0,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 0,
+                "name": "ret.",
+                "range": [],
+                "type": "double"
+            }
+        ],
+        "ex34": [
+            {
+                "column": 20,
+                "file": "rosa_ex34.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 8,
+                "name": "x0",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 31,
+                "file": "rosa_ex34.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 8,
+                "name": "y0",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 42,
+                "file": "rosa_ex34.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 8,
+                "name": "z0",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 53,
+                "file": "rosa_ex34.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 8,
+                "name": "vx0",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 65,
+                "file": "rosa_ex34.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 8,
+                "name": "vy0",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 77,
+                "file": "rosa_ex34.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 8,
+                "name": "vz0",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 9,
+                "name": "dt",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 10,
+                "name": "solarMass",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 11,
+                "name": "x",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 12,
+                "name": "y",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 13,
+                "name": "z",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 14,
+                "name": "vx",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 15,
+                "name": "vy",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 16,
+                "name": "vz",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 17,
+                "name": "i",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 20,
+                "name": "distance",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 21,
+                "name": "mag",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 22,
+                "name": "vxNew",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 23,
+                "name": "x_1",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 24,
+                "name": "distance_2",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 25,
+                "name": "mag_3",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 26,
+                "name": "vyNew",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 27,
+                "name": "y_4",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 28,
+                "name": "distance_5",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 29,
+                "name": "mag_6",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 30,
+                "name": "vzNew",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 31,
+                "name": "z_7",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 32,
+                "name": "distance_8",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 33,
+                "name": "mag_9",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 34,
+                "name": "vx_10",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 35,
+                "name": "distance_11",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 36,
+                "name": "mag_12",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 37,
+                "name": "vy_13",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 38,
+                "name": "distance_14",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 39,
+                "name": "mag_15",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 40,
+                "name": "vz_16",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 41,
+                "name": "i_17",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 0,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 0,
+                "name": "ret.",
+                "range": [],
+                "type": "double"
+            }
+        ],
+        "lcg_next": [
+            {
+                "column": 43,
+                "file": "rosa_ex34.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 54,
+                "name": "state",
+                "range": [],
+                "type": "uint64_t*"
+            }
+        ],
+        "main": [
+            {
+                "column": 14,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 87,
+                "name": "iters",
+                "range": [],
+                "type": "uint64_t"
+            },
+            {
+                "column": 14,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 88,
+                "name": "seed",
+                "range": [],
+                "type": "uint64_t"
+            },
+            {
+                "column": 12,
+                "file": "rosa_ex34.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 89,
+                "name": "total",
+                "range": [],
+                "type": "double"
+            }
+        ]
+    }
+}

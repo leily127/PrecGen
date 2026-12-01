@@ -1,0 +1,201 @@
+{
+  "calls": {
+    "arclen_adaptive": [
+      {
+        "column": 39,
+        "file": "variant6_adaptive_step.c",
+        "line": 21,
+        "type": "sinf"
+      },
+      {
+        "column": 21,
+        "file": "variant6_adaptive_step.c",
+        "line": 23,
+        "type": "fun"
+      },
+      {
+        "column": 21,
+        "file": "variant6_adaptive_step.c",
+        "line": 24,
+        "type": "fun"
+      },
+      {
+        "column": 14,
+        "file": "variant6_adaptive_step.c",
+        "line": 26,
+        "type": "sqrt"
+      }
+    ],
+    "fun": [
+      {
+        "column": 14,
+        "file": "variant6_adaptive_step.c",
+        "line": 11,
+        "type": "sin"
+      }
+    ],
+    "main": [
+      {
+        "column": 43,
+        "file": "variant6_adaptive_step.c",
+        "line": 34,
+        "type": "arclen_adaptive"
+      },
+      {
+        "column": 5,
+        "file": "variant6_adaptive_step.c",
+        "line": 35,
+        "type": "printf"
+      }
+    ]
+  },
+  "global": null,
+  "local": {
+    "arclen_adaptive": [
+      {
+        "column": 12,
+        "file": "variant6_adaptive_step.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 17,
+        "name": "a",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 21,
+        "file": "variant6_adaptive_step.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 17,
+        "name": "b",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant6_adaptive_step.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 18,
+        "name": "x",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant6_adaptive_step.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 19,
+        "name": "s",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "variant6_adaptive_step.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 21,
+        "name": "h",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "variant6_adaptive_step.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 23,
+        "name": "f0",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "variant6_adaptive_step.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 24,
+        "name": "f1",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "variant6_adaptive_step.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 25,
+        "name": "d",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 0,
+        "file": "variant6_adaptive_step.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 0,
+        "name": "ret.",
+        "range": [],
+        "type": "double"
+      }
+    ],
+    "fun": [
+      {
+        "column": 26,
+        "file": "variant6_adaptive_step.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 6,
+        "name": "x",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant6_adaptive_step.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 7,
+        "name": "t",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant6_adaptive_step.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 8,
+        "name": "d",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 0,
+        "file": "variant6_adaptive_step.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 0,
+        "name": "ret.",
+        "range": [],
+        "type": "double"
+      }
+    ],
+    "main": [
+      {
+        "column": 12,
+        "file": "variant6_adaptive_step.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 33,
+        "name": "acc",
+        "range": [],
+        "type": "double"
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "total": 725,
+  "train": 578,
+  "val": 143,
+  "test": 4,
+  "fpbench_total": 21,
+  "qwen_total": 344,
+  "variants_total": 187,
+  "polybench_variants_total": 173
+}

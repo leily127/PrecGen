@@ -1,0 +1,198 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-6"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n/* Variant 3: SE(2) exponential map integration. */\n\ndouble ex0(double sr, double sl) {\n    double inv_l = 0.1;\n    double c = 12.34;\n    double x = 0.0, y = 0.0, theta = -0.985;\n    for (int i = 0; i < 1000; ++i) {\n        double dl = c * sl;\n        double dr = c * sr;\n        double d = 0.5 * (dl + dr);\n        double dtheta = (dr - dl) * inv_l;\n        double s = (fabs(dtheta) < 1e-8) ? 1.0 : sin(dtheta) / dtheta;\n        double cth = (fabs(dtheta) < 1e-8) ? 0.5 * dtheta : (1.0 - cos(dtheta)) / dtheta;\n        double dx = d * (s * cos(theta) - cth * sin(theta));\n        double dy = d * (s * sin(theta) + cth * cos(theta));\n        x += dx;\n        y += dy;\n        theta += dtheta;\n    }\n    return x + 0.1 * y;\n}\n\nint main(void) {\n    double acc = 0.0;\n    for (int i = 0; i < 10000; ++i) acc += ex0(1.0, 0.8);\n    printf(\"%.13e\\n\", acc);\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_56d3e2e0603e",
+      "kind": "call",
+      "func": "ex0",
+      "symbol": "sin",
+      "anchor": "dtheta) < 1e-8) ? 1.0 : sin(dtheta) / dtheta;"
+    },
+    {
+      "id": "E_7f802c6a6a15",
+      "kind": "call",
+      "func": "ex0",
+      "symbol": "cos",
+      "anchor": "? 0.5 * dtheta : (1.0 - cos(dtheta)) / dtheta;"
+    },
+    {
+      "id": "E_eda7e50ac546",
+      "kind": "call",
+      "func": "ex0",
+      "symbol": "cos",
+      "anchor": "double dx = d * (s * cos(theta) - cth * sin(t"
+    },
+    {
+      "id": "E_08598c93485c",
+      "kind": "call",
+      "func": "ex0",
+      "symbol": "sin",
+      "anchor": "(s * cos(theta) - cth * sin(theta));"
+    },
+    {
+      "id": "E_a38f19034e25",
+      "kind": "call",
+      "func": "ex0",
+      "symbol": "sin",
+      "anchor": "double dy = d * (s * sin(theta) + cth * cos(t"
+    },
+    {
+      "id": "E_965b09a58a74",
+      "kind": "call",
+      "func": "ex0",
+      "symbol": "cos",
+      "anchor": "(s * sin(theta) + cth * cos(theta));"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "ex0",
+      "anchor": "i < 10000; ++i) acc += ex0(1.0, 0.8);"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", acc);"
+    },
+    {
+      "id": "E_022b7319c4e8",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "sr",
+      "anchor": "double ex0(double sr, double sl) {"
+    },
+    {
+      "id": "E_5a0fc8fc8676",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "dtheta",
+      "anchor": "double dtheta = (dr - dl) * inv"
+    },
+    {
+      "id": "E_c5b1e8668b41",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "s",
+      "anchor": "double s = (fabs(dtheta) < 1e-8"
+    },
+    {
+      "id": "E_7d05dbcf6bb4",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "cth",
+      "anchor": "double cth = (fabs(dtheta) < 1e"
+    },
+    {
+      "id": "E_96af93e20a84",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "dx",
+      "anchor": "double dx = d * (s * cos(theta)"
+    },
+    {
+      "id": "E_b14895a75288",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "dy",
+      "anchor": "double dy = d * (s * sin(theta)"
+    },
+    {
+      "id": "E_5cdb1357955f",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_bd50bbea1fc9",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "sl",
+      "anchor": "e ex0(double sr, double sl) {"
+    },
+    {
+      "id": "E_e7e457d769c6",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "inv_l",
+      "anchor": "double inv_l = 0.1;"
+    },
+    {
+      "id": "E_168d512a5b11",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "c",
+      "anchor": "double c = 12.34;"
+    },
+    {
+      "id": "E_dc873e249653",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "x",
+      "anchor": "double x = 0.0, y = 0.0, theta"
+    },
+    {
+      "id": "E_73f343a9da59",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "y",
+      "anchor": "double x = 0.0, y = 0.0, theta = -0.985;"
+    },
+    {
+      "id": "E_494d5c3e58f9",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "theta",
+      "anchor": "ouble x = 0.0, y = 0.0, theta = -0.985;"
+    },
+    {
+      "id": "E_082569c784af",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "dl",
+      "anchor": "double dl = c * sl;"
+    },
+    {
+      "id": "E_3e2123396f8e",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "dr",
+      "anchor": "double dr = c * sr;"
+    },
+    {
+      "id": "E_2312b26d875e",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "d",
+      "anchor": "double d = 0.5 * (dl + dr);"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "acc",
+      "anchor": "double acc = 0.0;"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

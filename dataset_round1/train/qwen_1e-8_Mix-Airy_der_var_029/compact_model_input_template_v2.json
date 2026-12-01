@@ -1,0 +1,457 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-8"
+  },
+  "source_code": "#include <stdio.h>\n#include <math.h>\n\n/* Mixed-precision Airy function derivative evaluation using asymptotic expansions */\ntypedef enum {\n    PREC_SINGLE = 0,\n    PREC_DOUBLE = 1\n} precision_mode;\n\ntypedef struct {\n    double val;\n    double err;\n} sf_result;\n\n/* Coefficients for asymptotic expansion - reduced precision version */\nstatic double aif_data_sp[8] = {\n    0.10527461,\n    0.01183614,\n    0.0001233,\n    0.0000006,\n    0.000000002,\n    0.000000000003,\n    0.000000000000005,\n    0.000000000000000005f\n};\n\nstatic double aig_data_sp[9] = {\n    0.02123388,\n    0.08631593,\n    0.00179759,\n    0.00001427,\n    0.000000059,\n    0.00000000015,\n    0.0000000000003,\n    0.0000000000000003,\n    0.0000000000000000003f\n};\n\nstatic double aip1_data_sp[25] = {\n    0.03588651,\n    0.01146686,\n    -0.00075921,\n    0.00008695,\n    -0.00001282,\n    0.00000221,\n    -0.00000042,\n    0.000000087,\n    -0.000000019,\n    0.000000004,\n    -0.000000001,\n    0.00000000027,\n    -0.00000000007,\n    0.000000000018,\n    -0.000000000005,\n    0.0000000000014,\n    -0.0000000000004,\n    0.0000000000001,\n    -0.00000000000003,\n    0.00000000000001,\n    -0.000000000000003,\n    0.0000000000000009,\n    -0.0000000000000003,\n    0.00000000000000008,\n    -0.00000000000000003f\n};\n\nstatic double aip2_data_sp[15] = {\n    0.00654577,\n    0.00238337,\n    -0.00004307,\n    0.00000156,\n    -0.000000082,\n    0.000000005,\n    -0.0000000004,\n    0.000000000039,\n    -0.000000000004,\n    0.0000000000004,\n    -0.00000000000005,\n    0.000000000000007,\n    -0.000000000000001,\n    0.0000000000000001,\n    -0.00000000000000002f\n};\n\nstatic int cheb_eval_asymptotic(const double *coeffs, int n, double x, sf_result *result)\n{\n    // Direct polynomial evaluation instead of Chebyshev - more suitable for asymptotic regions\n    double sum = 0.0;\n    for (int i = n-1; i >= 0; i--) {\n        sum = sum * x + coeffs[i];  // Horner's method\n    }\n    \n    result->val = sum;\n    result->err = 1e-7 * fabs(sum);  // Approximate error estimate\n    \n    return 0;\n}\n\nstatic int airy_deriv_asymptotic_pos(double x, precision_mode mode, sf_result *result)\n{\n    if (x <= 1.0) {\n        // For small x, use Taylor-like approximation with mixed precision\n        const double x2 = x * x;\n        const double x3 = x2 * x;\n        \n        sf_result c0, c1;\n        int order0 = (mode == PREC_DOUBLE) ? 7 : 5;  // Reduced order for single precision\n        int order1 = (mode == PREC_DOUBLE) ? 8 : 6;\n        \n        cheb_eval_asymptotic(aif_data_sp, order0, x3, &c0);\n        cheb_eval_asymptotic(aig_data_sp, order1, x3, &c1);\n        \n        // MIXED_PRECISION_CANDIDATE: Critical calculation kept in double\n        result->val = (x2 * (0.125 + c0.val) - c1.val) - 0.25;\n        result->err = fabs(x2 * c0.err) + c1.err;\n        \n        if (x > 1e-10) {  // Only scale if x is positive and not too small\n            double s = exp(2.0 * x * sqrt(x) / 3.0);\n            result->val *= s;\n            result->err *= s;\n        }\n        return 0;\n    } \n    else if (x <= 4.0) {\n        const double sqrtx = sqrt(x);\n        const double z = (16.0 / (x * sqrtx) - 9.0) / 7.0;\n        const double s = sqrt(sqrtx);\n        \n        sf_result c0;\n        int order = (mode == PREC_DOUBLE) ? 24 : 15;\n        cheb_eval_asymptotic(aip1_data_sp, order, z, &c0);\n        \n        // MIXED_PRECISION_CANDIDATE: Final result critical\n        result->val = -(0.28125 + c0.val) * s;\n        result->err = c0.err * s;\n        return 0;\n    } \n    else {\n        const double sqrtx = sqrt(x);\n        const double z = 16.0 / (x * sqrtx) - 1.0;\n        const double s = sqrt(sqrtx);\n        \n        sf_result c0;\n        int order = (mode == PREC_DOUBLE) ? 14 : 10;\n        cheb_eval_asymptotic(aip2_data_sp, order, z, &c0);\n        \n        // MIXED_PRECISION_CANDIDATE: Final result critical\n        result->val = -(0.28125 + c0.val) * s;\n        result->err = c0.err * s;\n        return 0;\n    }\n}\n\nstatic int airy_deriv_asymptotic_neg(double x, precision_mode mode, sf_result *result)\n{\n    // For negative x, use phase-amplitude representation with mixed precision\n    const double pi34 = 2.356194490192344928847;\n    \n    if (x <= -4.0) {\n        double z = 128.0 / (x * x * x) + 1.0;\n        // Simplified treatment for negative region\n        result->val = exp(-2.0 * pow(-x, 1.5) / 3.0) * cos(pi34 - x * sqrt(-x));\n        result->err = 1e-7 * fabs(result->val);\n        return 0;\n    } \n    else if (x <= -1.0) {\n        double z = (16.0 / (x * x * x) + 9.0) / 7.0;\n        result->val = exp(-2.0 * pow(-x, 1.5) / 3.0) * cos(pi34 - x * sqrt(-x));\n        result->err = 1e-7 * fabs(result->val);\n        return 0;\n    } \n    else {\n        // x > -1.0 handled by positive branch logic\n        return airy_deriv_asymptotic_pos(x, mode, result);\n    }\n}\n\nint airy_Ai_deriv_scaled_mixed_precision(double x, precision_mode mode, sf_result *result)\n{\n    if (x < 0.0) {\n        return airy_deriv_asymptotic_neg(x, mode, result);\n    } else {\n        return airy_deriv_asymptotic_pos(x, mode, result);\n    }\n}\n\nint main()\n{\n    double x = 2.0;\n    precision_mode mode = PREC_DOUBLE;\n    sf_result result;\n    int status = 99;\n    int count = 1000000;\n    \n    while (count--) {\n        status = airy_Ai_deriv_scaled_mixed_precision(x, mode, &result);\n    }\n    \n    if (status == 0) {\n        printf(\"%.13e\\n\", result.val);\n    } else {\n        printf(\"Calculation failed, status code: %d\\n\", status);\n    }\n    \n    return 0;\n}",
+  "candidates": [
+    {
+      "id": "E_200359aee458",
+      "kind": "call",
+      "func": "airy_Ai_deriv_scaled_mixed_precision",
+      "symbol": "airy_deriv_asymptotic_neg",
+      "anchor": "return airy_deriv_asymptotic_ne"
+    },
+    {
+      "id": "E_2dd4a47fc8e4",
+      "kind": "call",
+      "func": "airy_Ai_deriv_scaled_mixed_precision",
+      "symbol": "airy_deriv_asymptotic_pos",
+      "anchor": "return airy_deriv_asymptotic_po"
+    },
+    {
+      "id": "E_6a25535698c8",
+      "kind": "call",
+      "func": "airy_deriv_asymptotic_neg",
+      "symbol": "pow",
+      "anchor": "esult->val = exp(-2.0 * pow(-x, 1.5) / 3.0) * co"
+    },
+    {
+      "id": "E_1d1e64e365f8",
+      "kind": "call",
+      "func": "airy_deriv_asymptotic_neg",
+      "symbol": "exp",
+      "anchor": "result->val = exp(-2.0 * pow(-x, 1.5)"
+    },
+    {
+      "id": "E_c4dd008a2dd9",
+      "kind": "call",
+      "func": "airy_deriv_asymptotic_neg",
+      "symbol": "sqrt",
+      "anchor": "/ 3.0) * cos(pi34 - x * sqrt(-x));"
+    },
+    {
+      "id": "E_d5d366424e18",
+      "kind": "call",
+      "func": "airy_deriv_asymptotic_neg",
+      "symbol": "cos",
+      "anchor": "* pow(-x, 1.5) / 3.0) * cos(pi34 - x * sqrt(-x))"
+    },
+    {
+      "id": "E_236b5c9108f5",
+      "kind": "call",
+      "func": "airy_deriv_asymptotic_neg",
+      "symbol": "pow",
+      "anchor": "esult->val = exp(-2.0 * pow(-x, 1.5) / 3.0) * co"
+    },
+    {
+      "id": "E_82649dc47473",
+      "kind": "call",
+      "func": "airy_deriv_asymptotic_neg",
+      "symbol": "exp",
+      "anchor": "result->val = exp(-2.0 * pow(-x, 1.5)"
+    },
+    {
+      "id": "E_2c37e11c3fd4",
+      "kind": "call",
+      "func": "airy_deriv_asymptotic_neg",
+      "symbol": "sqrt",
+      "anchor": "/ 3.0) * cos(pi34 - x * sqrt(-x));"
+    },
+    {
+      "id": "E_be18c419e64f",
+      "kind": "call",
+      "func": "airy_deriv_asymptotic_neg",
+      "symbol": "cos",
+      "anchor": "* pow(-x, 1.5) / 3.0) * cos(pi34 - x * sqrt(-x))"
+    },
+    {
+      "id": "E_87eaf2e3c759",
+      "kind": "call",
+      "func": "airy_deriv_asymptotic_neg",
+      "symbol": "airy_deriv_asymptotic_pos",
+      "anchor": "return airy_deriv_asymptotic_po"
+    },
+    {
+      "id": "E_ff9a24955901",
+      "kind": "call",
+      "func": "airy_deriv_asymptotic_pos",
+      "symbol": "cheb_eval_asymptotic",
+      "anchor": "cheb_eval_asymptotic(aif"
+    },
+    {
+      "id": "E_8e1507717fc7",
+      "kind": "call",
+      "func": "airy_deriv_asymptotic_pos",
+      "symbol": "cheb_eval_asymptotic",
+      "anchor": "cheb_eval_asymptotic(aig"
+    },
+    {
+      "id": "E_02a0538bebfa",
+      "kind": "call",
+      "func": "airy_deriv_asymptotic_pos",
+      "symbol": "sqrt",
+      "anchor": "ouble s = exp(2.0 * x * sqrt(x) / 3.0);"
+    },
+    {
+      "id": "E_c419130f9c22",
+      "kind": "call",
+      "func": "airy_deriv_asymptotic_pos",
+      "symbol": "exp",
+      "anchor": "double s = exp(2.0 * x * sqrt(x) /"
+    },
+    {
+      "id": "E_aeea31ab6bb9",
+      "kind": "call",
+      "func": "airy_deriv_asymptotic_pos",
+      "symbol": "sqrt",
+      "anchor": "const double sqrtx = sqrt(x);"
+    },
+    {
+      "id": "E_718c922c9c16",
+      "kind": "call",
+      "func": "airy_deriv_asymptotic_pos",
+      "symbol": "sqrt",
+      "anchor": "const double s = sqrt(sqrtx);"
+    },
+    {
+      "id": "E_2de77a2f45c3",
+      "kind": "call",
+      "func": "airy_deriv_asymptotic_pos",
+      "symbol": "cheb_eval_asymptotic",
+      "anchor": "cheb_eval_asymptotic(aip"
+    },
+    {
+      "id": "E_e289ed08e6e3",
+      "kind": "call",
+      "func": "airy_deriv_asymptotic_pos",
+      "symbol": "sqrt",
+      "anchor": "const double sqrtx = sqrt(x);"
+    },
+    {
+      "id": "E_000f34ae3965",
+      "kind": "call",
+      "func": "airy_deriv_asymptotic_pos",
+      "symbol": "sqrt",
+      "anchor": "const double s = sqrt(sqrtx);"
+    },
+    {
+      "id": "E_55d62664d047",
+      "kind": "call",
+      "func": "airy_deriv_asymptotic_pos",
+      "symbol": "cheb_eval_asymptotic",
+      "anchor": "cheb_eval_asymptotic(aip"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "airy_Ai_deriv_scaled_mixed_precision",
+      "anchor": "status = airy_Ai_deriv_scaled_mix"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", result"
+    },
+    {
+      "id": "E_7d93576ef17b",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"Calculation fail"
+    },
+    {
+      "id": "E_6e0515e49bdb",
+      "kind": "var",
+      "func": null,
+      "symbol": "aif_data_sp",
+      "anchor": "static double aif_data_sp[8] = {"
+    },
+    {
+      "id": "E_e38adde9bc60",
+      "kind": "var",
+      "func": null,
+      "symbol": "aig_data_sp",
+      "anchor": "static double aig_data_sp[9] = {"
+    },
+    {
+      "id": "E_1e8ab764c456",
+      "kind": "var",
+      "func": null,
+      "symbol": "aip1_data_sp",
+      "anchor": "static double aip1_data_sp[25] = {"
+    },
+    {
+      "id": "E_390bde997b28",
+      "kind": "var",
+      "func": null,
+      "symbol": "aip2_data_sp",
+      "anchor": "static double aip2_data_sp[15] = {"
+    },
+    {
+      "id": "E_a890c9a2928a",
+      "kind": "var",
+      "func": "airy_Ai_deriv_scaled_mixed_precision",
+      "symbol": "x",
+      "anchor": "_mixed_precision(double x, precision_mode mode,"
+    },
+    {
+      "id": "E_c90ebc3e6191",
+      "kind": "var",
+      "func": "airy_Ai_deriv_scaled_mixed_precision",
+      "symbol": "mode",
+      "anchor": "ouble x, precision_mode mode, sf_result *result)"
+    },
+    {
+      "id": "E_44349adc03e3",
+      "kind": "var",
+      "func": "airy_Ai_deriv_scaled_mixed_precision",
+      "symbol": "result",
+      "anchor": "n_mode mode, sf_result *result)"
+    },
+    {
+      "id": "E_6732853689b9",
+      "kind": "var",
+      "func": "airy_deriv_asymptotic_neg",
+      "symbol": "x",
+      "anchor": "v_asymptotic_neg(double x, precision_mode mode,"
+    },
+    {
+      "id": "E_dfe8e7a427c5",
+      "kind": "var",
+      "func": "airy_deriv_asymptotic_neg",
+      "symbol": "mode",
+      "anchor": "ouble x, precision_mode mode, sf_result *result)"
+    },
+    {
+      "id": "E_ace3e32f8fdf",
+      "kind": "var",
+      "func": "airy_deriv_asymptotic_neg",
+      "symbol": "result",
+      "anchor": "n_mode mode, sf_result *result)"
+    },
+    {
+      "id": "E_7d91a84cafd1",
+      "kind": "var",
+      "func": "airy_deriv_asymptotic_neg",
+      "symbol": "pi34",
+      "anchor": "const double pi34 = 2.356194490192344"
+    },
+    {
+      "id": "E_c1e5a67a5ce0",
+      "kind": "var",
+      "func": "airy_deriv_asymptotic_neg",
+      "symbol": "z",
+      "anchor": "double z = 128.0 / (x * x * x)"
+    },
+    {
+      "id": "E_d3d402dbda97",
+      "kind": "var",
+      "func": "airy_deriv_asymptotic_neg",
+      "symbol": "z",
+      "anchor": "double z = (16.0 / (x * x * x)"
+    },
+    {
+      "id": "E_ddfe466bf297",
+      "kind": "var",
+      "func": "airy_deriv_asymptotic_pos",
+      "symbol": "x",
+      "anchor": "v_asymptotic_pos(double x, precision_mode mode,"
+    },
+    {
+      "id": "E_13800ce2d54f",
+      "kind": "var",
+      "func": "airy_deriv_asymptotic_pos",
+      "symbol": "s",
+      "anchor": "const double s = sqrt(sqrtx);"
+    },
+    {
+      "id": "E_822c6660bab3",
+      "kind": "var",
+      "func": "airy_deriv_asymptotic_pos",
+      "symbol": "c0",
+      "anchor": "sf_result c0;"
+    },
+    {
+      "id": "E_5ced649b7939",
+      "kind": "var",
+      "func": "airy_deriv_asymptotic_pos",
+      "symbol": "sqrtx",
+      "anchor": "const double sqrtx = sqrt(x);"
+    },
+    {
+      "id": "E_bb821fe3fd9d",
+      "kind": "var",
+      "func": "airy_deriv_asymptotic_pos",
+      "symbol": "z",
+      "anchor": "const double z = 16.0 / (x * sqrtx) -"
+    },
+    {
+      "id": "E_74d980164b41",
+      "kind": "var",
+      "func": "airy_deriv_asymptotic_pos",
+      "symbol": "s",
+      "anchor": "const double s = sqrt(sqrtx);"
+    },
+    {
+      "id": "E_5751262e83b1",
+      "kind": "var",
+      "func": "airy_deriv_asymptotic_pos",
+      "symbol": "c0",
+      "anchor": "sf_result c0;"
+    },
+    {
+      "id": "E_3c161015332e",
+      "kind": "var",
+      "func": "airy_deriv_asymptotic_pos",
+      "symbol": "mode",
+      "anchor": "ouble x, precision_mode mode, sf_result *result)"
+    },
+    {
+      "id": "E_d39f683b1c48",
+      "kind": "var",
+      "func": "airy_deriv_asymptotic_pos",
+      "symbol": "result",
+      "anchor": "n_mode mode, sf_result *result)"
+    },
+    {
+      "id": "E_9f17c77a59ac",
+      "kind": "var",
+      "func": "airy_deriv_asymptotic_pos",
+      "symbol": "x2",
+      "anchor": "const double x2 = x * x;"
+    },
+    {
+      "id": "E_6013996f437a",
+      "kind": "var",
+      "func": "airy_deriv_asymptotic_pos",
+      "symbol": "x3",
+      "anchor": "const double x3 = x2 * x;"
+    },
+    {
+      "id": "E_48c1bddb81ec",
+      "kind": "var",
+      "func": "airy_deriv_asymptotic_pos",
+      "symbol": "c0",
+      "anchor": "sf_result c0, c1;"
+    },
+    {
+      "id": "E_d110dddc572b",
+      "kind": "var",
+      "func": "airy_deriv_asymptotic_pos",
+      "symbol": "c1",
+      "anchor": "sf_result c0, c1;"
+    },
+    {
+      "id": "E_b00dfa329c73",
+      "kind": "var",
+      "func": "airy_deriv_asymptotic_pos",
+      "symbol": "s",
+      "anchor": "double s = exp(2.0 * x * sqrt(x"
+    },
+    {
+      "id": "E_06ea630b84f3",
+      "kind": "var",
+      "func": "airy_deriv_asymptotic_pos",
+      "symbol": "sqrtx",
+      "anchor": "const double sqrtx = sqrt(x);"
+    },
+    {
+      "id": "E_20c832d92232",
+      "kind": "var",
+      "func": "airy_deriv_asymptotic_pos",
+      "symbol": "z",
+      "anchor": "const double z = (16.0 / (x * sqrtx)"
+    },
+    {
+      "id": "E_d0a914a2117d",
+      "kind": "var",
+      "func": "cheb_eval_asymptotic",
+      "symbol": "coeffs",
+      "anchor": "symptotic(const double *coeffs, int n, double x,"
+    },
+    {
+      "id": "E_10f0d4e60bd5",
+      "kind": "var",
+      "func": "cheb_eval_asymptotic",
+      "symbol": "x",
+      "anchor": "*coeffs, int n, double x, sf_result *result)"
+    },
+    {
+      "id": "E_62a4df968cf9",
+      "kind": "var",
+      "func": "cheb_eval_asymptotic",
+      "symbol": "result",
+      "anchor": "n, double x, sf_result *result)"
+    },
+    {
+      "id": "E_a57dbc2019bc",
+      "kind": "var",
+      "func": "cheb_eval_asymptotic",
+      "symbol": "sum",
+      "anchor": "double sum = 0.0;"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "x",
+      "anchor": "double x = 2.0;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "mode",
+      "anchor": "precision_mode mode = PREC_DOUBLE;"
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "kind": "var",
+      "func": "main",
+      "symbol": "result",
+      "anchor": "sf_result result;"
+    },
+    {
+      "id": "E_2772014e0e62",
+      "kind": "var",
+      "func": null,
+      "symbol": null,
+      "anchor": null
+    },
+    {
+      "id": "E_06d9b1fe544d",
+      "kind": "var",
+      "func": null,
+      "symbol": null,
+      "anchor": null
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

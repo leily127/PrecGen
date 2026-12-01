@@ -1,0 +1,708 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260329/dataset_round1/val/fpbench_1e-4_precimonious_ex0/base_config.json",
+  "entity_count": 40,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_f0d2641aa354",
+      "path": "calls.bench_fun[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "precimonious_ex0.c",
+      "line": 55,
+      "column": 43,
+      "isParam": null,
+      "current_type": "lcg_next",
+      "allowed_types": [
+        "lcg_next"
+      ]
+    },
+    {
+      "id": "E_4e42fdea55bf",
+      "path": "calls.bench_fun[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "precimonious_ex0.c",
+      "line": 57,
+      "column": 20,
+      "isParam": null,
+      "current_type": "fun",
+      "allowed_types": [
+        "fun"
+      ]
+    },
+    {
+      "id": "E_3a6dee252d10",
+      "path": "calls.fun[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "precimonious_ex0.c",
+      "line": 29,
+      "column": 28,
+      "isParam": null,
+      "current_type": "sin",
+      "allowed_types": [
+        "sin",
+        "sinf",
+        "sinl"
+      ]
+    },
+    {
+      "id": "E_1b7e5f4ce89e",
+      "path": "calls.fun[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "precimonious_ex0.c",
+      "line": 35,
+      "column": 17,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "precimonious_ex0.c",
+      "line": 67,
+      "column": 14,
+      "isParam": null,
+      "current_type": "bench_fun",
+      "allowed_types": [
+        "bench_fun"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "precimonious_ex0.c",
+      "line": 71,
+      "column": 9,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_af7e1a958cc6",
+      "path": "local.bench_fun[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "iters",
+      "file": "precimonious_ex0.c",
+      "line": 50,
+      "column": 34,
+      "isParam": true,
+      "current_type": "uint64_t",
+      "allowed_types": [
+        "uint64_t"
+      ]
+    },
+    {
+      "id": "E_276089715ff7",
+      "path": "local.bench_fun[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "seed",
+      "file": "precimonious_ex0.c",
+      "line": 50,
+      "column": 50,
+      "isParam": true,
+      "current_type": "uint64_t",
+      "allowed_types": [
+        "uint64_t"
+      ]
+    },
+    {
+      "id": "E_8d696a64a206",
+      "path": "local.bench_fun[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "rng",
+      "file": "precimonious_ex0.c",
+      "line": 51,
+      "column": 14,
+      "isParam": false,
+      "current_type": "uint64_t",
+      "allowed_types": [
+        "uint64_t"
+      ]
+    },
+    {
+      "id": "E_40b14b120a7d",
+      "path": "local.bench_fun[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "acc",
+      "file": "precimonious_ex0.c",
+      "line": 52,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_f94e72487d61",
+      "path": "local.bench_fun[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "n_base",
+      "file": "precimonious_ex0.c",
+      "line": 53,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e32764742605",
+      "path": "local.bench_fun[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "i",
+      "file": "precimonious_ex0.c",
+      "line": 54,
+      "column": 19,
+      "isParam": false,
+      "current_type": "uint64_t",
+      "allowed_types": [
+        "uint64_t"
+      ]
+    },
+    {
+      "id": "E_d7fd8ec60128",
+      "path": "local.bench_fun[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "n_v",
+      "file": "precimonious_ex0.c",
+      "line": 56,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_17f1047c99c8",
+      "path": "local.bench_fun[7].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "r",
+      "file": "precimonious_ex0.c",
+      "line": 57,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_b5f304df91bb",
+      "path": "local.bench_fun[8].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "precimonious_ex0.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_62e12f258ddc",
+      "path": "local.fun[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "n",
+      "file": "precimonious_ex0.c",
+      "line": 8,
+      "column": 20,
+      "isParam": true,
+      "current_type": "int64_t",
+      "allowed_types": [
+        "int64_t"
+      ]
+    },
+    {
+      "id": "E_cd0818c47113",
+      "path": "local.fun[10].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "tmp_3",
+      "file": "precimonious_ex0.c",
+      "line": 20,
+      "column": 15,
+      "isParam": false,
+      "current_type": "float",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_eb4a010ace0c",
+      "path": "local.fun[11].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "d1",
+      "file": "precimonious_ex0.c",
+      "line": 21,
+      "column": 15,
+      "isParam": false,
+      "current_type": "float",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_d533fb6d4159",
+      "path": "local.fun[12].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "t1_4",
+      "file": "precimonious_ex0.c",
+      "line": 22,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_b35997d41566",
+      "path": "local.fun[13].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "tmp_5",
+      "file": "precimonious_ex0.c",
+      "line": 23,
+      "column": 17,
+      "isParam": false,
+      "current_type": "int64_t",
+      "allowed_types": [
+        "int64_t"
+      ]
+    },
+    {
+      "id": "E_7704d8883430",
+      "path": "local.fun[14].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "k",
+      "file": "precimonious_ex0.c",
+      "line": 24,
+      "column": 17,
+      "isParam": false,
+      "current_type": "int64_t",
+      "allowed_types": [
+        "int64_t"
+      ]
+    },
+    {
+      "id": "E_523f8a558e83",
+      "path": "local.fun[15].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "tmp_7",
+      "file": "precimonious_ex0.c",
+      "line": 27,
+      "column": 19,
+      "isParam": false,
+      "current_type": "float",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_b58ef37336e2",
+      "path": "local.fun[16].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "tmp_8",
+      "file": "precimonious_ex0.c",
+      "line": 30,
+      "column": 21,
+      "isParam": false,
+      "current_type": "int64_t",
+      "allowed_types": [
+        "int64_t"
+      ]
+    },
+    {
+      "id": "E_b1de45ece6d6",
+      "path": "local.fun[17].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "s0",
+      "file": "precimonious_ex0.c",
+      "line": 35,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_00db201f2d03",
+      "path": "local.fun[18].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "tmp_9",
+      "file": "precimonious_ex0.c",
+      "line": 36,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_9ec5b962973c",
+      "path": "local.fun[19].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "tmp_10",
+      "file": "precimonious_ex0.c",
+      "line": 39,
+      "column": 13,
+      "isParam": false,
+      "current_type": "int64_t",
+      "allowed_types": [
+        "int64_t"
+      ]
+    },
+    {
+      "id": "E_eba5bd4d91c2",
+      "path": "local.fun[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "dppi",
+      "file": "precimonious_ex0.c",
+      "line": 9,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_88b042c30008",
+      "path": "local.fun[20].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "precimonious_ex0.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_810d912e2709",
+      "path": "local.fun[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "h",
+      "file": "precimonious_ex0.c",
+      "line": 10,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_abad4c952249",
+      "path": "local.fun[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "t1",
+      "file": "precimonious_ex0.c",
+      "line": 11,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_3bed2480818f",
+      "path": "local.fun[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "t2",
+      "file": "precimonious_ex0.c",
+      "line": 12,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_6c1232fd1c36",
+      "path": "local.fun[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "s1",
+      "file": "precimonious_ex0.c",
+      "line": 13,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e190a19e1d08",
+      "path": "local.fun[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "t1_1",
+      "file": "precimonious_ex0.c",
+      "line": 14,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_3711347d4149",
+      "path": "local.fun[7].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "tmp",
+      "file": "precimonious_ex0.c",
+      "line": 15,
+      "column": 13,
+      "isParam": false,
+      "current_type": "int64_t",
+      "allowed_types": [
+        "int64_t"
+      ]
+    },
+    {
+      "id": "E_c786f13972dc",
+      "path": "local.fun[8].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "i",
+      "file": "precimonious_ex0.c",
+      "line": 16,
+      "column": 13,
+      "isParam": false,
+      "current_type": "int64_t",
+      "allowed_types": [
+        "int64_t"
+      ]
+    },
+    {
+      "id": "E_b7f5bfdd5390",
+      "path": "local.fun[9].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "precimonious_ex0.c",
+      "line": 19,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_33f5181c8b0a",
+      "path": "local.lcg_next[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "state",
+      "file": "precimonious_ex0.c",
+      "line": 46,
+      "column": 43,
+      "isParam": true,
+      "current_type": "uint64_t*",
+      "allowed_types": [
+        "uint64_t*"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "iters",
+      "file": "precimonious_ex0.c",
+      "line": 64,
+      "column": 14,
+      "isParam": false,
+      "current_type": "uint64_t",
+      "allowed_types": [
+        "uint64_t"
+      ]
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "path": "local.main[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "seed",
+      "file": "precimonious_ex0.c",
+      "line": 65,
+      "column": 14,
+      "isParam": false,
+      "current_type": "uint64_t",
+      "allowed_types": [
+        "uint64_t"
+      ]
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "path": "local.main[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "total",
+      "file": "precimonious_ex0.c",
+      "line": 66,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    }
+  ]
+}

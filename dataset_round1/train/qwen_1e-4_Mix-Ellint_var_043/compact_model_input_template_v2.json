@@ -1,0 +1,604 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-4"
+  },
+  "source_code": "#include <stdio.h>\n#include <math.h>\n\n// Strategy B: Algorithm Replacement\n// Replace Carlson's symmetric form RD with Legendre's normal form using incomplete elliptic integrals\n// Original uses iterative symmetric form; this variant computes via trigonometric substitution and Gauss transformation\n\nstatic double ellint_F(double phi, double k) {\n    // Incomplete elliptic integral of the first kind F(phi,k) using arithmetic-geometric mean\n    const double tol = 1e-15;\n    double a = 1.0;\n    double g = fabs(k) < 1.0 ? sqrt(1.0 - k*k) : 1e-300;\n    double phi_rad = phi;\n    int iterations = 0;\n    \n    while (fabs(a - g) > tol * a && iterations < 20) {\n        double a_next = 0.5*(a + g);\n        double g_next = sqrt(a * g);\n        phi_rad = 2.0*phi_rad;\n        double sinp = sin(0.5*phi_rad);\n        phi_rad = asin(sinp * a_next / a);\n        a = a_next;\n        g = g_next;\n        iterations++;\n    }\n    \n    return phi_rad / a;\n}\n\nstatic double ellint_E(double phi, double k) {\n    // Incomplete elliptic integral of the second kind E(phi,k)\n    const double tol = 1e-15;\n    double a = 1.0;\n    double g = sqrt(1.0 - k*k);\n    double s = 0.0;\n    double c = cos(phi);\n    double ss = sin(phi);\n    \n    while (fabs(a - g) > tol * a) {\n        double a_next = 0.5*(a + g);\n        double g_next = sqrt(a * g);\n        s += (a - g) * sin(phi) * ellint_F(phi, sqrt((a-g)/(a+g)));\n        double sinp = 0.5 * (a - g) * ss * c / (a_next * a_next);\n        phi = 2.0*phi;\n        ss = sin(phi);\n        c = cos(phi);\n        a = a_next;\n        g = g_next;\n    }\n    \n    return s + (ss / a);\n}\n\ndouble gsl_sf_ellint_RD(double x, double y, double z) {\n    // Transform from Carlson RD(x,y,z) to Legendre form\n    // Using identity: RD(x,y,z) = 3 ∫₀^∞ dt/(2√(t+x)√(t+y)(t+z)^{3/2})\n    // Converted via substitution to combination of elliptic integrals\n    \n    if (x <= 0 || y <= 0 || z <= 0) return NAN;\n    \n    double lambda = sqrt(y*z) + sqrt(z*x) + sqrt(x*y);\n    double root_sum = sqrt(x) + sqrt(y) + sqrt(z);\n    double ksq = 3.0 * (sqrt(x*y) + sqrt(y*z) + sqrt(z*x)) / \n                 ((sqrt(x) + sqrt(y) + sqrt(z)) * root_sum);\n    \n    ksq = fmax(1e-12, fmin(ksq, 1.0 - 1e-12));  // Clamp for stability\n    \n    double alpha = atan(sqrt(z/x));\n    double beta  = atan(sqrt(z/y));\n    double phi = fmin(alpha, beta);\n    \n    double F_val = ellint_F(phi, sqrt(ksq));\n    double E_val = ellint_E(phi, sqrt(ksq));\n    \n    double diff = alpha - beta;\n    double correction = (diff != 0) ? fabs(diff)/sqrt(z*(x+y)/2.0 + x*y) : 0.0;\n    \n    double mu = pow((sqrt(x)+sqrt(y)+sqrt(z))/3.0, 2);\n    double scaling = 3.0 / (4.0 * pow(mu, 1.5));\n    \n    return scaling * (F_val + correction) + 1e-16*E_val;  // Small E contribution for accuracy\n}\n\nint main() {\n    double x = 0.3;\n    double y = 0.5;\n    double z = 0.7;\n    int count = 2000000;\n    \n    double result_val = 0.0;\n    while (count--) {\n        result_val = gsl_sf_ellint_RD(x, y, z);\n    }\n    \n    printf(\"%.13e\\n\", result_val);\n    \n    return 0;\n}",
+  "candidates": [
+    {
+      "id": "E_611c085142e4",
+      "kind": "call",
+      "func": "ellint_E",
+      "symbol": "sqrt",
+      "anchor": "double g = sqrt(1.0 - k*k);"
+    },
+    {
+      "id": "E_82b288b1f3c3",
+      "kind": "call",
+      "func": "ellint_E",
+      "symbol": "cos",
+      "anchor": "double c = cos(phi);"
+    },
+    {
+      "id": "E_f90cbd45873e",
+      "kind": "call",
+      "func": "ellint_E",
+      "symbol": "sin",
+      "anchor": "double ss = sin(phi);"
+    },
+    {
+      "id": "E_f751da0a6d00",
+      "kind": "call",
+      "func": "ellint_E",
+      "symbol": "sqrt",
+      "anchor": "double g_next = sqrt(a * g);"
+    },
+    {
+      "id": "E_719d75dcd663",
+      "kind": "call",
+      "func": "ellint_E",
+      "symbol": "sin",
+      "anchor": "s += (a - g) * sin(phi) * ellint_F(phi,"
+    },
+    {
+      "id": "E_eea335131eca",
+      "kind": "call",
+      "func": "ellint_E",
+      "symbol": "sqrt",
+      "anchor": "in(phi) * ellint_F(phi, sqrt((a-g)/(a+g)));"
+    },
+    {
+      "id": "E_4762e4fcdfc8",
+      "kind": "call",
+      "func": "ellint_E",
+      "symbol": "ellint_F",
+      "anchor": "+= (a - g) * sin(phi) * ellint_F(phi, sqrt((a-g)"
+    },
+    {
+      "id": "E_9189ad376c77",
+      "kind": "call",
+      "func": "ellint_E",
+      "symbol": "sin",
+      "anchor": "ss = sin(phi);"
+    },
+    {
+      "id": "E_8fa22cea3441",
+      "kind": "call",
+      "func": "ellint_E",
+      "symbol": "cos",
+      "anchor": "c = cos(phi);"
+    },
+    {
+      "id": "E_c79f71c816cc",
+      "kind": "call",
+      "func": "ellint_F",
+      "symbol": "sqrt",
+      "anchor": "ble g = fabs(k) < 1.0 ? sqrt(1.0 - k*k) : 1e-300"
+    },
+    {
+      "id": "E_877f67401b77",
+      "kind": "call",
+      "func": "ellint_F",
+      "symbol": "sqrt",
+      "anchor": "double g_next = sqrt(a * g);"
+    },
+    {
+      "id": "E_eb7b46a4987b",
+      "kind": "call",
+      "func": "ellint_F",
+      "symbol": "sin",
+      "anchor": "double sinp = sin(0.5*phi_rad);"
+    },
+    {
+      "id": "E_fef880b8d95b",
+      "kind": "call",
+      "func": "ellint_F",
+      "symbol": "asin",
+      "anchor": "phi_rad = asin(sinp * a_next / a);"
+    },
+    {
+      "id": "E_b1592ac43584",
+      "kind": "call",
+      "func": "gsl_sf_ellint_RD",
+      "symbol": "sqrt",
+      "anchor": "double lambda = sqrt(y*z) + sqrt(z*x) +"
+    },
+    {
+      "id": "E_9f0ad0844c93",
+      "kind": "call",
+      "func": "gsl_sf_ellint_RD",
+      "symbol": "sqrt",
+      "anchor": "((sqrt(x) + sqrt(y) + sqrt(z)) * roo"
+    },
+    {
+      "id": "E_cee31878c390",
+      "kind": "call",
+      "func": "gsl_sf_ellint_RD",
+      "symbol": "sqrt",
+      "anchor": "((sqrt(x) + sqrt(y) + sqrt(z)) * root_sum);"
+    },
+    {
+      "id": "E_73ef81899900",
+      "kind": "call",
+      "func": "gsl_sf_ellint_RD",
+      "symbol": "sqrt",
+      "anchor": "double alpha = atan(sqrt(z/x));"
+    },
+    {
+      "id": "E_d362bee40c5b",
+      "kind": "call",
+      "func": "gsl_sf_ellint_RD",
+      "symbol": "atan",
+      "anchor": "double alpha = atan(sqrt(z/x));"
+    },
+    {
+      "id": "E_8b8ff3322b12",
+      "kind": "call",
+      "func": "gsl_sf_ellint_RD",
+      "symbol": "sqrt",
+      "anchor": "double beta  = atan(sqrt(z/y));"
+    },
+    {
+      "id": "E_1eeb32d028c8",
+      "kind": "call",
+      "func": "gsl_sf_ellint_RD",
+      "symbol": "atan",
+      "anchor": "double beta  = atan(sqrt(z/y));"
+    },
+    {
+      "id": "E_affc2a3a87b5",
+      "kind": "call",
+      "func": "gsl_sf_ellint_RD",
+      "symbol": "sqrt",
+      "anchor": "e F_val = ellint_F(phi, sqrt(ksq));"
+    },
+    {
+      "id": "E_26f028313461",
+      "kind": "call",
+      "func": "gsl_sf_ellint_RD",
+      "symbol": "ellint_F",
+      "anchor": "double F_val = ellint_F(phi, sqrt(ksq))"
+    },
+    {
+      "id": "E_44ff9c6c89e0",
+      "kind": "call",
+      "func": "gsl_sf_ellint_RD",
+      "symbol": "sqrt",
+      "anchor": "e E_val = ellint_E(phi, sqrt(ksq));"
+    },
+    {
+      "id": "E_6479c3a0776b",
+      "kind": "call",
+      "func": "gsl_sf_ellint_RD",
+      "symbol": "ellint_E",
+      "anchor": "double E_val = ellint_E(phi, sqrt(ksq))"
+    },
+    {
+      "id": "E_d716cb52eb3a",
+      "kind": "call",
+      "func": "gsl_sf_ellint_RD",
+      "symbol": "sqrt",
+      "anchor": "le lambda = sqrt(y*z) + sqrt(z*x) + sqrt(x*y);"
+    },
+    {
+      "id": "E_73b628d844ee",
+      "kind": "call",
+      "func": "gsl_sf_ellint_RD",
+      "symbol": "sqrt",
+      "anchor": "diff != 0) ? fabs(diff)/sqrt(z*(x+y)/2.0 + x*y)"
+    },
+    {
+      "id": "E_607efb0f322a",
+      "kind": "call",
+      "func": "gsl_sf_ellint_RD",
+      "symbol": "sqrt",
+      "anchor": "double mu = pow((sqrt(x)+sqrt(y)+sqrt(z))"
+    },
+    {
+      "id": "E_b860a7af0e52",
+      "kind": "call",
+      "func": "gsl_sf_ellint_RD",
+      "symbol": "sqrt",
+      "anchor": "ouble mu = pow((sqrt(x)+sqrt(y)+sqrt(z))/3.0, 2)"
+    },
+    {
+      "id": "E_efc218fabafd",
+      "kind": "call",
+      "func": "gsl_sf_ellint_RD",
+      "symbol": "sqrt",
+      "anchor": "= pow((sqrt(x)+sqrt(y)+sqrt(z))/3.0, 2);"
+    },
+    {
+      "id": "E_acf14744aaee",
+      "kind": "call",
+      "func": "gsl_sf_ellint_RD",
+      "symbol": "pow",
+      "anchor": "double mu = pow((sqrt(x)+sqrt(y)+sqr"
+    },
+    {
+      "id": "E_61ac1378bcf8",
+      "kind": "call",
+      "func": "gsl_sf_ellint_RD",
+      "symbol": "pow",
+      "anchor": "scaling = 3.0 / (4.0 * pow(mu, 1.5));"
+    },
+    {
+      "id": "E_847f7b372a99",
+      "kind": "call",
+      "func": "gsl_sf_ellint_RD",
+      "symbol": "sqrt",
+      "anchor": "sqrt(y*z) + sqrt(z*x) + sqrt(x*y);"
+    },
+    {
+      "id": "E_e496be2b15d8",
+      "kind": "call",
+      "func": "gsl_sf_ellint_RD",
+      "symbol": "sqrt",
+      "anchor": "double root_sum = sqrt(x) + sqrt(y) + sqrt"
+    },
+    {
+      "id": "E_69de64ff3be4",
+      "kind": "call",
+      "func": "gsl_sf_ellint_RD",
+      "symbol": "sqrt",
+      "anchor": "le root_sum = sqrt(x) + sqrt(y) + sqrt(z);"
+    },
+    {
+      "id": "E_ec49a54e4fa1",
+      "kind": "call",
+      "func": "gsl_sf_ellint_RD",
+      "symbol": "sqrt",
+      "anchor": "m = sqrt(x) + sqrt(y) + sqrt(z);"
+    },
+    {
+      "id": "E_f1506fc4a997",
+      "kind": "call",
+      "func": "gsl_sf_ellint_RD",
+      "symbol": "sqrt",
+      "anchor": "double ksq = 3.0 * (sqrt(x*y) + sqrt(y*z) +"
+    },
+    {
+      "id": "E_0e9996095f5a",
+      "kind": "call",
+      "func": "gsl_sf_ellint_RD",
+      "symbol": "sqrt",
+      "anchor": "sq = 3.0 * (sqrt(x*y) + sqrt(y*z) + sqrt(z*x)) /"
+    },
+    {
+      "id": "E_68abb2107f20",
+      "kind": "call",
+      "func": "gsl_sf_ellint_RD",
+      "symbol": "sqrt",
+      "anchor": "sqrt(x*y) + sqrt(y*z) + sqrt(z*x)) /"
+    },
+    {
+      "id": "E_7c1307a89b76",
+      "kind": "call",
+      "func": "gsl_sf_ellint_RD",
+      "symbol": "sqrt",
+      "anchor": "((sqrt(x) + sqrt(y) + sqrt"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "gsl_sf_ellint_RD",
+      "anchor": "result_val = gsl_sf_ellint_RD(x, y, z"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", result"
+    },
+    {
+      "id": "E_e4ffae0eabf9",
+      "kind": "var",
+      "func": "ellint_E",
+      "symbol": "phi",
+      "anchor": "double ellint_E(double phi, double k) {"
+    },
+    {
+      "id": "E_13add7a7b744",
+      "kind": "var",
+      "func": "ellint_E",
+      "symbol": "sinp",
+      "anchor": "double sinp = 0.5 * (a - g) * s"
+    },
+    {
+      "id": "E_9c274d4b9738",
+      "kind": "var",
+      "func": "ellint_E",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_daf2c0abb3a9",
+      "kind": "var",
+      "func": "ellint_E",
+      "symbol": "k",
+      "anchor": "nt_E(double phi, double k) {"
+    },
+    {
+      "id": "E_0f34259a1e47",
+      "kind": "var",
+      "func": "ellint_E",
+      "symbol": "tol",
+      "anchor": "const double tol = 1e-15;"
+    },
+    {
+      "id": "E_8c1a64310452",
+      "kind": "var",
+      "func": "ellint_E",
+      "symbol": "a",
+      "anchor": "double a = 1.0;"
+    },
+    {
+      "id": "E_eabdf7a34a56",
+      "kind": "var",
+      "func": "ellint_E",
+      "symbol": "g",
+      "anchor": "double g = sqrt(1.0 - k*k);"
+    },
+    {
+      "id": "E_1e23545696bd",
+      "kind": "var",
+      "func": "ellint_E",
+      "symbol": "s",
+      "anchor": "double s = 0.0;"
+    },
+    {
+      "id": "E_3d830a2e0e39",
+      "kind": "var",
+      "func": "ellint_E",
+      "symbol": "c",
+      "anchor": "double c = cos(phi);"
+    },
+    {
+      "id": "E_82b037638c2c",
+      "kind": "var",
+      "func": "ellint_E",
+      "symbol": "ss",
+      "anchor": "double ss = sin(phi);"
+    },
+    {
+      "id": "E_6730947ba83e",
+      "kind": "var",
+      "func": "ellint_E",
+      "symbol": "a_next",
+      "anchor": "double a_next = 0.5*(a + g);"
+    },
+    {
+      "id": "E_d23614b6540d",
+      "kind": "var",
+      "func": "ellint_E",
+      "symbol": "g_next",
+      "anchor": "double g_next = sqrt(a * g);"
+    },
+    {
+      "id": "E_9c53ee2a42fa",
+      "kind": "var",
+      "func": "ellint_F",
+      "symbol": "phi",
+      "anchor": "double ellint_F(double phi, double k) {"
+    },
+    {
+      "id": "E_12ae0a44a1ba",
+      "kind": "var",
+      "func": "ellint_F",
+      "symbol": "k",
+      "anchor": "nt_F(double phi, double k) {"
+    },
+    {
+      "id": "E_98a92b623cff",
+      "kind": "var",
+      "func": "ellint_F",
+      "symbol": "tol",
+      "anchor": "const double tol = 1e-15;"
+    },
+    {
+      "id": "E_1b1012c57a73",
+      "kind": "var",
+      "func": "ellint_F",
+      "symbol": "a",
+      "anchor": "double a = 1.0;"
+    },
+    {
+      "id": "E_36ec91d2ffbb",
+      "kind": "var",
+      "func": "ellint_F",
+      "symbol": "g",
+      "anchor": "double g = fabs(k) < 1.0 ? sqrt"
+    },
+    {
+      "id": "E_16526f46a074",
+      "kind": "var",
+      "func": "ellint_F",
+      "symbol": "phi_rad",
+      "anchor": "double phi_rad = phi;"
+    },
+    {
+      "id": "E_64d928317863",
+      "kind": "var",
+      "func": "ellint_F",
+      "symbol": "a_next",
+      "anchor": "double a_next = 0.5*(a + g);"
+    },
+    {
+      "id": "E_9bbe75fab400",
+      "kind": "var",
+      "func": "ellint_F",
+      "symbol": "g_next",
+      "anchor": "double g_next = sqrt(a * g);"
+    },
+    {
+      "id": "E_57c05b0e234d",
+      "kind": "var",
+      "func": "ellint_F",
+      "symbol": "sinp",
+      "anchor": "double sinp = sin(0.5*phi_rad);"
+    },
+    {
+      "id": "E_a45b32caad81",
+      "kind": "var",
+      "func": "ellint_F",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_b239018482c7",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD",
+      "symbol": "x",
+      "anchor": "gsl_sf_ellint_RD(double x, double y, double z) {"
+    },
+    {
+      "id": "E_3cef0e67927f",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD",
+      "symbol": "E_val",
+      "anchor": "double E_val = ellint_E(phi, sq"
+    },
+    {
+      "id": "E_c3e04467dacf",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD",
+      "symbol": "diff",
+      "anchor": "double diff = alpha - beta;"
+    },
+    {
+      "id": "E_f385da6318ec",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD",
+      "symbol": "correction",
+      "anchor": "double correction = (diff != 0)"
+    },
+    {
+      "id": "E_f028044fb88c",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD",
+      "symbol": "mu",
+      "anchor": "double mu = pow((sqrt(x)+sqrt(y"
+    },
+    {
+      "id": "E_3f95905cea67",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD",
+      "symbol": "scaling",
+      "anchor": "double scaling = 3.0 / (4.0 * p"
+    },
+    {
+      "id": "E_b4e886d3d84e",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_ccaec8ce8660",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD",
+      "symbol": "y",
+      "anchor": "int_RD(double x, double y, double z) {"
+    },
+    {
+      "id": "E_6828de1b3900",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD",
+      "symbol": "z",
+      "anchor": "ble x, double y, double z) {"
+    },
+    {
+      "id": "E_5b49e3af81d0",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD",
+      "symbol": "lambda",
+      "anchor": "double lambda = sqrt(y*z) + sqr"
+    },
+    {
+      "id": "E_f7969c6da029",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD",
+      "symbol": "root_sum",
+      "anchor": "double root_sum = sqrt(x) + sqr"
+    },
+    {
+      "id": "E_365ced25b078",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD",
+      "symbol": "ksq",
+      "anchor": "double ksq = 3.0 * (sqrt(x*y) +"
+    },
+    {
+      "id": "E_c9b668ced657",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD",
+      "symbol": "alpha",
+      "anchor": "double alpha = atan(sqrt(z/x));"
+    },
+    {
+      "id": "E_8f5fe36a743b",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD",
+      "symbol": "beta",
+      "anchor": "double beta  = atan(sqrt(z/y));"
+    },
+    {
+      "id": "E_457bb725bb83",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD",
+      "symbol": "phi",
+      "anchor": "double phi = fmin(alpha, beta);"
+    },
+    {
+      "id": "E_a907557ddefe",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD",
+      "symbol": "F_val",
+      "anchor": "double F_val = ellint_F(phi, sq"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "x",
+      "anchor": "double x = 0.3;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "y",
+      "anchor": "double y = 0.5;"
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "kind": "var",
+      "func": "main",
+      "symbol": "z",
+      "anchor": "double z = 0.7;"
+    },
+    {
+      "id": "E_f45078fb94f0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "result_val",
+      "anchor": "double result_val = 0.0;"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

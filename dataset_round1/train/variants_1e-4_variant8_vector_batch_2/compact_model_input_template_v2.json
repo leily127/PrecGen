@@ -1,0 +1,121 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-4"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n/* Variant 8: Batch arc segment accumulation to mimic SIMD workload. */\n\nstatic double fun(double x) {\n    double t = x;\n    double d = 1.0;\n    for (int k = 1; k <= 5; ++k) {\n        d *= 2.0;\n        t += sin(d * x) / d;\n    }\n    return t;\n}\n\nint main(void) {\n    double xs[4] = {0.0, 0.5, 1.0, 1.5};\n    double h = 0.01;\n    double acc = 0.0;\n    for (int i = 0; i < 200000; ++i) {\n        for (int j = 0; j < 4; ++j) {\n            double x = xs[j];\n            double d = fun(x + h) - fun(x);\n            acc += sqrt(h * h + d * d);\n        }\n    }\n    printf(\"%.13e\\n\", acc);\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_3a6dee252d10",
+      "kind": "call",
+      "func": "fun",
+      "symbol": "sin",
+      "anchor": "t += sin(d * x) / d;"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "fun",
+      "anchor": "double d = fun(x + h) - fun(x);"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "fun",
+      "anchor": "double d = fun(x + h) - fun(x);"
+    },
+    {
+      "id": "E_7d93576ef17b",
+      "kind": "call",
+      "func": "main",
+      "symbol": "sqrt",
+      "anchor": "acc += sqrt(h * h + d * d);"
+    },
+    {
+      "id": "E_ae40a4668715",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", acc);"
+    },
+    {
+      "id": "E_62e12f258ddc",
+      "kind": "var",
+      "func": "fun",
+      "symbol": "x",
+      "anchor": "tatic double fun(double x) {"
+    },
+    {
+      "id": "E_eba5bd4d91c2",
+      "kind": "var",
+      "func": "fun",
+      "symbol": "t",
+      "anchor": "double t = x;"
+    },
+    {
+      "id": "E_810d912e2709",
+      "kind": "var",
+      "func": "fun",
+      "symbol": "d",
+      "anchor": "double d = 1.0;"
+    },
+    {
+      "id": "E_abad4c952249",
+      "kind": "var",
+      "func": "fun",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "xs",
+      "anchor": "double xs[4] = {0.0, 0.5, 1.0,"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "h",
+      "anchor": "double h = 0.01;"
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "kind": "var",
+      "func": "main",
+      "symbol": "acc",
+      "anchor": "double acc = 0.0;"
+    },
+    {
+      "id": "E_f45078fb94f0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "x",
+      "anchor": "double x = xs[j];"
+    },
+    {
+      "id": "E_c9f4727db745",
+      "kind": "var",
+      "func": "main",
+      "symbol": "d",
+      "anchor": "double d = fun(x + h) - fun(x);"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

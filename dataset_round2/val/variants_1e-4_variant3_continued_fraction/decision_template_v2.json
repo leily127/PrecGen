@@ -1,0 +1,602 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260329/dataset_round2/val/variants_1e-4_variant3_continued_fraction/base_config.json",
+  "entity_count": 32,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_6a8bf477ab5f",
+      "path": "calls.ai_scaled[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant3_continued_fraction.c",
+      "line": 8,
+      "column": 16,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_65be47603725",
+      "path": "calls.ai_scaled[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant3_continued_fraction.c",
+      "line": 9,
+      "column": 26,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_bd3684cf0280",
+      "path": "calls.ai_scaled[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant3_continued_fraction.c",
+      "line": 9,
+      "column": 41,
+      "isParam": null,
+      "current_type": "pow",
+      "allowed_types": [
+        "pow",
+        "powf",
+        "powl"
+      ]
+    },
+    {
+      "id": "E_4a3535d4cef0",
+      "path": "calls.ai_scaled[3].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant3_continued_fraction.c",
+      "line": 9,
+      "column": 57,
+      "isParam": null,
+      "current_type": "exp",
+      "allowed_types": [
+        "exp",
+        "expf",
+        "expl"
+      ]
+    },
+    {
+      "id": "E_ddbaee4531be",
+      "path": "calls.airy_ai_prime_cf[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant3_continued_fraction.c",
+      "line": 40,
+      "column": 28,
+      "isParam": null,
+      "current_type": "ai_scaled",
+      "allowed_types": [
+        "ai_scaled"
+      ]
+    },
+    {
+      "id": "E_bbab53398c71",
+      "path": "calls.airy_ai_prime_cf[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant3_continued_fraction.c",
+      "line": 41,
+      "column": 20,
+      "isParam": null,
+      "current_type": "cfrac_ai_prime_over_ai",
+      "allowed_types": [
+        "cfrac_ai_prime_over_ai"
+      ]
+    },
+    {
+      "id": "E_d7bc222f6e16",
+      "path": "calls.airy_ai_prime_cf[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant3_continued_fraction.c",
+      "line": 42,
+      "column": 56,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_76ec22c18391",
+      "path": "calls.airy_ai_prime_cf[3].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant3_continued_fraction.c",
+      "line": 42,
+      "column": 42,
+      "isParam": null,
+      "current_type": "exp",
+      "allowed_types": [
+        "exp",
+        "expf",
+        "expl"
+      ]
+    },
+    {
+      "id": "E_1378a65fc151",
+      "path": "calls.cfrac_ai_prime_over_ai[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant3_continued_fraction.c",
+      "line": 30,
+      "column": 17,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant3_continued_fraction.c",
+      "line": 50,
+      "column": 16,
+      "isParam": null,
+      "current_type": "airy_ai_prime_cf",
+      "allowed_types": [
+        "airy_ai_prime_cf"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant3_continued_fraction.c",
+      "line": 52,
+      "column": 5,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_3199515ab2cb",
+      "path": "local.ai_scaled[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "variant3_continued_fraction.c",
+      "line": 6,
+      "column": 32,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_b847224441a2",
+      "path": "local.ai_scaled[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "t",
+      "file": "variant3_continued_fraction.c",
+      "line": 8,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_36f22c64f670",
+      "path": "local.ai_scaled[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "variant3_continued_fraction.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_73015adea296",
+      "path": "local.airy_ai_prime_cf[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "variant3_continued_fraction.c",
+      "line": 33,
+      "column": 39,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ef3600dcab2a",
+      "path": "local.airy_ai_prime_cf[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x2",
+      "file": "variant3_continued_fraction.c",
+      "line": 36,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_aaf13c5278aa",
+      "path": "local.airy_ai_prime_cf[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x3",
+      "file": "variant3_continued_fraction.c",
+      "line": 37,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_5945b9dc4eda",
+      "path": "local.airy_ai_prime_cf[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ai_scaled_val",
+      "file": "variant3_continued_fraction.c",
+      "line": 40,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_3d88eb818555",
+      "path": "local.airy_ai_prime_cf[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ratio",
+      "file": "variant3_continued_fraction.c",
+      "line": 41,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_85c06006e40b",
+      "path": "local.airy_ai_prime_cf[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ai_unscaled",
+      "file": "variant3_continued_fraction.c",
+      "line": 42,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_f8804a781a7c",
+      "path": "local.airy_ai_prime_cf[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "variant3_continued_fraction.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_48bdaabe26ae",
+      "path": "local.cfrac_ai_prime_over_ai[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "variant3_continued_fraction.c",
+      "line": 12,
+      "column": 45,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_f46087cac35e",
+      "path": "local.cfrac_ai_prime_over_ai[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "tiny",
+      "file": "variant3_continued_fraction.c",
+      "line": 14,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_60dc8d8f4ddc",
+      "path": "local.cfrac_ai_prime_over_ai[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "f",
+      "file": "variant3_continued_fraction.c",
+      "line": 15,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_a91c4087f08e",
+      "path": "local.cfrac_ai_prime_over_ai[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "C",
+      "file": "variant3_continued_fraction.c",
+      "line": 16,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_c547f8e7a98d",
+      "path": "local.cfrac_ai_prime_over_ai[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "D",
+      "file": "variant3_continued_fraction.c",
+      "line": 17,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_1081a848ce9f",
+      "path": "local.cfrac_ai_prime_over_ai[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "a",
+      "file": "variant3_continued_fraction.c",
+      "line": 19,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_4d62380530e7",
+      "path": "local.cfrac_ai_prime_over_ai[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "b",
+      "file": "variant3_continued_fraction.c",
+      "line": 20,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_d0d4738f4c91",
+      "path": "local.cfrac_ai_prime_over_ai[7].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "delta",
+      "file": "variant3_continued_fraction.c",
+      "line": 26,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_6278d1176597",
+      "path": "local.cfrac_ai_prime_over_ai[8].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "variant3_continued_fraction.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "acc",
+      "file": "variant3_continued_fraction.c",
+      "line": 47,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "path": "local.main[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "variant3_continued_fraction.c",
+      "line": 49,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1104 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260329/dataset_round1/train/qwen_1e-4_Mix-Ellint_accum_bias_down_Mix-Ellint/base_config.json",
+  "entity_count": 60,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_b8652bc3944a",
+      "path": "calls.gsl_sf_ellint_RD_e[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Ellint.c",
+      "line": 24,
+      "column": 30,
+      "isParam": null,
+      "current_type": "pow",
+      "allowed_types": [
+        "pow",
+        "powf",
+        "powl"
+      ]
+    },
+    {
+      "id": "E_879857592176",
+      "path": "calls.gsl_sf_ellint_RD_e[10].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Ellint.c",
+      "line": 85,
+      "column": 5,
+      "isParam": null,
+      "current_type": "gsl_error",
+      "allowed_types": [
+        "gsl_error"
+      ]
+    },
+    {
+      "id": "E_a55f8cfb6fee",
+      "path": "calls.gsl_sf_ellint_RD_e[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Ellint.c",
+      "line": 25,
+      "column": 24,
+      "isParam": null,
+      "current_type": "pow",
+      "allowed_types": [
+        "pow",
+        "powf",
+        "powl"
+      ]
+    },
+    {
+      "id": "E_6e114371a31a",
+      "path": "calls.gsl_sf_ellint_RD_e[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Ellint.c",
+      "line": 30,
+      "column": 5,
+      "isParam": null,
+      "current_type": "gsl_error",
+      "allowed_types": [
+        "gsl_error"
+      ]
+    },
+    {
+      "id": "E_b66d90df0caf",
+      "path": "calls.gsl_sf_ellint_RD_e[3].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Ellint.c",
+      "line": 32,
+      "column": 12,
+      "isParam": null,
+      "current_type": "locMAX3",
+      "allowed_types": [
+        "locMAX3"
+      ]
+    },
+    {
+      "id": "E_674e70f7ca59",
+      "path": "calls.gsl_sf_ellint_RD_e[4].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Ellint.c",
+      "line": 54,
+      "column": 16,
+      "isParam": null,
+      "current_type": "locMAX3",
+      "allowed_types": [
+        "locMAX3"
+      ]
+    },
+    {
+      "id": "E_3eb7c7dd0664",
+      "path": "calls.gsl_sf_ellint_RD_e[5].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Ellint.c",
+      "line": 57,
+      "column": 16,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_be150f4381e6",
+      "path": "calls.gsl_sf_ellint_RD_e[6].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Ellint.c",
+      "line": 58,
+      "column": 16,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_78191321c42d",
+      "path": "calls.gsl_sf_ellint_RD_e[7].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Ellint.c",
+      "line": 59,
+      "column": 16,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_c765e6522ba4",
+      "path": "calls.gsl_sf_ellint_RD_e[8].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Ellint.c",
+      "line": 69,
+      "column": 9,
+      "isParam": null,
+      "current_type": "gsl_error",
+      "allowed_types": [
+        "gsl_error"
+      ]
+    },
+    {
+      "id": "E_485893b6a480",
+      "path": "calls.gsl_sf_ellint_RD_e[9].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Ellint.c",
+      "line": 79,
+      "column": 66,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Ellint.c",
+      "line": 101,
+      "column": 14,
+      "isParam": null,
+      "current_type": "gsl_sf_ellint_RD_e",
+      "allowed_types": [
+        "gsl_sf_ellint_RD_e"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Ellint.c",
+      "line": 105,
+      "column": 5,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_ef2944270354",
+      "path": "local.gsl_sf_ellint_RD_e[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "Mix-Ellint.c",
+      "line": 19,
+      "column": 31,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_310a80a64360",
+      "path": "local.gsl_sf_ellint_RD_e[10].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "c1",
+      "file": "Mix-Ellint.c",
+      "line": 34,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_4cfc394c960b",
+      "path": "local.gsl_sf_ellint_RD_e[11].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "c2",
+      "file": "Mix-Ellint.c",
+      "line": 35,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_aac46993fc46",
+      "path": "local.gsl_sf_ellint_RD_e[12].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "c3",
+      "file": "Mix-Ellint.c",
+      "line": 36,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_f3071f20bb45",
+      "path": "local.gsl_sf_ellint_RD_e[13].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "c4",
+      "file": "Mix-Ellint.c",
+      "line": 37,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_fc0f91625dc1",
+      "path": "local.gsl_sf_ellint_RD_e[14].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "xn",
+      "file": "Mix-Ellint.c",
+      "line": 38,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_9f0596e2d344",
+      "path": "local.gsl_sf_ellint_RD_e[15].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "yn",
+      "file": "Mix-Ellint.c",
+      "line": 39,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_a1977e7ce980",
+      "path": "local.gsl_sf_ellint_RD_e[16].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "zn",
+      "file": "Mix-Ellint.c",
+      "line": 40,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_7523ebd37383",
+      "path": "local.gsl_sf_ellint_RD_e[17].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "sigma",
+      "file": "Mix-Ellint.c",
+      "line": 41,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_3e8375fe1dff",
+      "path": "local.gsl_sf_ellint_RD_e[18].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "power4",
+      "file": "Mix-Ellint.c",
+      "line": 42,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ae549f943d08",
+      "path": "local.gsl_sf_ellint_RD_e[19].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ea",
+      "file": "Mix-Ellint.c",
+      "line": 43,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_7ce1ddccab4b",
+      "path": "local.gsl_sf_ellint_RD_e[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "y",
+      "file": "Mix-Ellint.c",
+      "line": 19,
+      "column": 41,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_02e2825a0acc",
+      "path": "local.gsl_sf_ellint_RD_e[20].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "eb",
+      "file": "Mix-Ellint.c",
+      "line": 43,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_bdc3437c9a11",
+      "path": "local.gsl_sf_ellint_RD_e[21].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ec",
+      "file": "Mix-Ellint.c",
+      "line": 43,
+      "column": 20,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_7dfce0f5a2cd",
+      "path": "local.gsl_sf_ellint_RD_e[22].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ed",
+      "file": "Mix-Ellint.c",
+      "line": 43,
+      "column": 24,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_f2b776e46916",
+      "path": "local.gsl_sf_ellint_RD_e[23].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ef",
+      "file": "Mix-Ellint.c",
+      "line": 43,
+      "column": 28,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_77030ee4ba65",
+      "path": "local.gsl_sf_ellint_RD_e[24].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "s1",
+      "file": "Mix-Ellint.c",
+      "line": 43,
+      "column": 32,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_564c9722d0af",
+      "path": "local.gsl_sf_ellint_RD_e[25].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "s2",
+      "file": "Mix-Ellint.c",
+      "line": 43,
+      "column": 36,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_071e6ac82a24",
+      "path": "local.gsl_sf_ellint_RD_e[26].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "mu",
+      "file": "Mix-Ellint.c",
+      "line": 44,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_55a75fecb37b",
+      "path": "local.gsl_sf_ellint_RD_e[27].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "xndev",
+      "file": "Mix-Ellint.c",
+      "line": 44,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_aa38e255b02e",
+      "path": "local.gsl_sf_ellint_RD_e[28].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "yndev",
+      "file": "Mix-Ellint.c",
+      "line": 44,
+      "column": 23,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_bbfcb04b47e9",
+      "path": "local.gsl_sf_ellint_RD_e[29].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "zndev",
+      "file": "Mix-Ellint.c",
+      "line": 44,
+      "column": 30,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ad3dd50d4265",
+      "path": "local.gsl_sf_ellint_RD_e[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "z",
+      "file": "Mix-Ellint.c",
+      "line": 19,
+      "column": 51,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_3438536af66b",
+      "path": "local.gsl_sf_ellint_RD_e[30].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "xnroot",
+      "file": "Mix-Ellint.c",
+      "line": 48,
+      "column": 14,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_b8ce4de22d81",
+      "path": "local.gsl_sf_ellint_RD_e[31].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ynroot",
+      "file": "Mix-Ellint.c",
+      "line": 48,
+      "column": 22,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ade2cd6454f6",
+      "path": "local.gsl_sf_ellint_RD_e[32].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "znroot",
+      "file": "Mix-Ellint.c",
+      "line": 48,
+      "column": 30,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_46b2d0a38d42",
+      "path": "local.gsl_sf_ellint_RD_e[33].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "lamda",
+      "file": "Mix-Ellint.c",
+      "line": 48,
+      "column": 38,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_13654a7420a3",
+      "path": "local.gsl_sf_ellint_RD_e[34].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "epslon",
+      "file": "Mix-Ellint.c",
+      "line": 49,
+      "column": 14,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e85229539d7b",
+      "path": "local.gsl_sf_ellint_RD_e[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "mode",
+      "file": "Mix-Ellint.c",
+      "line": 19,
+      "column": 65,
+      "isParam": true,
+      "current_type": "gsl_mode_t",
+      "allowed_types": [
+        "gsl_mode_t"
+      ]
+    },
+    {
+      "id": "E_e68bdf08c6fd",
+      "path": "local.gsl_sf_ellint_RD_e[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "result",
+      "file": "Mix-Ellint.c",
+      "line": 19,
+      "column": 86,
+      "isParam": true,
+      "current_type": "gsl_sf_result*",
+      "allowed_types": [
+        "gsl_sf_result*"
+      ]
+    },
+    {
+      "id": "E_33e03b907ef0",
+      "path": "local.gsl_sf_ellint_RD_e[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "goal",
+      "file": "Mix-Ellint.c",
+      "line": 21,
+      "column": 20,
+      "isParam": false,
+      "current_type": "const gsl_prec_t",
+      "allowed_types": [
+        "const gsl_prec_t"
+      ]
+    },
+    {
+      "id": "E_cc2f8c1a2331",
+      "path": "local.gsl_sf_ellint_RD_e[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "errtol",
+      "file": "Mix-Ellint.c",
+      "line": 22,
+      "column": 16,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_4064170cb099",
+      "path": "local.gsl_sf_ellint_RD_e[7].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "prec",
+      "file": "Mix-Ellint.c",
+      "line": 23,
+      "column": 16,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_b935b8ef8855",
+      "path": "local.gsl_sf_ellint_RD_e[8].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "lolim",
+      "file": "Mix-Ellint.c",
+      "line": 24,
+      "column": 16,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_6aed1dea8098",
+      "path": "local.gsl_sf_ellint_RD_e[9].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "uplim",
+      "file": "Mix-Ellint.c",
+      "line": 25,
+      "column": 16,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_9f46a818281d",
+      "path": "local.locMAX3[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "Mix-Ellint.c",
+      "line": 13,
+      "column": 37,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_d769b2f766a1",
+      "path": "local.locMAX3[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "y",
+      "file": "Mix-Ellint.c",
+      "line": 13,
+      "column": 47,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_3d5ae76f4217",
+      "path": "local.locMAX3[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "z",
+      "file": "Mix-Ellint.c",
+      "line": 13,
+      "column": 57,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_a85f264a6a1b",
+      "path": "local.locMAX3[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "xy",
+      "file": "Mix-Ellint.c",
+      "line": 15,
+      "column": 10,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_4fe6d14104e4",
+      "path": "local.locMAX3[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "Mix-Ellint.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "mode",
+      "file": "Mix-Ellint.c",
+      "line": 91,
+      "column": 14,
+      "isParam": false,
+      "current_type": "gsl_mode_t",
+      "allowed_types": [
+        "gsl_mode_t"
+      ]
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "path": "local.main[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "Mix-Ellint.c",
+      "line": 93,
+      "column": 10,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "path": "local.main[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "y",
+      "file": "Mix-Ellint.c",
+      "line": 94,
+      "column": 10,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_f45078fb94f0",
+      "path": "local.main[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "z",
+      "file": "Mix-Ellint.c",
+      "line": 95,
+      "column": 10,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_c9f4727db745",
+      "path": "local.main[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "result",
+      "file": "Mix-Ellint.c",
+      "line": 96,
+      "column": 17,
+      "isParam": false,
+      "current_type": "gsl_sf_result",
+      "allowed_types": [
+        "gsl_sf_result"
+      ]
+    },
+    {
+      "id": "E_2575d61ac6e6",
+      "path": "structs.gsl_sf_result_struct[0].type",
+      "scope": "structs",
+      "entity_mode": "var_type",
+      "name": null,
+      "file": null,
+      "line": null,
+      "column": null,
+      "isParam": null,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_b35cf0fe2501",
+      "path": "structs.gsl_sf_result_struct[1].type",
+      "scope": "structs",
+      "entity_mode": "var_type",
+      "name": null,
+      "file": null,
+      "line": null,
+      "column": null,
+      "isParam": null,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-6"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n/* Variant 5: Romberg on sqrt(1+(f')^2). */\n\nstatic double funp(double x) {\n    double d = 1.0;\n    double s = 1.0;\n    for (int k = 1; k <= 5; ++k) {\n        d *= 2.0;\n        s += cos(d * x);\n    }\n    return s;\n}\n\nstatic double integrand(double x) {\n    double fp = funp(x);\n    return sqrt(1.0 + fp * fp);\n}\n\nstatic double romberg(void) {\n    double h = M_PI;\n    double R[5][5] = {{0}};\n    R[0][0] = 0.5 * h * (integrand(0.0) + integrand(M_PI));\n    for (int i = 1; i < 5; ++i) {\n        h *= 0.5;\n        double sum = 0.0;\n        int m = 1 << (i - 1);\n        for (int k = 1; k <= m; ++k) {\n            sum += integrand((k - 0.5) * 2.0 * h);\n        }\n        R[i][0] = 0.5 * R[i-1][0] + h * sum;\n        for (int j = 1; j <= i; ++j) {\n            double p4 = pow(4.0, j);\n            R[i][j] = R[i][j-1] + (R[i][j-1] - R[i-1][j-1]) / (p4 - 1.0);\n        }\n    }\n    return R[4][4];\n}\n\nint main(void) {\n    double acc = 0.0;\n    for (int i = 0; i < 2000; ++i) acc += romberg();\n    printf(\"%.13e\\n\", acc);\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_c049d899a325",
+      "kind": "call",
+      "func": "funp",
+      "symbol": "cos",
+      "anchor": "s += cos(d * x);"
+    },
+    {
+      "id": "E_6bf901597c89",
+      "kind": "call",
+      "func": "integrand",
+      "symbol": "funp",
+      "anchor": "double fp = funp(x);"
+    },
+    {
+      "id": "E_35422ced83c6",
+      "kind": "call",
+      "func": "integrand",
+      "symbol": "sqrt",
+      "anchor": "return sqrt(1.0 + fp * fp);"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "romberg",
+      "anchor": "; i < 2000; ++i) acc += romberg();"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", acc);"
+    },
+    {
+      "id": "E_ed514577acfe",
+      "kind": "call",
+      "func": "romberg",
+      "symbol": "integrand",
+      "anchor": "R[0][0] = 0.5 * h * (integrand(0.0) + integra"
+    },
+    {
+      "id": "E_f280c0edcd51",
+      "kind": "call",
+      "func": "romberg",
+      "symbol": "integrand",
+      "anchor": "* h * (integrand(0.0) + integrand(M_PI));"
+    },
+    {
+      "id": "E_29f0c80d6bba",
+      "kind": "call",
+      "func": "romberg",
+      "symbol": "integrand",
+      "anchor": "sum += integrand((k - 0.5) * 2."
+    },
+    {
+      "id": "E_8bbec242ad76",
+      "kind": "call",
+      "func": "romberg",
+      "symbol": "pow",
+      "anchor": "double p4 = pow(4.0, j);"
+    },
+    {
+      "id": "E_3013a526bbfc",
+      "kind": "var",
+      "func": "funp",
+      "symbol": "x",
+      "anchor": "atic double funp(double x) {"
+    },
+    {
+      "id": "E_6c5b35cbfb12",
+      "kind": "var",
+      "func": "funp",
+      "symbol": "d",
+      "anchor": "double d = 1.0;"
+    },
+    {
+      "id": "E_92d0913d0117",
+      "kind": "var",
+      "func": "funp",
+      "symbol": "s",
+      "anchor": "double s = 1.0;"
+    },
+    {
+      "id": "E_f1b6aae4523a",
+      "kind": "var",
+      "func": "funp",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_532f39cf7ceb",
+      "kind": "var",
+      "func": "integrand",
+      "symbol": "x",
+      "anchor": "double integrand(double x) {"
+    },
+    {
+      "id": "E_9a5e00b41643",
+      "kind": "var",
+      "func": "integrand",
+      "symbol": "fp",
+      "anchor": "double fp = funp(x);"
+    },
+    {
+      "id": "E_c9f5b4791cbf",
+      "kind": "var",
+      "func": "integrand",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "acc",
+      "anchor": "double acc = 0.0;"
+    },
+    {
+      "id": "E_f01fc9bacf76",
+      "kind": "var",
+      "func": "romberg",
+      "symbol": "h",
+      "anchor": "double h = M_PI;"
+    },
+    {
+      "id": "E_a61de3acb400",
+      "kind": "var",
+      "func": "romberg",
+      "symbol": "R",
+      "anchor": "double R[5][5] = {{0}};"
+    },
+    {
+      "id": "E_ac04e39266d0",
+      "kind": "var",
+      "func": "romberg",
+      "symbol": "sum",
+      "anchor": "double sum = 0.0;"
+    },
+    {
+      "id": "E_88845540daa8",
+      "kind": "var",
+      "func": "romberg",
+      "symbol": "p4",
+      "anchor": "double p4 = pow(4.0, j);"
+    },
+    {
+      "id": "E_1f9b40cdf8d2",
+      "kind": "var",
+      "func": "romberg",
+      "symbol": "ret.",
+      "anchor": "ret."
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

@@ -1,0 +1,467 @@
+{
+  "calls": {
+    "main": [
+      {
+        "column": 16,
+        "file": "variant3_vincenty.c",
+        "line": 47,
+        "type": "vincenty_azimuth"
+      },
+      {
+        "column": 5,
+        "file": "variant3_vincenty.c",
+        "line": 49,
+        "type": "printf"
+      }
+    ],
+    "vincenty_azimuth": [
+      {
+        "column": 34,
+        "file": "variant3_vincenty.c",
+        "line": 10,
+        "type": "tan"
+      },
+      {
+        "column": 17,
+        "file": "variant3_vincenty.c",
+        "line": 10,
+        "type": "atan"
+      },
+      {
+        "column": 34,
+        "file": "variant3_vincenty.c",
+        "line": 11,
+        "type": "tan"
+      },
+      {
+        "column": 17,
+        "file": "variant3_vincenty.c",
+        "line": 11,
+        "type": "atan"
+      },
+      {
+        "column": 20,
+        "file": "variant3_vincenty.c",
+        "line": 14,
+        "type": "sin"
+      },
+      {
+        "column": 37,
+        "file": "variant3_vincenty.c",
+        "line": 14,
+        "type": "cos"
+      },
+      {
+        "column": 20,
+        "file": "variant3_vincenty.c",
+        "line": 15,
+        "type": "sin"
+      },
+      {
+        "column": 37,
+        "file": "variant3_vincenty.c",
+        "line": 15,
+        "type": "cos"
+      },
+      {
+        "column": 28,
+        "file": "variant3_vincenty.c",
+        "line": 17,
+        "type": "sin"
+      },
+      {
+        "column": 28,
+        "file": "variant3_vincenty.c",
+        "line": 18,
+        "type": "cos"
+      },
+      {
+        "column": 27,
+        "file": "variant3_vincenty.c",
+        "line": 19,
+        "type": "sqrt"
+      },
+      {
+        "column": 24,
+        "file": "variant3_vincenty.c",
+        "line": 24,
+        "type": "atan2"
+      },
+      {
+        "column": 24,
+        "file": "variant3_vincenty.c",
+        "line": 35,
+        "type": "sin"
+      },
+      {
+        "column": 24,
+        "file": "variant3_vincenty.c",
+        "line": 36,
+        "type": "cos"
+      },
+      {
+        "column": 12,
+        "file": "variant3_vincenty.c",
+        "line": 39,
+        "type": "atan2"
+      }
+    ]
+  },
+  "global": null,
+  "local": {
+    "main": [
+      {
+        "column": 12,
+        "file": "variant3_vincenty.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 43,
+        "name": "lat1",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 27,
+        "file": "variant3_vincenty.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 43,
+        "name": "lon1",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant3_vincenty.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 44,
+        "name": "lat2",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 27,
+        "file": "variant3_vincenty.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 44,
+        "name": "lon2",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant3_vincenty.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 45,
+        "name": "acc",
+        "range": [],
+        "type": "double"
+      }
+    ],
+    "vincenty_azimuth": [
+      {
+        "column": 39,
+        "file": "variant3_vincenty.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 6,
+        "name": "lat1",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 52,
+        "file": "variant3_vincenty.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 6,
+        "name": "lat2",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 65,
+        "file": "variant3_vincenty.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 6,
+        "name": "lon1",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 78,
+        "file": "variant3_vincenty.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 6,
+        "name": "lon2",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 18,
+        "file": "variant3_vincenty.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 7,
+        "name": "a",
+        "range": [],
+        "type": "const double"
+      },
+      {
+        "column": 18,
+        "file": "variant3_vincenty.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 8,
+        "name": "f",
+        "range": [],
+        "type": "const double"
+      },
+      {
+        "column": 18,
+        "file": "variant3_vincenty.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 9,
+        "name": "b",
+        "range": [],
+        "type": "const double"
+      },
+      {
+        "column": 12,
+        "file": "variant3_vincenty.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 10,
+        "name": "U1",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant3_vincenty.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 11,
+        "name": "U2",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "variant3_vincenty.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 12,
+        "name": "L",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "variant3_vincenty.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 13,
+        "name": "lambda",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "variant3_vincenty.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 14,
+        "name": "sinU1",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 29,
+        "file": "variant3_vincenty.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 14,
+        "name": "cosU1",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "variant3_vincenty.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 15,
+        "name": "sinU2",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 29,
+        "file": "variant3_vincenty.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 15,
+        "name": "cosU2",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 16,
+        "file": "variant3_vincenty.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 17,
+        "name": "sinLambda",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 16,
+        "file": "variant3_vincenty.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 18,
+        "name": "cosLambda",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 16,
+        "file": "variant3_vincenty.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 19,
+        "name": "sinSigma",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 16,
+        "file": "variant3_vincenty.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 23,
+        "name": "cosSigma",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 16,
+        "file": "variant3_vincenty.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 24,
+        "name": "sigma",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 16,
+        "file": "variant3_vincenty.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 25,
+        "name": "sinAlpha",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 16,
+        "file": "variant3_vincenty.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 26,
+        "name": "cos2Alpha",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "variant3_vincenty.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 27,
+        "name": "cos2SigmaM",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "variant3_vincenty.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 28,
+        "name": "C",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "variant3_vincenty.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 29,
+        "name": "lambdaPrev",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant3_vincenty.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 35,
+        "name": "sinLambda",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant3_vincenty.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 36,
+        "name": "cosLambda",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant3_vincenty.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 37,
+        "name": "y",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant3_vincenty.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 38,
+        "name": "x",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 0,
+        "file": "variant3_vincenty.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 0,
+        "name": "ret.",
+        "range": [],
+        "type": "double"
+      }
+    ]
+  }
+}

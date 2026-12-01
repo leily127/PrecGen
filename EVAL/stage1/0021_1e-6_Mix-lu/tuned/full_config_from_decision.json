@@ -1,0 +1,166 @@
+{
+  "calls": {
+    "init_array": [
+      {
+        "column": 34,
+        "file": "lu.c",
+        "line": 45,
+        "type": "calloc"
+      },
+      {
+        "column": 3,
+        "file": "lu.c",
+        "line": 56,
+        "type": "free"
+      }
+    ],
+    "kernel_lu": null,
+    "main": [
+      {
+        "column": 34,
+        "file": "lu.c",
+        "line": 112,
+        "type": "calloc"
+      },
+      {
+        "column": 3,
+        "file": "lu.c",
+        "line": 115,
+        "type": "init_array"
+      },
+      {
+        "column": 3,
+        "file": "lu.c",
+        "line": 118,
+        "type": "kernel_lu"
+      },
+      {
+        "column": 3,
+        "file": "lu.c",
+        "line": 122,
+        "type": "print_array"
+      },
+      {
+        "column": 3,
+        "file": "lu.c",
+        "line": 125,
+        "type": "free"
+      }
+    ],
+    "print_array": [
+      {
+        "column": 22,
+        "file": "lu.c",
+        "line": 81,
+        "type": "sqrt"
+      },
+      {
+        "column": 3,
+        "file": "lu.c",
+        "line": 81,
+        "type": "printf"
+      }
+    ]
+  },
+  "global": null,
+  "local": {
+    "init_array": [
+      {
+        "column": 17,
+        "file": "lu.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 28,
+        "name": "A",
+        "range": [],
+        "type": "long double*"
+      },
+      {
+        "column": 16,
+        "file": "lu.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 45,
+        "name": "B",
+        "range": [],
+        "type": "float*"
+      }
+    ],
+    "kernel_lu": [
+      {
+        "column": 17,
+        "file": "lu.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 88,
+        "name": "A",
+        "range": [],
+        "type": "float*"
+      }
+    ],
+    "main": [
+      {
+        "column": 16,
+        "file": "lu.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 112,
+        "name": "A",
+        "range": [],
+        "type": "float*"
+      }
+    ],
+    "print_array": [
+      {
+        "column": 17,
+        "file": "lu.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 64,
+        "name": "A",
+        "range": [],
+        "type": "float*"
+      },
+      {
+        "column": 15,
+        "file": "lu.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 68,
+        "name": "sumsq",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 15,
+        "file": "lu.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 69,
+        "name": "count",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 15,
+        "file": "lu.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 70,
+        "name": "diag_abs",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 23,
+        "file": "lu.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 76,
+        "name": "v",
+        "range": [],
+        "type": "double"
+      }
+    ]
+  }
+}

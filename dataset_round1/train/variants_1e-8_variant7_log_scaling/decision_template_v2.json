@@ -1,0 +1,221 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260329/dataset_round1/train/variants_1e-8_variant7_log_scaling/base_config.json",
+  "entity_count": 11,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_ce36e7c67f62",
+      "path": "calls.expmult_logscale[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant7_log_scaling.c",
+      "line": 7,
+      "column": 21,
+      "isParam": null,
+      "current_type": "log",
+      "allowed_types": [
+        "log",
+        "logf",
+        "logl"
+      ]
+    },
+    {
+      "id": "E_77ed0a8753ef",
+      "path": "calls.expmult_logscale[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant7_log_scaling.c",
+      "line": 9,
+      "column": 18,
+      "isParam": null,
+      "current_type": "exp",
+      "allowed_types": [
+        "exp",
+        "expf",
+        "expl"
+      ]
+    },
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant7_log_scaling.c",
+      "line": 16,
+      "column": 16,
+      "isParam": null,
+      "current_type": "expmult_logscale",
+      "allowed_types": [
+        "expmult_logscale"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant7_log_scaling.c",
+      "line": 18,
+      "column": 5,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_7982d1695b50",
+      "path": "local.expmult_logscale[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "variant7_log_scaling.c",
+      "line": 6,
+      "column": 39,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_5a9a7afa19eb",
+      "path": "local.expmult_logscale[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "y",
+      "file": "variant7_log_scaling.c",
+      "line": 6,
+      "column": 49,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_d992e945c719",
+      "path": "local.expmult_logscale[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "lx",
+      "file": "variant7_log_scaling.c",
+      "line": 7,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_0792fbc32877",
+      "path": "local.expmult_logscale[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "sgn",
+      "file": "variant7_log_scaling.c",
+      "line": 8,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_97ca0c865fb2",
+      "path": "local.expmult_logscale[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "variant7_log_scaling.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "acc",
+      "file": "variant7_log_scaling.c",
+      "line": 13,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "path": "local.main[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "variant7_log_scaling.c",
+      "line": 15,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    }
+  ]
+}

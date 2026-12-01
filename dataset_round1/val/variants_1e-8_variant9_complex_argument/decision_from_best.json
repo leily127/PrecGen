@@ -1,0 +1,20 @@
+{
+  "edits": [
+    {
+      "id": "E_3c3477cd39a0",
+      "type": "hypotf"
+    },
+    {
+      "id": "E_78e3f975d7bf",
+      "type": "powf"
+    },
+    {
+      "id": "E_935c9e59d316",
+      "type": "sinf"
+    },
+    {
+      "id": "E_adac5fb3d033",
+      "type": "cosf"
+    }
+  ]
+}

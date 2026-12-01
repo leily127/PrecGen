@@ -1,0 +1,191 @@
+{
+  "calls": {
+    "hartmann3": [
+      {
+        "column": 19,
+        "file": "variant4_batch.c",
+        "line": 11,
+        "type": "exp"
+      },
+      {
+        "column": 19,
+        "file": "variant4_batch.c",
+        "line": 12,
+        "type": "expf"
+      },
+      {
+        "column": 19,
+        "file": "variant4_batch.c",
+        "line": 13,
+        "type": "expf"
+      },
+      {
+        "column": 19,
+        "file": "variant4_batch.c",
+        "line": 14,
+        "type": "expf"
+      }
+    ],
+    "main": [
+      {
+        "column": 20,
+        "file": "variant4_batch.c",
+        "line": 28,
+        "type": "hartmann3"
+      },
+      {
+        "column": 5,
+        "file": "variant4_batch.c",
+        "line": 31,
+        "type": "printf"
+      }
+    ]
+  },
+  "global": null,
+  "local": {
+    "hartmann3": [
+      {
+        "column": 32,
+        "file": "variant4_batch.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 6,
+        "name": "x1",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 43,
+        "file": "variant4_batch.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 6,
+        "name": "x2",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 54,
+        "file": "variant4_batch.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 6,
+        "name": "x3",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant4_batch.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 7,
+        "name": "e1",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant4_batch.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 8,
+        "name": "e2",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant4_batch.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 9,
+        "name": "e3",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant4_batch.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 10,
+        "name": "e4",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant4_batch.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 11,
+        "name": "exp1",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant4_batch.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 12,
+        "name": "exp2",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant4_batch.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 13,
+        "name": "exp3",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant4_batch.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 14,
+        "name": "exp4",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 0,
+        "file": "variant4_batch.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 0,
+        "name": "ret.",
+        "range": [],
+        "type": "double"
+      }
+    ],
+    "main": [
+      {
+        "column": 12,
+        "file": "variant4_batch.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 19,
+        "name": "pts",
+        "range": [],
+        "type": "double[12]"
+      },
+      {
+        "column": 12,
+        "file": "variant4_batch.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 25,
+        "name": "acc",
+        "range": [],
+        "type": "double"
+      }
+    ]
+  }
+}

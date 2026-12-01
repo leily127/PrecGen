@@ -1,0 +1,114 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-4"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n/* Variant 7: Adaptive oscillatory quadrature stub. */\n\nstatic double f(double x) { return exp(-x) * cos(7.0 * x); }\n\nint main(void) {\n    double acc = 0.0;\n    double a = 0.0, b = 20.0;\n    int n = 20000;\n    double h = (b - a) / n;\n    for (int k = 0; k < 100; ++k) {\n        double sum = 0.0;\n        for (int i = 0; i <= n; ++i) {\n            double x = a + i * h;\n            double w = (i == 0 || i == n) ? 0.5 : 1.0;\n            sum += w * f(x);\n        }\n        acc += sum * h;\n    }\n    printf(\"%.13e\\n\", acc);\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_80214ee1f91b",
+      "kind": "call",
+      "func": "f",
+      "symbol": "exp",
+      "anchor": "le f(double x) { return exp(-x) * cos(7.0 * x);"
+    },
+    {
+      "id": "E_06e25b0c0df9",
+      "kind": "call",
+      "func": "f",
+      "symbol": "cos",
+      "anchor": "e x) { return exp(-x) * cos(7.0 * x); }"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "f",
+      "anchor": "sum += w * f(x);"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", acc);"
+    },
+    {
+      "id": "E_c750221853d6",
+      "kind": "var",
+      "func": "f",
+      "symbol": "x",
+      "anchor": "static double f(double x) { return exp(-x) * co"
+    },
+    {
+      "id": "E_71dbfaaeac15",
+      "kind": "var",
+      "func": "f",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "acc",
+      "anchor": "double acc = 0.0;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "a",
+      "anchor": "double a = 0.0, b = 20.0;"
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "kind": "var",
+      "func": "main",
+      "symbol": "b",
+      "anchor": "double a = 0.0, b = 20.0;"
+    },
+    {
+      "id": "E_f45078fb94f0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "h",
+      "anchor": "double h = (b - a) / n;"
+    },
+    {
+      "id": "E_c9f4727db745",
+      "kind": "var",
+      "func": "main",
+      "symbol": "sum",
+      "anchor": "double sum = 0.0;"
+    },
+    {
+      "id": "E_95305e235cdb",
+      "kind": "var",
+      "func": "main",
+      "symbol": "x",
+      "anchor": "double x = a + i * h;"
+    },
+    {
+      "id": "E_566aad0791df",
+      "kind": "var",
+      "func": "main",
+      "symbol": "w",
+      "anchor": "double w = (i == 0 || i == n) ?"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

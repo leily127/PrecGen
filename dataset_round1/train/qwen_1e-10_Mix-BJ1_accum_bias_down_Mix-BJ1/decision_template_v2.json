@@ -1,0 +1,1070 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260329/dataset_round1/train/qwen_1e-10_Mix-BJ1_accum_bias_down_Mix-BJ1/base_config.json",
+  "entity_count": 60,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_fb4d1aa62b49",
+      "path": "calls.gsl_sf_bessel_J1[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-BJ1.c",
+      "line": 201,
+      "column": 3,
+      "isParam": null,
+      "current_type": "gsl_sf_bessel_J1_e",
+      "allowed_types": [
+        "gsl_sf_bessel_J1_e"
+      ]
+    },
+    {
+      "id": "E_c01aeb4856da",
+      "path": "calls.gsl_sf_bessel_J1[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-BJ1.c",
+      "line": 201,
+      "column": 3,
+      "isParam": null,
+      "current_type": "gsl_error",
+      "allowed_types": [
+        "gsl_error"
+      ]
+    },
+    {
+      "id": "E_2ac17c316b02",
+      "path": "calls.gsl_sf_bessel_J1_e[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-BJ1.c",
+      "line": 159,
+      "column": 5,
+      "isParam": null,
+      "current_type": "gsl_error",
+      "allowed_types": [
+        "gsl_error"
+      ]
+    },
+    {
+      "id": "E_4080b7121da1",
+      "path": "calls.gsl_sf_bessel_J1_e[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-BJ1.c",
+      "line": 170,
+      "column": 5,
+      "isParam": null,
+      "current_type": "cheb_eval_e",
+      "allowed_types": [
+        "cheb_eval_e"
+      ]
+    },
+    {
+      "id": "E_f6afd1ec61c5",
+      "path": "calls.gsl_sf_bessel_J1_e[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-BJ1.c",
+      "line": 185,
+      "column": 25,
+      "isParam": null,
+      "current_type": "cheb_eval_e",
+      "allowed_types": [
+        "cheb_eval_e"
+      ]
+    },
+    {
+      "id": "E_1e37be2d5ff6",
+      "path": "calls.gsl_sf_bessel_J1_e[3].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-BJ1.c",
+      "line": 186,
+      "column": 25,
+      "isParam": null,
+      "current_type": "cheb_eval_e",
+      "allowed_types": [
+        "cheb_eval_e"
+      ]
+    },
+    {
+      "id": "E_3df91a539832",
+      "path": "calls.gsl_sf_bessel_J1_e[4].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-BJ1.c",
+      "line": 187,
+      "column": 25,
+      "isParam": null,
+      "current_type": "gsl_sf_bessel_sin_pi4_e",
+      "allowed_types": [
+        "gsl_sf_bessel_sin_pi4_e"
+      ]
+    },
+    {
+      "id": "E_f8e734e2e64d",
+      "path": "calls.gsl_sf_bessel_J1_e[5].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-BJ1.c",
+      "line": 188,
+      "column": 26,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_607d86309999",
+      "path": "calls.gsl_sf_bessel_sin_pi4_e[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-BJ1.c",
+      "line": 106,
+      "column": 21,
+      "isParam": null,
+      "current_type": "sin",
+      "allowed_types": [
+        "sin",
+        "sinf",
+        "sinl"
+      ]
+    },
+    {
+      "id": "E_8cbf2f5a4752",
+      "path": "calls.gsl_sf_bessel_sin_pi4_e[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-BJ1.c",
+      "line": 107,
+      "column": 21,
+      "isParam": null,
+      "current_type": "cos",
+      "allowed_types": [
+        "cos",
+        "cosf",
+        "cosl"
+      ]
+    },
+    {
+      "id": "E_ee96660056bd",
+      "path": "calls.gsl_sf_bessel_sin_pi4_e[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-BJ1.c",
+      "line": 121,
+      "column": 12,
+      "isParam": null,
+      "current_type": "sin",
+      "allowed_types": [
+        "sin",
+        "sinf",
+        "sinl"
+      ]
+    },
+    {
+      "id": "E_e71d046e84d4",
+      "path": "calls.gsl_sf_bessel_sin_pi4_e[3].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-BJ1.c",
+      "line": 122,
+      "column": 12,
+      "isParam": null,
+      "current_type": "cos",
+      "allowed_types": [
+        "cos",
+        "cosf",
+        "cosl"
+      ]
+    },
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-BJ1.c",
+      "line": 211,
+      "column": 14,
+      "isParam": null,
+      "current_type": "gsl_sf_bessel_J1",
+      "allowed_types": [
+        "gsl_sf_bessel_J1"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-BJ1.c",
+      "line": 213,
+      "column": 3,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_6e0515e49bdb",
+      "path": "global[0].type",
+      "scope": "global",
+      "entity_mode": "var_type",
+      "name": "bj1_cs",
+      "file": "Mix-BJ1.c",
+      "line": 62,
+      "column": null,
+      "isParam": null,
+      "current_type": "cheb_series",
+      "allowed_types": [
+        "cheb_series"
+      ]
+    },
+    {
+      "id": "E_e38adde9bc60",
+      "path": "global[1].type",
+      "scope": "global",
+      "entity_mode": "var_type",
+      "name": "bj1_data",
+      "file": "Mix-BJ1.c",
+      "line": 48,
+      "column": null,
+      "isParam": null,
+      "current_type": "double[12]",
+      "allowed_types": [
+        "__fp16[12]",
+        "float[12]",
+        "double[12]",
+        "long double[12]",
+        "double-double[12]"
+      ]
+    },
+    {
+      "id": "E_a0759c27d2b2",
+      "path": "local.cheb_eval_e[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "cs",
+      "file": "Mix-BJ1.c",
+      "line": 69,
+      "column": 32,
+      "isParam": true,
+      "current_type": "const cheb_series*",
+      "allowed_types": [
+        "const cheb_series*"
+      ]
+    },
+    {
+      "id": "E_fe1647b5436b",
+      "path": "local.cheb_eval_e[10].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "temp",
+      "file": "Mix-BJ1.c",
+      "line": 93,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_4f69897cfa7d",
+      "path": "local.cheb_eval_e[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "cx",
+      "file": "Mix-BJ1.c",
+      "line": 70,
+      "column": 26,
+      "isParam": true,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_b551db27db2c",
+      "path": "local.cheb_eval_e[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "result",
+      "file": "Mix-BJ1.c",
+      "line": 71,
+      "column": 28,
+      "isParam": true,
+      "current_type": "gsl_sf_result*",
+      "allowed_types": [
+        "gsl_sf_result*"
+      ]
+    },
+    {
+      "id": "E_385b89964c8a",
+      "path": "local.cheb_eval_e[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "Mix-BJ1.c",
+      "line": 73,
+      "column": 10,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_4c43f143841a",
+      "path": "local.cheb_eval_e[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "d",
+      "file": "Mix-BJ1.c",
+      "line": 76,
+      "column": 10,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_828c891ab4f7",
+      "path": "local.cheb_eval_e[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "dd",
+      "file": "Mix-BJ1.c",
+      "line": 77,
+      "column": 10,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_6d97dd7eb643",
+      "path": "local.cheb_eval_e[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "y",
+      "file": "Mix-BJ1.c",
+      "line": 79,
+      "column": 10,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_daf6db6b24d1",
+      "path": "local.cheb_eval_e[7].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "y2",
+      "file": "Mix-BJ1.c",
+      "line": 80,
+      "column": 10,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_35998fab9977",
+      "path": "local.cheb_eval_e[8].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "e",
+      "file": "Mix-BJ1.c",
+      "line": 82,
+      "column": 10,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_2f12304ba3fd",
+      "path": "local.cheb_eval_e[9].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "temp",
+      "file": "Mix-BJ1.c",
+      "line": 86,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_c6d1cb585f87",
+      "path": "local.gsl_sf_bessel_J1[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "Mix-BJ1.c",
+      "line": 199,
+      "column": 38,
+      "isParam": true,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_6f246c7377ab",
+      "path": "local.gsl_sf_bessel_J1[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "result",
+      "file": "Mix-BJ1.c",
+      "line": 201,
+      "column": 3,
+      "isParam": false,
+      "current_type": "gsl_sf_result",
+      "allowed_types": [
+        "gsl_sf_result"
+      ]
+    },
+    {
+      "id": "E_831c7156b434",
+      "path": "local.gsl_sf_bessel_J1[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "Mix-BJ1.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_61c3501bfc94",
+      "path": "local.gsl_sf_bessel_J1_e[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "Mix-BJ1.c",
+      "line": 145,
+      "column": 37,
+      "isParam": true,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_07af731a2774",
+      "path": "local.gsl_sf_bessel_J1_e[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "result",
+      "file": "Mix-BJ1.c",
+      "line": 145,
+      "column": 55,
+      "isParam": true,
+      "current_type": "gsl_sf_result*",
+      "allowed_types": [
+        "gsl_sf_result*"
+      ]
+    },
+    {
+      "id": "E_9cd31fa31451",
+      "path": "local.gsl_sf_bessel_J1_e[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "y",
+      "file": "Mix-BJ1.c",
+      "line": 147,
+      "column": 10,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_9602485502ea",
+      "path": "local.gsl_sf_bessel_J1_e[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "c",
+      "file": "Mix-BJ1.c",
+      "line": 169,
+      "column": 19,
+      "isParam": false,
+      "current_type": "gsl_sf_result",
+      "allowed_types": [
+        "gsl_sf_result"
+      ]
+    },
+    {
+      "id": "E_eb9b0ee67496",
+      "path": "local.gsl_sf_bessel_J1_e[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "z",
+      "file": "Mix-BJ1.c",
+      "line": 181,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_a451c2b6321f",
+      "path": "local.gsl_sf_bessel_J1_e[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ca",
+      "file": "Mix-BJ1.c",
+      "line": 182,
+      "column": 19,
+      "isParam": false,
+      "current_type": "gsl_sf_result",
+      "allowed_types": [
+        "gsl_sf_result"
+      ]
+    },
+    {
+      "id": "E_f1ee99a04042",
+      "path": "local.gsl_sf_bessel_J1_e[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ct",
+      "file": "Mix-BJ1.c",
+      "line": 183,
+      "column": 19,
+      "isParam": false,
+      "current_type": "gsl_sf_result",
+      "allowed_types": [
+        "gsl_sf_result"
+      ]
+    },
+    {
+      "id": "E_ac799518a501",
+      "path": "local.gsl_sf_bessel_J1_e[7].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "sp",
+      "file": "Mix-BJ1.c",
+      "line": 184,
+      "column": 19,
+      "isParam": false,
+      "current_type": "gsl_sf_result",
+      "allowed_types": [
+        "gsl_sf_result"
+      ]
+    },
+    {
+      "id": "E_8c78c8dc6c03",
+      "path": "local.gsl_sf_bessel_J1_e[8].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "sqrty",
+      "file": "Mix-BJ1.c",
+      "line": 188,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_dab9de9cf652",
+      "path": "local.gsl_sf_bessel_J1_e[9].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ampl",
+      "file": "Mix-BJ1.c",
+      "line": 189,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_a07e7b65a507",
+      "path": "local.gsl_sf_bessel_sin_pi4_e[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "y",
+      "file": "Mix-BJ1.c",
+      "line": 104,
+      "column": 36,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_4b0ca2aa5cc7",
+      "path": "local.gsl_sf_bessel_sin_pi4_e[10].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "e2",
+      "file": "Mix-BJ1.c",
+      "line": 115,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_a1ca49a24e22",
+      "path": "local.gsl_sf_bessel_sin_pi4_e[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "eps",
+      "file": "Mix-BJ1.c",
+      "line": 104,
+      "column": 46,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_5ff69f750f0e",
+      "path": "local.gsl_sf_bessel_sin_pi4_e[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "result",
+      "file": "Mix-BJ1.c",
+      "line": 104,
+      "column": 66,
+      "isParam": true,
+      "current_type": "gsl_sf_result*",
+      "allowed_types": [
+        "gsl_sf_result*"
+      ]
+    },
+    {
+      "id": "E_957111d926f7",
+      "path": "local.gsl_sf_bessel_sin_pi4_e[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "sy",
+      "file": "Mix-BJ1.c",
+      "line": 106,
+      "column": 16,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_558d3d219df2",
+      "path": "local.gsl_sf_bessel_sin_pi4_e[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "cy",
+      "file": "Mix-BJ1.c",
+      "line": 107,
+      "column": 16,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_834ce17e0a95",
+      "path": "local.gsl_sf_bessel_sin_pi4_e[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "s",
+      "file": "Mix-BJ1.c",
+      "line": 108,
+      "column": 16,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_00738be64ef6",
+      "path": "local.gsl_sf_bessel_sin_pi4_e[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "d",
+      "file": "Mix-BJ1.c",
+      "line": 109,
+      "column": 16,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_91a42b3e439f",
+      "path": "local.gsl_sf_bessel_sin_pi4_e[7].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "abs_sum",
+      "file": "Mix-BJ1.c",
+      "line": 110,
+      "column": 16,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_9ad74b8f6ccd",
+      "path": "local.gsl_sf_bessel_sin_pi4_e[8].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "seps",
+      "file": "Mix-BJ1.c",
+      "line": 111,
+      "column": 10,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_1c03c2a953e0",
+      "path": "local.gsl_sf_bessel_sin_pi4_e[9].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ceps",
+      "file": "Mix-BJ1.c",
+      "line": 112,
+      "column": 10,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "Mix-BJ1.c",
+      "line": 206,
+      "column": 10,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "path": "local.main[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "result",
+      "file": "Mix-BJ1.c",
+      "line": 207,
+      "column": 10,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_1bfa1a5eb99a",
+      "path": "structs.cheb_series_struct[0].type",
+      "scope": "structs",
+      "entity_mode": "var_type",
+      "name": null,
+      "file": null,
+      "line": null,
+      "column": null,
+      "isParam": null,
+      "current_type": "double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_0d45b32e0bb3",
+      "path": "structs.cheb_series_struct[1].type",
+      "scope": "structs",
+      "entity_mode": "var_type",
+      "name": null,
+      "file": null,
+      "line": null,
+      "column": null,
+      "isParam": null,
+      "current_type": "integer",
+      "allowed_types": [
+        "integer"
+      ]
+    },
+    {
+      "id": "E_1289ae0fdda1",
+      "path": "structs.cheb_series_struct[2].type",
+      "scope": "structs",
+      "entity_mode": "var_type",
+      "name": null,
+      "file": null,
+      "line": null,
+      "column": null,
+      "isParam": null,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_18842697c9a2",
+      "path": "structs.cheb_series_struct[3].type",
+      "scope": "structs",
+      "entity_mode": "var_type",
+      "name": null,
+      "file": null,
+      "line": null,
+      "column": null,
+      "isParam": null,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_36827675b092",
+      "path": "structs.cheb_series_struct[4].type",
+      "scope": "structs",
+      "entity_mode": "var_type",
+      "name": null,
+      "file": null,
+      "line": null,
+      "column": null,
+      "isParam": null,
+      "current_type": "integer",
+      "allowed_types": [
+        "integer"
+      ]
+    },
+    {
+      "id": "E_2575d61ac6e6",
+      "path": "structs.gsl_sf_result_struct[0].type",
+      "scope": "structs",
+      "entity_mode": "var_type",
+      "name": null,
+      "file": null,
+      "line": null,
+      "column": null,
+      "isParam": null,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_b35cf0fe2501",
+      "path": "structs.gsl_sf_result_struct[1].type",
+      "scope": "structs",
+      "entity_mode": "var_type",
+      "name": null,
+      "file": null,
+      "line": null,
+      "column": null,
+      "isParam": null,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-8"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n/* Variant 7: log-scaling strategy: compute log(y*exp(x)) and back. */\n\nstatic double expmult_logscale(double x, double y) {\n    double lx = x + log(fabs(y));\n    double sgn = (y < 0) ? -1.0 : 1.0;\n    return sgn * exp(lx);\n}\n\nint main(void) {\n    double acc = 0.0;\n    for (int i = 0; i < 400000; ++i) {\n        double x = 5.0 + 0.001 * (i % 1000);\n        acc += expmult_logscale(x, 2.0);\n    }\n    printf(\"%.13e\\n\", acc);\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_ce36e7c67f62",
+      "kind": "call",
+      "func": "expmult_logscale",
+      "symbol": "log",
+      "anchor": "double lx = x + log(fabs(y));"
+    },
+    {
+      "id": "E_77ed0a8753ef",
+      "kind": "call",
+      "func": "expmult_logscale",
+      "symbol": "exp",
+      "anchor": "return sgn * exp(lx);"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "expmult_logscale",
+      "anchor": "acc += expmult_logscale(x, 2.0)"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", acc);"
+    },
+    {
+      "id": "E_7982d1695b50",
+      "kind": "var",
+      "func": "expmult_logscale",
+      "symbol": "x",
+      "anchor": "expmult_logscale(double x, double y) {"
+    },
+    {
+      "id": "E_5a9a7afa19eb",
+      "kind": "var",
+      "func": "expmult_logscale",
+      "symbol": "y",
+      "anchor": "gscale(double x, double y) {"
+    },
+    {
+      "id": "E_d992e945c719",
+      "kind": "var",
+      "func": "expmult_logscale",
+      "symbol": "lx",
+      "anchor": "double lx = x + log(fabs(y));"
+    },
+    {
+      "id": "E_0792fbc32877",
+      "kind": "var",
+      "func": "expmult_logscale",
+      "symbol": "sgn",
+      "anchor": "double sgn = (y < 0) ? -1.0 : 1"
+    },
+    {
+      "id": "E_97ca0c865fb2",
+      "kind": "var",
+      "func": "expmult_logscale",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "acc",
+      "anchor": "double acc = 0.0;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "x",
+      "anchor": "double x = 5.0 + 0.001 * (i % 1"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

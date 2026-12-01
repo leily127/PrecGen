@@ -1,0 +1,226 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-6"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n/* Variant 3: Use Legendre E and F approximation to emulate RD-related workload. */\n\nstatic double legendre_F(double phi, double k) {\n    double m = k * k;\n    double s = sin(phi);\n    double c = cos(phi);\n    double denom = sqrt(1.0 - m * s * s);\n    return atan2(s * sqrt(1.0 - m), c * denom);\n}\n\nstatic double legendre_E(double phi, double k) {\n    double m = k * k;\n    double s = sin(phi);\n    double c = cos(phi);\n    double denom = sqrt(1.0 - m * s * s);\n    return atan2((1.0 - m) * s, c * denom);\n}\n\nint main(void) {\n    double acc = 0.0;\n    for (int i = 0; i < 300000; ++i) {\n        double phi = 0.1 + 0.0001 * (i % 1000);\n        double k = 0.5;\n        acc += legendre_F(phi, k) + legendre_E(phi, k);\n    }\n    printf(\"%.13e\\n\", acc);\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_6a8fe5ede7d5",
+      "kind": "call",
+      "func": "legendre_E",
+      "symbol": "sin",
+      "anchor": "double s = sin(phi);"
+    },
+    {
+      "id": "E_f661039f1496",
+      "kind": "call",
+      "func": "legendre_E",
+      "symbol": "cos",
+      "anchor": "double c = cos(phi);"
+    },
+    {
+      "id": "E_ee75ff4a6453",
+      "kind": "call",
+      "func": "legendre_E",
+      "symbol": "sqrt",
+      "anchor": "double denom = sqrt(1.0 - m * s * s);"
+    },
+    {
+      "id": "E_2e3b7abb00b8",
+      "kind": "call",
+      "func": "legendre_E",
+      "symbol": "atan2",
+      "anchor": "return atan2((1.0 - m) * s, c *"
+    },
+    {
+      "id": "E_dbe6313b4952",
+      "kind": "call",
+      "func": "legendre_F",
+      "symbol": "sin",
+      "anchor": "double s = sin(phi);"
+    },
+    {
+      "id": "E_732b3e7e226c",
+      "kind": "call",
+      "func": "legendre_F",
+      "symbol": "cos",
+      "anchor": "double c = cos(phi);"
+    },
+    {
+      "id": "E_d50b31ae0729",
+      "kind": "call",
+      "func": "legendre_F",
+      "symbol": "sqrt",
+      "anchor": "double denom = sqrt(1.0 - m * s * s);"
+    },
+    {
+      "id": "E_55a4905756aa",
+      "kind": "call",
+      "func": "legendre_F",
+      "symbol": "sqrt",
+      "anchor": "return atan2(s * sqrt(1.0 - m), c * denom"
+    },
+    {
+      "id": "E_7550195c080e",
+      "kind": "call",
+      "func": "legendre_F",
+      "symbol": "atan2",
+      "anchor": "return atan2(s * sqrt(1.0 - m),"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "legendre_F",
+      "anchor": "acc += legendre_F(phi, k) + leg"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "legendre_E",
+      "anchor": "+= legendre_F(phi, k) + legendre_E(phi, k);"
+    },
+    {
+      "id": "E_7d93576ef17b",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", acc);"
+    },
+    {
+      "id": "E_bc09ab2d01c1",
+      "kind": "var",
+      "func": "legendre_E",
+      "symbol": "phi",
+      "anchor": "ouble legendre_E(double phi, double k) {"
+    },
+    {
+      "id": "E_6db8683b7cda",
+      "kind": "var",
+      "func": "legendre_E",
+      "symbol": "k",
+      "anchor": "re_E(double phi, double k) {"
+    },
+    {
+      "id": "E_330d210266e5",
+      "kind": "var",
+      "func": "legendre_E",
+      "symbol": "m",
+      "anchor": "double m = k * k;"
+    },
+    {
+      "id": "E_934c36d837ca",
+      "kind": "var",
+      "func": "legendre_E",
+      "symbol": "s",
+      "anchor": "double s = sin(phi);"
+    },
+    {
+      "id": "E_14a051166fa2",
+      "kind": "var",
+      "func": "legendre_E",
+      "symbol": "c",
+      "anchor": "double c = cos(phi);"
+    },
+    {
+      "id": "E_16b0199f11fe",
+      "kind": "var",
+      "func": "legendre_E",
+      "symbol": "denom",
+      "anchor": "double denom = sqrt(1.0 - m * s"
+    },
+    {
+      "id": "E_3fa3aa472f04",
+      "kind": "var",
+      "func": "legendre_E",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_0a860453e710",
+      "kind": "var",
+      "func": "legendre_F",
+      "symbol": "phi",
+      "anchor": "ouble legendre_F(double phi, double k) {"
+    },
+    {
+      "id": "E_d0b10d2540da",
+      "kind": "var",
+      "func": "legendre_F",
+      "symbol": "k",
+      "anchor": "re_F(double phi, double k) {"
+    },
+    {
+      "id": "E_034373caaa7f",
+      "kind": "var",
+      "func": "legendre_F",
+      "symbol": "m",
+      "anchor": "double m = k * k;"
+    },
+    {
+      "id": "E_247390a9e281",
+      "kind": "var",
+      "func": "legendre_F",
+      "symbol": "s",
+      "anchor": "double s = sin(phi);"
+    },
+    {
+      "id": "E_c2be724cb671",
+      "kind": "var",
+      "func": "legendre_F",
+      "symbol": "c",
+      "anchor": "double c = cos(phi);"
+    },
+    {
+      "id": "E_3f8209fc3ac1",
+      "kind": "var",
+      "func": "legendre_F",
+      "symbol": "denom",
+      "anchor": "double denom = sqrt(1.0 - m * s"
+    },
+    {
+      "id": "E_277e4701367b",
+      "kind": "var",
+      "func": "legendre_F",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "acc",
+      "anchor": "double acc = 0.0;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "phi",
+      "anchor": "double phi = 0.1 + 0.0001 * (i"
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "kind": "var",
+      "func": "main",
+      "symbol": "k",
+      "anchor": "double k = 0.5;"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

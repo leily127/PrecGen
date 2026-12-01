@@ -1,0 +1,233 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-4"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n/* Variant 9: Simple complex-path approximation: Ai'(x+iy) magnitude using damped oscillation. */\n\ntypedef struct { double re, im; } cplx;\n\nstatic cplx c_add(cplx a, cplx b) { return (cplx){a.re + b.re, a.im + b.im}; }\nstatic cplx c_mul(cplx a, cplx b) { return (cplx){a.re*b.re - a.im*b.im, a.re*b.im + a.im*b.re}; }\n\nstatic cplx c_exp(cplx z) {\n    double e = exp(z.re);\n    return (cplx){e * cos(z.im), e * sin(z.im)};\n}\n\nstatic double airy_ai_prime_complex_mag(double xr, double xi) {\n    cplx z = {xr, xi};\n    /* crude saddle-like form exp(-2/3 z^{3/2}) times z^{1/4} */\n    double r = hypot(z.re, z.im);\n    double theta = atan2(z.im, z.re);\n    double r32 = pow(r, 1.5);\n    cplx phase = { -2.0 * r32 / 3.0, -theta * 1.5 };\n    cplx expv = c_exp(phase);\n    double amp = pow(r, 0.25);\n    cplx res = { -amp * expv.re, -amp * expv.im };\n    return hypot(res.re, res.im);\n}\n\nint main(void) {\n    double acc = 0.0;\n    for (int i = 0; i < 200000; ++i) {\n        double xr = -5.0 + 0.0001 * (i % 100);\n        double xi = 0.01 * (i % 3);\n        acc += airy_ai_prime_complex_mag(xr, xi);\n    }\n    printf(\"%.13e\\n\", acc);\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_b7f649c33f96",
+      "kind": "call",
+      "func": "airy_ai_prime_complex_mag",
+      "symbol": "hypot",
+      "anchor": "double r = hypot(z.re, z.im);"
+    },
+    {
+      "id": "E_695fc9d51494",
+      "kind": "call",
+      "func": "airy_ai_prime_complex_mag",
+      "symbol": "atan2",
+      "anchor": "double theta = atan2(z.im, z.re);"
+    },
+    {
+      "id": "E_b89a7bb7c62a",
+      "kind": "call",
+      "func": "airy_ai_prime_complex_mag",
+      "symbol": "pow",
+      "anchor": "double r32 = pow(r, 1.5);"
+    },
+    {
+      "id": "E_e20d304dd5ac",
+      "kind": "call",
+      "func": "airy_ai_prime_complex_mag",
+      "symbol": "c_exp",
+      "anchor": "cplx expv = c_exp(phase);"
+    },
+    {
+      "id": "E_78e3f975d7bf",
+      "kind": "call",
+      "func": "airy_ai_prime_complex_mag",
+      "symbol": "pow",
+      "anchor": "double amp = pow(r, 0.25);"
+    },
+    {
+      "id": "E_3c3477cd39a0",
+      "kind": "call",
+      "func": "airy_ai_prime_complex_mag",
+      "symbol": "hypot",
+      "anchor": "return hypot(res.re, res.im);"
+    },
+    {
+      "id": "E_2b6aabdb7dd0",
+      "kind": "call",
+      "func": "c_exp",
+      "symbol": "exp",
+      "anchor": "double e = exp(z.re);"
+    },
+    {
+      "id": "E_adac5fb3d033",
+      "kind": "call",
+      "func": "c_exp",
+      "symbol": "cos",
+      "anchor": "return (cplx){e * cos(z.im), e * sin(z.im)"
+    },
+    {
+      "id": "E_935c9e59d316",
+      "kind": "call",
+      "func": "c_exp",
+      "symbol": "sin",
+      "anchor": "plx){e * cos(z.im), e * sin(z.im)};"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "airy_ai_prime_complex_mag",
+      "anchor": "acc += airy_ai_prime_complex_ma"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", acc);"
+    },
+    {
+      "id": "E_196ab17805a8",
+      "kind": "var",
+      "func": "airy_ai_prime_complex_mag",
+      "symbol": "xr",
+      "anchor": "rime_complex_mag(double xr, double xi) {"
+    },
+    {
+      "id": "E_5fef9b5dcb30",
+      "kind": "var",
+      "func": "airy_ai_prime_complex_mag",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_ac94dbbac64b",
+      "kind": "var",
+      "func": "airy_ai_prime_complex_mag",
+      "symbol": "xi",
+      "anchor": "x_mag(double xr, double xi) {"
+    },
+    {
+      "id": "E_9adc85ed1b4d",
+      "kind": "var",
+      "func": "airy_ai_prime_complex_mag",
+      "symbol": "z",
+      "anchor": "cplx z = {xr, xi};"
+    },
+    {
+      "id": "E_3aefe6601f27",
+      "kind": "var",
+      "func": "airy_ai_prime_complex_mag",
+      "symbol": "r",
+      "anchor": "double r = hypot(z.re, z.im);"
+    },
+    {
+      "id": "E_af1c375e12ea",
+      "kind": "var",
+      "func": "airy_ai_prime_complex_mag",
+      "symbol": "theta",
+      "anchor": "double theta = atan2(z.im, z.re"
+    },
+    {
+      "id": "E_df255abc8707",
+      "kind": "var",
+      "func": "airy_ai_prime_complex_mag",
+      "symbol": "r32",
+      "anchor": "double r32 = pow(r, 1.5);"
+    },
+    {
+      "id": "E_ba95c1aa391c",
+      "kind": "var",
+      "func": "airy_ai_prime_complex_mag",
+      "symbol": "phase",
+      "anchor": "cplx phase = { -2.0 * r32 / 3"
+    },
+    {
+      "id": "E_e7d1ebe3992d",
+      "kind": "var",
+      "func": "airy_ai_prime_complex_mag",
+      "symbol": "expv",
+      "anchor": "cplx expv = c_exp(phase);"
+    },
+    {
+      "id": "E_fe8eee9e9a7a",
+      "kind": "var",
+      "func": "airy_ai_prime_complex_mag",
+      "symbol": "amp",
+      "anchor": "double amp = pow(r, 0.25);"
+    },
+    {
+      "id": "E_26936c5d454d",
+      "kind": "var",
+      "func": "airy_ai_prime_complex_mag",
+      "symbol": "res",
+      "anchor": "cplx res = { -amp * expv.re,"
+    },
+    {
+      "id": "E_b53d0be0fcf3",
+      "kind": "var",
+      "func": "c_exp",
+      "symbol": "z",
+      "anchor": "static cplx c_exp(cplx z) {"
+    },
+    {
+      "id": "E_51b4eade8ac3",
+      "kind": "var",
+      "func": "c_exp",
+      "symbol": "e",
+      "anchor": "double e = exp(z.re);"
+    },
+    {
+      "id": "E_6c8a79fdcf09",
+      "kind": "var",
+      "func": "c_exp",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "acc",
+      "anchor": "double acc = 0.0;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "xr",
+      "anchor": "double xr = -5.0 + 0.0001 * (i"
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "kind": "var",
+      "func": "main",
+      "symbol": "xi",
+      "anchor": "double xi = 0.01 * (i % 3);"
+    },
+    {
+      "id": "E_5a9a49ff7706",
+      "kind": "var",
+      "func": null,
+      "symbol": null,
+      "anchor": null
+    },
+    {
+      "id": "E_3c18acb1f9f3",
+      "kind": "var",
+      "func": null,
+      "symbol": null,
+      "anchor": null
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

@@ -1,0 +1,306 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260329/dataset_round2/train/variants_1e-8_variant10_error_balance/base_config.json",
+  "entity_count": 16,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_c455ef38d23c",
+      "path": "calls.deriv_balanced[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant10_error_balance.c",
+      "line": 10,
+      "column": 25,
+      "isParam": null,
+      "current_type": "pow",
+      "allowed_types": [
+        "pow",
+        "powf",
+        "powl"
+      ]
+    },
+    {
+      "id": "E_6713372c0193",
+      "path": "calls.deriv_balanced[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant10_error_balance.c",
+      "line": 11,
+      "column": 16,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_fa8e4d8fc937",
+      "path": "calls.deriv_balanced[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant10_error_balance.c",
+      "line": 12,
+      "column": 13,
+      "isParam": null,
+      "current_type": "f",
+      "allowed_types": [
+        "f"
+      ]
+    },
+    {
+      "id": "E_578844800c7b",
+      "path": "calls.deriv_balanced[3].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant10_error_balance.c",
+      "line": 12,
+      "column": 24,
+      "isParam": null,
+      "current_type": "f",
+      "allowed_types": [
+        "f"
+      ]
+    },
+    {
+      "id": "E_80214ee1f91b",
+      "path": "calls.f[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant10_error_balance.c",
+      "line": 6,
+      "column": 36,
+      "isParam": null,
+      "current_type": "pow",
+      "allowed_types": [
+        "pow",
+        "powf",
+        "powl"
+      ]
+    },
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant10_error_balance.c",
+      "line": 19,
+      "column": 16,
+      "isParam": null,
+      "current_type": "deriv_balanced",
+      "allowed_types": [
+        "deriv_balanced"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant10_error_balance.c",
+      "line": 21,
+      "column": 5,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_0d0774eee830",
+      "path": "local.deriv_balanced[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "variant10_error_balance.c",
+      "line": 8,
+      "column": 37,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_82ec0c157212",
+      "path": "local.deriv_balanced[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "eps",
+      "file": "variant10_error_balance.c",
+      "line": 9,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_80460e6550c3",
+      "path": "local.deriv_balanced[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "fpp",
+      "file": "variant10_error_balance.c",
+      "line": 10,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_489d6e1845f4",
+      "path": "local.deriv_balanced[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "h",
+      "file": "variant10_error_balance.c",
+      "line": 11,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_8919d8556c71",
+      "path": "local.deriv_balanced[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "variant10_error_balance.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_c750221853d6",
+      "path": "local.f[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "variant10_error_balance.c",
+      "line": 6,
+      "column": 24,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_71dbfaaeac15",
+      "path": "local.f[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "variant10_error_balance.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "acc",
+      "file": "variant10_error_balance.c",
+      "line": 16,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "path": "local.main[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "variant10_error_balance.c",
+      "line": 18,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    }
+  ]
+}

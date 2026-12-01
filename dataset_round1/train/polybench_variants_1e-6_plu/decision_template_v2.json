@@ -1,0 +1,419 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260329/dataset_round1/train/polybench_variants_1e-6_plu/base_config.json",
+  "entity_count": 23,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_6c2b2292d151",
+      "path": "calls.init_array[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "plu.c",
+      "line": 34,
+      "column": 34,
+      "isParam": null,
+      "current_type": "calloc",
+      "allowed_types": [
+        "calloc"
+      ]
+    },
+    {
+      "id": "E_dc82006ef3ff",
+      "path": "calls.init_array[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "plu.c",
+      "line": 45,
+      "column": 3,
+      "isParam": null,
+      "current_type": "free",
+      "allowed_types": [
+        "free"
+      ]
+    },
+    {
+      "id": "E_77a4fdd9ec9e",
+      "path": "calls.kernel_lu[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "plu.c",
+      "line": 79,
+      "column": 18,
+      "isParam": null,
+      "current_type": "malloc",
+      "allowed_types": [
+        "malloc"
+      ]
+    },
+    {
+      "id": "E_8c45609c3d8a",
+      "path": "calls.kernel_lu[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "plu.c",
+      "line": 128,
+      "column": 3,
+      "isParam": null,
+      "current_type": "free",
+      "allowed_types": [
+        "free"
+      ]
+    },
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "plu.c",
+      "line": 138,
+      "column": 34,
+      "isParam": null,
+      "current_type": "calloc",
+      "allowed_types": [
+        "calloc"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "plu.c",
+      "line": 141,
+      "column": 3,
+      "isParam": null,
+      "current_type": "init_array",
+      "allowed_types": [
+        "init_array"
+      ]
+    },
+    {
+      "id": "E_7d93576ef17b",
+      "path": "calls.main[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "plu.c",
+      "line": 144,
+      "column": 3,
+      "isParam": null,
+      "current_type": "kernel_lu",
+      "allowed_types": [
+        "kernel_lu"
+      ]
+    },
+    {
+      "id": "E_ae40a4668715",
+      "path": "calls.main[3].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "plu.c",
+      "line": 148,
+      "column": 3,
+      "isParam": null,
+      "current_type": "print_array",
+      "allowed_types": [
+        "print_array"
+      ]
+    },
+    {
+      "id": "E_981b54fc45b6",
+      "path": "calls.main[4].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "plu.c",
+      "line": 151,
+      "column": 3,
+      "isParam": null,
+      "current_type": "free",
+      "allowed_types": [
+        "free"
+      ]
+    },
+    {
+      "id": "E_01db4b0341a3",
+      "path": "calls.print_array[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "plu.c",
+      "line": 68,
+      "column": 22,
+      "isParam": null,
+      "current_type": "sqrtl",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_913197caa357",
+      "path": "calls.print_array[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "plu.c",
+      "line": 68,
+      "column": 3,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_9fd43118b104",
+      "path": "local.init_array[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "A",
+      "file": "plu.c",
+      "line": 19,
+      "column": 17,
+      "isParam": true,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_38ebb37913d5",
+      "path": "local.init_array[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "B",
+      "file": "plu.c",
+      "line": 34,
+      "column": 16,
+      "isParam": false,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_b372d51632d9",
+      "path": "local.kernel_lu[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "A",
+      "file": "plu.c",
+      "line": 74,
+      "column": 17,
+      "isParam": true,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_3d9015093da9",
+      "path": "local.kernel_lu[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "max_val",
+      "file": "plu.c",
+      "line": 89,
+      "column": 17,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_a73f75996ce3",
+      "path": "local.kernel_lu[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "cur_val",
+      "file": "plu.c",
+      "line": 91,
+      "column": 19,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_4e2cbd5be678",
+      "path": "local.kernel_lu[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "temp",
+      "file": "plu.c",
+      "line": 107,
+      "column": 21,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "A",
+      "file": "plu.c",
+      "line": 138,
+      "column": 16,
+      "isParam": false,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_ef89bf1c36ab",
+      "path": "local.print_array[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "A",
+      "file": "plu.c",
+      "line": 52,
+      "column": 17,
+      "isParam": true,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_e3711c41f850",
+      "path": "local.print_array[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "sumsq",
+      "file": "plu.c",
+      "line": 55,
+      "column": 15,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_dd6ef8610b57",
+      "path": "local.print_array[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "count",
+      "file": "plu.c",
+      "line": 56,
+      "column": 15,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_1bd61fc55160",
+      "path": "local.print_array[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "diag_abs",
+      "file": "plu.c",
+      "line": 57,
+      "column": 15,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_2b79fe1c4337",
+      "path": "local.print_array[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "v",
+      "file": "plu.c",
+      "line": 63,
+      "column": 23,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    }
+  ]
+}

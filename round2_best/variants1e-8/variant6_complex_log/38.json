@@ -1,0 +1,127 @@
+{
+  "calls": {
+    "clog_cplx": [
+      {
+        "column": 16,
+        "file": "variant6_complex_log.c",
+        "line": 9,
+        "type": "hypotf"
+      },
+      {
+        "column": 20,
+        "file": "variant6_complex_log.c",
+        "line": 10,
+        "type": "atan2"
+      },
+      {
+        "column": 19,
+        "file": "variant6_complex_log.c",
+        "line": 11,
+        "type": "logf"
+      }
+    ],
+    "main": [
+      {
+        "column": 18,
+        "file": "variant6_complex_log.c",
+        "line": 18,
+        "type": "clog_cplx"
+      },
+      {
+        "column": 5,
+        "file": "variant6_complex_log.c",
+        "line": 21,
+        "type": "printf"
+      }
+    ]
+  },
+  "global": null,
+  "local": {
+    "clog_cplx": [
+      {
+        "column": 28,
+        "file": "variant6_complex_log.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 8,
+        "name": "z",
+        "range": [],
+        "type": "cplx"
+      },
+      {
+        "column": 12,
+        "file": "variant6_complex_log.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 9,
+        "name": "r",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "variant6_complex_log.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 10,
+        "name": "theta",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 0,
+        "file": "variant6_complex_log.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 0,
+        "name": "ret.",
+        "range": [],
+        "type": "{double,double}"
+      }
+    ],
+    "main": [
+      {
+        "column": 12,
+        "file": "variant6_complex_log.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 15,
+        "name": "acc",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 14,
+        "file": "variant6_complex_log.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 17,
+        "name": "z",
+        "range": [],
+        "type": "cplx"
+      },
+      {
+        "column": 14,
+        "file": "variant6_complex_log.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 18,
+        "name": "l",
+        "range": [],
+        "type": "cplx"
+      }
+    ]
+  },
+  "structs": {
+    "cplx": [
+      {
+        "member_index": 0,
+        "type": "double"
+      },
+      {
+        "member_index": 1,
+        "type": "double"
+      }
+    ]
+  }
+}

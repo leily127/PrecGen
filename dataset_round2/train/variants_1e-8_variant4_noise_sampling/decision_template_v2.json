@@ -1,0 +1,431 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260329/dataset_round2/train/variants_1e-8_variant4_noise_sampling/base_config.json",
+  "entity_count": 23,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant4_noise_sampling.c",
+      "line": 19,
+      "column": 5,
+      "isParam": null,
+      "current_type": "srand",
+      "allowed_types": [
+        "srand"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant4_noise_sampling.c",
+      "line": 24,
+      "column": 34,
+      "isParam": null,
+      "current_type": "randn",
+      "allowed_types": [
+        "randn"
+      ]
+    },
+    {
+      "id": "E_7d93576ef17b",
+      "path": "calls.main[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant4_noise_sampling.c",
+      "line": 25,
+      "column": 13,
+      "isParam": null,
+      "current_type": "step_current",
+      "allowed_types": [
+        "step_current"
+      ]
+    },
+    {
+      "id": "E_ae40a4668715",
+      "path": "calls.main[3].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant4_noise_sampling.c",
+      "line": 28,
+      "column": 5,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_d6bdf2432e36",
+      "path": "calls.randn[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant4_noise_sampling.c",
+      "line": 8,
+      "column": 17,
+      "isParam": null,
+      "current_type": "rand",
+      "allowed_types": [
+        "rand"
+      ]
+    },
+    {
+      "id": "E_42d390b9d571",
+      "path": "calls.randn[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant4_noise_sampling.c",
+      "line": 9,
+      "column": 17,
+      "isParam": null,
+      "current_type": "rand",
+      "allowed_types": [
+        "rand"
+      ]
+    },
+    {
+      "id": "E_093982a78134",
+      "path": "calls.randn[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant4_noise_sampling.c",
+      "line": 10,
+      "column": 24,
+      "isParam": null,
+      "current_type": "log",
+      "allowed_types": [
+        "log",
+        "logf",
+        "logl"
+      ]
+    },
+    {
+      "id": "E_65851f5b5e6d",
+      "path": "calls.randn[3].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant4_noise_sampling.c",
+      "line": 10,
+      "column": 12,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_1ccf0748e5c7",
+      "path": "calls.randn[4].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant4_noise_sampling.c",
+      "line": 10,
+      "column": 43,
+      "isParam": null,
+      "current_type": "cos",
+      "allowed_types": [
+        "cos",
+        "cosf",
+        "cosl"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "i",
+      "file": "variant4_noise_sampling.c",
+      "line": 20,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "path": "local.main[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "acc",
+      "file": "variant4_noise_sampling.c",
+      "line": 21,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "path": "local.main[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "dt",
+      "file": "variant4_noise_sampling.c",
+      "line": 22,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_f45078fb94f0",
+      "path": "local.main[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "v",
+      "file": "variant4_noise_sampling.c",
+      "line": 24,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_a263c6d3fb45",
+      "path": "local.randn[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "u1",
+      "file": "variant4_noise_sampling.c",
+      "line": 8,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_91aaab439505",
+      "path": "local.randn[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "u2",
+      "file": "variant4_noise_sampling.c",
+      "line": 9,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_c08dad8097b4",
+      "path": "local.randn[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "variant4_noise_sampling.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_9fda7ecf63ce",
+      "path": "local.step_current[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "i",
+      "file": "variant4_noise_sampling.c",
+      "line": 13,
+      "column": 35,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_1cb0f3c26d23",
+      "path": "local.step_current[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "v",
+      "file": "variant4_noise_sampling.c",
+      "line": 13,
+      "column": 45,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_96917f5b96a6",
+      "path": "local.step_current[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "R",
+      "file": "variant4_noise_sampling.c",
+      "line": 13,
+      "column": 55,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e7ef18ee13f8",
+      "path": "local.step_current[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "L",
+      "file": "variant4_noise_sampling.c",
+      "line": 13,
+      "column": 65,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_3eb9b6d8d41d",
+      "path": "local.step_current[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "dt",
+      "file": "variant4_noise_sampling.c",
+      "line": 13,
+      "column": 75,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_9300ab3fe8d6",
+      "path": "local.step_current[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "di",
+      "file": "variant4_noise_sampling.c",
+      "line": 14,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_b9643daadf25",
+      "path": "local.step_current[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "variant4_noise_sampling.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    }
+  ]
+}

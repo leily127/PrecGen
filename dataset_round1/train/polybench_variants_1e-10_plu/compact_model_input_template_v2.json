@@ -1,0 +1,184 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-10"
+  },
+  "source_code": "/**\n * PLU Decomposition (PA = LU)\n * Implemented according to the provided right-looking Algorithm 2.\n * External interfaces are kept strictly identical to PolyBench/C lu.c.\n */\n\n#include <stdio.h>\n#include <unistd.h>\n#include <string.h>\n#include <math.h>\n#include <stdlib.h>\n\n/* 固定测试集大小 */\nstatic const int N = 2000;\n\n/* 初始化数组 (完全保持原版不变) */\nstatic\nvoid init_array (int n,\n\t\t long double *A)\n{\n  int i, j;\n\n  for (i = 0; i < n; i++)\n    {\n      for (j = 0; j <= i; j++)\n\tA[(((size_t)(i)) * (n) + (j))]= (long double)(-j % n) / n + 1;\n      for (j = i+1; j < n; j++) {\n\tA[(((size_t)(i)) * (n) + (j))]= 0;\n      }\n      A[(((size_t)(i)) * (n) + (i))]= 1;\n    }\n\n  int r,s,t;\n  long double *B = (long double*)calloc((size_t)(n) * (n), sizeof(long double));\n  for (r = 0; r < n; ++r)\n    for (s = 0; s < n; ++s)\n      B[(((size_t)(r)) * (n) + (s))]= 0;\n  for (t = 0; t < n; ++t)\n    for (r = 0; r < n; ++r)\n      for (s = 0; s < n; ++s)\n\tB[(((size_t)(r)) * (n) + (s))]+= A[(((size_t)(r)) * (n) + (t))]* A[(((size_t)(s)) * (n) + (t))];\n    for (r = 0; r < n; ++r)\n      for (s = 0; s < n; ++s)\n\tA[(((size_t)(r)) * (n) + (s))]= B[(((size_t)(r)) * (n) + (s))];\n  free((void*)B);\n\n}\n\n/* 打印输出以防止编译器过度优化 (完全保持原版不变) */\nstatic\nvoid print_array(int n,\n\t\t long double *A)\n{\n  int i, j;\n  long double sumsq = 0.0L;\n  long double count = 0.0L;\n  long double diag_abs = 0.0L;\n  for (i = 0; i < n; i++)\n    {\n      diag_abs += fabsl(A[(((size_t)(i)) * (n) + (i))]);\n      for (j = 0; j < n; j++)\n        {\n          long double v = A[(((size_t)(i)) * (n) + (j))];\n          sumsq += v * v;\n          count += 1.0L;\n        }\n    }\n  printf(\"%.21Lg\\n\", sqrtl(sumsq / count) / (diag_abs / n + 1.0e-18L));\n}\n\n/* 核心核函数：Algorithm 2 PLU 分解 */\nstatic\nvoid kernel_lu(int n,\n\t\t long double *A)\n{\n  int i, j, k;\n  \n  /* 在内部初始化置换数组 P */\n  int *P = (int*)malloc((size_t)(n) * sizeof(int));\n  for (i = 0; i < n; i++) {\n    P[i] = i;\n  }\n\n  /* 对应图中的主循环 for i <- 1 to n do (C 语言从 0 开始) */\n  for (i = 0; i < n; i++) {\n    \n    /* 步骤 3: 找到第 i 列中绝对值最大的主元 k */\n    int pivot = i;\n    long double max_val = fabsl(A[(((size_t)(i)) * (n) + (i))]);\n    for (k = i + 1; k < n; k++) {\n      long double cur_val = fabsl(A[(((size_t)(k)) * (n) + (i))]);\n      if (cur_val > max_val) {\n        max_val = cur_val;\n        pivot = k;\n      }\n    }\n\n    /* 步骤 4-9: 交换 U, P 的 i 行与 k 行，以及 L 的同步处理 */\n    if (pivot != i) {\n      /* 交换置换数组记录 */\n      int temp_p = P[i];\n      P[i] = P[pivot];\n      P[pivot] = temp_p;\n\n      /* 原地交换整行：这一步精妙地等价于图中繁琐的 Ui,Uk 交换和 L 的共轭交换操作 */\n      for (j = 0; j < n; j++) {\n        long double temp = A[(((size_t)(i)) * (n) + (j))];\n        A[(((size_t)(i)) * (n) + (j))] = A[(((size_t)(pivot)) * (n) + (j))];\n        A[(((size_t)(pivot)) * (n) + (j))] = temp;\n      }\n    }\n\n    /* 步骤 10-13: 计算乘子并更新右下方的剩余子矩阵 */\n    for (j = i + 1; j < n; j++) {\n      /* 计算 L_{ji} <- U_{ji} / U_{ii} */\n      if (A[(((size_t)(i)) * (n) + (i))] != 0.0L) {\n        A[(((size_t)(j)) * (n) + (i))] /= A[(((size_t)(i)) * (n) + (i))];\n      }\n      \n      /* 执行行更新 U_j <- U_j - L_{ji} * U_i */\n      for (k = i + 1; k < n; k++) {\n        A[(((size_t)(j)) * (n) + (k))] -= A[(((size_t)(j)) * (n) + (i))] * A[(((size_t)(i)) * (n) + (k))];\n      }\n    }\n  }\n\n  /* 释放内部动态数组 */\n  free(P);\n}\n\n/* main 函数完全保持原版不变 */\nint main(void)\n{\n  /* Retrieve problem size. */\n  int n = N;\n\n  /* Variable declaration/allocation. */\n  long double *A = (long double*)calloc((size_t)(n) * (n), sizeof(long double));\n\n  /* Initialize array(s). */\n  init_array (n, A);\n\n  /* Run kernel. */\n  kernel_lu (n, A);\n\n  /* Prevent dead-code elimination. All live-out data must be printed\n     by the function call in argument. */\n  print_array(n, A);\n\n  /* Be clean. */\n  free((void*)A);\n\n  return 0;\n}",
+  "candidates": [
+    {
+      "id": "E_6c2b2292d151",
+      "kind": "call",
+      "func": "init_array",
+      "symbol": "calloc",
+      "anchor": "uble *B = (long double*)calloc((size_t)(n) * (n)"
+    },
+    {
+      "id": "E_dc82006ef3ff",
+      "kind": "call",
+      "func": "init_array",
+      "symbol": "free",
+      "anchor": "free((void*)B);"
+    },
+    {
+      "id": "E_77a4fdd9ec9e",
+      "kind": "call",
+      "func": "kernel_lu",
+      "symbol": "malloc",
+      "anchor": "int *P = (int*)malloc((size_t)(n) * siz"
+    },
+    {
+      "id": "E_8c45609c3d8a",
+      "kind": "call",
+      "func": "kernel_lu",
+      "symbol": "free",
+      "anchor": "free(P);"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "calloc",
+      "anchor": "uble *A = (long double*)calloc((size_t)(n) * (n)"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "init_array",
+      "anchor": "init_array (n, A);"
+    },
+    {
+      "id": "E_7d93576ef17b",
+      "kind": "call",
+      "func": "main",
+      "symbol": "kernel_lu",
+      "anchor": "kernel_lu (n, A);"
+    },
+    {
+      "id": "E_ae40a4668715",
+      "kind": "call",
+      "func": "main",
+      "symbol": "print_array",
+      "anchor": "print_array(n, A);"
+    },
+    {
+      "id": "E_981b54fc45b6",
+      "kind": "call",
+      "func": "main",
+      "symbol": "free",
+      "anchor": "free((void*)A);"
+    },
+    {
+      "id": "E_01db4b0341a3",
+      "kind": "call",
+      "func": "print_array",
+      "symbol": "sqrtl",
+      "anchor": "printf(\"%.21Lg\\n\", sqrtl(sumsq / count) / ("
+    },
+    {
+      "id": "E_913197caa357",
+      "kind": "call",
+      "func": "print_array",
+      "symbol": "printf",
+      "anchor": "printf(\"%.21Lg\\n\", sqrtl"
+    },
+    {
+      "id": "E_9fd43118b104",
+      "kind": "var",
+      "func": "init_array",
+      "symbol": "A",
+      "anchor": "long double *A)"
+    },
+    {
+      "id": "E_38ebb37913d5",
+      "kind": "var",
+      "func": "init_array",
+      "symbol": "B",
+      "anchor": "long double *B = (long double*)calloc"
+    },
+    {
+      "id": "E_b372d51632d9",
+      "kind": "var",
+      "func": "kernel_lu",
+      "symbol": "A",
+      "anchor": "long double *A)"
+    },
+    {
+      "id": "E_3d9015093da9",
+      "kind": "var",
+      "func": "kernel_lu",
+      "symbol": "max_val",
+      "anchor": "long double max_val = fabsl(A[(((siz"
+    },
+    {
+      "id": "E_a73f75996ce3",
+      "kind": "var",
+      "func": "kernel_lu",
+      "symbol": "cur_val",
+      "anchor": "long double cur_val = fabsl(A[(((siz"
+    },
+    {
+      "id": "E_4e2cbd5be678",
+      "kind": "var",
+      "func": "kernel_lu",
+      "symbol": "temp",
+      "anchor": "long double temp = A[(((size_t)(i))"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "A",
+      "anchor": "long double *A = (long double*)calloc"
+    },
+    {
+      "id": "E_ef89bf1c36ab",
+      "kind": "var",
+      "func": "print_array",
+      "symbol": "A",
+      "anchor": "long double *A)"
+    },
+    {
+      "id": "E_e3711c41f850",
+      "kind": "var",
+      "func": "print_array",
+      "symbol": "sumsq",
+      "anchor": "long double sumsq = 0.0L;"
+    },
+    {
+      "id": "E_dd6ef8610b57",
+      "kind": "var",
+      "func": "print_array",
+      "symbol": "count",
+      "anchor": "long double count = 0.0L;"
+    },
+    {
+      "id": "E_1bd61fc55160",
+      "kind": "var",
+      "func": "print_array",
+      "symbol": "diag_abs",
+      "anchor": "long double diag_abs = 0.0L;"
+    },
+    {
+      "id": "E_2b79fe1c4337",
+      "kind": "var",
+      "func": "print_array",
+      "symbol": "v",
+      "anchor": "long double v = A[(((size_t)(i)) * ("
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

@@ -1,0 +1,331 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-6"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n// Strategy B: Algorithm Replacement\n// Replaced direct complex impedance calculation with phasor-domain equivalent using precomputed admittance\n// and introduced recurrence for time-stepping to avoid repeated expensive atan/cos calls\n\nvoid ex0_batch(double t_start, double dt, int n_steps, double resistance, double frequency, \n               double inductance, double maxVoltage, double *results)\n{\n    const long double pi = 3.141592653589793238462643383279502884L;\n    const long double omega = 2.0L * pi * (long double)frequency;\n    const long double r = (long double)resistance;\n    const long double l = (long double)inductance;\n    const long double v_max = (long double)maxVoltage;\n\n    // Precompute admittance components (real and imaginary)\n    const long double x_l = omega * l;\n    const long double denom = r * r + x_l * x_l;\n    const long double y_re = r / denom;        // Conductance\n    const long double y_im = -x_l / denom;     // Susceptance\n\n    // Phasor current magnitude and phase angle (in long double precision)\n    const long double i_max = v_max * sqrtl(y_re * y_re + y_im * y_im);\n    const long double phi_i = atan2l(y_im, y_re);  // Avoid division, better numerical stability\n    const long double phi_v = 0.0L;  // Assume voltage phase reference\n\n    // Phase difference: theta = -phi_i (since we're computing current relative to voltage)\n    const long double theta = -phi_i;\n    const long double omega_dt = omega * (long double)dt;\n\n    // Use recurrence relations to compute cos(ωt + θ) without calling cos repeatedly\n    long double ct = cosl(omega * (long double)t_start + theta);\n    long double st = sinl(omega * (long double)t_start + theta);\n\n    const long double cos_omega_dt = cosl(omega_dt);\n    const long double sin_omega_dt = sinl(omega_dt);\n\n    for (int i = 0; i < n_steps; i++) {\n        results[i] = (double)(i_max * ct);\n\n        // Recurrence: update cos and sin terms\n        long double ct_new = ct * cos_omega_dt - st * sin_omega_dt;\n        long double st_new = st * cos_omega_dt + ct * sin_omega_dt;\n        ct = ct_new;\n        st = st_new;\n    }\n}\n\nint main()\n{\n    double t = 0.01;\n    double resistance = 10.0;\n    double frequency = 50.0;\n    double inductance = 0.1;\n    double maxVoltage = 220.0;\n\n    const int count = 10000000;\n    const int batch_size = 1000;\n    const double dt = 1e-6;\n\n    double result_batch[batch_size];\n    double current = 0.0;\n\n    int iterations = count / batch_size;\n    for (int iter = 0; iter < iterations; iter++) {\n        ex0_batch(t + iter * batch_size * dt, dt, batch_size, resistance, frequency, inductance, maxVoltage, result_batch);\n        current = result_batch[batch_size - 1];  // Keep last value\n    }\n\n    printf(\"%.13e\\n\", current);\n\n    return 0;\n}",
+  "candidates": [
+    {
+      "id": "E_3f0ba5e84336",
+      "kind": "call",
+      "func": "ex0_batch",
+      "symbol": "sqrtl",
+      "anchor": "double i_max = v_max * sqrtl(y_re * y_re + y_im"
+    },
+    {
+      "id": "E_587814b7ccf7",
+      "kind": "call",
+      "func": "ex0_batch",
+      "symbol": "atan2l",
+      "anchor": "nst long double phi_i = atan2l(y_im, y_re);  //"
+    },
+    {
+      "id": "E_4161bafa647f",
+      "kind": "call",
+      "func": "ex0_batch",
+      "symbol": "cosl",
+      "anchor": "long double ct = cosl(omega * (long doubl"
+    },
+    {
+      "id": "E_f1b8f9d0189e",
+      "kind": "call",
+      "func": "ex0_batch",
+      "symbol": "sinl",
+      "anchor": "long double st = sinl(omega * (long doubl"
+    },
+    {
+      "id": "E_b3bffdee458a",
+      "kind": "call",
+      "func": "ex0_batch",
+      "symbol": "cosl",
+      "anchor": "g double cos_omega_dt = cosl(omega_dt);"
+    },
+    {
+      "id": "E_41e96f4fef62",
+      "kind": "call",
+      "func": "ex0_batch",
+      "symbol": "sinl",
+      "anchor": "g double sin_omega_dt = sinl(omega_dt);"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "ex0_batch",
+      "anchor": "ex0_batch(t + iter * bat"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", curren"
+    },
+    {
+      "id": "E_c3b7a9bec63f",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "t_start",
+      "anchor": "void ex0_batch(double t_start, double dt, int"
+    },
+    {
+      "id": "E_6289b7737a41",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "l",
+      "anchor": "const long double l = (long double)inducta"
+    },
+    {
+      "id": "E_e6e0e1afd780",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "v_max",
+      "anchor": "const long double v_max = (long double)max"
+    },
+    {
+      "id": "E_75a78f163e98",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "x_l",
+      "anchor": "const long double x_l = omega * l;"
+    },
+    {
+      "id": "E_1f4a48a0bd99",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "denom",
+      "anchor": "const long double denom = r * r + x_l * x_"
+    },
+    {
+      "id": "E_290efd8bea93",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "y_re",
+      "anchor": "const long double y_re = r / denom;"
+    },
+    {
+      "id": "E_636473c3666d",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "y_im",
+      "anchor": "const long double y_im = -x_l / denom;"
+    },
+    {
+      "id": "E_935998e8d8ec",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "i_max",
+      "anchor": "const long double i_max = v_max * sqrtl(y_"
+    },
+    {
+      "id": "E_6c279d4662dc",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "phi_i",
+      "anchor": "const long double phi_i = atan2l(y_im, y_r"
+    },
+    {
+      "id": "E_9556b976676c",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "phi_v",
+      "anchor": "const long double phi_v = 0.0L;  // Assume"
+    },
+    {
+      "id": "E_5fbf7630a6d5",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "theta",
+      "anchor": "const long double theta = -phi_i;"
+    },
+    {
+      "id": "E_9a37f8a2fdb8",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "dt",
+      "anchor": "(double t_start, double dt, int n_steps, double"
+    },
+    {
+      "id": "E_e796b406ab04",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "omega_dt",
+      "anchor": "const long double omega_dt = omega * (long"
+    },
+    {
+      "id": "E_83e0aa0b1fa5",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "ct",
+      "anchor": "long double ct = cosl(omega * (long"
+    },
+    {
+      "id": "E_c9878897c600",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "st",
+      "anchor": "long double st = sinl(omega * (long"
+    },
+    {
+      "id": "E_a0ad9c1ef4d8",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "cos_omega_dt",
+      "anchor": "const long double cos_omega_dt = cosl(omeg"
+    },
+    {
+      "id": "E_69a9f9f2bc9d",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "sin_omega_dt",
+      "anchor": "const long double sin_omega_dt = sinl(omeg"
+    },
+    {
+      "id": "E_95a1eebdd8a4",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "ct_new",
+      "anchor": "long double ct_new = ct * cos_omega_"
+    },
+    {
+      "id": "E_3b32dff744bb",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "st_new",
+      "anchor": "long double st_new = st * cos_omega_"
+    },
+    {
+      "id": "E_30eec00e3c74",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "resistance",
+      "anchor": "dt, int n_steps, double resistance, double frequ"
+    },
+    {
+      "id": "E_ab98db76a74d",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "frequency",
+      "anchor": "uble resistance, double frequency,"
+    },
+    {
+      "id": "E_49399d55a708",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "inductance",
+      "anchor": "double inductance, double maxVo"
+    },
+    {
+      "id": "E_7491f9b2dc3f",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "maxVoltage",
+      "anchor": "uble inductance, double maxVoltage, double *resu"
+    },
+    {
+      "id": "E_f8c32212a4fb",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "results",
+      "anchor": "ble maxVoltage, double *results)"
+    },
+    {
+      "id": "E_68639d3318f0",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "pi",
+      "anchor": "const long double pi = 3.14159265358979323"
+    },
+    {
+      "id": "E_148fc5015810",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "omega",
+      "anchor": "const long double omega = 2.0L * pi * (lon"
+    },
+    {
+      "id": "E_8f9989ba49bc",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "r",
+      "anchor": "const long double r = (long double)resista"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "t",
+      "anchor": "double t = 0.01;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "resistance",
+      "anchor": "double resistance = 10.0;"
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "kind": "var",
+      "func": "main",
+      "symbol": "frequency",
+      "anchor": "double frequency = 50.0;"
+    },
+    {
+      "id": "E_f45078fb94f0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "inductance",
+      "anchor": "double inductance = 0.1;"
+    },
+    {
+      "id": "E_c9f4727db745",
+      "kind": "var",
+      "func": "main",
+      "symbol": "maxVoltage",
+      "anchor": "double maxVoltage = 220.0;"
+    },
+    {
+      "id": "E_95305e235cdb",
+      "kind": "var",
+      "func": "main",
+      "symbol": "dt",
+      "anchor": "const double dt = 1e-6;"
+    },
+    {
+      "id": "E_566aad0791df",
+      "kind": "var",
+      "func": "main",
+      "symbol": "vla",
+      "anchor": "double result_batch[batc"
+    },
+    {
+      "id": "E_b3ba977585a6",
+      "kind": "var",
+      "func": "main",
+      "symbol": "result_batch",
+      "anchor": "double result_batch[batch_size]"
+    },
+    {
+      "id": "E_cf11e68d0a9d",
+      "kind": "var",
+      "func": "main",
+      "symbol": "current",
+      "anchor": "double current = 0.0;"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

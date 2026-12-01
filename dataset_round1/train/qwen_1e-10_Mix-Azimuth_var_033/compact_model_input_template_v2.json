@@ -1,0 +1,212 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-10"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n#define M_PI 3.14159265358979323846\n\n// Vectorized version computing 4 bearings simultaneously using double for better performance\nvoid ex0_vectorized(float* lat1_vec, float* lat2_vec, float* lon1_vec, float* lon2_vec, float* results, int n)\n{\n    for (int i = 0; i < n; i++) {\n        double dLon = lon2_vec[i] - lon1_vec[i];\n        double s_lat1 = sin(lat1_vec[i]);\n        double c_lat1 = cos(lat1_vec[i]);\n        double s_lat2 = sin(lat2_vec[i]);\n        double c_lat2 = cos(lat2_vec[i]);\n        double s_dLon = sin(dLon);\n        double c_dLon = cos(dLon);\n        // MIXED_PRECISION_CANDIDATE: Using double for trigonometric calculations\n        results[i] = atanf((c_lat2 * s_dLon) / ((c_lat1 * s_lat2) - (s_lat1 * c_lat2 * c_dLon)));\n    }\n}\n\nint main(int argc, char **argv)\n{\n    // Set up 4 different city pairs to process simultaneously\n    double lat1_vec[4] = {40.7128 * M_PI / 180.0, 51.5074 * M_PI / 180.0, 35.6762 * M_PI / 180.0, 55.7558 * M_PI / 180.0f};\n    double lon1_vec[4] = {-74.0060 * M_PI / 180.0, -0.1278 * M_PI / 180.0, 139.6503 * M_PI / 180.0, 37.6173 * M_PI / 180.0f};\n    double lat2_vec[4] = {34.0522 * M_PI / 180.0, 48.8566 * M_PI / 180.0, 34.0479 * M_PI / 180.0, 40.4000 * M_PI / 180.0f};\n    double lon2_vec[4] = {-118.2437 * M_PI / 180.0, 2.3522 * M_PI / 180.0, -118.2437 * M_PI / 180.0, -3.7000 * M_PI / 180.0f};\n    \n    double results[4];\n    int count = 2500000; // Total iterations divided by 4\n    \n    while (count--) {\n        ex0_vectorized(lat1_vec, lat2_vec, lon1_vec, lon2_vec, results, 4);\n    }\n    \n    // Print the result for the first pair (original calculation)\n    printf(\"%.13e\\n\", (double)results[0]);\n    return 0;\n}",
+  "candidates": [
+    {
+      "id": "E_1b57dd85d746",
+      "kind": "call",
+      "func": "ex0_vectorized",
+      "symbol": "sin",
+      "anchor": "double s_lat1 = sin(lat1_vec[i]);"
+    },
+    {
+      "id": "E_826b3ba85d59",
+      "kind": "call",
+      "func": "ex0_vectorized",
+      "symbol": "cos",
+      "anchor": "double c_lat1 = cos(lat1_vec[i]);"
+    },
+    {
+      "id": "E_1c2fbbd76408",
+      "kind": "call",
+      "func": "ex0_vectorized",
+      "symbol": "sin",
+      "anchor": "double s_lat2 = sin(lat2_vec[i]);"
+    },
+    {
+      "id": "E_197b3a183022",
+      "kind": "call",
+      "func": "ex0_vectorized",
+      "symbol": "cos",
+      "anchor": "double c_lat2 = cos(lat2_vec[i]);"
+    },
+    {
+      "id": "E_702c886be5c6",
+      "kind": "call",
+      "func": "ex0_vectorized",
+      "symbol": "sin",
+      "anchor": "double s_dLon = sin(dLon);"
+    },
+    {
+      "id": "E_7a3b1eec04f5",
+      "kind": "call",
+      "func": "ex0_vectorized",
+      "symbol": "cos",
+      "anchor": "double c_dLon = cos(dLon);"
+    },
+    {
+      "id": "E_0640a42ac653",
+      "kind": "call",
+      "func": "ex0_vectorized",
+      "symbol": "atanf",
+      "anchor": "results[i] = atanf((c_lat2 * s_dLon)"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "ex0_vectorized",
+      "anchor": "ex0_vectorized(lat1_vec,"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", (doubl"
+    },
+    {
+      "id": "E_ee0fd849b109",
+      "kind": "var",
+      "func": "ex0_vectorized",
+      "symbol": "lat1_vec",
+      "anchor": "d ex0_vectorized(float* lat1_vec, float* lat2_ve"
+    },
+    {
+      "id": "E_81d5160abb43",
+      "kind": "var",
+      "func": "ex0_vectorized",
+      "symbol": "s_dLon",
+      "anchor": "double s_dLon = sin(dLon);"
+    },
+    {
+      "id": "E_eeb26293e3d2",
+      "kind": "var",
+      "func": "ex0_vectorized",
+      "symbol": "c_dLon",
+      "anchor": "double c_dLon = cos(dLon);"
+    },
+    {
+      "id": "E_9e42af686f0d",
+      "kind": "var",
+      "func": "ex0_vectorized",
+      "symbol": "lat2_vec",
+      "anchor": "float* lat1_vec, float* lat2_vec, float* lon1_ve"
+    },
+    {
+      "id": "E_5c965d549ff3",
+      "kind": "var",
+      "func": "ex0_vectorized",
+      "symbol": "lon1_vec",
+      "anchor": "float* lat2_vec, float* lon1_vec, float* lon2_ve"
+    },
+    {
+      "id": "E_69bc4e3c80b5",
+      "kind": "var",
+      "func": "ex0_vectorized",
+      "symbol": "lon2_vec",
+      "anchor": "float* lon1_vec, float* lon2_vec, float* results"
+    },
+    {
+      "id": "E_5a384ce3c886",
+      "kind": "var",
+      "func": "ex0_vectorized",
+      "symbol": "results",
+      "anchor": "float* lon2_vec, float* results, int n)"
+    },
+    {
+      "id": "E_39258c96f497",
+      "kind": "var",
+      "func": "ex0_vectorized",
+      "symbol": "dLon",
+      "anchor": "double dLon = lon2_vec[i] - lon"
+    },
+    {
+      "id": "E_46c82cf7fef5",
+      "kind": "var",
+      "func": "ex0_vectorized",
+      "symbol": "s_lat1",
+      "anchor": "double s_lat1 = sin(lat1_vec[i]"
+    },
+    {
+      "id": "E_f3c97603a19e",
+      "kind": "var",
+      "func": "ex0_vectorized",
+      "symbol": "c_lat1",
+      "anchor": "double c_lat1 = cos(lat1_vec[i]"
+    },
+    {
+      "id": "E_dd075d0bcfcf",
+      "kind": "var",
+      "func": "ex0_vectorized",
+      "symbol": "s_lat2",
+      "anchor": "double s_lat2 = sin(lat2_vec[i]"
+    },
+    {
+      "id": "E_d0d56bd2055e",
+      "kind": "var",
+      "func": "ex0_vectorized",
+      "symbol": "c_lat2",
+      "anchor": "double c_lat2 = cos(lat2_vec[i]"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "argv",
+      "anchor": "t main(int argc, char **argv)"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "lat1_vec",
+      "anchor": "double lat1_vec[4] = {40.7128 *"
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "kind": "var",
+      "func": "main",
+      "symbol": "lon1_vec",
+      "anchor": "double lon1_vec[4] = {-74.0060"
+    },
+    {
+      "id": "E_f45078fb94f0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "lat2_vec",
+      "anchor": "double lat2_vec[4] = {34.0522 *"
+    },
+    {
+      "id": "E_c9f4727db745",
+      "kind": "var",
+      "func": "main",
+      "symbol": "lon2_vec",
+      "anchor": "double lon2_vec[4] = {-118.2437"
+    },
+    {
+      "id": "E_95305e235cdb",
+      "kind": "var",
+      "func": "main",
+      "symbol": "results",
+      "anchor": "double results[4];"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

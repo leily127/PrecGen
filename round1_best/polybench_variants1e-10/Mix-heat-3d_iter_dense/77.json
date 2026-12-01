@@ -1,0 +1,179 @@
+{
+  "calls": {
+    "init_array": null,
+    "kernel_heat_3d": null,
+    "main": [
+      {
+        "column": 34,
+        "file": "heat-3d.c",
+        "line": 104,
+        "type": "calloc"
+      },
+      {
+        "column": 34,
+        "file": "heat-3d.c",
+        "line": 105,
+        "type": "calloc"
+      },
+      {
+        "column": 3,
+        "file": "heat-3d.c",
+        "line": 108,
+        "type": "init_array"
+      },
+      {
+        "column": 3,
+        "file": "heat-3d.c",
+        "line": 111,
+        "type": "kernel_heat_3d"
+      },
+      {
+        "column": 3,
+        "file": "heat-3d.c",
+        "line": 115,
+        "type": "print_array"
+      },
+      {
+        "column": 3,
+        "file": "heat-3d.c",
+        "line": 118,
+        "type": "free"
+      }
+    ],
+    "print_array": [
+      {
+        "column": 22,
+        "file": "heat-3d.c",
+        "line": 61,
+        "type": "sqrtl"
+      },
+      {
+        "column": 3,
+        "file": "heat-3d.c",
+        "line": 61,
+        "type": "printf"
+      }
+    ]
+  },
+  "global": null,
+  "local": {
+    "init_array": [
+      {
+        "column": 17,
+        "file": "heat-3d.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 30,
+        "name": "A",
+        "range": [],
+        "type": "long double*"
+      },
+      {
+        "column": 17,
+        "file": "heat-3d.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 31,
+        "name": "B",
+        "range": [],
+        "type": "long double*"
+      }
+    ],
+    "kernel_heat_3d": [
+      {
+        "column": 17,
+        "file": "heat-3d.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 69,
+        "name": "A",
+        "range": [],
+        "type": "long double*"
+      },
+      {
+        "column": 17,
+        "file": "heat-3d.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 70,
+        "name": "B",
+        "range": [],
+        "type": "long double*"
+      }
+    ],
+    "main": [
+      {
+        "column": 16,
+        "file": "heat-3d.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 104,
+        "name": "A",
+        "range": [],
+        "type": "long double*"
+      },
+      {
+        "column": 16,
+        "file": "heat-3d.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 105,
+        "name": "B",
+        "range": [],
+        "type": "long double*"
+      }
+    ],
+    "print_array": [
+      {
+        "column": 12,
+        "file": "heat-3d.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 45,
+        "name": "A",
+        "range": [],
+        "type": "long double*"
+      },
+      {
+        "column": 15,
+        "file": "heat-3d.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 49,
+        "name": "sumsq",
+        "range": [],
+        "type": "long double"
+      },
+      {
+        "column": 15,
+        "file": "heat-3d.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 50,
+        "name": "sumabs",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 15,
+        "file": "heat-3d.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 51,
+        "name": "count",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 23,
+        "file": "heat-3d.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 56,
+        "name": "v",
+        "range": [],
+        "type": "double"
+      }
+    ]
+  }
+}

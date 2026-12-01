@@ -1,0 +1,191 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-10"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\ndouble ex0(double y, double yd)\n{\n\tdouble eps = 0.01f;\n\tdouble Dc = -1280.0f;\n\tdouble Ac00 = 0.499f;\n\tdouble Ac01 = -0.05f;\n\tdouble Ac10 = 0.01f;\n\tdouble Ac11 = 1.0f;\n\tdouble Bc0 = 1.0f;\n\tdouble Bc1 = 0.0f;\n\tdouble Cc0 = 564.48f;\n\tdouble Cc1 = 0.0f;\n\tdouble yc = 0.0f;\n\tdouble xc0 = 0.0f;\n\tdouble xc1 = 0.0f;\n\tdouble e = 1.0f;\n\tint tmp = e > eps;\n\twhile (tmp)\n\t{\n\t\tdouble v = y - yd;\n\t\tdouble tmp_1;\n\t\tif (v < -1.0f)\n\t\t{\n\t\t\ttmp_1 = -1.0f;\n\t\t}\n\t\telse if (1.0f < v)\n\t\t{\n\t\t\ttmp_1 = 1.0f;\n\t\t}\n\t\telse\n\t\t{\n\t\t\ttmp_1 = v;\n\t\t}\n\t\tyc = tmp_1;\n\t\txc0 = (Ac00 * xc0) + ((Ac01 * xc1) + (Bc0 * yc));\n\t\txc1 = (Ac10 * xc0) + ((Ac11 * xc1) + (Bc1 * yc));\n\t\te = fabs((yc - xc1));\n\t\ttmp = e > eps;\n\t}\n\treturn xc1;\n}\n\nint main()\n{\n\tdouble y = 50.0;\n\tdouble yd = 60.0;\n\tdouble result = 0;\n\tint count = 500000;\n\twhile (count--)\n\t{\n\t\tresult = ex0(y, yd);\n\t}\n\tprintf(\"%.13e\\n\", result);\n\treturn 0;\n}",
+  "candidates": [
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "ex0",
+      "anchor": "result = ex0(y, yd);"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", result"
+    },
+    {
+      "id": "E_022b7319c4e8",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "y",
+      "anchor": "double ex0(double y, double yd)"
+    },
+    {
+      "id": "E_5a0fc8fc8676",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "Cc0",
+      "anchor": "double Cc0 = 564.48f;"
+    },
+    {
+      "id": "E_c5b1e8668b41",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "Cc1",
+      "anchor": "double Cc1 = 0.0f;"
+    },
+    {
+      "id": "E_7d05dbcf6bb4",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "yc",
+      "anchor": "double yc = 0.0f;"
+    },
+    {
+      "id": "E_96af93e20a84",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "xc0",
+      "anchor": "double xc0 = 0.0f;"
+    },
+    {
+      "id": "E_b14895a75288",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "xc1",
+      "anchor": "double xc1 = 0.0f;"
+    },
+    {
+      "id": "E_5cdb1357955f",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "e",
+      "anchor": "double e = 1.0f;"
+    },
+    {
+      "id": "E_a26a3ae12f69",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "v",
+      "anchor": "double v = y - yd;"
+    },
+    {
+      "id": "E_1a19a480b9a6",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "tmp_1",
+      "anchor": "double tmp_1;"
+    },
+    {
+      "id": "E_08e3dca862c7",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_bd50bbea1fc9",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "yd",
+      "anchor": "le ex0(double y, double yd)"
+    },
+    {
+      "id": "E_e7e457d769c6",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "eps",
+      "anchor": "double eps = 0.01f;"
+    },
+    {
+      "id": "E_168d512a5b11",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "Dc",
+      "anchor": "double Dc = -1280.0f;"
+    },
+    {
+      "id": "E_dc873e249653",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "Ac00",
+      "anchor": "double Ac00 = 0.499f;"
+    },
+    {
+      "id": "E_73f343a9da59",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "Ac01",
+      "anchor": "double Ac01 = -0.05f;"
+    },
+    {
+      "id": "E_494d5c3e58f9",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "Ac10",
+      "anchor": "double Ac10 = 0.01f;"
+    },
+    {
+      "id": "E_082569c784af",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "Ac11",
+      "anchor": "double Ac11 = 1.0f;"
+    },
+    {
+      "id": "E_3e2123396f8e",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "Bc0",
+      "anchor": "double Bc0 = 1.0f;"
+    },
+    {
+      "id": "E_2312b26d875e",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "Bc1",
+      "anchor": "double Bc1 = 0.0f;"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "y",
+      "anchor": "double y = 50.0;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "yd",
+      "anchor": "double yd = 60.0;"
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "kind": "var",
+      "func": "main",
+      "symbol": "result",
+      "anchor": "double result = 0;"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

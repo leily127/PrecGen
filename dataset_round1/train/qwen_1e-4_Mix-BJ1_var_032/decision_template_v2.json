@@ -1,0 +1,683 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260329/dataset_round1/train/qwen_1e-4_Mix-BJ1_var_032/base_config.json",
+  "entity_count": 37,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_6fde33c45b0a",
+      "path": "calls.asymptotic_bessel_j1[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-BJ1_var_032.c",
+      "line": 45,
+      "column": 28,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_3d244eff370e",
+      "path": "calls.asymptotic_bessel_j1[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-BJ1_var_032.c",
+      "line": 56,
+      "column": 30,
+      "isParam": null,
+      "current_type": "cos",
+      "allowed_types": [
+        "cos",
+        "cosf",
+        "cosl"
+      ]
+    },
+    {
+      "id": "E_0b672509c993",
+      "path": "calls.asymptotic_bessel_j1[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-BJ1_var_032.c",
+      "line": 57,
+      "column": 30,
+      "isParam": null,
+      "current_type": "sin",
+      "allowed_types": [
+        "sin",
+        "sinf",
+        "sinl"
+      ]
+    },
+    {
+      "id": "E_9d3a67750486",
+      "path": "calls.asymptotic_bessel_j1[3].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-BJ1_var_032.c",
+      "line": 59,
+      "column": 30,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_fb4d1aa62b49",
+      "path": "calls.gsl_sf_bessel_J1[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-BJ1_var_032.c",
+      "line": 104,
+      "column": 5,
+      "isParam": null,
+      "current_type": "gsl_sf_bessel_J1_e",
+      "allowed_types": [
+        "gsl_sf_bessel_J1_e"
+      ]
+    },
+    {
+      "id": "E_2ac17c316b02",
+      "path": "calls.gsl_sf_bessel_J1_e[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-BJ1_var_032.c",
+      "line": 93,
+      "column": 16,
+      "isParam": null,
+      "current_type": "power_series_j1",
+      "allowed_types": [
+        "power_series_j1"
+      ]
+    },
+    {
+      "id": "E_4080b7121da1",
+      "path": "calls.gsl_sf_bessel_J1_e[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-BJ1_var_032.c",
+      "line": 97,
+      "column": 16,
+      "isParam": null,
+      "current_type": "asymptotic_bessel_j1",
+      "allowed_types": [
+        "asymptotic_bessel_j1"
+      ]
+    },
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-BJ1_var_032.c",
+      "line": 114,
+      "column": 18,
+      "isParam": null,
+      "current_type": "gsl_sf_bessel_J1",
+      "allowed_types": [
+        "gsl_sf_bessel_J1"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-BJ1_var_032.c",
+      "line": 116,
+      "column": 5,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_95d3e84ed6f4",
+      "path": "local.asymptotic_bessel_j1[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "Mix-BJ1_var_032.c",
+      "line": 41,
+      "column": 29,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_12e2d7a7c337",
+      "path": "local.asymptotic_bessel_j1[10].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "sin_phase",
+      "file": "Mix-BJ1_var_032.c",
+      "line": 57,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_1d3966036296",
+      "path": "local.asymptotic_bessel_j1[11].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "amplitude",
+      "file": "Mix-BJ1_var_032.c",
+      "line": 59,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_7cf1b9cde33b",
+      "path": "local.asymptotic_bessel_j1[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "result",
+      "file": "Mix-BJ1_var_032.c",
+      "line": 41,
+      "column": 44,
+      "isParam": true,
+      "current_type": "sf_result*",
+      "allowed_types": [
+        "sf_result*"
+      ]
+    },
+    {
+      "id": "E_6fc4c2f89e39",
+      "path": "local.asymptotic_bessel_j1[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ax",
+      "file": "Mix-BJ1_var_032.c",
+      "line": 43,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_26d0c3cf80b2",
+      "path": "local.asymptotic_bessel_j1[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "inv_x",
+      "file": "Mix-BJ1_var_032.c",
+      "line": 44,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_0395d927f70c",
+      "path": "local.asymptotic_bessel_j1[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "sqrt_ax",
+      "file": "Mix-BJ1_var_032.c",
+      "line": 45,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_7c2bafdb117f",
+      "path": "local.asymptotic_bessel_j1[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "phase",
+      "file": "Mix-BJ1_var_032.c",
+      "line": 46,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_1e856a7c95f0",
+      "path": "local.asymptotic_bessel_j1[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "z",
+      "file": "Mix-BJ1_var_032.c",
+      "line": 52,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_606d1f1890b2",
+      "path": "local.asymptotic_bessel_j1[7].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "P",
+      "file": "Mix-BJ1_var_032.c",
+      "line": 53,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_36b11a5a2975",
+      "path": "local.asymptotic_bessel_j1[8].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "Q",
+      "file": "Mix-BJ1_var_032.c",
+      "line": 54,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_b71d88d4cbca",
+      "path": "local.asymptotic_bessel_j1[9].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "cos_phase",
+      "file": "Mix-BJ1_var_032.c",
+      "line": 56,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_c6d1cb585f87",
+      "path": "local.gsl_sf_bessel_J1[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "Mix-BJ1_var_032.c",
+      "line": 101,
+      "column": 38,
+      "isParam": true,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_6f246c7377ab",
+      "path": "local.gsl_sf_bessel_J1[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "result",
+      "file": "Mix-BJ1_var_032.c",
+      "line": 103,
+      "column": 15,
+      "isParam": false,
+      "current_type": "sf_result",
+      "allowed_types": [
+        "sf_result"
+      ]
+    },
+    {
+      "id": "E_831c7156b434",
+      "path": "local.gsl_sf_bessel_J1[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "Mix-BJ1_var_032.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_61c3501bfc94",
+      "path": "local.gsl_sf_bessel_J1_e[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "Mix-BJ1_var_032.c",
+      "line": 72,
+      "column": 33,
+      "isParam": true,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_07af731a2774",
+      "path": "local.gsl_sf_bessel_J1_e[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "result",
+      "file": "Mix-BJ1_var_032.c",
+      "line": 72,
+      "column": 48,
+      "isParam": true,
+      "current_type": "sf_result*",
+      "allowed_types": [
+        "sf_result*"
+      ]
+    },
+    {
+      "id": "E_9cd31fa31451",
+      "path": "local.gsl_sf_bessel_J1_e[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "y",
+      "file": "Mix-BJ1_var_032.c",
+      "line": 74,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "Mix-BJ1_var_032.c",
+      "line": 110,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "path": "local.main[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "result",
+      "file": "Mix-BJ1_var_032.c",
+      "line": 111,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_5be0da14b41a",
+      "path": "local.power_series_j1[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "Mix-BJ1_var_032.c",
+      "line": 20,
+      "column": 24,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_fc8be74540e1",
+      "path": "local.power_series_j1[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "result",
+      "file": "Mix-BJ1_var_032.c",
+      "line": 20,
+      "column": 39,
+      "isParam": true,
+      "current_type": "sf_result*",
+      "allowed_types": [
+        "sf_result*"
+      ]
+    },
+    {
+      "id": "E_deff97084f1d",
+      "path": "local.power_series_j1[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ax",
+      "file": "Mix-BJ1_var_032.c",
+      "line": 22,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_fef0d4bdd3cc",
+      "path": "local.power_series_j1[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "term",
+      "file": "Mix-BJ1_var_032.c",
+      "line": 23,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_6b02901b99b3",
+      "path": "local.power_series_j1[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "sum",
+      "file": "Mix-BJ1_var_032.c",
+      "line": 24,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_32df7fefa256",
+      "path": "local.power_series_j1[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "relerr",
+      "file": "Mix-BJ1_var_032.c",
+      "line": 25,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_2772014e0e62",
+      "path": "structs.sf_result[0].type",
+      "scope": "structs",
+      "entity_mode": "var_type",
+      "name": null,
+      "file": null,
+      "line": null,
+      "column": null,
+      "isParam": null,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_06d9b1fe544d",
+      "path": "structs.sf_result[1].type",
+      "scope": "structs",
+      "entity_mode": "var_type",
+      "name": null,
+      "file": null,
+      "line": null,
+      "column": null,
+      "isParam": null,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    }
+  ]
+}

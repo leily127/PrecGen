@@ -1,0 +1,352 @@
+{
+    "calls": {
+        "init_array": [
+            {
+                "column": 34,
+                "file": "lu_ldu.c",
+                "line": 42,
+                "type": "calloc"
+            },
+            {
+                "column": 3,
+                "file": "lu_ldu.c",
+                "line": 53,
+                "type": "free"
+            }
+        ],
+        "kernel_ludcmp": null,
+        "main": [
+            {
+                "column": 34,
+                "file": "lu_ldu.c",
+                "line": 134,
+                "type": "calloc"
+            },
+            {
+                "column": 34,
+                "file": "lu_ldu.c",
+                "line": 135,
+                "type": "calloc"
+            },
+            {
+                "column": 34,
+                "file": "lu_ldu.c",
+                "line": 136,
+                "type": "calloc"
+            },
+            {
+                "column": 34,
+                "file": "lu_ldu.c",
+                "line": 137,
+                "type": "calloc"
+            },
+            {
+                "column": 3,
+                "file": "lu_ldu.c",
+                "line": 139,
+                "type": "init_array"
+            },
+            {
+                "column": 3,
+                "file": "lu_ldu.c",
+                "line": 140,
+                "type": "kernel_ludcmp"
+            },
+            {
+                "column": 3,
+                "file": "lu_ldu.c",
+                "line": 141,
+                "type": "print_array"
+            },
+            {
+                "column": 3,
+                "file": "lu_ldu.c",
+                "line": 143,
+                "type": "free"
+            },
+            {
+                "column": 19,
+                "file": "lu_ldu.c",
+                "line": 143,
+                "type": "free"
+            },
+            {
+                "column": 35,
+                "file": "lu_ldu.c",
+                "line": 143,
+                "type": "free"
+            },
+            {
+                "column": 51,
+                "file": "lu_ldu.c",
+                "line": 143,
+                "type": "free"
+            }
+        ],
+        "print_array": [
+            {
+                "column": 22,
+                "file": "lu_ldu.c",
+                "line": 72,
+                "type": "sqrt"
+            },
+            {
+                "column": 3,
+                "file": "lu_ldu.c",
+                "line": 72,
+                "type": "printf"
+            }
+        ]
+    },
+    "global": null,
+    "local": {
+        "init_array": [
+            {
+                "column": 19,
+                "file": "lu_ldu.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 16,
+                "name": "A",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 19,
+                "file": "lu_ldu.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 17,
+                "name": "b",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 19,
+                "file": "lu_ldu.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 18,
+                "name": "x",
+                "range": [],
+                "type": "long double*"
+            },
+            {
+                "column": 19,
+                "file": "lu_ldu.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 19,
+                "name": "y",
+                "range": [],
+                "type": "long double*"
+            },
+            {
+                "column": 15,
+                "file": "lu_ldu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 22,
+                "name": "fn",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "lu_ldu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 42,
+                "name": "B",
+                "range": [],
+                "type": "double*"
+            }
+        ],
+        "kernel_ludcmp": [
+            {
+                "column": 19,
+                "file": "lu_ldu.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 77,
+                "name": "A",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 19,
+                "file": "lu_ldu.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 78,
+                "name": "b",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 19,
+                "file": "lu_ldu.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 79,
+                "name": "x",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 19,
+                "file": "lu_ldu.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 80,
+                "name": "y",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 17,
+                "file": "lu_ldu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 87,
+                "name": "d_val",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 21,
+                "file": "lu_ldu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 95,
+                "name": "u_val",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 21,
+                "file": "lu_ldu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 101,
+                "name": "l_val",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 18,
+                "file": "lu_ldu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 111,
+                "name": "sum",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 18,
+                "file": "lu_ldu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 124,
+                "name": "sum",
+                "range": [],
+                "type": "double"
+            }
+        ],
+        "main": [
+            {
+                "column": 16,
+                "file": "lu_ldu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 134,
+                "name": "A",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 16,
+                "file": "lu_ldu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 135,
+                "name": "b",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 16,
+                "file": "lu_ldu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 136,
+                "name": "x",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 16,
+                "file": "lu_ldu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 137,
+                "name": "y",
+                "range": [],
+                "type": "double*"
+            }
+        ],
+        "print_array": [
+            {
+                "column": 19,
+                "file": "lu_ldu.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 58,
+                "name": "x",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 15,
+                "file": "lu_ldu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 61,
+                "name": "sumsq",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 15,
+                "file": "lu_ldu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 62,
+                "name": "count",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 15,
+                "file": "lu_ldu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 63,
+                "name": "maxabs",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 19,
+                "file": "lu_ldu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 66,
+                "name": "v",
+                "range": [],
+                "type": "double"
+            }
+        ]
+    }
+}

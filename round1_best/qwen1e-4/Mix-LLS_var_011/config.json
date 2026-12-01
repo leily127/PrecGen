@@ -1,0 +1,176 @@
+{
+    "calls": {
+        "ex0": null,
+        "main": [
+            {
+                "column": 18,
+                "file": "Mix-LLS_var_011.c",
+                "line": 46,
+                "type": "ex0"
+            },
+            {
+                "column": 5,
+                "file": "Mix-LLS_var_011.c",
+                "line": 50,
+                "type": "printf"
+            }
+        ]
+    },
+    "global": null,
+    "local": {
+        "ex0": [
+            {
+                "column": 29,
+                "file": "Mix-LLS_var_011.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 14,
+                "name": "y",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 44,
+                "file": "Mix-LLS_var_011.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 14,
+                "name": "yd",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 23,
+                "file": "Mix-LLS_var_011.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 16,
+                "name": "eps",
+                "range": [],
+                "type": "const long double"
+            },
+            {
+                "column": 23,
+                "file": "Mix-LLS_var_011.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 17,
+                "name": "Ac00",
+                "range": [],
+                "type": "const long double"
+            },
+            {
+                "column": 23,
+                "file": "Mix-LLS_var_011.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 18,
+                "name": "Ac01",
+                "range": [],
+                "type": "const long double"
+            },
+            {
+                "column": 23,
+                "file": "Mix-LLS_var_011.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 19,
+                "name": "Bc0",
+                "range": [],
+                "type": "const long double"
+            },
+            {
+                "column": 23,
+                "file": "Mix-LLS_var_011.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 20,
+                "name": "clamp_low",
+                "range": [],
+                "type": "const long double"
+            },
+            {
+                "column": 23,
+                "file": "Mix-LLS_var_011.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 21,
+                "name": "clamp_high",
+                "range": [],
+                "type": "const long double"
+            },
+            {
+                "column": 17,
+                "file": "Mix-LLS_var_011.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 24,
+                "name": "v",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 17,
+                "file": "Mix-LLS_var_011.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 25,
+                "name": "yc",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 17,
+                "file": "Mix-LLS_var_011.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 31,
+                "name": "xc1",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 0,
+                "file": "Mix-LLS_var_011.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 0,
+                "name": "ret.",
+                "range": [],
+                "type": "x86_fp80"
+            }
+        ],
+        "main": [
+            {
+                "column": 17,
+                "file": "Mix-LLS_var_011.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 38,
+                "name": "y",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 17,
+                "file": "Mix-LLS_var_011.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 39,
+                "name": "yd",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 17,
+                "file": "Mix-LLS_var_011.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 40,
+                "name": "result",
+                "range": [],
+                "type": "long double"
+            }
+        ]
+    }
+}

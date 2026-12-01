@@ -1,0 +1,79 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-8"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n/* Variant 6: Spherical Bessel j1 proxy mapped from sin(x)/x^2 - cos(x)/x. */\n\nstatic double j1_spherical(double x) {\n    if (fabs(x) < 1e-6) return x / 3.0;\n    return sin(x) / (x * x) - cos(x) / x;\n}\n\nint main(void) {\n    double acc = 0.0;\n    for (int i = 0; i < 800000; ++i) {\n        double x = 0.1 + 0.0005 * (i % 2000);\n        acc += j1_spherical(x);\n    }\n    printf(\"%.13e\\n\", acc);\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_547fb931bea2",
+      "kind": "call",
+      "func": "j1_spherical",
+      "symbol": "sin",
+      "anchor": "return sin(x) / (x * x) - cos(x"
+    },
+    {
+      "id": "E_cc60e71dc718",
+      "kind": "call",
+      "func": "j1_spherical",
+      "symbol": "cos",
+      "anchor": "turn sin(x) / (x * x) - cos(x) / x;"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "j1_spherical",
+      "anchor": "acc += j1_spherical(x);"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", acc);"
+    },
+    {
+      "id": "E_5cbddfc8b56d",
+      "kind": "var",
+      "func": "j1_spherical",
+      "symbol": "x",
+      "anchor": "ble j1_spherical(double x) {"
+    },
+    {
+      "id": "E_31e840cb888e",
+      "kind": "var",
+      "func": "j1_spherical",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "acc",
+      "anchor": "double acc = 0.0;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "x",
+      "anchor": "double x = 0.1 + 0.0005 * (i %"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

@@ -1,0 +1,380 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-10"
+  },
+  "source_code": "#include <stdio.h>\n#include <math.h>\n\n/* Mixed-precision Airy function derivative scaled evaluation using power series instead of Chebyshev */\n/* Strategy: Algorithm Replacement (B) with Mixed Precision (D) */\n\ntypedef struct {\n    double *coeffs;\n    int order;\n} power_series;\n\nstatic double aif_coeffs[8] = {\n    0.1052746, 0.0118361, 0.0001233, 0.0000006,\n    0.000000002, 0.000000000004, 0.000000000000005, 0.000000000000000005f\n};\n\nstatic double aig_coeffs[9] = {\n    0.0212339, 0.0863159, 0.0017976, 0.0000143,\n    0.00000006, 0.00000000015, 0.0000000000003, 0.0000000000000003, 0.0000000000000000003f\n};\n\nstatic double aip1_coeffs[25] = {\n    0.0358865, 0.0114669, -0.0007592, 0.0000869,\n    -0.0000128, 0.0000022, -0.0000004, 0.000000087,\n    -0.000000019, 0.000000004, -0.000000001, 0.00000000027,\n    -0.00000000007, 0.000000000018, -0.000000000005, 0.0000000000014,\n    -0.0000000000004, 0.0000000000001, -0.00000000000003, 0.00000000000001,\n    -0.000000000000003, 0.0000000000000009, -0.0000000000000003, 0.00000000000000008,\n    -0.000000000000000026f\n};\n\nstatic double aip2_coeffs[15] = {\n    0.0065458, 0.0023834, -0.0000431, 0.0000016,\n    -0.00000008, 0.000000005, -0.0000000004, 0.000000000039,\n    -0.000000000004, 0.0000000000004, -0.00000000000005, 0.000000000000007,\n    -0.000000000000001, 0.0000000000000001, -0.00000000000000002f\n};\n\nstatic double an22_coeffs[33] = {\n    0.0537419, -0.0126661, -0.0011924, -0.0002032,\n    -0.0000446, -0.0000113, -0.0000032, -0.0000009,\n    -0.0000003, -0.0000001, -0.00000003, -0.000000011,\n    -0.000000004, -0.00000000014, -0.000000000053, -0.00000000002,\n    -0.000000000007, -0.0000000000028, -0.0000000000011, -0.00000000000042,\n    -0.00000000000016, -0.000000000000065, -0.000000000000026, -0.00000000000001,\n    -0.000000000000004, -0.0000000000000017, -0.00000000000000068, -0.00000000000000028,\n    -0.00000000000000011, -0.000000000000000046, -0.000000000000000019, -0.000000000000000008,\n    -0.0000000000000000034f\n};\n\nstatic double aph2_coeffs[32] = {\n    -0.2057089, 0.0422197, 0.0020483, 0.0002608,\n    0.0000475, 0.0000105, 0.0000026, 0.00000072,\n    0.00000021, 0.000000064, 0.000000021, 0.000000007,\n    0.0000000023, 0.0000000008, 0.00000000028, 0.0000000001,\n    0.000000000037, 0.000000000014, 0.0000000000051, 0.0000000000019,\n    0.00000000000074, 0.00000000000028, 0.00000000000011, 0.000000000000043,\n    0.000000000000017, 0.0000000000000068, 0.0000000000000027, 0.0000000000000011,\n    0.00000000000000044, 0.00000000000000018, 0.000000000000000072, 0.000000000000000003f\n};\n\n// MIXED_PRECISION_CANDIDATE: Using double for series coefficients where precision loss is acceptable\nstatic double evaluate_power_series(double *coeffs, int n, double x) {\n    double result = coeffs[n-1];\n    for (int i = n-2; i >= 0; i--) {\n        result = result * x + coeffs[i];\n    }\n    return result;\n}\n\nstatic double airy_deriv_scaled_power_series(double x) {\n    if (x < -1.0) {\n        // For x < -1, use asymptotic approximation with modified phase\n        double sqx = sqrt(-x);\n        double z = 16.0 / (x * x * x);  // MIXED_PRECISION_CANDIDATE\n        \n        // Use power series instead of Chebyshev\n        double a_n = 0.3125 + evaluate_power_series(an22_coeffs, 33, z);\n        double phi = -0.625 + evaluate_power_series(aph2_coeffs, 32, z);\n        \n        double ampl = sqrt(a_n * sqx);\n        double result = ampl * cos(2.356194490192344928847 - x * sqx * phi);\n        return result;\n    } \n    else if (x <= 1.0) {\n        double x3 = x * x * x;\n        double x2 = x * x;\n        \n        // Power series evaluation instead of Chebyshev\n        double c0 = evaluate_power_series(aif_coeffs, 8, x3);\n        double c1 = evaluate_power_series(aig_coeffs, 9, x3);\n        \n        double result = (x2 * (0.125 + c0) - c1) - 0.25;\n        \n        if (x > 0.0) {\n            double s = exp(2.0 * x * sqrt(x) / 3.0);\n            result *= s;\n        }\n        return result;\n    } \n    else if (x <= 4.0) {\n        double sqrtx = sqrt(x);\n        double z = (16.0 / (x * sqrtx) - 9.0) / 7.0;\n        double s = sqrt(sqrtx);\n        \n        double c0 = evaluate_power_series(aip1_coeffs, 25, z);\n        return -(0.28125 + c0) * s;\n    } \n    else {\n        double sqrtx = sqrt(x);\n        double z = 16.0 / (x * sqrtx) - 1.0;\n        double s = sqrt(sqrtx);\n        \n        double c0 = evaluate_power_series(aip2_coeffs, 15, z);\n        return -(0.28125 + c0) * s;\n    }\n}\n\nint main() {\n    double x = 2.0;\n    int count = 1000000;\n    double result = 0.0;\n    \n    while (count--) {\n        result = airy_deriv_scaled_power_series(x);\n    }\n    \n    printf(\"%.13e\\n\", result);\n    return 0;\n}",
+  "candidates": [
+    {
+      "id": "E_04adc3fc2401",
+      "kind": "call",
+      "func": "airy_deriv_scaled_power_series",
+      "symbol": "sqrt",
+      "anchor": "double sqx = sqrt(-x);"
+    },
+    {
+      "id": "E_6e42d28fba99",
+      "kind": "call",
+      "func": "airy_deriv_scaled_power_series",
+      "symbol": "sqrt",
+      "anchor": "double s = sqrt(sqrtx);"
+    },
+    {
+      "id": "E_d1a98d51b42b",
+      "kind": "call",
+      "func": "airy_deriv_scaled_power_series",
+      "symbol": "evaluate_power_series",
+      "anchor": "double c0 = evaluate_power_series(ai"
+    },
+    {
+      "id": "E_ed9e18e7510e",
+      "kind": "call",
+      "func": "airy_deriv_scaled_power_series",
+      "symbol": "sqrt",
+      "anchor": "double sqrtx = sqrt(x);"
+    },
+    {
+      "id": "E_99268c6e08aa",
+      "kind": "call",
+      "func": "airy_deriv_scaled_power_series",
+      "symbol": "sqrt",
+      "anchor": "double s = sqrt(sqrtx);"
+    },
+    {
+      "id": "E_ad71e51bbe8e",
+      "kind": "call",
+      "func": "airy_deriv_scaled_power_series",
+      "symbol": "evaluate_power_series",
+      "anchor": "double c0 = evaluate_power_series(ai"
+    },
+    {
+      "id": "E_664afabde775",
+      "kind": "call",
+      "func": "airy_deriv_scaled_power_series",
+      "symbol": "evaluate_power_series",
+      "anchor": "double a_n = 0.3125 + evaluate_power_series(an"
+    },
+    {
+      "id": "E_970fa6978060",
+      "kind": "call",
+      "func": "airy_deriv_scaled_power_series",
+      "symbol": "evaluate_power_series",
+      "anchor": "double phi = -0.625 + evaluate_power_series(ap"
+    },
+    {
+      "id": "E_0b57065f7012",
+      "kind": "call",
+      "func": "airy_deriv_scaled_power_series",
+      "symbol": "sqrt",
+      "anchor": "double ampl = sqrt(a_n * sqx);"
+    },
+    {
+      "id": "E_6de0998172f3",
+      "kind": "call",
+      "func": "airy_deriv_scaled_power_series",
+      "symbol": "cos",
+      "anchor": "double result = ampl * cos(2.356194490192344928"
+    },
+    {
+      "id": "E_71b8da5f928c",
+      "kind": "call",
+      "func": "airy_deriv_scaled_power_series",
+      "symbol": "evaluate_power_series",
+      "anchor": "double c0 = evaluate_power_series(ai"
+    },
+    {
+      "id": "E_2488910bb0e1",
+      "kind": "call",
+      "func": "airy_deriv_scaled_power_series",
+      "symbol": "evaluate_power_series",
+      "anchor": "double c1 = evaluate_power_series(ai"
+    },
+    {
+      "id": "E_6a002ad80dae",
+      "kind": "call",
+      "func": "airy_deriv_scaled_power_series",
+      "symbol": "sqrt",
+      "anchor": "ouble s = exp(2.0 * x * sqrt(x) / 3.0);"
+    },
+    {
+      "id": "E_106f2be9e19c",
+      "kind": "call",
+      "func": "airy_deriv_scaled_power_series",
+      "symbol": "exp",
+      "anchor": "double s = exp(2.0 * x * sqrt(x) /"
+    },
+    {
+      "id": "E_ac8bf379660f",
+      "kind": "call",
+      "func": "airy_deriv_scaled_power_series",
+      "symbol": "sqrt",
+      "anchor": "double sqrtx = sqrt(x);"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "airy_deriv_scaled_power_series",
+      "anchor": "result = airy_deriv_scaled_power_"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", result"
+    },
+    {
+      "id": "E_6e0515e49bdb",
+      "kind": "var",
+      "func": null,
+      "symbol": "an22_coeffs",
+      "anchor": "static double an22_coeffs[33] = {"
+    },
+    {
+      "id": "E_e38adde9bc60",
+      "kind": "var",
+      "func": null,
+      "symbol": "aph2_coeffs",
+      "anchor": "static double aph2_coeffs[32] = {"
+    },
+    {
+      "id": "E_1e8ab764c456",
+      "kind": "var",
+      "func": null,
+      "symbol": "aif_coeffs",
+      "anchor": "static double aif_coeffs[8] = {"
+    },
+    {
+      "id": "E_390bde997b28",
+      "kind": "var",
+      "func": null,
+      "symbol": "aig_coeffs",
+      "anchor": "static double aig_coeffs[9] = {"
+    },
+    {
+      "id": "E_c81845aed46f",
+      "kind": "var",
+      "func": null,
+      "symbol": "aip1_coeffs",
+      "anchor": "static double aip1_coeffs[25] = {"
+    },
+    {
+      "id": "E_e6af3ee0a975",
+      "kind": "var",
+      "func": null,
+      "symbol": "aip2_coeffs",
+      "anchor": "static double aip2_coeffs[15] = {"
+    },
+    {
+      "id": "E_334d9ca45be9",
+      "kind": "var",
+      "func": "airy_deriv_scaled_power_series",
+      "symbol": "x",
+      "anchor": "led_power_series(double x) {"
+    },
+    {
+      "id": "E_1e8a2ac659a0",
+      "kind": "var",
+      "func": "airy_deriv_scaled_power_series",
+      "symbol": "c1",
+      "anchor": "double c1 = evaluate_power_seri"
+    },
+    {
+      "id": "E_1628013db4cd",
+      "kind": "var",
+      "func": "airy_deriv_scaled_power_series",
+      "symbol": "result",
+      "anchor": "double result = (x2 * (0.125 +"
+    },
+    {
+      "id": "E_9594743fc8ff",
+      "kind": "var",
+      "func": "airy_deriv_scaled_power_series",
+      "symbol": "s",
+      "anchor": "double s = exp(2.0 * x * sqrt(x"
+    },
+    {
+      "id": "E_dfc5794d2a70",
+      "kind": "var",
+      "func": "airy_deriv_scaled_power_series",
+      "symbol": "sqrtx",
+      "anchor": "double sqrtx = sqrt(x);"
+    },
+    {
+      "id": "E_43240e263056",
+      "kind": "var",
+      "func": "airy_deriv_scaled_power_series",
+      "symbol": "z",
+      "anchor": "double z = (16.0 / (x * sqrtx)"
+    },
+    {
+      "id": "E_c8c2cfbb3d52",
+      "kind": "var",
+      "func": "airy_deriv_scaled_power_series",
+      "symbol": "s",
+      "anchor": "double s = sqrt(sqrtx);"
+    },
+    {
+      "id": "E_918f5f0d8274",
+      "kind": "var",
+      "func": "airy_deriv_scaled_power_series",
+      "symbol": "c0",
+      "anchor": "double c0 = evaluate_power_seri"
+    },
+    {
+      "id": "E_86edcf3d6d45",
+      "kind": "var",
+      "func": "airy_deriv_scaled_power_series",
+      "symbol": "sqrtx",
+      "anchor": "double sqrtx = sqrt(x);"
+    },
+    {
+      "id": "E_6e1917ffadcb",
+      "kind": "var",
+      "func": "airy_deriv_scaled_power_series",
+      "symbol": "z",
+      "anchor": "double z = 16.0 / (x * sqrtx) -"
+    },
+    {
+      "id": "E_8b9fad1ddf16",
+      "kind": "var",
+      "func": "airy_deriv_scaled_power_series",
+      "symbol": "s",
+      "anchor": "double s = sqrt(sqrtx);"
+    },
+    {
+      "id": "E_5f49ba677757",
+      "kind": "var",
+      "func": "airy_deriv_scaled_power_series",
+      "symbol": "sqx",
+      "anchor": "double sqx = sqrt(-x);"
+    },
+    {
+      "id": "E_37f9be9c1792",
+      "kind": "var",
+      "func": "airy_deriv_scaled_power_series",
+      "symbol": "c0",
+      "anchor": "double c0 = evaluate_power_seri"
+    },
+    {
+      "id": "E_98955afdf759",
+      "kind": "var",
+      "func": "airy_deriv_scaled_power_series",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_d5b96b3255d4",
+      "kind": "var",
+      "func": "airy_deriv_scaled_power_series",
+      "symbol": "z",
+      "anchor": "double z = 16.0 / (x * x * x);"
+    },
+    {
+      "id": "E_a3acd3e62caa",
+      "kind": "var",
+      "func": "airy_deriv_scaled_power_series",
+      "symbol": "a_n",
+      "anchor": "double a_n = 0.3125 + evaluate_"
+    },
+    {
+      "id": "E_a67d2b2ee746",
+      "kind": "var",
+      "func": "airy_deriv_scaled_power_series",
+      "symbol": "phi",
+      "anchor": "double phi = -0.625 + evaluate_"
+    },
+    {
+      "id": "E_accae25b48fc",
+      "kind": "var",
+      "func": "airy_deriv_scaled_power_series",
+      "symbol": "ampl",
+      "anchor": "double ampl = sqrt(a_n * sqx);"
+    },
+    {
+      "id": "E_2014843a0cd4",
+      "kind": "var",
+      "func": "airy_deriv_scaled_power_series",
+      "symbol": "result",
+      "anchor": "double result = ampl * cos(2.35"
+    },
+    {
+      "id": "E_92063b746eae",
+      "kind": "var",
+      "func": "airy_deriv_scaled_power_series",
+      "symbol": "x3",
+      "anchor": "double x3 = x * x * x;"
+    },
+    {
+      "id": "E_f6b19d07422e",
+      "kind": "var",
+      "func": "airy_deriv_scaled_power_series",
+      "symbol": "x2",
+      "anchor": "double x2 = x * x;"
+    },
+    {
+      "id": "E_a885019bbd34",
+      "kind": "var",
+      "func": "airy_deriv_scaled_power_series",
+      "symbol": "c0",
+      "anchor": "double c0 = evaluate_power_seri"
+    },
+    {
+      "id": "E_7d3bb98e0853",
+      "kind": "var",
+      "func": "evaluate_power_series",
+      "symbol": "coeffs",
+      "anchor": "te_power_series(double *coeffs, int n, double x)"
+    },
+    {
+      "id": "E_b691e0e338e9",
+      "kind": "var",
+      "func": "evaluate_power_series",
+      "symbol": "x",
+      "anchor": "*coeffs, int n, double x) {"
+    },
+    {
+      "id": "E_80e97f151197",
+      "kind": "var",
+      "func": "evaluate_power_series",
+      "symbol": "result",
+      "anchor": "double result = coeffs[n-1];"
+    },
+    {
+      "id": "E_2c9e5516959e",
+      "kind": "var",
+      "func": "evaluate_power_series",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "x",
+      "anchor": "double x = 2.0;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "result",
+      "anchor": "double result = 0.0;"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

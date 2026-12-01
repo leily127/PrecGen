@@ -1,0 +1,163 @@
+{
+  "calls": {
+    "main": [
+      {
+        "column": 44,
+        "file": "variant3_gauss_legendre_1.c",
+        "line": 28,
+        "type": "simulate"
+      },
+      {
+        "column": 5,
+        "file": "variant3_gauss_legendre_1.c",
+        "line": 29,
+        "type": "printf"
+      }
+    ],
+    "simulate": [
+      {
+        "column": 36,
+        "file": "variant3_gauss_legendre_1.c",
+        "line": 18,
+        "type": "sinf"
+      }
+    ]
+  },
+  "global": null,
+  "local": {
+    "main": [
+      {
+        "column": 12,
+        "file": "variant3_gauss_legendre_1.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 27,
+        "name": "acc",
+        "range": [],
+        "type": "float"
+      }
+    ],
+    "simulate": [
+      {
+        "column": 31,
+        "file": "variant3_gauss_legendre_1.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 6,
+        "name": "t0",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 42,
+        "file": "variant3_gauss_legendre_1.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 6,
+        "name": "w0",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "variant3_gauss_legendre_1.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 7,
+        "name": "h",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "variant3_gauss_legendre_1.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 8,
+        "name": "L",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "variant3_gauss_legendre_1.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 9,
+        "name": "g",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "variant3_gauss_legendre_1.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 10,
+        "name": "t",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 20,
+        "file": "variant3_gauss_legendre_1.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 10,
+        "name": "w",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 16,
+        "file": "variant3_gauss_legendre_1.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 13,
+        "name": "t1",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 24,
+        "file": "variant3_gauss_legendre_1.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 13,
+        "name": "w1",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 20,
+        "file": "variant3_gauss_legendre_1.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 15,
+        "name": "tm",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 20,
+        "file": "variant3_gauss_legendre_1.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 16,
+        "name": "wm",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 0,
+        "file": "variant3_gauss_legendre_1.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 0,
+        "name": "ret.",
+        "range": [],
+        "type": "float"
+      }
+    ]
+  }
+}

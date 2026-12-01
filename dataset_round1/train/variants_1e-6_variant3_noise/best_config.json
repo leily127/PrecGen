@@ -1,0 +1,273 @@
+{
+  "calls": {
+    "main": [
+      {
+        "column": 5,
+        "file": "variant3_noise.c",
+        "line": 35,
+        "type": "srand"
+      },
+      {
+        "column": 45,
+        "file": "variant3_noise.c",
+        "line": 37,
+        "type": "simulate"
+      },
+      {
+        "column": 5,
+        "file": "variant3_noise.c",
+        "line": 38,
+        "type": "printf"
+      }
+    ],
+    "randn": [
+      {
+        "column": 17,
+        "file": "variant3_noise.c",
+        "line": 8,
+        "type": "rand"
+      },
+      {
+        "column": 17,
+        "file": "variant3_noise.c",
+        "line": 9,
+        "type": "rand"
+      },
+      {
+        "column": 24,
+        "file": "variant3_noise.c",
+        "line": 10,
+        "type": "logf"
+      },
+      {
+        "column": 12,
+        "file": "variant3_noise.c",
+        "line": 10,
+        "type": "sqrtf"
+      },
+      {
+        "column": 43,
+        "file": "variant3_noise.c",
+        "line": 10,
+        "type": "cosf"
+      }
+    ],
+    "simulate": [
+      {
+        "column": 35,
+        "file": "variant3_noise.c",
+        "line": 24,
+        "type": "randn"
+      }
+    ]
+  },
+  "global": null,
+  "local": {
+    "main": [
+      {
+        "column": 12,
+        "file": "variant3_noise.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 36,
+        "name": "acc",
+        "range": [],
+        "type": "double"
+      }
+    ],
+    "randn": [
+      {
+        "column": 12,
+        "file": "variant3_noise.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 8,
+        "name": "u1",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant3_noise.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 9,
+        "name": "u2",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 0,
+        "file": "variant3_noise.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 0,
+        "name": "ret.",
+        "range": [],
+        "type": "double"
+      }
+    ],
+    "simulate": [
+      {
+        "column": 31,
+        "file": "variant3_noise.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 13,
+        "name": "y",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 41,
+        "file": "variant3_noise.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 13,
+        "name": "yd",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant3_noise.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 14,
+        "name": "eps",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant3_noise.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 15,
+        "name": "Ac00",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant3_noise.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 16,
+        "name": "Ac01",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant3_noise.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 17,
+        "name": "Ac10",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant3_noise.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 18,
+        "name": "Ac11",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant3_noise.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 19,
+        "name": "Bc0",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant3_noise.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 20,
+        "name": "Cc0",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant3_noise.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 21,
+        "name": "xc0",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 23,
+        "file": "variant3_noise.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 21,
+        "name": "xc1",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant3_noise.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 22,
+        "name": "e",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "variant3_noise.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 24,
+        "name": "v",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "variant3_noise.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 25,
+        "name": "yc",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant3_noise.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 30,
+        "name": "yc_out",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 0,
+        "file": "variant3_noise.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 0,
+        "name": "ret.",
+        "range": [],
+        "type": "float"
+      }
+    ]
+  }
+}

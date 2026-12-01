@@ -1,0 +1,36 @@
+{
+  "edits": [
+    {
+      "id": "E_059445c74315",
+      "type": "float"
+    },
+    {
+      "id": "E_180ac060d430",
+      "type": "cosf"
+    },
+    {
+      "id": "E_3596f4ea460d",
+      "type": "float"
+    },
+    {
+      "id": "E_566aad0791df",
+      "type": "float"
+    },
+    {
+      "id": "E_70e846593eb9",
+      "type": "sinf"
+    },
+    {
+      "id": "E_77df92c35971",
+      "type": "float"
+    },
+    {
+      "id": "E_95305e235cdb",
+      "type": "float"
+    },
+    {
+      "id": "E_f7dcb364f518",
+      "type": "expf"
+    }
+  ]
+}

@@ -1,0 +1,1005 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260329/dataset_round2/train/polybench_variants_1e-10_Givens-QR/base_config.json",
+  "entity_count": 55,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_3de09a90f8af",
+      "path": "calls.kernel_gramschmidt[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Givens-QR.c",
+      "line": 58,
+      "column": 34,
+      "isParam": null,
+      "current_type": "malloc",
+      "allowed_types": [
+        "malloc"
+      ]
+    },
+    {
+      "id": "E_9dc52c92be70",
+      "path": "calls.kernel_gramschmidt[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Givens-QR.c",
+      "line": 59,
+      "column": 34,
+      "isParam": null,
+      "current_type": "malloc",
+      "allowed_types": [
+        "malloc"
+      ]
+    },
+    {
+      "id": "E_33f0d81c0c87",
+      "path": "calls.kernel_gramschmidt[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Givens-QR.c",
+      "line": 67,
+      "column": 28,
+      "isParam": null,
+      "current_type": "sqrtl",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_d1ea7a2773ff",
+      "path": "calls.kernel_gramschmidt[3].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Givens-QR.c",
+      "line": 122,
+      "column": 3,
+      "isParam": null,
+      "current_type": "free",
+      "allowed_types": [
+        "free"
+      ]
+    },
+    {
+      "id": "E_275506ab85d3",
+      "path": "calls.kernel_gramschmidt[4].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Givens-QR.c",
+      "line": 123,
+      "column": 3,
+      "isParam": null,
+      "current_type": "free",
+      "allowed_types": [
+        "free"
+      ]
+    },
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Givens-QR.c",
+      "line": 128,
+      "column": 34,
+      "isParam": null,
+      "current_type": "calloc",
+      "allowed_types": [
+        "calloc"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Givens-QR.c",
+      "line": 129,
+      "column": 34,
+      "isParam": null,
+      "current_type": "calloc",
+      "allowed_types": [
+        "calloc"
+      ]
+    },
+    {
+      "id": "E_7d93576ef17b",
+      "path": "calls.main[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Givens-QR.c",
+      "line": 130,
+      "column": 34,
+      "isParam": null,
+      "current_type": "calloc",
+      "allowed_types": [
+        "calloc"
+      ]
+    },
+    {
+      "id": "E_ae40a4668715",
+      "path": "calls.main[3].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Givens-QR.c",
+      "line": 131,
+      "column": 3,
+      "isParam": null,
+      "current_type": "init_array",
+      "allowed_types": [
+        "init_array"
+      ]
+    },
+    {
+      "id": "E_981b54fc45b6",
+      "path": "calls.main[4].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Givens-QR.c",
+      "line": 132,
+      "column": 3,
+      "isParam": null,
+      "current_type": "kernel_gramschmidt",
+      "allowed_types": [
+        "kernel_gramschmidt"
+      ]
+    },
+    {
+      "id": "E_1819a91568b4",
+      "path": "calls.main[5].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Givens-QR.c",
+      "line": 133,
+      "column": 3,
+      "isParam": null,
+      "current_type": "print_array",
+      "allowed_types": [
+        "print_array"
+      ]
+    },
+    {
+      "id": "E_58a7817805af",
+      "path": "calls.main[6].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Givens-QR.c",
+      "line": 134,
+      "column": 3,
+      "isParam": null,
+      "current_type": "free",
+      "allowed_types": [
+        "free"
+      ]
+    },
+    {
+      "id": "E_fcaf91e7e5be",
+      "path": "calls.main[7].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Givens-QR.c",
+      "line": 134,
+      "column": 19,
+      "isParam": null,
+      "current_type": "free",
+      "allowed_types": [
+        "free"
+      ]
+    },
+    {
+      "id": "E_b9d567e6767e",
+      "path": "calls.main[8].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Givens-QR.c",
+      "line": 134,
+      "column": 35,
+      "isParam": null,
+      "current_type": "free",
+      "allowed_types": [
+        "free"
+      ]
+    },
+    {
+      "id": "E_01db4b0341a3",
+      "path": "calls.print_array[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Givens-QR.c",
+      "line": 46,
+      "column": 11,
+      "isParam": null,
+      "current_type": "sqrtl",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_913197caa357",
+      "path": "calls.print_array[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Givens-QR.c",
+      "line": 47,
+      "column": 11,
+      "isParam": null,
+      "current_type": "sqrtl",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_50e3d9b8a71c",
+      "path": "calls.print_array[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Givens-QR.c",
+      "line": 48,
+      "column": 11,
+      "isParam": null,
+      "current_type": "sqrtl",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_baa9145a6e48",
+      "path": "calls.print_array[3].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Givens-QR.c",
+      "line": 45,
+      "column": 3,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_9fd43118b104",
+      "path": "local.init_array[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "A",
+      "file": "Givens-QR.c",
+      "line": 16,
+      "column": 51,
+      "isParam": true,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_38ebb37913d5",
+      "path": "local.init_array[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "R",
+      "file": "Givens-QR.c",
+      "line": 16,
+      "column": 67,
+      "isParam": true,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_6d6a6a92328c",
+      "path": "local.init_array[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "Q",
+      "file": "Givens-QR.c",
+      "line": 16,
+      "column": 83,
+      "isParam": true,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_c9fefff17b40",
+      "path": "local.kernel_gramschmidt[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "A",
+      "file": "Givens-QR.c",
+      "line": 52,
+      "column": 59,
+      "isParam": true,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_ca4a7f7a4df5",
+      "path": "local.kernel_gramschmidt[10].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "A_im1",
+      "file": "Givens-QR.c",
+      "line": 82,
+      "column": 21,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_afb10935f74e",
+      "path": "local.kernel_gramschmidt[11].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "A_i",
+      "file": "Givens-QR.c",
+      "line": 83,
+      "column": 21,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_7309b35ce4e5",
+      "path": "local.kernel_gramschmidt[12].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "c",
+      "file": "Givens-QR.c",
+      "line": 108,
+      "column": 19,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_0e9f3b645ffd",
+      "path": "local.kernel_gramschmidt[13].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "s",
+      "file": "Givens-QR.c",
+      "line": 109,
+      "column": 19,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_bd7826b68bac",
+      "path": "local.kernel_gramschmidt[14].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "Q_im1",
+      "file": "Givens-QR.c",
+      "line": 114,
+      "column": 21,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_658c9a9c3020",
+      "path": "local.kernel_gramschmidt[15].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "Q_i",
+      "file": "Givens-QR.c",
+      "line": 115,
+      "column": 21,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ca71d9092699",
+      "path": "local.kernel_gramschmidt[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "R",
+      "file": "Givens-QR.c",
+      "line": 52,
+      "column": 75,
+      "isParam": true,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_11bb8ec7c833",
+      "path": "local.kernel_gramschmidt[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "Q",
+      "file": "Givens-QR.c",
+      "line": 52,
+      "column": 91,
+      "isParam": true,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_2db5b3285888",
+      "path": "local.kernel_gramschmidt[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "C",
+      "file": "Givens-QR.c",
+      "line": 58,
+      "column": 16,
+      "isParam": false,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_3629c373fb33",
+      "path": "local.kernel_gramschmidt[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "S",
+      "file": "Givens-QR.c",
+      "line": 59,
+      "column": 16,
+      "isParam": false,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_b9b18b47829b",
+      "path": "local.kernel_gramschmidt[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "a",
+      "file": "Givens-QR.c",
+      "line": 65,
+      "column": 19,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_545f42723bb8",
+      "path": "local.kernel_gramschmidt[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "b",
+      "file": "Givens-QR.c",
+      "line": 66,
+      "column": 19,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_119857afc92c",
+      "path": "local.kernel_gramschmidt[7].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "r_norm",
+      "file": "Givens-QR.c",
+      "line": 67,
+      "column": 19,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_7fe7b252980d",
+      "path": "local.kernel_gramschmidt[8].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "c",
+      "file": "Givens-QR.c",
+      "line": 68,
+      "column": 19,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_6391d1a8a90f",
+      "path": "local.kernel_gramschmidt[9].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "s",
+      "file": "Givens-QR.c",
+      "line": 68,
+      "column": 29,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "A",
+      "file": "Givens-QR.c",
+      "line": 128,
+      "column": 16,
+      "isParam": false,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "path": "local.main[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "R",
+      "file": "Givens-QR.c",
+      "line": 129,
+      "column": 16,
+      "isParam": false,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "path": "local.main[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "Q",
+      "file": "Givens-QR.c",
+      "line": 130,
+      "column": 16,
+      "isParam": false,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_ef89bf1c36ab",
+      "path": "local.print_array[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "A",
+      "file": "Givens-QR.c",
+      "line": 28,
+      "column": 52,
+      "isParam": true,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_e53dcf14b81f",
+      "path": "local.print_array[10].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "sumabs_r",
+      "file": "Givens-QR.c",
+      "line": 32,
+      "column": 31,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_7e519a0b4bdf",
+      "path": "local.print_array[11].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "count_r",
+      "file": "Givens-QR.c",
+      "line": 32,
+      "column": 48,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_0a35b5b4ae0c",
+      "path": "local.print_array[12].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "a",
+      "file": "Givens-QR.c",
+      "line": 35,
+      "column": 19,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_89cd6805b22d",
+      "path": "local.print_array[13].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "q",
+      "file": "Givens-QR.c",
+      "line": 36,
+      "column": 19,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_61025d06fd05",
+      "path": "local.print_array[14].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "r",
+      "file": "Givens-QR.c",
+      "line": 42,
+      "column": 21,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e3711c41f850",
+      "path": "local.print_array[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "R",
+      "file": "Givens-QR.c",
+      "line": 28,
+      "column": 68,
+      "isParam": true,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_dd6ef8610b57",
+      "path": "local.print_array[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "Q",
+      "file": "Givens-QR.c",
+      "line": 28,
+      "column": 84,
+      "isParam": true,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_1bd61fc55160",
+      "path": "local.print_array[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "sumsq_a",
+      "file": "Givens-QR.c",
+      "line": 30,
+      "column": 15,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_2b79fe1c4337",
+      "path": "local.print_array[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "sumabs_a",
+      "file": "Givens-QR.c",
+      "line": 30,
+      "column": 31,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_8b8dc96a16b2",
+      "path": "local.print_array[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "count_a",
+      "file": "Givens-QR.c",
+      "line": 30,
+      "column": 48,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_729fe839a71c",
+      "path": "local.print_array[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "sumsq_q",
+      "file": "Givens-QR.c",
+      "line": 31,
+      "column": 15,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_219a0004960e",
+      "path": "local.print_array[7].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "sumabs_q",
+      "file": "Givens-QR.c",
+      "line": 31,
+      "column": 31,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_75948d59ac97",
+      "path": "local.print_array[8].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "count_q",
+      "file": "Givens-QR.c",
+      "line": 31,
+      "column": 48,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_0b302c222396",
+      "path": "local.print_array[9].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "sumsq_r",
+      "file": "Givens-QR.c",
+      "line": 32,
+      "column": 15,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    }
+  ]
+}

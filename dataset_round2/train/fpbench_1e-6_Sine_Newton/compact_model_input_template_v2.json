@@ -1,0 +1,212 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-6"
+  },
+  "source_code": "#include <fenv.h>\n#include <math.h>\n#include <stdint.h>\n#include <stdio.h>\n#define TRUE 1\n#define FALSE 0\n\ndouble fun(double x0) {\n\tdouble x = x0;\n\tdouble i = 0.0;\n\tint tmp = i < 10.0;\n\twhile (tmp) {\n\t\tdouble x_1 = x - ((((x - (pow(x, 3.0) / 6.0)) + (pow(x, 5.0) / 120.0)) + (pow(x, 7.0) / 5040.0)) / (((1.0 - ((x * x) / 2.0)) + (pow(x, 4.0) / 24.0)) + (pow(x, 6.0) / 720.0)));\n\t\tdouble i_2 = i + 1.0;\n\t\tx = x_1;\n\t\ti = i_2;\n\t\ttmp = i < 10.0;\n\t}\n\treturn x;\n}\n\nstatic inline uint64_t lcg_next(uint64_t *state) {\n    *state = (*state * 6364136223846793005ULL) + 1442695040888963407ULL;\n    return *state;\n}\n\nstatic double bench_fun(uint64_t iters, uint64_t seed) {\n    uint64_t rng = seed ? seed : 1ULL;\n    double acc = 0.0L;\n    double x0_base = 0.2L;\n    for (uint64_t i = 0; i < iters; ++i) {\n        x0_base = x0_base + ((double)((int)(lcg_next(&rng) >> 33) - 1024) * 1.0e-7L);\n        double r = fun((double)x0_base);\n        acc += (double)r;\n    }\n    return acc;\n}\n\nint main(void) {\n    uint64_t iters = 1000ULL;\n    uint64_t seed = 1ULL;\n    double total = 0.0L;\n    total += bench_fun(iters, seed + 556ULL);\n    if (sizeof(total) == sizeof(float)) {\n        printf(\"%.7f\", total);\n    } else {\n        printf(\"%.15f\", total);\n    }\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_f0d2641aa354",
+      "kind": "call",
+      "func": "bench_fun",
+      "symbol": "lcg_next",
+      "anchor": "_base + ((double)((int)(lcg_next(&rng) >> 33) -"
+    },
+    {
+      "id": "E_4e42fdea55bf",
+      "kind": "call",
+      "func": "bench_fun",
+      "symbol": "fun",
+      "anchor": "double r = fun((double)x0_base);"
+    },
+    {
+      "id": "E_3a6dee252d10",
+      "kind": "call",
+      "func": "fun",
+      "symbol": "pow",
+      "anchor": "uble x_1 = x - ((((x - (pow(x, 3.0) / 6.0)) + (p"
+    },
+    {
+      "id": "E_1b7e5f4ce89e",
+      "kind": "call",
+      "func": "fun",
+      "symbol": "pow",
+      "anchor": "(pow(x, 3.0) / 6.0)) + (pow(x, 5.0) / 120.0)) +"
+    },
+    {
+      "id": "E_6675d98c2c42",
+      "kind": "call",
+      "func": "fun",
+      "symbol": "pow",
+      "anchor": "ow(x, 5.0) / 120.0)) + (pow(x, 7.0) / 5040.0)) /"
+    },
+    {
+      "id": "E_68eb128bf4a2",
+      "kind": "call",
+      "func": "fun",
+      "symbol": "pow",
+      "anchor": "0 - ((x * x) / 2.0)) + (pow(x, 4.0) / 24.0)) + ("
+    },
+    {
+      "id": "E_cf935cc30f8b",
+      "kind": "call",
+      "func": "fun",
+      "symbol": "pow",
+      "anchor": "pow(x, 4.0) / 24.0)) + (pow(x, 6.0) / 720.0)));"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "bench_fun",
+      "anchor": "total += bench_fun(iters, seed +"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.15f\", total);"
+    },
+    {
+      "id": "E_af7e1a958cc6",
+      "kind": "var",
+      "func": "bench_fun",
+      "symbol": "iters",
+      "anchor": "uble bench_fun(uint64_t iters, uint64_t seed) {"
+    },
+    {
+      "id": "E_276089715ff7",
+      "kind": "var",
+      "func": "bench_fun",
+      "symbol": "seed",
+      "anchor": "int64_t iters, uint64_t seed) {"
+    },
+    {
+      "id": "E_8d696a64a206",
+      "kind": "var",
+      "func": "bench_fun",
+      "symbol": "rng",
+      "anchor": "uint64_t rng = seed ? seed : 1ULL"
+    },
+    {
+      "id": "E_40b14b120a7d",
+      "kind": "var",
+      "func": "bench_fun",
+      "symbol": "acc",
+      "anchor": "double acc = 0.0L;"
+    },
+    {
+      "id": "E_f94e72487d61",
+      "kind": "var",
+      "func": "bench_fun",
+      "symbol": "x0_base",
+      "anchor": "double x0_base = 0.2L;"
+    },
+    {
+      "id": "E_e32764742605",
+      "kind": "var",
+      "func": "bench_fun",
+      "symbol": "i",
+      "anchor": "for (uint64_t i = 0; i < iters; ++i) {"
+    },
+    {
+      "id": "E_d7fd8ec60128",
+      "kind": "var",
+      "func": "bench_fun",
+      "symbol": "r",
+      "anchor": "double r = fun((double)x0_base)"
+    },
+    {
+      "id": "E_17f1047c99c8",
+      "kind": "var",
+      "func": "bench_fun",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_62e12f258ddc",
+      "kind": "var",
+      "func": "fun",
+      "symbol": "x0",
+      "anchor": "double fun(double x0) {"
+    },
+    {
+      "id": "E_eba5bd4d91c2",
+      "kind": "var",
+      "func": "fun",
+      "symbol": "x",
+      "anchor": "double x = x0;"
+    },
+    {
+      "id": "E_810d912e2709",
+      "kind": "var",
+      "func": "fun",
+      "symbol": "i",
+      "anchor": "double i = 0.0;"
+    },
+    {
+      "id": "E_abad4c952249",
+      "kind": "var",
+      "func": "fun",
+      "symbol": "x_1",
+      "anchor": "double x_1 = x - ((((x - (pow(x"
+    },
+    {
+      "id": "E_3bed2480818f",
+      "kind": "var",
+      "func": "fun",
+      "symbol": "i_2",
+      "anchor": "double i_2 = i + 1.0;"
+    },
+    {
+      "id": "E_6c1232fd1c36",
+      "kind": "var",
+      "func": "fun",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_33f5181c8b0a",
+      "kind": "var",
+      "func": "lcg_next",
+      "symbol": "state",
+      "anchor": "64_t lcg_next(uint64_t *state) {"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "iters",
+      "anchor": "uint64_t iters = 1000ULL;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "seed",
+      "anchor": "uint64_t seed = 1ULL;"
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "kind": "var",
+      "func": "main",
+      "symbol": "total",
+      "anchor": "double total = 0.0L;"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

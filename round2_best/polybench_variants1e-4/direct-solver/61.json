@@ -1,0 +1,309 @@
+{
+    "calls": {
+        "init_array": null,
+        "kernel_ludcmp": null,
+        "main": [
+            {
+                "column": 34,
+                "file": "direct-solver.c",
+                "line": 69,
+                "type": "calloc"
+            },
+            {
+                "column": 34,
+                "file": "direct-solver.c",
+                "line": 70,
+                "type": "calloc"
+            },
+            {
+                "column": 34,
+                "file": "direct-solver.c",
+                "line": 71,
+                "type": "calloc"
+            },
+            {
+                "column": 34,
+                "file": "direct-solver.c",
+                "line": 72,
+                "type": "calloc"
+            },
+            {
+                "column": 3,
+                "file": "direct-solver.c",
+                "line": 74,
+                "type": "init_array"
+            },
+            {
+                "column": 3,
+                "file": "direct-solver.c",
+                "line": 75,
+                "type": "kernel_ludcmp"
+            },
+            {
+                "column": 3,
+                "file": "direct-solver.c",
+                "line": 76,
+                "type": "print_array"
+            },
+            {
+                "column": 3,
+                "file": "direct-solver.c",
+                "line": 78,
+                "type": "free"
+            },
+            {
+                "column": 19,
+                "file": "direct-solver.c",
+                "line": 78,
+                "type": "free"
+            },
+            {
+                "column": 35,
+                "file": "direct-solver.c",
+                "line": 78,
+                "type": "free"
+            },
+            {
+                "column": 51,
+                "file": "direct-solver.c",
+                "line": 78,
+                "type": "free"
+            }
+        ],
+        "print_array": [
+            {
+                "column": 22,
+                "file": "direct-solver.c",
+                "line": 41,
+                "type": "sqrtf"
+            },
+            {
+                "column": 3,
+                "file": "direct-solver.c",
+                "line": 41,
+                "type": "printf"
+            }
+        ]
+    },
+    "global": null,
+    "local": {
+        "init_array": [
+            {
+                "column": 45,
+                "file": "direct-solver.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 10,
+                "name": "A",
+                "range": [],
+                "type": "float*"
+            },
+            {
+                "column": 61,
+                "file": "direct-solver.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 10,
+                "name": "b",
+                "range": [],
+                "type": "float*"
+            },
+            {
+                "column": 77,
+                "file": "direct-solver.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 10,
+                "name": "x",
+                "range": [],
+                "type": "float*"
+            },
+            {
+                "column": 93,
+                "file": "direct-solver.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 10,
+                "name": "y",
+                "range": [],
+                "type": "float*"
+            },
+            {
+                "column": 15,
+                "file": "direct-solver.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 12,
+                "name": "fn",
+                "range": [],
+                "type": "float"
+            },
+            {
+                "column": 17,
+                "file": "direct-solver.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 17,
+                "name": "row_sum",
+                "range": [],
+                "type": "float"
+            }
+        ],
+        "kernel_ludcmp": [
+            {
+                "column": 47,
+                "file": "direct-solver.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 45,
+                "name": "A",
+                "range": [],
+                "type": "float*"
+            },
+            {
+                "column": 63,
+                "file": "direct-solver.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 45,
+                "name": "b",
+                "range": [],
+                "type": "float*"
+            },
+            {
+                "column": 79,
+                "file": "direct-solver.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 45,
+                "name": "x",
+                "range": [],
+                "type": "float*"
+            },
+            {
+                "column": 95,
+                "file": "direct-solver.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 45,
+                "name": "y",
+                "range": [],
+                "type": "float*"
+            },
+            {
+                "column": 19,
+                "file": "direct-solver.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 50,
+                "name": "factor",
+                "range": [],
+                "type": "float"
+            },
+            {
+                "column": 17,
+                "file": "direct-solver.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 59,
+                "name": "sum",
+                "range": [],
+                "type": "float"
+            }
+        ],
+        "main": [
+            {
+                "column": 16,
+                "file": "direct-solver.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 69,
+                "name": "A",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 16,
+                "file": "direct-solver.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 70,
+                "name": "b",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 16,
+                "file": "direct-solver.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 71,
+                "name": "x",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 16,
+                "file": "direct-solver.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 72,
+                "name": "y",
+                "range": [],
+                "type": "float*"
+            }
+        ],
+        "print_array": [
+            {
+                "column": 45,
+                "file": "direct-solver.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 30,
+                "name": "x",
+                "range": [],
+                "type": "float*"
+            },
+            {
+                "column": 15,
+                "file": "direct-solver.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 32,
+                "name": "sumsq",
+                "range": [],
+                "type": "float"
+            },
+            {
+                "column": 15,
+                "file": "direct-solver.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 33,
+                "name": "count",
+                "range": [],
+                "type": "float"
+            },
+            {
+                "column": 15,
+                "file": "direct-solver.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 34,
+                "name": "maxabs",
+                "range": [],
+                "type": "float"
+            },
+            {
+                "column": 17,
+                "file": "direct-solver.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 36,
+                "name": "v",
+                "range": [],
+                "type": "float"
+            }
+        ]
+    }
+}

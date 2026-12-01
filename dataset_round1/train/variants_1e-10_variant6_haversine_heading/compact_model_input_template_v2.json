@@ -1,0 +1,191 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-10"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n/* Variant 6: Compute forward azimuth via heading formula using haversine intermediate. */\n\nstatic double azimuth_haversine(double lat1, double lat2, double lon1, double lon2) {\n    double dLon = lon2 - lon1;\n    double y = sin(dLon) * cos(lat2);\n    double x = cos(lat1) * sin(lat2) - sin(lat1) * cos(lat2) * cos(dLon);\n    double heading = atan2(y, x);\n    return heading;\n}\n\nint main(void) {\n    double lat1 = 0.9, lon1 = -0.5, lat2 = 1.0, lon2 = -0.4;\n    double acc = 0.0;\n    for (int i = 0; i < 4000000; ++i) {\n        acc += azimuth_haversine(lat1, lat2, lon1, lon2);\n    }\n    printf(\"%.13e\\n\", acc);\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_3d8dc1c29ac2",
+      "kind": "call",
+      "func": "azimuth_haversine",
+      "symbol": "sin",
+      "anchor": "double y = sin(dLon) * cos(lat2);"
+    },
+    {
+      "id": "E_a2b43a85cbf8",
+      "kind": "call",
+      "func": "azimuth_haversine",
+      "symbol": "cos",
+      "anchor": "double y = sin(dLon) * cos(lat2);"
+    },
+    {
+      "id": "E_bd846e4ed792",
+      "kind": "call",
+      "func": "azimuth_haversine",
+      "symbol": "cos",
+      "anchor": "double x = cos(lat1) * sin(lat2) -"
+    },
+    {
+      "id": "E_5f1c81e6e5fd",
+      "kind": "call",
+      "func": "azimuth_haversine",
+      "symbol": "sin",
+      "anchor": "double x = cos(lat1) * sin(lat2) - sin(lat1) *"
+    },
+    {
+      "id": "E_5f0ac2edb005",
+      "kind": "call",
+      "func": "azimuth_haversine",
+      "symbol": "sin",
+      "anchor": "cos(lat1) * sin(lat2) - sin(lat1) * cos(lat2) *"
+    },
+    {
+      "id": "E_9e34e84cc8a7",
+      "kind": "call",
+      "func": "azimuth_haversine",
+      "symbol": "cos",
+      "anchor": "sin(lat2) - sin(lat1) * cos(lat2) * cos(dLon);"
+    },
+    {
+      "id": "E_5b14ca1f3b25",
+      "kind": "call",
+      "func": "azimuth_haversine",
+      "symbol": "cos",
+      "anchor": "sin(lat1) * cos(lat2) * cos(dLon);"
+    },
+    {
+      "id": "E_b417d7de2e66",
+      "kind": "call",
+      "func": "azimuth_haversine",
+      "symbol": "atan2",
+      "anchor": "double heading = atan2(y, x);"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "azimuth_haversine",
+      "anchor": "acc += azimuth_haversine(lat1,"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", acc);"
+    },
+    {
+      "id": "E_bd078e2e8b9d",
+      "kind": "var",
+      "func": "azimuth_haversine",
+      "symbol": "lat1",
+      "anchor": "zimuth_haversine(double lat1, double lat2, doubl"
+    },
+    {
+      "id": "E_a01e0ff11de4",
+      "kind": "var",
+      "func": "azimuth_haversine",
+      "symbol": "lat2",
+      "anchor": "ine(double lat1, double lat2, double lon1, doubl"
+    },
+    {
+      "id": "E_1a57b1f1b59e",
+      "kind": "var",
+      "func": "azimuth_haversine",
+      "symbol": "lon1",
+      "anchor": "t1, double lat2, double lon1, double lon2) {"
+    },
+    {
+      "id": "E_5b2e8b10e7ef",
+      "kind": "var",
+      "func": "azimuth_haversine",
+      "symbol": "lon2",
+      "anchor": "t2, double lon1, double lon2) {"
+    },
+    {
+      "id": "E_9d7358de79b2",
+      "kind": "var",
+      "func": "azimuth_haversine",
+      "symbol": "dLon",
+      "anchor": "double dLon = lon2 - lon1;"
+    },
+    {
+      "id": "E_249e22736063",
+      "kind": "var",
+      "func": "azimuth_haversine",
+      "symbol": "y",
+      "anchor": "double y = sin(dLon) * cos(lat2"
+    },
+    {
+      "id": "E_a745eb5c8271",
+      "kind": "var",
+      "func": "azimuth_haversine",
+      "symbol": "x",
+      "anchor": "double x = cos(lat1) * sin(lat2"
+    },
+    {
+      "id": "E_634ab91c3135",
+      "kind": "var",
+      "func": "azimuth_haversine",
+      "symbol": "heading",
+      "anchor": "double heading = atan2(y, x);"
+    },
+    {
+      "id": "E_d4f422ca66ca",
+      "kind": "var",
+      "func": "azimuth_haversine",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "lat1",
+      "anchor": "double lat1 = 0.9, lon1 = -0.5,"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "lon1",
+      "anchor": "double lat1 = 0.9, lon1 = -0.5, lat2 = 1.0,"
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "kind": "var",
+      "func": "main",
+      "symbol": "lat2",
+      "anchor": "at1 = 0.9, lon1 = -0.5, lat2 = 1.0, lon2 = -0.4;"
+    },
+    {
+      "id": "E_f45078fb94f0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "lon2",
+      "anchor": "on1 = -0.5, lat2 = 1.0, lon2 = -0.4;"
+    },
+    {
+      "id": "E_c9f4727db745",
+      "kind": "var",
+      "func": "main",
+      "symbol": "acc",
+      "anchor": "double acc = 0.0;"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

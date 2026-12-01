@@ -1,0 +1,183 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260329/dataset_round1/val/variants_1e-4_variant5_exp_log_combo/base_config.json",
+  "entity_count": 9,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_45d51df0ae99",
+      "path": "calls.exp_log_combo[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant5_exp_log_combo.c",
+      "line": 7,
+      "column": 16,
+      "isParam": null,
+      "current_type": "log",
+      "allowed_types": [
+        "log",
+        "logf",
+        "logl"
+      ]
+    },
+    {
+      "id": "E_6b019902f5f3",
+      "path": "calls.exp_log_combo[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant5_exp_log_combo.c",
+      "line": 8,
+      "column": 12,
+      "isParam": null,
+      "current_type": "exp",
+      "allowed_types": [
+        "exp",
+        "expf",
+        "expl"
+      ]
+    },
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant5_exp_log_combo.c",
+      "line": 15,
+      "column": 16,
+      "isParam": null,
+      "current_type": "exp_log_combo",
+      "allowed_types": [
+        "exp_log_combo"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant5_exp_log_combo.c",
+      "line": 17,
+      "column": 5,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_3fa6a0c20410",
+      "path": "local.exp_log_combo[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "variant5_exp_log_combo.c",
+      "line": 6,
+      "column": 36,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_0cd9d2383d84",
+      "path": "local.exp_log_combo[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "l",
+      "file": "variant5_exp_log_combo.c",
+      "line": 7,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_95507f5faa5a",
+      "path": "local.exp_log_combo[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "variant5_exp_log_combo.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "acc",
+      "file": "variant5_exp_log_combo.c",
+      "line": 12,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "path": "local.main[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "variant5_exp_log_combo.c",
+      "line": 14,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    }
+  ]
+}

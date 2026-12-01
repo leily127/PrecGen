@@ -1,0 +1,511 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260329/dataset_round2/train/qwen_1e-4_Mix-Azimuth_var_039/base_config.json",
+  "entity_count": 27,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_1b57dd85d746",
+      "path": "calls.ex0_vectorized[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Azimuth_var_039.c",
+      "line": 12,
+      "column": 25,
+      "isParam": null,
+      "current_type": "sin",
+      "allowed_types": [
+        "sin",
+        "sinf",
+        "sinl"
+      ]
+    },
+    {
+      "id": "E_826b3ba85d59",
+      "path": "calls.ex0_vectorized[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Azimuth_var_039.c",
+      "line": 13,
+      "column": 25,
+      "isParam": null,
+      "current_type": "cos",
+      "allowed_types": [
+        "cos",
+        "cosf",
+        "cosl"
+      ]
+    },
+    {
+      "id": "E_1c2fbbd76408",
+      "path": "calls.ex0_vectorized[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Azimuth_var_039.c",
+      "line": 14,
+      "column": 25,
+      "isParam": null,
+      "current_type": "sin",
+      "allowed_types": [
+        "sin",
+        "sinf",
+        "sinl"
+      ]
+    },
+    {
+      "id": "E_197b3a183022",
+      "path": "calls.ex0_vectorized[3].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Azimuth_var_039.c",
+      "line": 15,
+      "column": 25,
+      "isParam": null,
+      "current_type": "cos",
+      "allowed_types": [
+        "cos",
+        "cosf",
+        "cosl"
+      ]
+    },
+    {
+      "id": "E_702c886be5c6",
+      "path": "calls.ex0_vectorized[4].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Azimuth_var_039.c",
+      "line": 16,
+      "column": 25,
+      "isParam": null,
+      "current_type": "sin",
+      "allowed_types": [
+        "sin",
+        "sinf",
+        "sinl"
+      ]
+    },
+    {
+      "id": "E_7a3b1eec04f5",
+      "path": "calls.ex0_vectorized[5].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Azimuth_var_039.c",
+      "line": 17,
+      "column": 25,
+      "isParam": null,
+      "current_type": "cos",
+      "allowed_types": [
+        "cos",
+        "cosf",
+        "cosl"
+      ]
+    },
+    {
+      "id": "E_0640a42ac653",
+      "path": "calls.ex0_vectorized[6].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Azimuth_var_039.c",
+      "line": 18,
+      "column": 22,
+      "isParam": null,
+      "current_type": "atan",
+      "allowed_types": [
+        "atan",
+        "atanf",
+        "atanl"
+      ]
+    },
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Azimuth_var_039.c",
+      "line": 38,
+      "column": 9,
+      "isParam": null,
+      "current_type": "ex0_vectorized",
+      "allowed_types": [
+        "ex0_vectorized"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Azimuth_var_039.c",
+      "line": 42,
+      "column": 5,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_ee0fd849b109",
+      "path": "local.ex0_vectorized[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "lats1",
+      "file": "Mix-Azimuth_var_039.c",
+      "line": 7,
+      "column": 35,
+      "isParam": true,
+      "current_type": "const double*",
+      "allowed_types": [
+        "const __fp16*",
+        "const float*",
+        "const double*",
+        "const long double*",
+        "const double-double*"
+      ]
+    },
+    {
+      "id": "E_81d5160abb43",
+      "path": "local.ex0_vectorized[10].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "s_dLon",
+      "file": "Mix-Azimuth_var_039.c",
+      "line": 16,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_eeb26293e3d2",
+      "path": "local.ex0_vectorized[11].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "c_dLon",
+      "file": "Mix-Azimuth_var_039.c",
+      "line": 17,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_9e42af686f0d",
+      "path": "local.ex0_vectorized[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "lats2",
+      "file": "Mix-Azimuth_var_039.c",
+      "line": 7,
+      "column": 56,
+      "isParam": true,
+      "current_type": "const double*",
+      "allowed_types": [
+        "const __fp16*",
+        "const float*",
+        "const double*",
+        "const long double*",
+        "const double-double*"
+      ]
+    },
+    {
+      "id": "E_5c965d549ff3",
+      "path": "local.ex0_vectorized[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "lons1",
+      "file": "Mix-Azimuth_var_039.c",
+      "line": 7,
+      "column": 77,
+      "isParam": true,
+      "current_type": "const double*",
+      "allowed_types": [
+        "const __fp16*",
+        "const float*",
+        "const double*",
+        "const long double*",
+        "const double-double*"
+      ]
+    },
+    {
+      "id": "E_69bc4e3c80b5",
+      "path": "local.ex0_vectorized[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "lons2",
+      "file": "Mix-Azimuth_var_039.c",
+      "line": 7,
+      "column": 98,
+      "isParam": true,
+      "current_type": "const double*",
+      "allowed_types": [
+        "const __fp16*",
+        "const float*",
+        "const double*",
+        "const long double*",
+        "const double-double*"
+      ]
+    },
+    {
+      "id": "E_5a384ce3c886",
+      "path": "local.ex0_vectorized[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "results",
+      "file": "Mix-Azimuth_var_039.c",
+      "line": 8,
+      "column": 28,
+      "isParam": true,
+      "current_type": "double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_39258c96f497",
+      "path": "local.ex0_vectorized[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "dLon",
+      "file": "Mix-Azimuth_var_039.c",
+      "line": 11,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_46c82cf7fef5",
+      "path": "local.ex0_vectorized[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "s_lat1",
+      "file": "Mix-Azimuth_var_039.c",
+      "line": 12,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_f3c97603a19e",
+      "path": "local.ex0_vectorized[7].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "c_lat1",
+      "file": "Mix-Azimuth_var_039.c",
+      "line": 13,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_dd075d0bcfcf",
+      "path": "local.ex0_vectorized[8].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "s_lat2",
+      "file": "Mix-Azimuth_var_039.c",
+      "line": 14,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_d0d56bd2055e",
+      "path": "local.ex0_vectorized[9].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "c_lat2",
+      "file": "Mix-Azimuth_var_039.c",
+      "line": 15,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "argv",
+      "file": "Mix-Azimuth_var_039.c",
+      "line": 22,
+      "column": 27,
+      "isParam": true,
+      "current_type": "char**",
+      "allowed_types": [
+        "char**"
+      ]
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "path": "local.main[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "lats1",
+      "file": "Mix-Azimuth_var_039.c",
+      "line": 26,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double[8]",
+      "allowed_types": [
+        "__fp16[8]",
+        "float[8]",
+        "double[8]",
+        "long double[8]",
+        "double-double[8]"
+      ]
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "path": "local.main[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "lons1",
+      "file": "Mix-Azimuth_var_039.c",
+      "line": 28,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double[8]",
+      "allowed_types": [
+        "__fp16[8]",
+        "float[8]",
+        "double[8]",
+        "long double[8]",
+        "double-double[8]"
+      ]
+    },
+    {
+      "id": "E_f45078fb94f0",
+      "path": "local.main[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "lats2",
+      "file": "Mix-Azimuth_var_039.c",
+      "line": 30,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double[8]",
+      "allowed_types": [
+        "__fp16[8]",
+        "float[8]",
+        "double[8]",
+        "long double[8]",
+        "double-double[8]"
+      ]
+    },
+    {
+      "id": "E_c9f4727db745",
+      "path": "local.main[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "lons2",
+      "file": "Mix-Azimuth_var_039.c",
+      "line": 32,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double[8]",
+      "allowed_types": [
+        "__fp16[8]",
+        "float[8]",
+        "double[8]",
+        "long double[8]",
+        "double-double[8]"
+      ]
+    },
+    {
+      "id": "E_95305e235cdb",
+      "path": "local.main[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "results",
+      "file": "Mix-Azimuth_var_039.c",
+      "line": 34,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double[8]",
+      "allowed_types": [
+        "__fp16[8]",
+        "float[8]",
+        "double[8]",
+        "long double[8]",
+        "double-double[8]"
+      ]
+    }
+  ]
+}

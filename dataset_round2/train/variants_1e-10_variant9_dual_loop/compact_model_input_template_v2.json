@@ -1,0 +1,93 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-10"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n/* Variant 9: Dual-loop PID (position + velocity). */\n\nint main(void) {\n    double pos = 0.0, vel = 0.0;\n    double kp = 1.0, kv = 0.5;\n    double dt = 0.1;\n    double acc = 0.0;\n    for (int i = 0; i < 100000; ++i) {\n        double pos_err = 10.0 - pos;\n        double vel_err = 0.0 - vel;\n        double u = kp * pos_err + kv * vel_err;\n        vel += dt * u;\n        pos += dt * vel;\n        acc += pos + vel;\n    }\n    printf(\"%.13e\\n\", acc);\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", acc);"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "pos",
+      "anchor": "double pos = 0.0, vel = 0.0;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "vel",
+      "anchor": "double pos = 0.0, vel = 0.0;"
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "kind": "var",
+      "func": "main",
+      "symbol": "kp",
+      "anchor": "double kp = 1.0, kv = 0.5;"
+    },
+    {
+      "id": "E_f45078fb94f0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "kv",
+      "anchor": "double kp = 1.0, kv = 0.5;"
+    },
+    {
+      "id": "E_c9f4727db745",
+      "kind": "var",
+      "func": "main",
+      "symbol": "dt",
+      "anchor": "double dt = 0.1;"
+    },
+    {
+      "id": "E_95305e235cdb",
+      "kind": "var",
+      "func": "main",
+      "symbol": "acc",
+      "anchor": "double acc = 0.0;"
+    },
+    {
+      "id": "E_566aad0791df",
+      "kind": "var",
+      "func": "main",
+      "symbol": "pos_err",
+      "anchor": "double pos_err = 10.0 - pos;"
+    },
+    {
+      "id": "E_b3ba977585a6",
+      "kind": "var",
+      "func": "main",
+      "symbol": "vel_err",
+      "anchor": "double vel_err = 0.0 - vel;"
+    },
+    {
+      "id": "E_cf11e68d0a9d",
+      "kind": "var",
+      "func": "main",
+      "symbol": "u",
+      "anchor": "double u = kp * pos_err + kv *"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-10"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n// Strategy: C. Data Layout / Parallelism\n// Restructured to compute multiple input pairs simultaneously using array-of-structs layout\n// Improved memory access patterns for potential vectorization and cache efficiency\n\ntypedef struct {\n    double y;\n    double yd;\n    double result;\n} InputOutputPair;\n\nvoid ex0_batch(InputOutputPair* pairs, int n)\n{\n    const long double eps = 0.01L;\n    const long double Dc = -1280.0L;\n    const long double Ac00 = 0.499L;\n    const long double Ac01 = -0.05L;\n    const long double Ac10 = 0.01L;\n    const long double Ac11 = 1.00L;\n    const long double Bc0 = 1.0L;\n    const long double Bc1 = 0.0L;\n    const long double Cc0 = 564.48L;\n    const long double Cc1 = 0.0L;\n\n    // Process all pairs in lockstep for several iterations\n    for (int iter = 0; iter < 50; iter++) {  // Limit iterations to avoid infinite loops\n        int any_active = 0;\n\n        #pragma omp simd aligned(pairs:64)\n        for (int i = 0; i < n; i++) {\n            long double yc = 0.0L;\n            static long double xc0[1024] = {0};  // State preserved between calls\n            static long double xc1[1024] = {0};\n            static int converged[1024] = {0};\n\n            if (converged[i]) continue;\n\n            long double v = (long double)pairs[i].y - (long double)pairs[i].yd;\n            long double tmp_1;\n            if (v < -1.0L) {\n                tmp_1 = -1.0L;\n            } else if (v > 1.0L) {\n                tmp_1 = 1.0L;\n            } else {\n                tmp_1 = v;\n            }\n            yc = tmp_1;\n            \n            long double old_xc1 = xc1[i];\n            xc0[i] = (Ac00 * xc0[i]) + (Ac01 * xc1[i]) + (Bc0 * yc);\n            xc1[i] = (Ac10 * xc0[i]) + (Ac11 * xc1[i]) + (Bc1 * yc);\n            \n            long double e = fabsl(yc - xc1[i]);\n            if (e <= eps) {\n                converged[i] = 1;\n                pairs[i].result = (double)xc1[i];\n            } else {\n                any_active = 1;\n            }\n        }\n        \n        if (!any_active) break;\n    }\n\n    // Final update for any non-converged (fallback)\n    for (int i = 0; i < n; i++) {\n        if (pairs[i].result == 0.0) {\n            pairs[i].result = (double)(pairs[i].y - pairs[i].yd); // Fallback value\n        }\n    }\n}\n\nint main()\n{\n    const int batch_size = 8;\n    InputOutputPair pairs[batch_size];\n\n    // Initialize batch with same input repeated (to match original behavior)\n    for (int i = 0; i < batch_size; i++) {\n        pairs[i].y = 50.0;\n        pairs[i].yd = 60.0;\n        pairs[i].result = 0.0;\n    }\n\n    int count = 500000 / batch_size;\n    while (count--) {\n        ex0_batch(pairs, batch_size);\n    }\n\n    // Print final result (same as original)\n    printf(\"%.13e\\n\", pairs[0].result);\n    return 0;\n}",
+  "candidates": [
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "ex0_batch",
+      "anchor": "ex0_batch(pairs, batch_s"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", pairs["
+    },
+    {
+      "id": "E_c3b7a9bec63f",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "pairs",
+      "anchor": "_batch(InputOutputPair* pairs, int n)"
+    },
+    {
+      "id": "E_6289b7737a41",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "Cc1",
+      "anchor": "const long double Cc1 = 0.0L;"
+    },
+    {
+      "id": "E_e6e0e1afd780",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "yc",
+      "anchor": "long double yc = 0.0L;"
+    },
+    {
+      "id": "E_75a78f163e98",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "v",
+      "anchor": "long double v = (long double)pairs[i"
+    },
+    {
+      "id": "E_1f4a48a0bd99",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "tmp_1",
+      "anchor": "long double tmp_1;"
+    },
+    {
+      "id": "E_290efd8bea93",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "old_xc1",
+      "anchor": "long double old_xc1 = xc1[i];"
+    },
+    {
+      "id": "E_636473c3666d",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "e",
+      "anchor": "long double e = fabsl(yc - xc1[i]);"
+    },
+    {
+      "id": "E_9a37f8a2fdb8",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "eps",
+      "anchor": "const long double eps = 0.01L;"
+    },
+    {
+      "id": "E_30eec00e3c74",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "Dc",
+      "anchor": "const long double Dc = -1280.0L;"
+    },
+    {
+      "id": "E_ab98db76a74d",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "Ac00",
+      "anchor": "const long double Ac00 = 0.499L;"
+    },
+    {
+      "id": "E_49399d55a708",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "Ac01",
+      "anchor": "const long double Ac01 = -0.05L;"
+    },
+    {
+      "id": "E_7491f9b2dc3f",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "Ac10",
+      "anchor": "const long double Ac10 = 0.01L;"
+    },
+    {
+      "id": "E_f8c32212a4fb",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "Ac11",
+      "anchor": "const long double Ac11 = 1.00L;"
+    },
+    {
+      "id": "E_68639d3318f0",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "Bc0",
+      "anchor": "const long double Bc0 = 1.0L;"
+    },
+    {
+      "id": "E_148fc5015810",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "Bc1",
+      "anchor": "const long double Bc1 = 0.0L;"
+    },
+    {
+      "id": "E_8f9989ba49bc",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "Cc0",
+      "anchor": "const long double Cc0 = 564.48L;"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "vla",
+      "anchor": "InputOutputPair pairs[ba"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

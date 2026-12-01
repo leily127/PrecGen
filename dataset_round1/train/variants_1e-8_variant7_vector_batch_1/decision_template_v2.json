@@ -1,0 +1,409 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260329/dataset_round1/train/variants_1e-8_variant7_vector_batch_1/base_config.json",
+  "entity_count": 21,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_7a53d99fa5a9",
+      "path": "calls.ic_phasor[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant7_vector_batch_1.c",
+      "line": 13,
+      "column": 17,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_102d59810e7f",
+      "path": "calls.ic_phasor[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant7_vector_batch_1.c",
+      "line": 14,
+      "column": 20,
+      "isParam": null,
+      "current_type": "atan2",
+      "allowed_types": [
+        "atan2",
+        "atan2f",
+        "atan2l"
+      ]
+    },
+    {
+      "id": "E_bbc32322f0e9",
+      "path": "calls.ic_phasor[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant7_vector_batch_1.c",
+      "line": 15,
+      "column": 17,
+      "isParam": null,
+      "current_type": "cos",
+      "allowed_types": [
+        "cos",
+        "cosf",
+        "cosl"
+      ]
+    },
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant7_vector_batch_1.c",
+      "line": 28,
+      "column": 20,
+      "isParam": null,
+      "current_type": "ic_phasor",
+      "allowed_types": [
+        "ic_phasor"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant7_vector_batch_1.c",
+      "line": 31,
+      "column": 5,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_d71bf3648623",
+      "path": "local.ic_phasor[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "t",
+      "file": "variant7_vector_batch_1.c",
+      "line": 6,
+      "column": 32,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e4230044f1cf",
+      "path": "local.ic_phasor[10].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "Ii",
+      "file": "variant7_vector_batch_1.c",
+      "line": 12,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_11ee72479823",
+      "path": "local.ic_phasor[11].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "Im",
+      "file": "variant7_vector_batch_1.c",
+      "line": 13,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_cf218f6d510e",
+      "path": "local.ic_phasor[12].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "theta",
+      "file": "variant7_vector_batch_1.c",
+      "line": 14,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e4eea69753e2",
+      "path": "local.ic_phasor[13].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "variant7_vector_batch_1.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ea4af4b6e39e",
+      "path": "local.ic_phasor[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "R",
+      "file": "variant7_vector_batch_1.c",
+      "line": 6,
+      "column": 42,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_a2a672f686ae",
+      "path": "local.ic_phasor[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "f",
+      "file": "variant7_vector_batch_1.c",
+      "line": 6,
+      "column": 52,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_bba1a4fda67b",
+      "path": "local.ic_phasor[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "L",
+      "file": "variant7_vector_batch_1.c",
+      "line": 6,
+      "column": 62,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_9478362e007b",
+      "path": "local.ic_phasor[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "Vmax",
+      "file": "variant7_vector_batch_1.c",
+      "line": 6,
+      "column": 72,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_4390460be3f3",
+      "path": "local.ic_phasor[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "w",
+      "file": "variant7_vector_batch_1.c",
+      "line": 7,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_8e01f2801756",
+      "path": "local.ic_phasor[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "Zr",
+      "file": "variant7_vector_batch_1.c",
+      "line": 8,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_b3b582f4e169",
+      "path": "local.ic_phasor[7].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "Zi",
+      "file": "variant7_vector_batch_1.c",
+      "line": 9,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_fafe51c3bc89",
+      "path": "local.ic_phasor[8].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "denom",
+      "file": "variant7_vector_batch_1.c",
+      "line": 10,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_497fdc4986e1",
+      "path": "local.ic_phasor[9].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "Ir",
+      "file": "variant7_vector_batch_1.c",
+      "line": 11,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "params",
+      "file": "variant7_vector_batch_1.c",
+      "line": 19,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double[16]",
+      "allowed_types": [
+        "__fp16[16]",
+        "float[16]",
+        "double[16]",
+        "long double[16]",
+        "double-double[16]"
+      ]
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "path": "local.main[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "acc",
+      "file": "variant7_vector_batch_1.c",
+      "line": 25,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    }
+  ]
+}

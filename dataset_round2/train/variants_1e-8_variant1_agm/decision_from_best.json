@@ -1,0 +1,16 @@
+{
+  "edits": [
+    {
+      "id": "E_0caf58f986e4",
+      "type": "powf"
+    },
+    {
+      "id": "E_2f7094cdfb93",
+      "type": "sqrtf"
+    },
+    {
+      "id": "E_eab9c52c3814",
+      "type": "float"
+    }
+  ]
+}

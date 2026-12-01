@@ -1,0 +1,215 @@
+{
+  "calls": {
+    "ex0": [
+      {
+        "column": 26,
+        "file": "Mix-IC_var_012.c",
+        "line": 14,
+        "type": "sqrt"
+      },
+      {
+        "column": 21,
+        "file": "Mix-IC_var_012.c",
+        "line": 19,
+        "type": "atan2"
+      },
+      {
+        "column": 25,
+        "file": "Mix-IC_var_012.c",
+        "line": 22,
+        "type": "cos"
+      }
+    ],
+    "main": [
+      {
+        "column": 19,
+        "file": "Mix-IC_var_012.c",
+        "line": 37,
+        "type": "ex0"
+      },
+      {
+        "column": 5,
+        "file": "Mix-IC_var_012.c",
+        "line": 39,
+        "type": "printf"
+      }
+    ]
+  },
+  "global": null,
+  "local": {
+    "ex0": [
+      {
+        "column": 19,
+        "file": "Mix-IC_var_012.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 8,
+        "name": "t",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 29,
+        "file": "Mix-IC_var_012.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 8,
+        "name": "resistance",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 48,
+        "file": "Mix-IC_var_012.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 8,
+        "name": "frequency",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 66,
+        "file": "Mix-IC_var_012.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 8,
+        "name": "inductance",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 85,
+        "file": "Mix-IC_var_012.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 8,
+        "name": "maxVoltage",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 18,
+        "file": "Mix-IC_var_012.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 10,
+        "name": "pi",
+        "range": [],
+        "type": "const double"
+      },
+      {
+        "column": 18,
+        "file": "Mix-IC_var_012.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 11,
+        "name": "omega",
+        "range": [],
+        "type": "const double"
+      },
+      {
+        "column": 12,
+        "file": "Mix-IC_var_012.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 14,
+        "name": "magnitude_Z",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "Mix-IC_var_012.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 15,
+        "name": "maxCurrent",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "Mix-IC_var_012.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 19,
+        "name": "theta",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 0,
+        "file": "Mix-IC_var_012.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 0,
+        "name": "ret.",
+        "range": [],
+        "type": "double"
+      }
+    ],
+    "main": [
+      {
+        "column": 12,
+        "file": "Mix-IC_var_012.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 27,
+        "name": "t",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "Mix-IC_var_012.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 28,
+        "name": "resistance",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "Mix-IC_var_012.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 29,
+        "name": "frequency",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "Mix-IC_var_012.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 30,
+        "name": "inductance",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "Mix-IC_var_012.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 31,
+        "name": "maxVoltage",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "Mix-IC_var_012.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 33,
+        "name": "current",
+        "range": [],
+        "type": "double"
+      }
+    ]
+  }
+}

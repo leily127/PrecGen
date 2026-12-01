@@ -1,0 +1,405 @@
+{
+  "calls": {
+    "ex0": [
+      {
+        "column": 27,
+        "file": "Mix-NBS_var_012.c",
+        "line": 20,
+        "type": "sqrt"
+      },
+      {
+        "column": 40,
+        "file": "Mix-NBS_var_012.c",
+        "line": 26,
+        "type": "sqrt"
+      },
+      {
+        "column": 42,
+        "file": "Mix-NBS_var_012.c",
+        "line": 34,
+        "type": "sqrtf"
+      }
+    ],
+    "main": [
+      {
+        "column": 18,
+        "file": "Mix-NBS_var_012.c",
+        "line": 64,
+        "type": "ex0"
+      },
+      {
+        "column": 5,
+        "file": "Mix-NBS_var_012.c",
+        "line": 66,
+        "type": "printf"
+      }
+    ]
+  },
+  "global": null,
+  "local": {
+    "ex0": [
+      {
+        "column": 19,
+        "file": "Mix-NBS_var_012.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 7,
+        "name": "x0",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 30,
+        "file": "Mix-NBS_var_012.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 7,
+        "name": "y0",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 41,
+        "file": "Mix-NBS_var_012.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 7,
+        "name": "z0",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 52,
+        "file": "Mix-NBS_var_012.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 7,
+        "name": "vx0",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 64,
+        "file": "Mix-NBS_var_012.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 7,
+        "name": "vy0",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 76,
+        "file": "Mix-NBS_var_012.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 7,
+        "name": "vz0",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "Mix-NBS_var_012.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 9,
+        "name": "dt",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "Mix-NBS_var_012.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 10,
+        "name": "solarMass",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "Mix-NBS_var_012.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 11,
+        "name": "x",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "Mix-NBS_var_012.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 12,
+        "name": "y",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "Mix-NBS_var_012.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 13,
+        "name": "z",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "Mix-NBS_var_012.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 14,
+        "name": "vx",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "Mix-NBS_var_012.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 15,
+        "name": "vy",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "Mix-NBS_var_012.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 16,
+        "name": "vz",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "Mix-NBS_var_012.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 20,
+        "name": "distance",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "Mix-NBS_var_012.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 21,
+        "name": "mag",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "Mix-NBS_var_012.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 22,
+        "name": "vxNew",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "Mix-NBS_var_012.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 23,
+        "name": "x_1",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "Mix-NBS_var_012.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 26,
+        "name": "intermediate_distance",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "Mix-NBS_var_012.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 27,
+        "name": "mag_double",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "Mix-NBS_var_012.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 28,
+        "name": "mag_3",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "Mix-NBS_var_012.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 30,
+        "name": "vyNew",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "Mix-NBS_var_012.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 31,
+        "name": "y_4",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "Mix-NBS_var_012.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 34,
+        "name": "intermediate_distance_2",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "Mix-NBS_var_012.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 35,
+        "name": "mag_double_2",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "Mix-NBS_var_012.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 36,
+        "name": "mag_6",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "Mix-NBS_var_012.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 38,
+        "name": "vzNew",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "Mix-NBS_var_012.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 39,
+        "name": "z_7",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 0,
+        "file": "Mix-NBS_var_012.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 0,
+        "name": "ret.",
+        "range": [],
+        "type": "double"
+      }
+    ],
+    "main": [
+      {
+        "column": 12,
+        "file": "Mix-NBS_var_012.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 54,
+        "name": "x0",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "Mix-NBS_var_012.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 55,
+        "name": "y0",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "Mix-NBS_var_012.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 56,
+        "name": "z0",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "Mix-NBS_var_012.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 57,
+        "name": "vx0",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "Mix-NBS_var_012.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 58,
+        "name": "vy0",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "Mix-NBS_var_012.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 59,
+        "name": "vz0",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "Mix-NBS_var_012.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 60,
+        "name": "result",
+        "range": [],
+        "type": "float"
+      }
+    ]
+  }
+}

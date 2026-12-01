@@ -1,0 +1,95 @@
+{
+    "calls": {
+        "f": [
+            {
+                "column": 36,
+                "file": "variant7_monte_carlo_1.c",
+                "line": 7,
+                "type": "exp"
+            }
+        ],
+        "main": [
+            {
+                "column": 5,
+                "file": "variant7_monte_carlo_1.c",
+                "line": 10,
+                "type": "srand"
+            },
+            {
+                "column": 24,
+                "file": "variant7_monte_carlo_1.c",
+                "line": 15,
+                "type": "rand"
+            },
+            {
+                "column": 20,
+                "file": "variant7_monte_carlo_1.c",
+                "line": 16,
+                "type": "f"
+            },
+            {
+                "column": 5,
+                "file": "variant7_monte_carlo_1.c",
+                "line": 20,
+                "type": "printf"
+            }
+        ]
+    },
+    "global": null,
+    "local": {
+        "f": [
+            {
+                "column": 24,
+                "file": "variant7_monte_carlo_1.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 7,
+                "name": "x",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 0,
+                "file": "variant7_monte_carlo_1.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 0,
+                "name": "ret.",
+                "range": [],
+                "type": "double"
+            }
+        ],
+        "main": [
+            {
+                "column": 12,
+                "file": "variant7_monte_carlo_1.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 11,
+                "name": "acc",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "variant7_monte_carlo_1.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 13,
+                "name": "sum",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 20,
+                "file": "variant7_monte_carlo_1.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 15,
+                "name": "x",
+                "range": [],
+                "type": "double"
+            }
+        ]
+    }
+}

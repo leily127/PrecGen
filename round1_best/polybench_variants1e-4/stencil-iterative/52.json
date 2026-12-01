@@ -1,0 +1,299 @@
+{
+    "calls": {
+        "init_array": null,
+        "kernel_ludcmp": null,
+        "main": [
+            {
+                "column": 34,
+                "file": "stencil-iterative.c",
+                "line": 65,
+                "type": "calloc"
+            },
+            {
+                "column": 34,
+                "file": "stencil-iterative.c",
+                "line": 66,
+                "type": "calloc"
+            },
+            {
+                "column": 34,
+                "file": "stencil-iterative.c",
+                "line": 67,
+                "type": "calloc"
+            },
+            {
+                "column": 34,
+                "file": "stencil-iterative.c",
+                "line": 68,
+                "type": "calloc"
+            },
+            {
+                "column": 3,
+                "file": "stencil-iterative.c",
+                "line": 70,
+                "type": "init_array"
+            },
+            {
+                "column": 3,
+                "file": "stencil-iterative.c",
+                "line": 71,
+                "type": "kernel_ludcmp"
+            },
+            {
+                "column": 3,
+                "file": "stencil-iterative.c",
+                "line": 72,
+                "type": "print_array"
+            },
+            {
+                "column": 3,
+                "file": "stencil-iterative.c",
+                "line": 74,
+                "type": "free"
+            },
+            {
+                "column": 19,
+                "file": "stencil-iterative.c",
+                "line": 74,
+                "type": "free"
+            },
+            {
+                "column": 35,
+                "file": "stencil-iterative.c",
+                "line": 74,
+                "type": "free"
+            },
+            {
+                "column": 51,
+                "file": "stencil-iterative.c",
+                "line": 74,
+                "type": "free"
+            }
+        ],
+        "print_array": [
+            {
+                "column": 22,
+                "file": "stencil-iterative.c",
+                "line": 39,
+                "type": "sqrt"
+            },
+            {
+                "column": 3,
+                "file": "stencil-iterative.c",
+                "line": 39,
+                "type": "printf"
+            }
+        ]
+    },
+    "global": null,
+    "local": {
+        "init_array": [
+            {
+                "column": 45,
+                "file": "stencil-iterative.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 10,
+                "name": "A",
+                "range": [],
+                "type": "float*"
+            },
+            {
+                "column": 61,
+                "file": "stencil-iterative.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 10,
+                "name": "b",
+                "range": [],
+                "type": "float*"
+            },
+            {
+                "column": 77,
+                "file": "stencil-iterative.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 10,
+                "name": "x",
+                "range": [],
+                "type": "float*"
+            },
+            {
+                "column": 93,
+                "file": "stencil-iterative.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 10,
+                "name": "y",
+                "range": [],
+                "type": "float*"
+            },
+            {
+                "column": 15,
+                "file": "stencil-iterative.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 12,
+                "name": "fn",
+                "range": [],
+                "type": "float"
+            },
+            {
+                "column": 17,
+                "file": "stencil-iterative.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 17,
+                "name": "row_sum",
+                "range": [],
+                "type": "float"
+            }
+        ],
+        "kernel_ludcmp": [
+            {
+                "column": 47,
+                "file": "stencil-iterative.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 43,
+                "name": "A",
+                "range": [],
+                "type": "float*"
+            },
+            {
+                "column": 63,
+                "file": "stencil-iterative.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 43,
+                "name": "b",
+                "range": [],
+                "type": "float*"
+            },
+            {
+                "column": 79,
+                "file": "stencil-iterative.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 43,
+                "name": "x",
+                "range": [],
+                "type": "float*"
+            },
+            {
+                "column": 95,
+                "file": "stencil-iterative.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 43,
+                "name": "y",
+                "range": [],
+                "type": "float*"
+            },
+            {
+                "column": 19,
+                "file": "stencil-iterative.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 52,
+                "name": "sum",
+                "range": [],
+                "type": "float"
+            }
+        ],
+        "main": [
+            {
+                "column": 16,
+                "file": "stencil-iterative.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 65,
+                "name": "A",
+                "range": [],
+                "type": "float*"
+            },
+            {
+                "column": 16,
+                "file": "stencil-iterative.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 66,
+                "name": "b",
+                "range": [],
+                "type": "float*"
+            },
+            {
+                "column": 16,
+                "file": "stencil-iterative.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 67,
+                "name": "x",
+                "range": [],
+                "type": "long double*"
+            },
+            {
+                "column": 16,
+                "file": "stencil-iterative.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 68,
+                "name": "y",
+                "range": [],
+                "type": "long double*"
+            }
+        ],
+        "print_array": [
+            {
+                "column": 45,
+                "file": "stencil-iterative.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 28,
+                "name": "x",
+                "range": [],
+                "type": "float*"
+            },
+            {
+                "column": 15,
+                "file": "stencil-iterative.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 30,
+                "name": "sumsq",
+                "range": [],
+                "type": "float"
+            },
+            {
+                "column": 15,
+                "file": "stencil-iterative.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 31,
+                "name": "count",
+                "range": [],
+                "type": "float"
+            },
+            {
+                "column": 15,
+                "file": "stencil-iterative.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 32,
+                "name": "maxabs",
+                "range": [],
+                "type": "float"
+            },
+            {
+                "column": 17,
+                "file": "stencil-iterative.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 34,
+                "name": "v",
+                "range": [],
+                "type": "float"
+            }
+        ]
+    }
+}

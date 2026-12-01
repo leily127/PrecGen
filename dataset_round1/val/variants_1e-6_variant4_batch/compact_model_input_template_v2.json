@@ -1,0 +1,163 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-6"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n/* Variant 4: Batch evaluation of Hartmann3 for multiple points. */\n\nstatic double hartmann3(double x1, double x2, double x3) {\n    double e1 = (3.0 * (x1 - 0.3689) * (x1 - 0.3689)) + (10.0 * (x2 - 0.117) * (x2 - 0.117)) + (30.0 * (x3 - 0.2673) * (x3 - 0.2673));\n    double e2 = (0.1 * (x1 - 0.4699) * (x1 - 0.4699)) + (10.0 * (x2 - 0.4387) * (x2 - 0.4387)) + (35.0 * (x3 - 0.747) * (x3 - 0.747));\n    double e3 = (3.0 * (x1 - 0.1091) * (x1 - 0.1091)) + (10.0 * (x2 - 0.8732) * (x2 - 0.8732)) + (30.0 * (x3 - 0.5547) * (x3 - 0.5547));\n    double e4 = (0.1 * (x1 - 0.03815) * (x1 - 0.03815)) + (10.0 * (x2 - 0.5743) * (x2 - 0.5743)) + (35.0 * (x3 - 0.8828) * (x3 - 0.8828));\n    double exp1 = exp(-e1);\n    double exp2 = exp(-e2);\n    double exp3 = exp(-e3);\n    double exp4 = exp(-e4);\n    return -(1.0 * exp1 + 1.2 * exp2 + 3.0 * exp3 + 3.2 * exp4);\n}\n\nint main(void) {\n    double pts[4][3] = {\n        {0.2, 0.3, 0.4},\n        {0.5, 0.6, 0.7},\n        {0.8, 0.4, 0.2},\n        {0.1, 0.9, 0.5}\n    };\n    double acc = 0.0;\n    for (int i = 0; i < 1000000; ++i) {\n        for (int j = 0; j < 4; ++j) {\n            acc += hartmann3(pts[j][0], pts[j][1], pts[j][2]);\n        }\n    }\n    printf(\"%.13e\\n\", acc);\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_1a8da8579259",
+      "kind": "call",
+      "func": "hartmann3",
+      "symbol": "exp",
+      "anchor": "double exp1 = exp(-e1);"
+    },
+    {
+      "id": "E_94ea3d15064b",
+      "kind": "call",
+      "func": "hartmann3",
+      "symbol": "exp",
+      "anchor": "double exp2 = exp(-e2);"
+    },
+    {
+      "id": "E_7ac19dd881fb",
+      "kind": "call",
+      "func": "hartmann3",
+      "symbol": "exp",
+      "anchor": "double exp3 = exp(-e3);"
+    },
+    {
+      "id": "E_b32367ee1a54",
+      "kind": "call",
+      "func": "hartmann3",
+      "symbol": "exp",
+      "anchor": "double exp4 = exp(-e4);"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "hartmann3",
+      "anchor": "acc += hartmann3(pts[j][0], pts"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", acc);"
+    },
+    {
+      "id": "E_5ef939652caa",
+      "kind": "var",
+      "func": "hartmann3",
+      "symbol": "x1",
+      "anchor": "double hartmann3(double x1, double x2, double x3"
+    },
+    {
+      "id": "E_dbbc0cead834",
+      "kind": "var",
+      "func": "hartmann3",
+      "symbol": "exp4",
+      "anchor": "double exp4 = exp(-e4);"
+    },
+    {
+      "id": "E_abfe4d73de39",
+      "kind": "var",
+      "func": "hartmann3",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_683101b591cd",
+      "kind": "var",
+      "func": "hartmann3",
+      "symbol": "x2",
+      "anchor": "mann3(double x1, double x2, double x3) {"
+    },
+    {
+      "id": "E_98084cbcdaa8",
+      "kind": "var",
+      "func": "hartmann3",
+      "symbol": "x3",
+      "anchor": "e x1, double x2, double x3) {"
+    },
+    {
+      "id": "E_089021718952",
+      "kind": "var",
+      "func": "hartmann3",
+      "symbol": "e1",
+      "anchor": "double e1 = (3.0 * (x1 - 0.3689"
+    },
+    {
+      "id": "E_1f3075fdbbd3",
+      "kind": "var",
+      "func": "hartmann3",
+      "symbol": "e2",
+      "anchor": "double e2 = (0.1 * (x1 - 0.4699"
+    },
+    {
+      "id": "E_32e12bc923d7",
+      "kind": "var",
+      "func": "hartmann3",
+      "symbol": "e3",
+      "anchor": "double e3 = (3.0 * (x1 - 0.1091"
+    },
+    {
+      "id": "E_baa0c89f5fa1",
+      "kind": "var",
+      "func": "hartmann3",
+      "symbol": "e4",
+      "anchor": "double e4 = (0.1 * (x1 - 0.0381"
+    },
+    {
+      "id": "E_0840130efac0",
+      "kind": "var",
+      "func": "hartmann3",
+      "symbol": "exp1",
+      "anchor": "double exp1 = exp(-e1);"
+    },
+    {
+      "id": "E_82b2426cd3f5",
+      "kind": "var",
+      "func": "hartmann3",
+      "symbol": "exp2",
+      "anchor": "double exp2 = exp(-e2);"
+    },
+    {
+      "id": "E_0b1246515da4",
+      "kind": "var",
+      "func": "hartmann3",
+      "symbol": "exp3",
+      "anchor": "double exp3 = exp(-e3);"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "pts",
+      "anchor": "double pts[4][3] = {"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "acc",
+      "anchor": "double acc = 0.0;"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

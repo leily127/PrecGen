@@ -1,0 +1,314 @@
+{
+  "calls": {
+    "bessel_J1_large_x": [
+      {
+        "column": 25,
+        "file": "Mix-BJ1_var_013.c",
+        "line": 70,
+        "type": "sqrtf"
+      },
+      {
+        "column": 30,
+        "file": "Mix-BJ1_var_013.c",
+        "line": 81,
+        "type": "cosf"
+      },
+      {
+        "column": 30,
+        "file": "Mix-BJ1_var_013.c",
+        "line": 82,
+        "type": "sinf"
+      }
+    ],
+    "bessel_J1_small_x": null,
+    "gsl_sf_bessel_J1": [
+      {
+        "column": 9,
+        "file": "Mix-BJ1_var_013.c",
+        "line": 99,
+        "type": "bessel_J1_small_x"
+      },
+      {
+        "column": 9,
+        "file": "Mix-BJ1_var_013.c",
+        "line": 101,
+        "type": "bessel_J1_large_x"
+      }
+    ],
+    "main": [
+      {
+        "column": 18,
+        "file": "Mix-BJ1_var_013.c",
+        "line": 112,
+        "type": "gsl_sf_bessel_J1"
+      },
+      {
+        "column": 5,
+        "file": "Mix-BJ1_var_013.c",
+        "line": 114,
+        "type": "printf"
+      }
+    ]
+  },
+  "global": null,
+  "local": {
+    "bessel_J1_large_x": [
+      {
+        "column": 30,
+        "file": "Mix-BJ1_var_013.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 59,
+        "name": "x",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 41,
+        "file": "Mix-BJ1_var_013.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 59,
+        "name": "result",
+        "range": [],
+        "type": "float*"
+      },
+      {
+        "column": 12,
+        "file": "Mix-BJ1_var_013.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 60,
+        "name": "absx",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 18,
+        "file": "Mix-BJ1_var_013.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 66,
+        "name": "invx",
+        "range": [],
+        "type": "const float"
+      },
+      {
+        "column": 18,
+        "file": "Mix-BJ1_var_013.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 67,
+        "name": "invx2",
+        "range": [],
+        "type": "const float"
+      },
+      {
+        "column": 18,
+        "file": "Mix-BJ1_var_013.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 70,
+        "name": "ampl",
+        "range": [],
+        "type": "const float"
+      },
+      {
+        "column": 18,
+        "file": "Mix-BJ1_var_013.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 73,
+        "name": "phase",
+        "range": [],
+        "type": "const float"
+      },
+      {
+        "column": 18,
+        "file": "Mix-BJ1_var_013.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 78,
+        "name": "A",
+        "range": [],
+        "type": "const float"
+      },
+      {
+        "column": 18,
+        "file": "Mix-BJ1_var_013.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 79,
+        "name": "B",
+        "range": [],
+        "type": "const float"
+      },
+      {
+        "column": 18,
+        "file": "Mix-BJ1_var_013.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 81,
+        "name": "cos_phase",
+        "range": [],
+        "type": "const float"
+      },
+      {
+        "column": 18,
+        "file": "Mix-BJ1_var_013.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 82,
+        "name": "sin_phase",
+        "range": [],
+        "type": "const float"
+      },
+      {
+        "column": 12,
+        "file": "Mix-BJ1_var_013.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 85,
+        "name": "value",
+        "range": [],
+        "type": "float"
+      }
+    ],
+    "bessel_J1_small_x": [
+      {
+        "column": 30,
+        "file": "Mix-BJ1_var_013.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 32,
+        "name": "x",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 41,
+        "file": "Mix-BJ1_var_013.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 32,
+        "name": "result",
+        "range": [],
+        "type": "float*"
+      },
+      {
+        "column": 12,
+        "file": "Mix-BJ1_var_013.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 38,
+        "name": "absx",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "Mix-BJ1_var_013.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 39,
+        "name": "halfx",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "Mix-BJ1_var_013.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 40,
+        "name": "term",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "Mix-BJ1_var_013.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 41,
+        "name": "sum",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 16,
+        "file": "Mix-BJ1_var_013.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 46,
+        "name": "prev",
+        "range": [],
+        "type": "float"
+      }
+    ],
+    "gsl_sf_bessel_J1": [
+      {
+        "column": 32,
+        "file": "Mix-BJ1_var_013.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 92,
+        "name": "x",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "Mix-BJ1_var_013.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 93,
+        "name": "absx",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "Mix-BJ1_var_013.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 94,
+        "name": "result",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 0,
+        "file": "Mix-BJ1_var_013.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 0,
+        "name": "ret.",
+        "range": [],
+        "type": "float"
+      }
+    ],
+    "main": [
+      {
+        "column": 12,
+        "file": "Mix-BJ1_var_013.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 108,
+        "name": "x",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "Mix-BJ1_var_013.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 109,
+        "name": "result",
+        "range": [],
+        "type": "float"
+      }
+    ]
+  }
+}

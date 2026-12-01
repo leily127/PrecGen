@@ -1,0 +1,233 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-6"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n#define M_PI 3.14159265358979323846\n\n// Mixed-precision implementation for Haversine-based bearing calculation\ndouble ex0_mixed_precision(double lat1, double lat2, double lon1, double lon2)\n{\n    double dLon = lon2 - lon1;\n    double s_lat1 = sin(lat1);     // MIXED_PRECISION_CANDIDATE\n    double c_lat1 = cos(lat1);     // MIXED_PRECISION_CANDIDATE\n    double s_lat2 = sin(lat2);     // MIXED_PRECISION_CANDIDATE\n    double c_lat2 = cos(lat2);     // MIXED_PRECISION_CANDIDATE\n    double s_dLon = sin(dLon);     // MIXED_PRECISION_CANDIDATE\n    double c_dLon = cos(dLon);     // MIXED_PRECISION_CANDIDATE\n    \n    // Keep critical division in double precision\n    double numerator = c_lat2 * s_dLon;\n    double denominator = (c_lat1 * s_lat2) - (s_lat1 * c_lat2 * c_dLon);\n    \n    // Add small epsilon to prevent division by zero\n    if (fabsf(denominator) < 1e-8f) {\n        denominator = (denominator >= 0) ? 1e-8f : -1e-8;\n    }\n    \n    double r = atanf(numerator / denominator);\n    return r;\n}\n\nint main(int argc, char **argv)\n{\n    // Convert to double for mixed-precision calculation\n    double lat1 = 40.7128 * M_PI / 180.0;\n    double lon1 = -74.0060 * M_PI / 180.0;\n    double lat2 = 34.0522 * M_PI / 180.0;\n    double lon2 = -118.2437 * M_PI / 180.0;\n    \n    double result = 0.0;\n    int count = 10000000;\n    while (count--)\n    {\n        result = ex0_mixed_precision(lat1, lat2, lon1, lon2);\n    }\n    \n    // Cast to double for printing consistency\n    printf(\"%.13e\\n\", (double)result);\n    return 0;\n}",
+  "candidates": [
+    {
+      "id": "E_d5938a452e4d",
+      "kind": "call",
+      "func": "ex0_mixed_precision",
+      "symbol": "sin",
+      "anchor": "double s_lat1 = sin(lat1);     // MIXED_"
+    },
+    {
+      "id": "E_c7e64b190076",
+      "kind": "call",
+      "func": "ex0_mixed_precision",
+      "symbol": "cos",
+      "anchor": "double c_lat1 = cos(lat1);     // MIXED_"
+    },
+    {
+      "id": "E_eb12befceb52",
+      "kind": "call",
+      "func": "ex0_mixed_precision",
+      "symbol": "sin",
+      "anchor": "double s_lat2 = sin(lat2);     // MIXED_"
+    },
+    {
+      "id": "E_95efb8e3d668",
+      "kind": "call",
+      "func": "ex0_mixed_precision",
+      "symbol": "cos",
+      "anchor": "double c_lat2 = cos(lat2);     // MIXED_"
+    },
+    {
+      "id": "E_af16cf5756ca",
+      "kind": "call",
+      "func": "ex0_mixed_precision",
+      "symbol": "sin",
+      "anchor": "double s_dLon = sin(dLon);     // MIXED_"
+    },
+    {
+      "id": "E_7fc4bc13e858",
+      "kind": "call",
+      "func": "ex0_mixed_precision",
+      "symbol": "cos",
+      "anchor": "double c_dLon = cos(dLon);     // MIXED_"
+    },
+    {
+      "id": "E_9125d10ad6ea",
+      "kind": "call",
+      "func": "ex0_mixed_precision",
+      "symbol": "atanf",
+      "anchor": "double r = atanf(numerator / denomi"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "ex0_mixed_precision",
+      "anchor": "result = ex0_mixed_precision(lat1"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", (doubl"
+    },
+    {
+      "id": "E_cd66ec1ba3c6",
+      "kind": "var",
+      "func": "ex0_mixed_precision",
+      "symbol": "lat1",
+      "anchor": "_mixed_precision(double lat1, double lat2, doubl"
+    },
+    {
+      "id": "E_c222b3212f16",
+      "kind": "var",
+      "func": "ex0_mixed_precision",
+      "symbol": "c_dLon",
+      "anchor": "double c_dLon = cos(dLon);"
+    },
+    {
+      "id": "E_016d9c405a10",
+      "kind": "var",
+      "func": "ex0_mixed_precision",
+      "symbol": "numerator",
+      "anchor": "double numerator = c_lat2 * s_d"
+    },
+    {
+      "id": "E_b4ac69a519e1",
+      "kind": "var",
+      "func": "ex0_mixed_precision",
+      "symbol": "denominator",
+      "anchor": "double denominator = (c_lat1 *"
+    },
+    {
+      "id": "E_a5f46da1d85e",
+      "kind": "var",
+      "func": "ex0_mixed_precision",
+      "symbol": "r",
+      "anchor": "double r = atanf(numerator / de"
+    },
+    {
+      "id": "E_f286199453d9",
+      "kind": "var",
+      "func": "ex0_mixed_precision",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_e22beba7d3d0",
+      "kind": "var",
+      "func": "ex0_mixed_precision",
+      "symbol": "lat2",
+      "anchor": "ion(double lat1, double lat2, double lon1, doubl"
+    },
+    {
+      "id": "E_ba31e4615c44",
+      "kind": "var",
+      "func": "ex0_mixed_precision",
+      "symbol": "lon1",
+      "anchor": "t1, double lat2, double lon1, double lon2)"
+    },
+    {
+      "id": "E_dea9360ab627",
+      "kind": "var",
+      "func": "ex0_mixed_precision",
+      "symbol": "lon2",
+      "anchor": "t2, double lon1, double lon2)"
+    },
+    {
+      "id": "E_c67d50a73131",
+      "kind": "var",
+      "func": "ex0_mixed_precision",
+      "symbol": "dLon",
+      "anchor": "double dLon = lon2 - lon1;"
+    },
+    {
+      "id": "E_c2ca182b986d",
+      "kind": "var",
+      "func": "ex0_mixed_precision",
+      "symbol": "s_lat1",
+      "anchor": "double s_lat1 = sin(lat1);"
+    },
+    {
+      "id": "E_9109092d2668",
+      "kind": "var",
+      "func": "ex0_mixed_precision",
+      "symbol": "c_lat1",
+      "anchor": "double c_lat1 = cos(lat1);"
+    },
+    {
+      "id": "E_57e9aa03f60b",
+      "kind": "var",
+      "func": "ex0_mixed_precision",
+      "symbol": "s_lat2",
+      "anchor": "double s_lat2 = sin(lat2);"
+    },
+    {
+      "id": "E_f62061376b7f",
+      "kind": "var",
+      "func": "ex0_mixed_precision",
+      "symbol": "c_lat2",
+      "anchor": "double c_lat2 = cos(lat2);"
+    },
+    {
+      "id": "E_27c8839d7d4a",
+      "kind": "var",
+      "func": "ex0_mixed_precision",
+      "symbol": "s_dLon",
+      "anchor": "double s_dLon = sin(dLon);"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "argv",
+      "anchor": "t main(int argc, char **argv)"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "lat1",
+      "anchor": "double lat1 = 40.7128 * M_PI /"
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "kind": "var",
+      "func": "main",
+      "symbol": "lon1",
+      "anchor": "double lon1 = -74.0060 * M_PI /"
+    },
+    {
+      "id": "E_f45078fb94f0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "lat2",
+      "anchor": "double lat2 = 34.0522 * M_PI /"
+    },
+    {
+      "id": "E_c9f4727db745",
+      "kind": "var",
+      "func": "main",
+      "symbol": "lon2",
+      "anchor": "double lon2 = -118.2437 * M_PI"
+    },
+    {
+      "id": "E_95305e235cdb",
+      "kind": "var",
+      "func": "main",
+      "symbol": "result",
+      "anchor": "double result = 0.0;"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

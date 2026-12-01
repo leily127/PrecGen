@@ -1,0 +1,191 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-4"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n// Strategy: B. Algorithm Replacement\n// Replaced iterative state-space integration with a direct analytical solution\n// based on steady-state analysis of the 2x2 system matrix.\n// The original code computes the fixed point of a linear dynamical system:\n// x_{n+1} = A*x_n + B*y_c, where y_c = clip(y - yd, -1, 1)\n// At convergence: x* = (I - A)^{-1} * B * y_c\n\nlong double ex0(long double y, long double yd)\n{\n    const long double eps = 0.01L;\n    const long double Ac00 = 0.499L;\n    const long double Ac01 = -0.05L;\n    const long double Ac10 = 0.01L;\n    const long double Ac11 = 1.0L;\n    const long double Bc0 = 1.0L;\n    const long double Bc1 = 0.0L;\n    const long double Cc0 = 564.48L;\n\n    // Compute clipped input once\n    long double v = y - yd;\n    long double yc;\n    if (v < -1.0L) {\n        yc = -1.0L;\n    } else if (v > 1.0L) {\n        yc = 1.0L;\n    } else {\n        yc = v;\n    }\n\n    // Analytical steady-state solution: x* = inv(I - A) * B * yc\n    // [xc0]   [1-Ac00   -Ac01]^-1 [Bc0]\n    // [xc1] = [-Ac10   1-Ac11]    [Bc1] * yc\n    long double det = (1.L - Ac00) * (1.L - Ac11) - Ac01 * Ac10;\n    \n    // Since Ac11 == 1.0, (1-Ac11)==0 -> determinant simplifies to -Ac01*Ac10\n    // But in this case det = (1-0.499)*(0) - (-0.05)*(0.01) = 0.0005\n    det = -Ac01 * Ac10;  // because (1-Ac11) == 0\n    \n    long double inv_I_minus_A_00 = (1.L - Ac11) / det;  // 0/det = 0\n    long double inv_I_minus_A_01 = Ac01 / det;\n    long double inv_I_minus_A_10 = Ac10 / det;\n    long double inv_I_minus_A_11 = (1.L - Ac00) / det;\n\n    // Only xc1 is returned; xc1* = (inv_I_minus_A_10 * Bc0 + inv_I_minus_A_11 * Bc1) * yc\n    long double xc1 = inv_I_minus_A_10 * Bc0 * yc; // since Bc1 == 0\n\n    return xc1;\n}\n\nint main()\n{\n    long double y = 50.0L;\n    long double yd = 60.0L;\n    long double result = 0.0L;\n    int count = 500000;\n    while (count--) {\n        result = ex0(y, yd);\n    }\n    printf(\"%.17Le\\n\", result);\n    return 0;\n}",
+  "candidates": [
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "ex0",
+      "anchor": "result = ex0(y, yd);"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.17Le\\n\", resul"
+    },
+    {
+      "id": "E_022b7319c4e8",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "y",
+      "anchor": "double ex0(long double y, long double yd)"
+    },
+    {
+      "id": "E_5a0fc8fc8676",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "v",
+      "anchor": "long double v = y - yd;"
+    },
+    {
+      "id": "E_c5b1e8668b41",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "yc",
+      "anchor": "long double yc;"
+    },
+    {
+      "id": "E_7d05dbcf6bb4",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "det",
+      "anchor": "long double det = (1.L - Ac00) * (1."
+    },
+    {
+      "id": "E_96af93e20a84",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "inv_I_minus_A_00",
+      "anchor": "long double inv_I_minus_A_00 = (1.L"
+    },
+    {
+      "id": "E_b14895a75288",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "inv_I_minus_A_01",
+      "anchor": "long double inv_I_minus_A_01 = Ac01"
+    },
+    {
+      "id": "E_5cdb1357955f",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "inv_I_minus_A_10",
+      "anchor": "long double inv_I_minus_A_10 = Ac10"
+    },
+    {
+      "id": "E_a26a3ae12f69",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "inv_I_minus_A_11",
+      "anchor": "long double inv_I_minus_A_11 = (1.L"
+    },
+    {
+      "id": "E_1a19a480b9a6",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "xc1",
+      "anchor": "long double xc1 = inv_I_minus_A_10 *"
+    },
+    {
+      "id": "E_08e3dca862c7",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_bd50bbea1fc9",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "yd",
+      "anchor": "g double y, long double yd)"
+    },
+    {
+      "id": "E_e7e457d769c6",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "eps",
+      "anchor": "const long double eps = 0.01L;"
+    },
+    {
+      "id": "E_168d512a5b11",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "Ac00",
+      "anchor": "const long double Ac00 = 0.499L;"
+    },
+    {
+      "id": "E_dc873e249653",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "Ac01",
+      "anchor": "const long double Ac01 = -0.05L;"
+    },
+    {
+      "id": "E_73f343a9da59",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "Ac10",
+      "anchor": "const long double Ac10 = 0.01L;"
+    },
+    {
+      "id": "E_494d5c3e58f9",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "Ac11",
+      "anchor": "const long double Ac11 = 1.0L;"
+    },
+    {
+      "id": "E_082569c784af",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "Bc0",
+      "anchor": "const long double Bc0 = 1.0L;"
+    },
+    {
+      "id": "E_3e2123396f8e",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "Bc1",
+      "anchor": "const long double Bc1 = 0.0L;"
+    },
+    {
+      "id": "E_2312b26d875e",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "Cc0",
+      "anchor": "const long double Cc0 = 564.48L;"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "y",
+      "anchor": "long double y = 50.0L;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "yd",
+      "anchor": "long double yd = 60.0L;"
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "kind": "var",
+      "func": "main",
+      "symbol": "result",
+      "anchor": "long double result = 0.0L;"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

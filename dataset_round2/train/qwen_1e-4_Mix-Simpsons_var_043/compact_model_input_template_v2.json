@@ -1,0 +1,142 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-4"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n#define ITERS 1\n\n// Using double for function evaluation as it's less sensitive to precision here\ndouble fun(double x) {\n    const double pi = 3.14159265358979323846; // MIXED_PRECISION_CANDIDATE\n    return sin(pi * x);\n}\n\nint main(int argc, char **argv)\n{\n    int l;\n    const int n = 1000000;\n    double a, b, h, s1, x; // Keep integration variables in double for accuracy\n    double fx;               // Temporary function value in single precision\n    double fuzz = 1e-13;    // Adjusted fuzz for double precision comparison\n\n    for (l = 0; l < ITERS; l++) {\n        a = 0.0;\n        b = 1.0;\n        h = (b - a) / (2.0 * n);\n        s1 = 0.0;\n        x = a;\n\n        // First point\n        fx = fun((float)x); // MIXED_PRECISION_CANDIDATE\n        s1 += fx;\n\n        // Unroll loop slightly and avoid goto\n        while (1) {\n            x += h;\n            fx = fun((float)x); // MIXED_PRECISION_CANDIDATE\n            s1 += 4.0 * fx;\n\n            x += h;\n            if (x + fuzz >= b) break;\n\n            fx = fun((float)x); // MIXED_PRECISION_CANDIDATE\n            s1 += 2.0 * fx;\n        }\n\n        // Last point\n        fx = fun((float)x); // MIXED_PRECISION_CANDIDATE\n        s1 += fx;\n    }\n\n    printf(\"%.16e\\n\", h * s1 / 3.0);\n    return 0;\n}",
+  "candidates": [
+    {
+      "id": "E_3a6dee252d10",
+      "kind": "call",
+      "func": "fun",
+      "symbol": "sin",
+      "anchor": "return sin(pi * x);"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "fun",
+      "anchor": "fx = fun((float)x); // MIXED_"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "fun",
+      "anchor": "fx = fun((float)x); // MIXED_"
+    },
+    {
+      "id": "E_7d93576ef17b",
+      "kind": "call",
+      "func": "main",
+      "symbol": "fun",
+      "anchor": "fx = fun((float)x); // MIXED_"
+    },
+    {
+      "id": "E_ae40a4668715",
+      "kind": "call",
+      "func": "main",
+      "symbol": "fun",
+      "anchor": "fx = fun((float)x); // MIXED_"
+    },
+    {
+      "id": "E_981b54fc45b6",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.16e\\n\", h * s1"
+    },
+    {
+      "id": "E_62e12f258ddc",
+      "kind": "var",
+      "func": "fun",
+      "symbol": "x",
+      "anchor": "double fun(double x) {"
+    },
+    {
+      "id": "E_eba5bd4d91c2",
+      "kind": "var",
+      "func": "fun",
+      "symbol": "pi",
+      "anchor": "const double pi = 3.14159265358979323"
+    },
+    {
+      "id": "E_810d912e2709",
+      "kind": "var",
+      "func": "fun",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "argv",
+      "anchor": "t main(int argc, char **argv)"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "a",
+      "anchor": "double a, b, h, s1, x; // Keep"
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "kind": "var",
+      "func": "main",
+      "symbol": "b",
+      "anchor": "double a, b, h, s1, x; // Keep int"
+    },
+    {
+      "id": "E_f45078fb94f0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "h",
+      "anchor": "double a, b, h, s1, x; // Keep integr"
+    },
+    {
+      "id": "E_c9f4727db745",
+      "kind": "var",
+      "func": "main",
+      "symbol": "s1",
+      "anchor": "double a, b, h, s1, x; // Keep integrati"
+    },
+    {
+      "id": "E_95305e235cdb",
+      "kind": "var",
+      "func": "main",
+      "symbol": "x",
+      "anchor": "double a, b, h, s1, x; // Keep integration v"
+    },
+    {
+      "id": "E_566aad0791df",
+      "kind": "var",
+      "func": "main",
+      "symbol": "fx",
+      "anchor": "double fx;               // Tem"
+    },
+    {
+      "id": "E_b3ba977585a6",
+      "kind": "var",
+      "func": "main",
+      "symbol": "fuzz",
+      "anchor": "double fuzz = 1e-13;    // Adju"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

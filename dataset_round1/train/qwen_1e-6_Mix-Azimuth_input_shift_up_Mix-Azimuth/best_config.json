@@ -1,0 +1,259 @@
+{
+  "calls": {
+    "ex0": [
+      {
+        "column": 21,
+        "file": "Mix-Azimuth.c",
+        "line": 10,
+        "type": "sinf"
+      },
+      {
+        "column": 21,
+        "file": "Mix-Azimuth.c",
+        "line": 11,
+        "type": "cosf"
+      },
+      {
+        "column": 21,
+        "file": "Mix-Azimuth.c",
+        "line": 12,
+        "type": "sinf"
+      },
+      {
+        "column": 21,
+        "file": "Mix-Azimuth.c",
+        "line": 13,
+        "type": "cosf"
+      },
+      {
+        "column": 21,
+        "file": "Mix-Azimuth.c",
+        "line": 14,
+        "type": "sinf"
+      },
+      {
+        "column": 21,
+        "file": "Mix-Azimuth.c",
+        "line": 15,
+        "type": "cosf"
+      },
+      {
+        "column": 16,
+        "file": "Mix-Azimuth.c",
+        "line": 16,
+        "type": "atanf"
+      }
+    ],
+    "main": [
+      {
+        "column": 18,
+        "file": "Mix-Azimuth.c",
+        "line": 30,
+        "type": "ex0"
+      },
+      {
+        "column": 5,
+        "file": "Mix-Azimuth.c",
+        "line": 32,
+        "type": "printf"
+      }
+    ]
+  },
+  "global": null,
+  "local": {
+    "ex0": [
+      {
+        "column": 19,
+        "file": "Mix-Azimuth.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 7,
+        "name": "lat1",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 32,
+        "file": "Mix-Azimuth.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 7,
+        "name": "lat2",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 45,
+        "file": "Mix-Azimuth.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 7,
+        "name": "lon1",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 58,
+        "file": "Mix-Azimuth.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 7,
+        "name": "lon2",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "Mix-Azimuth.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 9,
+        "name": "dLon",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "Mix-Azimuth.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 10,
+        "name": "s_lat1",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "Mix-Azimuth.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 11,
+        "name": "c_lat1",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "Mix-Azimuth.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 12,
+        "name": "s_lat2",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "Mix-Azimuth.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 13,
+        "name": "c_lat2",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "Mix-Azimuth.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 14,
+        "name": "s_dLon",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "Mix-Azimuth.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 15,
+        "name": "c_dLon",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "Mix-Azimuth.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 16,
+        "name": "r",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 0,
+        "file": "Mix-Azimuth.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 0,
+        "name": "ret.",
+        "range": [],
+        "type": "float"
+      }
+    ],
+    "main": [
+      {
+        "column": 27,
+        "file": "Mix-Azimuth.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 20,
+        "name": "argv",
+        "range": [],
+        "type": "char**"
+      },
+      {
+        "column": 12,
+        "file": "Mix-Azimuth.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 22,
+        "name": "lat1",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "Mix-Azimuth.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 23,
+        "name": "lon1",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "Mix-Azimuth.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 24,
+        "name": "lat2",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "Mix-Azimuth.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 25,
+        "name": "lon2",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "Mix-Azimuth.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 26,
+        "name": "result",
+        "range": [],
+        "type": "float"
+      }
+    ]
+  }
+}

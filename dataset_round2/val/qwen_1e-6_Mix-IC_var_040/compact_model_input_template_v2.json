@@ -1,0 +1,191 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-6"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n// Strategy: C. Data Layout / Parallelism\n// Restructured to compute multiple time points at once using array-of-structs layout\n// Enables potential vectorization and batch processing\n\ntypedef struct {\n    double t;\n    double current;\n} TimeCurrentPair;\n\nvoid ex0_batch(TimeCurrentPair *pairs, int n, \n               double resistance, double frequency, double inductance, double maxVoltage)\n{\n    double pi = 3.14159265359;\n    double impedance_re = resistance;\n    double impedance_im = (2.0 * pi) * frequency * inductance;\n    double denom = (impedance_re * impedance_re) + (impedance_im * impedance_im);\n    double mag_factor = maxVoltage / denom;\n    double phase_offset = atan(-impedance_im / impedance_re);\n    double angular_freq = 2.0 * pi * frequency;\n\n    // Process all time points in batch\n    for (int i = 0; i < n; i++) {\n        double t = pairs[i].t;\n        double phase = angular_freq * t + phase_offset;\n        pairs[i].current = sqrt(impedance_re*impedance_re + impedance_im*impedance_im) * mag_factor * cos(phase);\n    }\n}\n\nint main()\n{\n    const int num_points = 7;\n    TimeCurrentPair pairs[num_points];\n    \n    // Initialize multiple time points\n    for (int i = 0; i < num_points; i++) {\n        pairs[i].t = 0.01 + i * 0.001;\n    }\n\n    double resistance = 10.0;\n    double frequency = 50.0;\n    double inductance = 0.1;\n    double maxVoltage = 220.0;\n\n    // Repeat batch computation for performance measurement\n    int count = 1428571; // ~10M total calls (1428571 * 7 ≈ 10M)\n    while (count--) {\n        ex0_batch(pairs, num_points, resistance, frequency, inductance, maxVoltage);\n    }\n\n    // Output final value of first time point to match original behavior\n    printf(\"%.13e\\n\", pairs[0].current);\n\n    return 0;\n}",
+  "candidates": [
+    {
+      "id": "E_3f0ba5e84336",
+      "kind": "call",
+      "func": "ex0_batch",
+      "symbol": "atan",
+      "anchor": "double phase_offset = atan(-impedance_im / imp"
+    },
+    {
+      "id": "E_587814b7ccf7",
+      "kind": "call",
+      "func": "ex0_batch",
+      "symbol": "sqrt",
+      "anchor": "pairs[i].current = sqrt(impedance_re*impeda"
+    },
+    {
+      "id": "E_4161bafa647f",
+      "kind": "call",
+      "func": "ex0_batch",
+      "symbol": "cos",
+      "anchor": "ance_im) * mag_factor * cos(phase);"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "ex0_batch",
+      "anchor": "ex0_batch(pairs, num_poi"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", pairs["
+    },
+    {
+      "id": "E_c3b7a9bec63f",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "pairs",
+      "anchor": "_batch(TimeCurrentPair *pairs, int n,"
+    },
+    {
+      "id": "E_6289b7737a41",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "phase_offset",
+      "anchor": "double phase_offset = atan(-imp"
+    },
+    {
+      "id": "E_e6e0e1afd780",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "angular_freq",
+      "anchor": "double angular_freq = 2.0 * pi"
+    },
+    {
+      "id": "E_75a78f163e98",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "t",
+      "anchor": "double t = pairs[i].t;"
+    },
+    {
+      "id": "E_1f4a48a0bd99",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "phase",
+      "anchor": "double phase = angular_freq * t"
+    },
+    {
+      "id": "E_9a37f8a2fdb8",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "resistance",
+      "anchor": "double resistance, double frequ"
+    },
+    {
+      "id": "E_30eec00e3c74",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "frequency",
+      "anchor": "uble resistance, double frequency, double induct"
+    },
+    {
+      "id": "E_ab98db76a74d",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "inductance",
+      "anchor": "ouble frequency, double inductance, double maxVo"
+    },
+    {
+      "id": "E_49399d55a708",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "maxVoltage",
+      "anchor": "uble inductance, double maxVoltage)"
+    },
+    {
+      "id": "E_7491f9b2dc3f",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "pi",
+      "anchor": "double pi = 3.14159265359;"
+    },
+    {
+      "id": "E_f8c32212a4fb",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "impedance_re",
+      "anchor": "double impedance_re = resistanc"
+    },
+    {
+      "id": "E_68639d3318f0",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "impedance_im",
+      "anchor": "double impedance_im = (2.0 * pi"
+    },
+    {
+      "id": "E_148fc5015810",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "denom",
+      "anchor": "double denom = (impedance_re *"
+    },
+    {
+      "id": "E_8f9989ba49bc",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "mag_factor",
+      "anchor": "double mag_factor = maxVoltage"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "vla",
+      "anchor": "TimeCurrentPair pairs[nu"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "resistance",
+      "anchor": "double resistance = 10.0;"
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "kind": "var",
+      "func": "main",
+      "symbol": "frequency",
+      "anchor": "double frequency = 50.0;"
+    },
+    {
+      "id": "E_f45078fb94f0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "inductance",
+      "anchor": "double inductance = 0.1;"
+    },
+    {
+      "id": "E_c9f4727db745",
+      "kind": "var",
+      "func": "main",
+      "symbol": "maxVoltage",
+      "anchor": "double maxVoltage = 220.0;"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-8"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n/* Variant 3: Gauss-Kronrod 7-15 (approx) for exp(-x^2) on [0,1]. */\n\nstatic const double xg[7] = {0.0, -0.405845, 0.405845, -0.741531, 0.741531, -0.949108, 0.949108};\nstatic const double wg[7] = {0.417959, 0.381830, 0.381830, 0.279705, 0.279705, 0.129485, 0.129485};\n\nstatic double f(double x) { return exp(-x*x); }\n\nint main(void) {\n    double acc = 0.0;\n    for (int k = 0; k < 10000; ++k) {\n        double sum = 0.0;\n        for (int i = 0; i < 7; ++i) sum += wg[i] * f(0.5 * (xg[i] + 1.0));\n        acc += 0.5 * sum;\n    }\n    printf(\"%.13e\\n\", acc);\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_80214ee1f91b",
+      "kind": "call",
+      "func": "f",
+      "symbol": "exp",
+      "anchor": "le f(double x) { return exp(-x*x); }"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "f",
+      "anchor": "7; ++i) sum += wg[i] * f(0.5 * (xg[i] + 1.0));"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", acc);"
+    },
+    {
+      "id": "E_6e0515e49bdb",
+      "kind": "var",
+      "func": null,
+      "symbol": "wg",
+      "anchor": "static const double wg[7] = {0.417959, 0.381830,"
+    },
+    {
+      "id": "E_e38adde9bc60",
+      "kind": "var",
+      "func": null,
+      "symbol": "xg",
+      "anchor": "static const double xg[7] = {0.0, -0.405845, 0.4"
+    },
+    {
+      "id": "E_c750221853d6",
+      "kind": "var",
+      "func": "f",
+      "symbol": "x",
+      "anchor": "static double f(double x) { return exp(-x*x); }"
+    },
+    {
+      "id": "E_71dbfaaeac15",
+      "kind": "var",
+      "func": "f",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "acc",
+      "anchor": "double acc = 0.0;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "sum",
+      "anchor": "double sum = 0.0;"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

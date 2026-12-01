@@ -1,0 +1,94 @@
+{
+  "best_global_step": 50,
+  "best_metric": 0.05193289369344711,
+  "best_model_checkpoint": "../save_model/stage2/checkpoint-50",
+  "epoch": 1.0,
+  "eval_steps": 25,
+  "global_step": 50,
+  "is_hyper_param_search": false,
+  "is_local_process_zero": true,
+  "is_world_process_zero": true,
+  "log_history": [
+    {
+      "epoch": 0.20202020202020202,
+      "grad_norm": 0.09550280123949051,
+      "learning_rate": 4.801624716691072e-05,
+      "loss": 0.0242,
+      "step": 10
+    },
+    {
+      "epoch": 0.40404040404040403,
+      "grad_norm": 0.10937272012233734,
+      "learning_rate": 3.7014543879667094e-05,
+      "loss": 0.0292,
+      "step": 20
+    },
+    {
+      "epoch": 0.5050505050505051,
+      "eval_loss": 0.054058898240327835,
+      "eval_runtime": 37.0209,
+      "eval_samples_per_second": 2.647,
+      "eval_steps_per_second": 2.647,
+      "step": 25
+    },
+    {
+      "epoch": 0.6060606060606061,
+      "grad_norm": 0.2948768138885498,
+      "learning_rate": 2.0841766135421752e-05,
+      "loss": 0.0275,
+      "step": 30
+    },
+    {
+      "epoch": 0.8080808080808081,
+      "grad_norm": 0.10558200627565384,
+      "learning_rate": 6.458697358801061e-06,
+      "loss": 0.0287,
+      "step": 40
+    },
+    {
+      "epoch": 1.0,
+      "grad_norm": 0.10411795228719711,
+      "learning_rate": 5.5828034421170907e-08,
+      "loss": 0.0217,
+      "step": 50
+    },
+    {
+      "epoch": 1.0,
+      "eval_loss": 0.05193289369344711,
+      "eval_runtime": 37.2984,
+      "eval_samples_per_second": 2.627,
+      "eval_steps_per_second": 2.627,
+      "step": 50
+    }
+  ],
+  "logging_steps": 10,
+  "max_steps": 50,
+  "num_input_tokens_seen": 0,
+  "num_train_epochs": 1,
+  "save_steps": 25,
+  "stateful_callbacks": {
+    "EarlyStoppingCallback": {
+      "args": {
+        "early_stopping_patience": 2,
+        "early_stopping_threshold": 0.0
+      },
+      "attributes": {
+        "early_stopping_patience_counter": 0
+      }
+    },
+    "TrainerControl": {
+      "args": {
+        "should_epoch_stop": false,
+        "should_evaluate": false,
+        "should_log": false,
+        "should_save": true,
+        "should_training_stop": true
+      },
+      "attributes": {}
+    }
+  },
+  "total_flos": 5.481685308085862e+16,
+  "train_batch_size": 1,
+  "trial_name": null,
+  "trial_params": null
+}

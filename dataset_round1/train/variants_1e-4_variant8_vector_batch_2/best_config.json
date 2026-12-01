@@ -1,0 +1,135 @@
+{
+  "calls": {
+    "fun": [
+      {
+        "column": 14,
+        "file": "variant8_vector_batch_2.c",
+        "line": 11,
+        "type": "sinf"
+      }
+    ],
+    "main": [
+      {
+        "column": 24,
+        "file": "variant8_vector_batch_2.c",
+        "line": 23,
+        "type": "fun"
+      },
+      {
+        "column": 37,
+        "file": "variant8_vector_batch_2.c",
+        "line": 23,
+        "type": "fun"
+      },
+      {
+        "column": 20,
+        "file": "variant8_vector_batch_2.c",
+        "line": 24,
+        "type": "sqrtf"
+      },
+      {
+        "column": 5,
+        "file": "variant8_vector_batch_2.c",
+        "line": 27,
+        "type": "printf"
+      }
+    ]
+  },
+  "global": null,
+  "local": {
+    "fun": [
+      {
+        "column": 26,
+        "file": "variant8_vector_batch_2.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 6,
+        "name": "x",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant8_vector_batch_2.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 7,
+        "name": "t",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "variant8_vector_batch_2.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 8,
+        "name": "d",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 0,
+        "file": "variant8_vector_batch_2.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 0,
+        "name": "ret.",
+        "range": [],
+        "type": "float"
+      }
+    ],
+    "main": [
+      {
+        "column": 12,
+        "file": "variant8_vector_batch_2.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 17,
+        "name": "xs",
+        "range": [],
+        "type": "double[4]"
+      },
+      {
+        "column": 12,
+        "file": "variant8_vector_batch_2.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 18,
+        "name": "h",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant8_vector_batch_2.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 19,
+        "name": "acc",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 20,
+        "file": "variant8_vector_batch_2.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 22,
+        "name": "x",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 20,
+        "file": "variant8_vector_batch_2.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 23,
+        "name": "d",
+        "range": [],
+        "type": "double"
+      }
+    ]
+  }
+}

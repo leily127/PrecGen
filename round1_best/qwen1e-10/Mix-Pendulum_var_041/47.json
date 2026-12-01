@@ -1,0 +1,229 @@
+{
+  "calls": {
+    "ex0": [
+      {
+        "column": 33,
+        "file": "Mix-Pendulum_var_041.c",
+        "line": 14,
+        "type": "sin"
+      },
+      {
+        "column": 33,
+        "file": "Mix-Pendulum_var_041.c",
+        "line": 17,
+        "type": "sin"
+      }
+    ],
+    "main": [
+      {
+        "column": 18,
+        "file": "Mix-Pendulum_var_041.c",
+        "line": 35,
+        "type": "ex0"
+      },
+      {
+        "column": 5,
+        "file": "Mix-Pendulum_var_041.c",
+        "line": 37,
+        "type": "printf"
+      }
+    ]
+  },
+  "global": null,
+  "local": {
+    "ex0": [
+      {
+        "column": 19,
+        "file": "Mix-Pendulum_var_041.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 4,
+        "name": "t0",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 30,
+        "file": "Mix-Pendulum_var_041.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 4,
+        "name": "w0",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 41,
+        "file": "Mix-Pendulum_var_041.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 4,
+        "name": "N",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "Mix-Pendulum_var_041.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 6,
+        "name": "h",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "Mix-Pendulum_var_041.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 7,
+        "name": "L",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "Mix-Pendulum_var_041.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 8,
+        "name": "g",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "Mix-Pendulum_var_041.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 9,
+        "name": "t",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "Mix-Pendulum_var_041.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 10,
+        "name": "w",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "Mix-Pendulum_var_041.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 11,
+        "name": "n",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "Mix-Pendulum_var_041.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 14,
+        "name": "k1w",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "Mix-Pendulum_var_041.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 15,
+        "name": "k2t",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "Mix-Pendulum_var_041.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 16,
+        "name": "t_1",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "Mix-Pendulum_var_041.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 17,
+        "name": "k2w",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "Mix-Pendulum_var_041.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 18,
+        "name": "w_2",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 0,
+        "file": "Mix-Pendulum_var_041.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 0,
+        "name": "ret.",
+        "range": [],
+        "type": "double"
+      }
+    ],
+    "main": [
+      {
+        "column": 12,
+        "file": "Mix-Pendulum_var_041.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 28,
+        "name": "t0",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "Mix-Pendulum_var_041.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 29,
+        "name": "w0",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "Mix-Pendulum_var_041.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 30,
+        "name": "N",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "Mix-Pendulum_var_041.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 31,
+        "name": "result",
+        "range": [],
+        "type": "double"
+      }
+    ]
+  }
+}

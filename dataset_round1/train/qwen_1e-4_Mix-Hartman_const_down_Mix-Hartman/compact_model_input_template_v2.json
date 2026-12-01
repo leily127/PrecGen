@@ -1,0 +1,177 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-4"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n/* Auto-generated variant from Mix-Hartman: const_down */\n\ndouble ex0(double x1, double x2, double x3)\n{\n    double e1 = (3.0 * (x1 - 0.350455) * (x1 - 0.3689)) + (9.5 * (x2 - 0.117) * (x2 - 0.11115)) + (30.0 * (x3 - 0.253935) * (x3 - 0.2673));\n    double e2 = (0.095 * (x1 - 0.4699) * (x1 - 0.4464049999999999)) + (10.0 * (x2 - 0.4167649999999999) * (x2 - 0.4387)) + (33.25 * (x3 - 0.747) * (x3 - 0.70965));\n    double e3 = (3.0 * (x1 - 0.103645) * (x1 - 0.1091)) + (9.5 * (x2 - 0.8732) * (x2 - 0.8295399999999999)) + (30.0 * (x3 - 0.5269649999999999) * (x3 - 0.5547));\n    double e4 = (0.095 * (x1 - 0.03815) * (x1 - 0.0362425)) + (10.0 * (x2 - 0.545585) * (x2 - 0.5743)) + (33.25 * (x3 - 0.8828) * (x3 - 0.83866));\n    double exp1 = exp(-e1);\n    double exp2 = exp(-e2);\n    double exp3 = exp(-e3);\n    double exp4 = exp(-e4);\n    return -(1.0 * exp1 + 1.14 * exp2 + 3.0 * exp3 + 3.04 * exp4);\n}\n\nint main()\n{\n    double x1 = 0.5;\n    double x2 = 0.6649999999999999;\n    double x3 = 0.9;\n    double result = 0.0;\n    int count = 20000000;\n    while (count--)\n    {\n        result = ex0(x1, x2, x3);\n    }\n    printf(\"%.13e\\n\", result);\n    return 0;\n}",
+  "candidates": [
+    {
+      "id": "E_56d3e2e0603e",
+      "kind": "call",
+      "func": "ex0",
+      "symbol": "exp",
+      "anchor": "double exp1 = exp(-e1);"
+    },
+    {
+      "id": "E_7f802c6a6a15",
+      "kind": "call",
+      "func": "ex0",
+      "symbol": "exp",
+      "anchor": "double exp2 = exp(-e2);"
+    },
+    {
+      "id": "E_eda7e50ac546",
+      "kind": "call",
+      "func": "ex0",
+      "symbol": "exp",
+      "anchor": "double exp3 = exp(-e3);"
+    },
+    {
+      "id": "E_08598c93485c",
+      "kind": "call",
+      "func": "ex0",
+      "symbol": "exp",
+      "anchor": "double exp4 = exp(-e4);"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "ex0",
+      "anchor": "result = ex0(x1, x2, x3);"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", result"
+    },
+    {
+      "id": "E_022b7319c4e8",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "x1",
+      "anchor": "double ex0(double x1, double x2, double x3"
+    },
+    {
+      "id": "E_5a0fc8fc8676",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "exp4",
+      "anchor": "double exp4 = exp(-e4);"
+    },
+    {
+      "id": "E_c5b1e8668b41",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_bd50bbea1fc9",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "x2",
+      "anchor": "e ex0(double x1, double x2, double x3)"
+    },
+    {
+      "id": "E_e7e457d769c6",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "x3",
+      "anchor": "e x1, double x2, double x3)"
+    },
+    {
+      "id": "E_168d512a5b11",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "e1",
+      "anchor": "double e1 = (3.0 * (x1 - 0.3504"
+    },
+    {
+      "id": "E_dc873e249653",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "e2",
+      "anchor": "double e2 = (0.095 * (x1 - 0.46"
+    },
+    {
+      "id": "E_73f343a9da59",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "e3",
+      "anchor": "double e3 = (3.0 * (x1 - 0.1036"
+    },
+    {
+      "id": "E_494d5c3e58f9",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "e4",
+      "anchor": "double e4 = (0.095 * (x1 - 0.03"
+    },
+    {
+      "id": "E_082569c784af",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "exp1",
+      "anchor": "double exp1 = exp(-e1);"
+    },
+    {
+      "id": "E_3e2123396f8e",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "exp2",
+      "anchor": "double exp2 = exp(-e2);"
+    },
+    {
+      "id": "E_2312b26d875e",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "exp3",
+      "anchor": "double exp3 = exp(-e3);"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "x1",
+      "anchor": "double x1 = 0.5;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "x2",
+      "anchor": "double x2 = 0.6649999999999999;"
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "kind": "var",
+      "func": "main",
+      "symbol": "x3",
+      "anchor": "double x3 = 0.9;"
+    },
+    {
+      "id": "E_f45078fb94f0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "result",
+      "anchor": "double result = 0.0;"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

@@ -1,0 +1,373 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260329/dataset_round1/train/variants_1e-4_variant5_long_double_ref/base_config.json",
+  "entity_count": 19,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant5_long_double_ref.c",
+      "line": 29,
+      "column": 45,
+      "isParam": null,
+      "current_type": "simulate",
+      "allowed_types": [
+        "simulate"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant5_long_double_ref.c",
+      "line": 30,
+      "column": 5,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "acc",
+      "file": "variant5_long_double_ref.c",
+      "line": 28,
+      "column": 17,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_3b811b169e4f",
+      "path": "local.simulate[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "y",
+      "file": "variant5_long_double_ref.c",
+      "line": 6,
+      "column": 41,
+      "isParam": true,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_a49ad81a11a1",
+      "path": "local.simulate[10].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "xc1",
+      "file": "variant5_long_double_ref.c",
+      "line": 14,
+      "column": 29,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e1f490a4ff3d",
+      "path": "local.simulate[11].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "e",
+      "file": "variant5_long_double_ref.c",
+      "line": 15,
+      "column": 17,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_144b1d718525",
+      "path": "local.simulate[12].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "v",
+      "file": "variant5_long_double_ref.c",
+      "line": 17,
+      "column": 21,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_0211744ba824",
+      "path": "local.simulate[13].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "yc",
+      "file": "variant5_long_double_ref.c",
+      "line": 18,
+      "column": 21,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_c92eca75b188",
+      "path": "local.simulate[14].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "yc_out",
+      "file": "variant5_long_double_ref.c",
+      "line": 23,
+      "column": 17,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_b3c0e051c75f",
+      "path": "local.simulate[15].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "variant5_long_double_ref.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "x86_fp80",
+      "allowed_types": [
+        "x86_fp80"
+      ]
+    },
+    {
+      "id": "E_432e9493e8c0",
+      "path": "local.simulate[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "yd",
+      "file": "variant5_long_double_ref.c",
+      "line": 6,
+      "column": 56,
+      "isParam": true,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_11565f5bf30c",
+      "path": "local.simulate[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "eps",
+      "file": "variant5_long_double_ref.c",
+      "line": 7,
+      "column": 17,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_a9c2650b7f07",
+      "path": "local.simulate[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "Ac00",
+      "file": "variant5_long_double_ref.c",
+      "line": 8,
+      "column": 17,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_2144807fa1f7",
+      "path": "local.simulate[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "Ac01",
+      "file": "variant5_long_double_ref.c",
+      "line": 9,
+      "column": 17,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e01da4b49b5d",
+      "path": "local.simulate[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "Ac10",
+      "file": "variant5_long_double_ref.c",
+      "line": 10,
+      "column": 17,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_8e3b83259df5",
+      "path": "local.simulate[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "Ac11",
+      "file": "variant5_long_double_ref.c",
+      "line": 11,
+      "column": 17,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_fe0bf9a4c834",
+      "path": "local.simulate[7].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "Bc0",
+      "file": "variant5_long_double_ref.c",
+      "line": 12,
+      "column": 17,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_2cdd93793507",
+      "path": "local.simulate[8].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "Cc0",
+      "file": "variant5_long_double_ref.c",
+      "line": 13,
+      "column": 17,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_f188926b797d",
+      "path": "local.simulate[9].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "xc0",
+      "file": "variant5_long_double_ref.c",
+      "line": 14,
+      "column": 17,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    }
+  ]
+}

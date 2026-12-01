@@ -1,0 +1,207 @@
+{
+    "calls": {
+        "funp": [
+            {
+                "column": 14,
+                "file": "variant5_romberg.c",
+                "line": 11,
+                "type": "cos"
+            }
+        ],
+        "integrand": [
+            {
+                "column": 17,
+                "file": "variant5_romberg.c",
+                "line": 17,
+                "type": "funp"
+            },
+            {
+                "column": 12,
+                "file": "variant5_romberg.c",
+                "line": 18,
+                "type": "sqrt"
+            }
+        ],
+        "main": [
+            {
+                "column": 43,
+                "file": "variant5_romberg.c",
+                "line": 43,
+                "type": "romberg"
+            },
+            {
+                "column": 5,
+                "file": "variant5_romberg.c",
+                "line": 44,
+                "type": "printf"
+            }
+        ],
+        "romberg": [
+            {
+                "column": 26,
+                "file": "variant5_romberg.c",
+                "line": 24,
+                "type": "integrand"
+            },
+            {
+                "column": 43,
+                "file": "variant5_romberg.c",
+                "line": 24,
+                "type": "integrand"
+            },
+            {
+                "column": 20,
+                "file": "variant5_romberg.c",
+                "line": 30,
+                "type": "integrand"
+            },
+            {
+                "column": 25,
+                "file": "variant5_romberg.c",
+                "line": 34,
+                "type": "pow"
+            }
+        ]
+    },
+    "global": null,
+    "local": {
+        "funp": [
+            {
+                "column": 27,
+                "file": "variant5_romberg.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 6,
+                "name": "x",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "variant5_romberg.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 7,
+                "name": "d",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "variant5_romberg.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 8,
+                "name": "s",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 0,
+                "file": "variant5_romberg.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 0,
+                "name": "ret.",
+                "range": [],
+                "type": "double"
+            }
+        ],
+        "integrand": [
+            {
+                "column": 32,
+                "file": "variant5_romberg.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 16,
+                "name": "x",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "variant5_romberg.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 17,
+                "name": "fp",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 0,
+                "file": "variant5_romberg.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 0,
+                "name": "ret.",
+                "range": [],
+                "type": "double"
+            }
+        ],
+        "main": [
+            {
+                "column": 12,
+                "file": "variant5_romberg.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 42,
+                "name": "acc",
+                "range": [],
+                "type": "double"
+            }
+        ],
+        "romberg": [
+            {
+                "column": 12,
+                "file": "variant5_romberg.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 22,
+                "name": "h",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "variant5_romberg.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 23,
+                "name": "R",
+                "range": [],
+                "type": "double[25]"
+            },
+            {
+                "column": 16,
+                "file": "variant5_romberg.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 27,
+                "name": "sum",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 20,
+                "file": "variant5_romberg.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 34,
+                "name": "p4",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 0,
+                "file": "variant5_romberg.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 0,
+                "name": "ret.",
+                "range": [],
+                "type": "double"
+            }
+        ]
+    }
+}

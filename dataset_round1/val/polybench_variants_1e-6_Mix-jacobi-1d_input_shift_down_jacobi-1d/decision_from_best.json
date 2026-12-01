@@ -1,0 +1,28 @@
+{
+  "edits": [
+    {
+      "id": "E_01db4b0341a3",
+      "type": "sqrtf"
+    },
+    {
+      "id": "E_1bd61fc55160",
+      "type": "double"
+    },
+    {
+      "id": "E_2b79fe1c4337",
+      "type": "double"
+    },
+    {
+      "id": "E_dd6ef8610b57",
+      "type": "double"
+    },
+    {
+      "id": "E_e3711c41f850",
+      "type": "double"
+    },
+    {
+      "id": "E_ef89bf1c36ab",
+      "type": "long double*"
+    }
+  ]
+}

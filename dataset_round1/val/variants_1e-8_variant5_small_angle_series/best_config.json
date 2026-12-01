@@ -1,0 +1,159 @@
+{
+  "calls": {
+    "azimuth_small": [
+      {
+        "column": 25,
+        "file": "variant5_small_angle_series.c",
+        "line": 9,
+        "type": "cosf"
+      },
+      {
+        "column": 12,
+        "file": "variant5_small_angle_series.c",
+        "line": 9,
+        "type": "atan2"
+      }
+    ],
+    "main": [
+      {
+        "column": 16,
+        "file": "variant5_small_angle_series.c",
+        "line": 16,
+        "type": "azimuth_small"
+      },
+      {
+        "column": 5,
+        "file": "variant5_small_angle_series.c",
+        "line": 18,
+        "type": "printf"
+      }
+    ]
+  },
+  "global": null,
+  "local": {
+    "azimuth_small": [
+      {
+        "column": 36,
+        "file": "variant5_small_angle_series.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 6,
+        "name": "lat1",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 49,
+        "file": "variant5_small_angle_series.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 6,
+        "name": "lat2",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 62,
+        "file": "variant5_small_angle_series.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 6,
+        "name": "lon1",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 75,
+        "file": "variant5_small_angle_series.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 6,
+        "name": "lon2",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant5_small_angle_series.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 7,
+        "name": "dlat",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant5_small_angle_series.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 8,
+        "name": "dlon",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 0,
+        "file": "variant5_small_angle_series.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 0,
+        "name": "ret.",
+        "range": [],
+        "type": "double"
+      }
+    ],
+    "main": [
+      {
+        "column": 12,
+        "file": "variant5_small_angle_series.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 13,
+        "name": "lat1",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 24,
+        "file": "variant5_small_angle_series.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 13,
+        "name": "lat2",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 39,
+        "file": "variant5_small_angle_series.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 13,
+        "name": "lon1",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 51,
+        "file": "variant5_small_angle_series.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 13,
+        "name": "lon2",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant5_small_angle_series.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 14,
+        "name": "acc",
+        "range": [],
+        "type": "double"
+      }
+    ]
+  }
+}

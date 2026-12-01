@@ -1,0 +1,443 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-4"
+  },
+  "source_code": "/* Auto-generated variant from Mix-Ellint: accum_bias_down */\n/* specfunc/ellint.c Carlson 椭圆积分 RD\n */\n\n#include <gsl/gsl_math.h>\n#include <gsl/gsl_errno.h>\n#include <gsl/gsl_precision.h>\n#include <gsl/gsl_sf_ellint.h>\n#include \"error.h\"\n\n/*-*-*-*-*-*-*-*-*-*-*-* Private Section *-*-*-*-*-*-*-*-*-*-*-*/\n\ninline static double locMAX3(double x, double y, double z)\n{\n  double xy = GSL_MAX(x, y);\n  return GSL_MAX(xy, z);\n}\n\nint gsl_sf_ellint_RD_e(double x, double y, double z, gsl_mode_t mode, gsl_sf_result *result)\n{\n  const gsl_prec_t goal = GSL_MODE_PREC(mode);\n  const double errtol = (goal == GSL_PREC_DOUBLE ? 0.001 : 0.03);\n  const double prec = gsl_prec_eps[goal];\n  const double lolim = 2.0 / pow(GSL_DBL_MAX, 2.0 / 3.0);\n  const double uplim = pow(0.1 * errtol / GSL_DBL_MIN, 2.0 / 3.0);\n  const int nmax = 10000;\n\n  if (GSL_MIN(x, y) < 0.0 || GSL_MIN(x + y, z) < lolim)\n  {\n    DOMAIN_ERROR(result);\n  }\n  else if (locMAX3(x, y, z) < uplim)\n  {\n    const double c1 = 3.0 / 14.0;\n    const double c2 = 1.0 / 6.0;\n    const double c3 = 9.0 / 22.0;\n    const double c4 = 3.0 / 26.0;\n    double xn = x;\n    double yn = y;\n    double zn = z;\n    double sigma = 0.0;\n    double power4 = 1.0;\n    double ea, eb, ec, ed, ef, s1, s2;\n    double mu, xndev, yndev, zndev;\n    int n = 0;\n    while (1)\n    {\n      double xnroot, ynroot, znroot, lamda;\n      double epslon;\n      mu = (xn + yn + 3.0 * zn) * 0.2;\n      xndev = (mu - xn) / mu;\n      yndev = (mu - yn) / mu;\n      zndev = (mu - zn) / mu;\n      epslon = locMAX3(fabs(xndev), fabs(yndev), fabs(zndev));\n      if (epslon < errtol)\n        break;\n      xnroot = sqrt(xn);\n      ynroot = sqrt(yn);\n      znroot = sqrt(zn);\n      lamda = xnroot * (ynroot + znroot) + ynroot * znroot;\n      sigma += power4 / (znroot * (zn + lamda));\n      power4 *= 0.25;\n      xn = (xn + lamda) * 0.245;\n      yn = (yn + lamda) * 0.245;\n      zn = (zn + lamda) * 0.245;\n      n++;\n      if (n == nmax)\n      {\n        MAXITER_ERROR(result);\n      }\n    }\n    ea = xndev * yndev;\n    eb = zndev * zndev;\n    ec = ea - eb;\n    ed = ea - 6.0 * eb;\n    ef = ed + ec + ec;\n    s1 = ed * (-c1 + 0.245 * c3 * ed - 1.47 * c4 * zndev * ef);\n    s2 = zndev * (c2 * ef + zndev * (-c3 * ec + zndev * c4 * ea));\n    result->val = 3.0 * sigma + power4 * (1.0 + s1 + s2) / (mu * sqrt(mu));\n    result->err = prec * fabs(result->val);\n    return GSL_SUCCESS;\n  }\n  else\n  {\n    DOMAIN_ERROR(result);\n  }\n}\n\nint main()\n{\n  gsl_mode_t mode = GSL_PREC_DOUBLE;\n\n  double x = 0.3;\n  double y = 0.5;\n  double z = 0.7;\n  gsl_sf_result result;\n  int status = 99;\n  int count = 2000000;\n  while (count--)\n  {\n    status = gsl_sf_ellint_RD_e(x, y, z, mode, &result);\n  }\n\n  if (status == GSL_SUCCESS)\n    printf(\"%.13e\\n\", result.val);\n  else\n    // printf(\"failed with status %d\\n\", status);\n\n  return 0;\n}",
+  "candidates": [
+    {
+      "id": "E_b8652bc3944a",
+      "kind": "call",
+      "func": "gsl_sf_ellint_RD_e",
+      "symbol": "pow",
+      "anchor": "st double lolim = 2.0 / pow(GSL_DBL_MAX, 2.0 / 3"
+    },
+    {
+      "id": "E_879857592176",
+      "kind": "call",
+      "func": "gsl_sf_ellint_RD_e",
+      "symbol": "gsl_error",
+      "anchor": "DOMAIN_ERROR(result);"
+    },
+    {
+      "id": "E_a55f8cfb6fee",
+      "kind": "call",
+      "func": "gsl_sf_ellint_RD_e",
+      "symbol": "pow",
+      "anchor": "const double uplim = pow(0.1 * errtol / GSL_D"
+    },
+    {
+      "id": "E_6e114371a31a",
+      "kind": "call",
+      "func": "gsl_sf_ellint_RD_e",
+      "symbol": "gsl_error",
+      "anchor": "DOMAIN_ERROR(result);"
+    },
+    {
+      "id": "E_b66d90df0caf",
+      "kind": "call",
+      "func": "gsl_sf_ellint_RD_e",
+      "symbol": "locMAX3",
+      "anchor": "else if (locMAX3(x, y, z) < uplim"
+    },
+    {
+      "id": "E_674e70f7ca59",
+      "kind": "call",
+      "func": "gsl_sf_ellint_RD_e",
+      "symbol": "locMAX3",
+      "anchor": "epslon = locMAX3(fabs(xndev), fab"
+    },
+    {
+      "id": "E_3eb7c7dd0664",
+      "kind": "call",
+      "func": "gsl_sf_ellint_RD_e",
+      "symbol": "sqrt",
+      "anchor": "xnroot = sqrt(xn);"
+    },
+    {
+      "id": "E_be150f4381e6",
+      "kind": "call",
+      "func": "gsl_sf_ellint_RD_e",
+      "symbol": "sqrt",
+      "anchor": "ynroot = sqrt(yn);"
+    },
+    {
+      "id": "E_78191321c42d",
+      "kind": "call",
+      "func": "gsl_sf_ellint_RD_e",
+      "symbol": "sqrt",
+      "anchor": "znroot = sqrt(zn);"
+    },
+    {
+      "id": "E_c765e6522ba4",
+      "kind": "call",
+      "func": "gsl_sf_ellint_RD_e",
+      "symbol": "gsl_error",
+      "anchor": "MAXITER_ERROR(result);"
+    },
+    {
+      "id": "E_485893b6a480",
+      "kind": "call",
+      "func": "gsl_sf_ellint_RD_e",
+      "symbol": "sqrt",
+      "anchor": "(1.0 + s1 + s2) / (mu * sqrt(mu));"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "gsl_sf_ellint_RD_e",
+      "anchor": "status = gsl_sf_ellint_RD_e(x, y,"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", result"
+    },
+    {
+      "id": "E_ef2944270354",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD_e",
+      "symbol": "x",
+      "anchor": "l_sf_ellint_RD_e(double x, double y, double z, g"
+    },
+    {
+      "id": "E_310a80a64360",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD_e",
+      "symbol": "c1",
+      "anchor": "const double c1 = 3.0 / 14.0;"
+    },
+    {
+      "id": "E_4cfc394c960b",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD_e",
+      "symbol": "c2",
+      "anchor": "const double c2 = 1.0 / 6.0;"
+    },
+    {
+      "id": "E_aac46993fc46",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD_e",
+      "symbol": "c3",
+      "anchor": "const double c3 = 9.0 / 22.0;"
+    },
+    {
+      "id": "E_f3071f20bb45",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD_e",
+      "symbol": "c4",
+      "anchor": "const double c4 = 3.0 / 26.0;"
+    },
+    {
+      "id": "E_fc0f91625dc1",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD_e",
+      "symbol": "xn",
+      "anchor": "double xn = x;"
+    },
+    {
+      "id": "E_9f0596e2d344",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD_e",
+      "symbol": "yn",
+      "anchor": "double yn = y;"
+    },
+    {
+      "id": "E_a1977e7ce980",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD_e",
+      "symbol": "zn",
+      "anchor": "double zn = z;"
+    },
+    {
+      "id": "E_7523ebd37383",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD_e",
+      "symbol": "sigma",
+      "anchor": "double sigma = 0.0;"
+    },
+    {
+      "id": "E_3e8375fe1dff",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD_e",
+      "symbol": "power4",
+      "anchor": "double power4 = 1.0;"
+    },
+    {
+      "id": "E_ae549f943d08",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD_e",
+      "symbol": "ea",
+      "anchor": "double ea, eb, ec, ed, ef, s1,"
+    },
+    {
+      "id": "E_7ce1ddccab4b",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD_e",
+      "symbol": "y",
+      "anchor": "t_RD_e(double x, double y, double z, gsl_mode_t"
+    },
+    {
+      "id": "E_02e2825a0acc",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD_e",
+      "symbol": "eb",
+      "anchor": "double ea, eb, ec, ed, ef, s1, s2;"
+    },
+    {
+      "id": "E_bdc3437c9a11",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD_e",
+      "symbol": "ec",
+      "anchor": "double ea, eb, ec, ed, ef, s1, s2;"
+    },
+    {
+      "id": "E_7dfce0f5a2cd",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD_e",
+      "symbol": "ed",
+      "anchor": "double ea, eb, ec, ed, ef, s1, s2;"
+    },
+    {
+      "id": "E_f2b776e46916",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD_e",
+      "symbol": "ef",
+      "anchor": "double ea, eb, ec, ed, ef, s1, s2;"
+    },
+    {
+      "id": "E_77030ee4ba65",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD_e",
+      "symbol": "s1",
+      "anchor": "ble ea, eb, ec, ed, ef, s1, s2;"
+    },
+    {
+      "id": "E_564c9722d0af",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD_e",
+      "symbol": "s2",
+      "anchor": "ea, eb, ec, ed, ef, s1, s2;"
+    },
+    {
+      "id": "E_071e6ac82a24",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD_e",
+      "symbol": "mu",
+      "anchor": "double mu, xndev, yndev, zndev;"
+    },
+    {
+      "id": "E_55a75fecb37b",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD_e",
+      "symbol": "xndev",
+      "anchor": "double mu, xndev, yndev, zndev;"
+    },
+    {
+      "id": "E_aa38e255b02e",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD_e",
+      "symbol": "yndev",
+      "anchor": "double mu, xndev, yndev, zndev;"
+    },
+    {
+      "id": "E_bbfcb04b47e9",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD_e",
+      "symbol": "zndev",
+      "anchor": "ouble mu, xndev, yndev, zndev;"
+    },
+    {
+      "id": "E_ad3dd50d4265",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD_e",
+      "symbol": "z",
+      "anchor": "ble x, double y, double z, gsl_mode_t mode, gsl_"
+    },
+    {
+      "id": "E_3438536af66b",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD_e",
+      "symbol": "xnroot",
+      "anchor": "double xnroot, ynroot, znroot,"
+    },
+    {
+      "id": "E_b8ce4de22d81",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD_e",
+      "symbol": "ynroot",
+      "anchor": "double xnroot, ynroot, znroot, lamda;"
+    },
+    {
+      "id": "E_ade2cd6454f6",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD_e",
+      "symbol": "znroot",
+      "anchor": "double xnroot, ynroot, znroot, lamda;"
+    },
+    {
+      "id": "E_46b2d0a38d42",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD_e",
+      "symbol": "lamda",
+      "anchor": "xnroot, ynroot, znroot, lamda;"
+    },
+    {
+      "id": "E_13654a7420a3",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD_e",
+      "symbol": "epslon",
+      "anchor": "double epslon;"
+    },
+    {
+      "id": "E_e85229539d7b",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD_e",
+      "symbol": "mode",
+      "anchor": "y, double z, gsl_mode_t mode, gsl_sf_result *res"
+    },
+    {
+      "id": "E_e68bdf08c6fd",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD_e",
+      "symbol": "result",
+      "anchor": "_t mode, gsl_sf_result *result)"
+    },
+    {
+      "id": "E_33e03b907ef0",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD_e",
+      "symbol": "goal",
+      "anchor": "const gsl_prec_t goal = GSL_MODE_PREC(mod"
+    },
+    {
+      "id": "E_cc2f8c1a2331",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD_e",
+      "symbol": "errtol",
+      "anchor": "const double errtol = (goal == GSL_PR"
+    },
+    {
+      "id": "E_4064170cb099",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD_e",
+      "symbol": "prec",
+      "anchor": "const double prec = gsl_prec_eps[goal"
+    },
+    {
+      "id": "E_b935b8ef8855",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD_e",
+      "symbol": "lolim",
+      "anchor": "const double lolim = 2.0 / pow(GSL_DB"
+    },
+    {
+      "id": "E_6aed1dea8098",
+      "kind": "var",
+      "func": "gsl_sf_ellint_RD_e",
+      "symbol": "uplim",
+      "anchor": "const double uplim = pow(0.1 * errtol"
+    },
+    {
+      "id": "E_9f46a818281d",
+      "kind": "var",
+      "func": "locMAX3",
+      "symbol": "x",
+      "anchor": "c double locMAX3(double x, double y, double z)"
+    },
+    {
+      "id": "E_d769b2f766a1",
+      "kind": "var",
+      "func": "locMAX3",
+      "symbol": "y",
+      "anchor": "ocMAX3(double x, double y, double z)"
+    },
+    {
+      "id": "E_3d5ae76f4217",
+      "kind": "var",
+      "func": "locMAX3",
+      "symbol": "z",
+      "anchor": "ble x, double y, double z)"
+    },
+    {
+      "id": "E_a85f264a6a1b",
+      "kind": "var",
+      "func": "locMAX3",
+      "symbol": "xy",
+      "anchor": "double xy = GSL_MAX(x, y);"
+    },
+    {
+      "id": "E_4fe6d14104e4",
+      "kind": "var",
+      "func": "locMAX3",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "mode",
+      "anchor": "gsl_mode_t mode = GSL_PREC_DOUBLE;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "x",
+      "anchor": "double x = 0.3;"
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "kind": "var",
+      "func": "main",
+      "symbol": "y",
+      "anchor": "double y = 0.5;"
+    },
+    {
+      "id": "E_f45078fb94f0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "z",
+      "anchor": "double z = 0.7;"
+    },
+    {
+      "id": "E_c9f4727db745",
+      "kind": "var",
+      "func": "main",
+      "symbol": "result",
+      "anchor": "gsl_sf_result result;"
+    },
+    {
+      "id": "E_2575d61ac6e6",
+      "kind": "var",
+      "func": null,
+      "symbol": null,
+      "anchor": null
+    },
+    {
+      "id": "E_b35cf0fe2501",
+      "kind": "var",
+      "func": null,
+      "symbol": null,
+      "anchor": null
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

@@ -1,0 +1,513 @@
+{
+  "calls": {
+    "ex0": [
+      {
+        "column": 27,
+        "file": "n_body_simulation.c",
+        "line": 28,
+        "type": "sqrt"
+      },
+      {
+        "column": 29,
+        "file": "n_body_simulation.c",
+        "line": 32,
+        "type": "sqrt"
+      },
+      {
+        "column": 29,
+        "file": "n_body_simulation.c",
+        "line": 36,
+        "type": "sqrtf"
+      },
+      {
+        "column": 29,
+        "file": "n_body_simulation.c",
+        "line": 40,
+        "type": "sqrt"
+      },
+      {
+        "column": 30,
+        "file": "n_body_simulation.c",
+        "line": 43,
+        "type": "sqrtf"
+      },
+      {
+        "column": 30,
+        "file": "n_body_simulation.c",
+        "line": 46,
+        "type": "sqrt"
+      }
+    ],
+    "main": [
+      {
+        "column": 18,
+        "file": "n_body_simulation.c",
+        "line": 74,
+        "type": "ex0"
+      },
+      {
+        "column": 5,
+        "file": "n_body_simulation.c",
+        "line": 76,
+        "type": "printf"
+      }
+    ]
+  },
+  "global": null,
+  "local": {
+    "ex0": [
+      {
+        "column": 19,
+        "file": "n_body_simulation.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 14,
+        "name": "x0",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 30,
+        "file": "n_body_simulation.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 14,
+        "name": "y0",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 41,
+        "file": "n_body_simulation.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 14,
+        "name": "z0",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 52,
+        "file": "n_body_simulation.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 14,
+        "name": "vx0",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 64,
+        "file": "n_body_simulation.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 14,
+        "name": "vy0",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 76,
+        "file": "n_body_simulation.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 14,
+        "name": "vz0",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "n_body_simulation.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 16,
+        "name": "dt",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "n_body_simulation.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 17,
+        "name": "solarMass",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "n_body_simulation.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 18,
+        "name": "x",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "n_body_simulation.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 19,
+        "name": "y",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "n_body_simulation.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 20,
+        "name": "z",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "n_body_simulation.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 21,
+        "name": "vx",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "n_body_simulation.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 22,
+        "name": "vy",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "n_body_simulation.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 23,
+        "name": "vz",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "n_body_simulation.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 24,
+        "name": "i",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "n_body_simulation.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 28,
+        "name": "distance",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "n_body_simulation.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 29,
+        "name": "mag",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "n_body_simulation.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 30,
+        "name": "vxNew",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "n_body_simulation.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 31,
+        "name": "x_1",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "n_body_simulation.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 32,
+        "name": "distance_2",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "n_body_simulation.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 33,
+        "name": "mag_3",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "n_body_simulation.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 34,
+        "name": "vyNew",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "n_body_simulation.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 35,
+        "name": "y_4",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "n_body_simulation.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 36,
+        "name": "distance_5",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "n_body_simulation.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 37,
+        "name": "mag_6",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "n_body_simulation.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 38,
+        "name": "vzNew",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "n_body_simulation.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 39,
+        "name": "z_7",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "n_body_simulation.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 40,
+        "name": "distance_8",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "n_body_simulation.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 41,
+        "name": "mag_9",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "n_body_simulation.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 42,
+        "name": "vx_10",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "n_body_simulation.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 43,
+        "name": "distance_11",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 16,
+        "file": "n_body_simulation.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 44,
+        "name": "mag_12",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 16,
+        "file": "n_body_simulation.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 45,
+        "name": "vy_13",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 16,
+        "file": "n_body_simulation.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 46,
+        "name": "distance_14",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 16,
+        "file": "n_body_simulation.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 47,
+        "name": "mag_15",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 16,
+        "file": "n_body_simulation.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 48,
+        "name": "vz_16",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 16,
+        "file": "n_body_simulation.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 49,
+        "name": "i_17",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 0,
+        "file": "n_body_simulation.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 0,
+        "name": "ret.",
+        "range": [],
+        "type": "float"
+      }
+    ],
+    "main": [
+      {
+        "column": 12,
+        "file": "n_body_simulation.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 64,
+        "name": "x0",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "n_body_simulation.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 65,
+        "name": "y0",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "n_body_simulation.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 66,
+        "name": "z0",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "n_body_simulation.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 67,
+        "name": "vx0",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "n_body_simulation.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 68,
+        "name": "vy0",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "n_body_simulation.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 69,
+        "name": "vz0",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "n_body_simulation.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 70,
+        "name": "result",
+        "range": [],
+        "type": "double"
+      }
+    ]
+  }
+}

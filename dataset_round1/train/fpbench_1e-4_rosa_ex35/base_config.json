@@ -1,0 +1,410 @@
+{
+    "calls": {
+        "bench_ex35": [
+            {
+                "column": 45,
+                "file": "rosa_ex35.c",
+                "line": 43,
+                "type": "lcg_next"
+            },
+            {
+                "column": 45,
+                "file": "rosa_ex35.c",
+                "line": 44,
+                "type": "lcg_next"
+            },
+            {
+                "column": 43,
+                "file": "rosa_ex35.c",
+                "line": 45,
+                "type": "lcg_next"
+            },
+            {
+                "column": 20,
+                "file": "rosa_ex35.c",
+                "line": 49,
+                "type": "ex35"
+            }
+        ],
+        "ex35": [
+            {
+                "column": 33,
+                "file": "rosa_ex35.c",
+                "line": 18,
+                "type": "sin"
+            },
+            {
+                "column": 33,
+                "file": "rosa_ex35.c",
+                "line": 21,
+                "type": "sin"
+            }
+        ],
+        "lcg_next": null,
+        "main": [
+            {
+                "column": 14,
+                "file": "rosa_ex35.c",
+                "line": 59,
+                "type": "bench_ex35"
+            },
+            {
+                "column": 9,
+                "file": "rosa_ex35.c",
+                "line": 63,
+                "type": "printf"
+            }
+        ]
+    },
+    "global": null,
+    "local": {
+        "bench_ex35": [
+            {
+                "column": 35,
+                "file": "rosa_ex35.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 36,
+                "name": "iters",
+                "range": [],
+                "type": "uint64_t"
+            },
+            {
+                "column": 51,
+                "file": "rosa_ex35.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 36,
+                "name": "seed",
+                "range": [],
+                "type": "uint64_t"
+            },
+            {
+                "column": 14,
+                "file": "rosa_ex35.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 37,
+                "name": "rng",
+                "range": [],
+                "type": "uint64_t"
+            },
+            {
+                "column": 12,
+                "file": "rosa_ex35.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 38,
+                "name": "acc",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "rosa_ex35.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 39,
+                "name": "t0_base",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "rosa_ex35.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 40,
+                "name": "w0_base",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "rosa_ex35.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 41,
+                "name": "N_base",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 19,
+                "file": "rosa_ex35.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 42,
+                "name": "i",
+                "range": [],
+                "type": "uint64_t"
+            },
+            {
+                "column": 16,
+                "file": "rosa_ex35.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 46,
+                "name": "t0_v",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "rosa_ex35.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 47,
+                "name": "w0_v",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "rosa_ex35.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 48,
+                "name": "N_v",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "rosa_ex35.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 49,
+                "name": "r",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 0,
+                "file": "rosa_ex35.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 0,
+                "name": "ret.",
+                "range": [],
+                "type": "double"
+            }
+        ],
+        "ex35": [
+            {
+                "column": 20,
+                "file": "rosa_ex35.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 8,
+                "name": "t0",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 31,
+                "file": "rosa_ex35.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 8,
+                "name": "w0",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 42,
+                "file": "rosa_ex35.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 8,
+                "name": "N",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "rosa_ex35.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 9,
+                "name": "h",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "rosa_ex35.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 10,
+                "name": "L",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "rosa_ex35.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 11,
+                "name": "m",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "rosa_ex35.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 12,
+                "name": "g",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "rosa_ex35.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 13,
+                "name": "t",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "rosa_ex35.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 14,
+                "name": "w",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "rosa_ex35.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 15,
+                "name": "n",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "rosa_ex35.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 18,
+                "name": "k1w",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "rosa_ex35.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 19,
+                "name": "k2t",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "rosa_ex35.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 20,
+                "name": "t_1",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "rosa_ex35.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 21,
+                "name": "k2w",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "rosa_ex35.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 22,
+                "name": "w_2",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "rosa_ex35.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 23,
+                "name": "n_3",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 0,
+                "file": "rosa_ex35.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 0,
+                "name": "ret.",
+                "range": [],
+                "type": "double"
+            }
+        ],
+        "lcg_next": [
+            {
+                "column": 43,
+                "file": "rosa_ex35.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 32,
+                "name": "state",
+                "range": [],
+                "type": "uint64_t*"
+            }
+        ],
+        "main": [
+            {
+                "column": 14,
+                "file": "rosa_ex35.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 56,
+                "name": "iters",
+                "range": [],
+                "type": "uint64_t"
+            },
+            {
+                "column": 14,
+                "file": "rosa_ex35.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 57,
+                "name": "seed",
+                "range": [],
+                "type": "uint64_t"
+            },
+            {
+                "column": 12,
+                "file": "rosa_ex35.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 58,
+                "name": "total",
+                "range": [],
+                "type": "double"
+            }
+        ]
+    }
+}

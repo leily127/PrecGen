@@ -1,0 +1,163 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-4"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n#define N 1000000\n\nstatic const double synchrotron_coeffs[13] = {\n    30.364682982501076273,\n    17.079395277408394574,\n    4.560132133545072889,\n    0.549281246730419979,\n    0.372976075069301172e-01,\n    0.161362430201041242e-02,\n    0.481916772120371e-04,\n    0.10512425288938e-05,\n    0.174638504670e-07,\n    0.22815486544e-09,\n    0.240443082e-11,\n    0.2086588e-13,\n    0.15167e-15};\n\ndouble power_series(double x) {\n    double sum = 0.0;\n    double term = 1.0;\n    for (int i = 0; i < 13; ++i) {\n        sum += term * synchrotron_coeffs[i];\n        term *= x; // MIXED_PRECISION_CANDIDATE\n    }\n    return sum;\n}\n\ndouble asymptotic_series(double x) {\n    double sum = 0.0;\n    double factor = exp(-x);\n    for (int k = 1; k <= 5; ++k) {\n        sum += factor / (x + k); // MIXED_PRECISION_CANDIDATE\n        factor *= exp(-1);\n    }\n    return sqrt(x) * sum;\n}\n\ndouble compute_synchrotron(double x) {\n    if (x < 1e-10) {\n        return power_series(x);\n    } else {\n        return asymptotic_series(x);\n    }\n}\n\nint main() {\n    double x = 2.0;\n    double result = 0.0;\n\n    for (int i = 0; i < N; ++i) {\n        result = compute_synchrotron(x);\n    }\n\n    printf(\"%.13e\\n\", result);\n    return 0;\n}",
+  "candidates": [
+    {
+      "id": "E_d12e90f75937",
+      "kind": "call",
+      "func": "asymptotic_series",
+      "symbol": "exp",
+      "anchor": "double factor = exp(-x);"
+    },
+    {
+      "id": "E_ed7dfd5ee329",
+      "kind": "call",
+      "func": "asymptotic_series",
+      "symbol": "exp",
+      "anchor": "factor *= exp(-1);"
+    },
+    {
+      "id": "E_8f0701183ba4",
+      "kind": "call",
+      "func": "asymptotic_series",
+      "symbol": "sqrt",
+      "anchor": "return sqrt(x) * sum;"
+    },
+    {
+      "id": "E_aa7fb47239a9",
+      "kind": "call",
+      "func": "compute_synchrotron",
+      "symbol": "power_series",
+      "anchor": "return power_series(x);"
+    },
+    {
+      "id": "E_9929719d463b",
+      "kind": "call",
+      "func": "compute_synchrotron",
+      "symbol": "asymptotic_series",
+      "anchor": "return asymptotic_series(x);"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "compute_synchrotron",
+      "anchor": "result = compute_synchrotron(x);"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", result"
+    },
+    {
+      "id": "E_6e0515e49bdb",
+      "kind": "var",
+      "func": null,
+      "symbol": "synchrotron_coeffs",
+      "anchor": "static const double synchrotron_coeffs[13] = {"
+    },
+    {
+      "id": "E_541f537a89d1",
+      "kind": "var",
+      "func": "asymptotic_series",
+      "symbol": "x",
+      "anchor": "symptotic_series(double x) {"
+    },
+    {
+      "id": "E_738b83959459",
+      "kind": "var",
+      "func": "asymptotic_series",
+      "symbol": "sum",
+      "anchor": "double sum = 0.0;"
+    },
+    {
+      "id": "E_8aa50d05fde7",
+      "kind": "var",
+      "func": "asymptotic_series",
+      "symbol": "factor",
+      "anchor": "double factor = exp(-x);"
+    },
+    {
+      "id": "E_c8ecce10dde3",
+      "kind": "var",
+      "func": "asymptotic_series",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_56d0a593b0d0",
+      "kind": "var",
+      "func": "compute_synchrotron",
+      "symbol": "x",
+      "anchor": "pute_synchrotron(double x) {"
+    },
+    {
+      "id": "E_b422dd444735",
+      "kind": "var",
+      "func": "compute_synchrotron",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "x",
+      "anchor": "double x = 2.0;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "result",
+      "anchor": "double result = 0.0;"
+    },
+    {
+      "id": "E_6fa4ae140f90",
+      "kind": "var",
+      "func": "power_series",
+      "symbol": "x",
+      "anchor": "ble power_series(double x) {"
+    },
+    {
+      "id": "E_91031f541117",
+      "kind": "var",
+      "func": "power_series",
+      "symbol": "sum",
+      "anchor": "double sum = 0.0;"
+    },
+    {
+      "id": "E_1c329cb31ec3",
+      "kind": "var",
+      "func": "power_series",
+      "symbol": "term",
+      "anchor": "double term = 1.0;"
+    },
+    {
+      "id": "E_3878c6b3738c",
+      "kind": "var",
+      "func": "power_series",
+      "symbol": "ret.",
+      "anchor": "ret."
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

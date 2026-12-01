@@ -1,0 +1,86 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-4"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n/* Variant 5: Evaluate exp(log(x)) with scale to stress rounding. */\n\nstatic double exp_log_combo(double x) {\n    double l = log(x);\n    return exp(l);\n}\n\nint main(void) {\n    double acc = 0.0;\n    for (int i = 0; i < 500000; ++i) {\n        double x = 0.1 + 0.00001 * (i % 100000);\n        acc += exp_log_combo(x);\n    }\n    printf(\"%.13e\\n\", acc);\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_45d51df0ae99",
+      "kind": "call",
+      "func": "exp_log_combo",
+      "symbol": "log",
+      "anchor": "double l = log(x);"
+    },
+    {
+      "id": "E_6b019902f5f3",
+      "kind": "call",
+      "func": "exp_log_combo",
+      "symbol": "exp",
+      "anchor": "return exp(l);"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "exp_log_combo",
+      "anchor": "acc += exp_log_combo(x);"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", acc);"
+    },
+    {
+      "id": "E_3fa6a0c20410",
+      "kind": "var",
+      "func": "exp_log_combo",
+      "symbol": "x",
+      "anchor": "le exp_log_combo(double x) {"
+    },
+    {
+      "id": "E_0cd9d2383d84",
+      "kind": "var",
+      "func": "exp_log_combo",
+      "symbol": "l",
+      "anchor": "double l = log(x);"
+    },
+    {
+      "id": "E_95507f5faa5a",
+      "kind": "var",
+      "func": "exp_log_combo",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "acc",
+      "anchor": "double acc = 0.0;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "x",
+      "anchor": "double x = 0.1 + 0.00001 * (i %"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

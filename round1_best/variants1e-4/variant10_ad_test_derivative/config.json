@@ -1,0 +1,337 @@
+{
+    "calls": {
+        "airy_ai_prime_dual": [
+            {
+                "column": 14,
+                "file": "variant10_ad_test_derivative.c",
+                "line": 34,
+                "type": "airy_ai_proxy"
+            }
+        ],
+        "airy_ai_proxy": [
+            {
+                "column": 15,
+                "file": "variant10_ad_test_derivative.c",
+                "line": 26,
+                "type": "dual_mul"
+            },
+            {
+                "column": 46,
+                "file": "variant10_ad_test_derivative.c",
+                "line": 28,
+                "type": "dual_sin"
+            },
+            {
+                "column": 33,
+                "file": "variant10_ad_test_derivative.c",
+                "line": 28,
+                "type": "dual_mul"
+            },
+            {
+                "column": 18,
+                "file": "variant10_ad_test_derivative.c",
+                "line": 28,
+                "type": "dual_mul"
+            },
+            {
+                "column": 28,
+                "file": "variant10_ad_test_derivative.c",
+                "line": 29,
+                "type": "dual_add"
+            },
+            {
+                "column": 12,
+                "file": "variant10_ad_test_derivative.c",
+                "line": 29,
+                "type": "dual_add"
+            }
+        ],
+        "dual_add": null,
+        "dual_mul": null,
+        "dual_sin": [
+            {
+                "column": 19,
+                "file": "variant10_ad_test_derivative.c",
+                "line": 13,
+                "type": "sin"
+            },
+            {
+                "column": 31,
+                "file": "variant10_ad_test_derivative.c",
+                "line": 13,
+                "type": "cos"
+            }
+        ],
+        "main": [
+            {
+                "column": 16,
+                "file": "variant10_ad_test_derivative.c",
+                "line": 42,
+                "type": "airy_ai_prime_dual"
+            },
+            {
+                "column": 5,
+                "file": "variant10_ad_test_derivative.c",
+                "line": 44,
+                "type": "printf"
+            }
+        ]
+    },
+    "global": null,
+    "local": {
+        "airy_ai_prime_dual": [
+            {
+                "column": 41,
+                "file": "variant10_ad_test_derivative.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 32,
+                "name": "x",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 10,
+                "file": "variant10_ad_test_derivative.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 33,
+                "name": "xd",
+                "range": [],
+                "type": "dual"
+            },
+            {
+                "column": 10,
+                "file": "variant10_ad_test_derivative.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 34,
+                "name": "y",
+                "range": [],
+                "type": "dual"
+            },
+            {
+                "column": 0,
+                "file": "variant10_ad_test_derivative.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 0,
+                "name": "ret.",
+                "range": [],
+                "type": "double"
+            }
+        ],
+        "airy_ai_proxy": [
+            {
+                "column": 32,
+                "file": "variant10_ad_test_derivative.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 20,
+                "name": "x",
+                "range": [],
+                "type": "dual"
+            },
+            {
+                "column": 18,
+                "file": "variant10_ad_test_derivative.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 22,
+                "name": "c0",
+                "range": [],
+                "type": "const double"
+            },
+            {
+                "column": 18,
+                "file": "variant10_ad_test_derivative.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 23,
+                "name": "c1",
+                "range": [],
+                "type": "const double"
+            },
+            {
+                "column": 10,
+                "file": "variant10_ad_test_derivative.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 24,
+                "name": "term1",
+                "range": [],
+                "type": "dual"
+            },
+            {
+                "column": 10,
+                "file": "variant10_ad_test_derivative.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 25,
+                "name": "term2",
+                "range": [],
+                "type": "dual"
+            },
+            {
+                "column": 10,
+                "file": "variant10_ad_test_derivative.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 26,
+                "name": "x2",
+                "range": [],
+                "type": "dual"
+            },
+            {
+                "column": 10,
+                "file": "variant10_ad_test_derivative.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 27,
+                "name": "half",
+                "range": [],
+                "type": "dual"
+            },
+            {
+                "column": 10,
+                "file": "variant10_ad_test_derivative.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 28,
+                "name": "term3",
+                "range": [],
+                "type": "dual"
+            },
+            {
+                "column": 0,
+                "file": "variant10_ad_test_derivative.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 0,
+                "name": "ret.",
+                "range": [],
+                "type": "{double,double}"
+            }
+        ],
+        "dual_add": [
+            {
+                "column": 27,
+                "file": "variant10_ad_test_derivative.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 8,
+                "name": "a",
+                "range": [],
+                "type": "dual"
+            },
+            {
+                "column": 35,
+                "file": "variant10_ad_test_derivative.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 8,
+                "name": "b",
+                "range": [],
+                "type": "dual"
+            },
+            {
+                "column": 0,
+                "file": "variant10_ad_test_derivative.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 0,
+                "name": "ret.",
+                "range": [],
+                "type": "{double,double}"
+            }
+        ],
+        "dual_mul": [
+            {
+                "column": 27,
+                "file": "variant10_ad_test_derivative.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 9,
+                "name": "a",
+                "range": [],
+                "type": "dual"
+            },
+            {
+                "column": 35,
+                "file": "variant10_ad_test_derivative.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 9,
+                "name": "b",
+                "range": [],
+                "type": "dual"
+            },
+            {
+                "column": 0,
+                "file": "variant10_ad_test_derivative.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 0,
+                "name": "ret.",
+                "range": [],
+                "type": "{double,double}"
+            }
+        ],
+        "dual_sin": [
+            {
+                "column": 27,
+                "file": "variant10_ad_test_derivative.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 12,
+                "name": "a",
+                "range": [],
+                "type": "dual"
+            },
+            {
+                "column": 0,
+                "file": "variant10_ad_test_derivative.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 0,
+                "name": "ret.",
+                "range": [],
+                "type": "{double,double}"
+            }
+        ],
+        "main": [
+            {
+                "column": 12,
+                "file": "variant10_ad_test_derivative.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 39,
+                "name": "acc",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "variant10_ad_test_derivative.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 41,
+                "name": "x",
+                "range": [],
+                "type": "double"
+            }
+        ]
+    },
+    "structs": {
+        "dual": [
+            {
+                "member_index": 0,
+                "type": "double"
+            },
+            {
+                "member_index": 1,
+                "type": "double"
+            }
+        ]
+    }
+}

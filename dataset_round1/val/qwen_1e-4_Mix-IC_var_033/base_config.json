@@ -1,0 +1,225 @@
+{
+    "calls": {
+        "ex0_batch": [
+            {
+                "column": 38,
+                "file": "Mix-IC_var_033.c",
+                "line": 21,
+                "type": "sqrt"
+            },
+            {
+                "column": 21,
+                "file": "Mix-IC_var_033.c",
+                "line": 22,
+                "type": "atan2"
+            },
+            {
+                "column": 43,
+                "file": "Mix-IC_var_033.c",
+                "line": 26,
+                "type": "cos"
+            }
+        ],
+        "main": [
+            {
+                "column": 9,
+                "file": "Mix-IC_var_033.c",
+                "line": 49,
+                "type": "ex0_batch"
+            },
+            {
+                "column": 5,
+                "file": "Mix-IC_var_033.c",
+                "line": 53,
+                "type": "printf"
+            }
+        ]
+    },
+    "global": null,
+    "local": {
+        "ex0_batch": [
+            {
+                "column": 33,
+                "file": "Mix-IC_var_033.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 13,
+                "name": "samples",
+                "range": [],
+                "type": "TimeCurrentPair*"
+            },
+            {
+                "column": 64,
+                "file": "Mix-IC_var_033.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 13,
+                "name": "resistance",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 83,
+                "file": "Mix-IC_var_033.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 13,
+                "name": "frequency",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 101,
+                "file": "Mix-IC_var_033.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 13,
+                "name": "inductance",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 120,
+                "file": "Mix-IC_var_033.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 13,
+                "name": "maxVoltage",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-IC_var_033.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 15,
+                "name": "pi",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-IC_var_033.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 16,
+                "name": "angular_freq",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-IC_var_033.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 17,
+                "name": "impedance_re",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-IC_var_033.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 18,
+                "name": "impedance_im",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-IC_var_033.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 19,
+                "name": "denom",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-IC_var_033.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 21,
+                "name": "maxCurrent",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-IC_var_033.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 22,
+                "name": "theta",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "Mix-IC_var_033.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 25,
+                "name": "phase",
+                "range": [],
+                "type": "double"
+            }
+        ],
+        "main": [
+            {
+                "column": 5,
+                "file": "Mix-IC_var_033.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 33,
+                "name": "vla",
+                "range": [],
+                "type": "struct.TimeCurrentPair{double,double}"
+            },
+            {
+                "column": 12,
+                "file": "Mix-IC_var_033.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 41,
+                "name": "resistance",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-IC_var_033.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 42,
+                "name": "frequency",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-IC_var_033.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 43,
+                "name": "inductance",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-IC_var_033.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 44,
+                "name": "maxVoltage",
+                "range": [],
+                "type": "double"
+            }
+        ]
+    }
+}

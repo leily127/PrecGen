@@ -1,0 +1,283 @@
+{
+  "calls": {
+    "cheb_eval": null,
+    "gsl_sf_synchrotron_2": [
+      {
+        "column": 23,
+        "file": "Mix-Synchrotron_2_var_018.c",
+        "line": 62,
+        "type": "powf"
+      },
+      {
+        "column": 24,
+        "file": "Mix-Synchrotron_2_var_018.c",
+        "line": 63,
+        "type": "powf"
+      },
+      {
+        "column": 5,
+        "file": "Mix-Synchrotron_2_var_018.c",
+        "line": 66,
+        "type": "cheb_eval"
+      }
+    ],
+    "main": [
+      {
+        "column": 14,
+        "file": "Mix-Synchrotron_2_var_018.c",
+        "line": 80,
+        "type": "gsl_sf_synchrotron_2"
+      },
+      {
+        "column": 3,
+        "file": "Mix-Synchrotron_2_var_018.c",
+        "line": 83,
+        "type": "printf"
+      }
+    ]
+  },
+  "global": [
+    {
+      "file": "Mix-Synchrotron_2_var_018.c",
+      "isStatic": true,
+      "line": 26,
+      "name": "synchrotron1_cs",
+      "type": "cheb_series"
+    },
+    {
+      "file": "Mix-Synchrotron_2_var_018.c",
+      "isStatic": true,
+      "line": 12,
+      "name": "synchrotron1_data",
+      "type": "double[13]"
+    }
+  ],
+  "local": {
+    "cheb_eval": [
+      {
+        "column": 49,
+        "file": "Mix-Synchrotron_2_var_018.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 31,
+        "name": "cs",
+        "range": [],
+        "type": "const cheb_series*"
+      },
+      {
+        "column": 66,
+        "file": "Mix-Synchrotron_2_var_018.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 31,
+        "name": "x",
+        "range": [],
+        "type": "const double"
+      },
+      {
+        "column": 77,
+        "file": "Mix-Synchrotron_2_var_018.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 31,
+        "name": "val",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 90,
+        "file": "Mix-Synchrotron_2_var_018.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 31,
+        "name": "err",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 10,
+        "file": "Mix-Synchrotron_2_var_018.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 33,
+        "name": "d",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 10,
+        "file": "Mix-Synchrotron_2_var_018.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 34,
+        "name": "dd",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 10,
+        "file": "Mix-Synchrotron_2_var_018.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 36,
+        "name": "y",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 10,
+        "file": "Mix-Synchrotron_2_var_018.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 37,
+        "name": "y2",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 10,
+        "file": "Mix-Synchrotron_2_var_018.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 39,
+        "name": "e",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "Mix-Synchrotron_2_var_018.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 42,
+        "name": "temp",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "Mix-Synchrotron_2_var_018.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 49,
+        "name": "temp",
+        "range": [],
+        "type": "double"
+      }
+    ],
+    "gsl_sf_synchrotron_2": [
+      {
+        "column": 36,
+        "file": "Mix-Synchrotron_2_var_018.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 58,
+        "name": "x",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 18,
+        "file": "Mix-Synchrotron_2_var_018.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 62,
+        "name": "px",
+        "range": [],
+        "type": "const float"
+      },
+      {
+        "column": 18,
+        "file": "Mix-Synchrotron_2_var_018.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 63,
+        "name": "px5",
+        "range": [],
+        "type": "const float"
+      },
+      {
+        "column": 18,
+        "file": "Mix-Synchrotron_2_var_018.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 64,
+        "name": "t",
+        "range": [],
+        "type": "const double"
+      },
+      {
+        "column": 12,
+        "file": "Mix-Synchrotron_2_var_018.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 65,
+        "name": "cheb1_val",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 23,
+        "file": "Mix-Synchrotron_2_var_018.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 65,
+        "name": "cheb1_err",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 0,
+        "file": "Mix-Synchrotron_2_var_018.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 0,
+        "name": "ret.",
+        "range": [],
+        "type": "double"
+      }
+    ],
+    "main": [
+      {
+        "column": 10,
+        "file": "Mix-Synchrotron_2_var_018.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 75,
+        "name": "x",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 10,
+        "file": "Mix-Synchrotron_2_var_018.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 76,
+        "name": "result",
+        "range": [],
+        "type": "double"
+      }
+    ]
+  },
+  "structs": {
+    "cheb_series_struct": [
+      {
+        "member_index": 0,
+        "type": "double*"
+      },
+      {
+        "member_index": 1,
+        "type": "integer"
+      },
+      {
+        "member_index": 2,
+        "type": "double"
+      },
+      {
+        "member_index": 3,
+        "type": "double"
+      }
+    ]
+  }
+}

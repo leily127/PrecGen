@@ -1,0 +1,170 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-8"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n/* Variant 7: Batch phasor evaluation for multiple component sets. */\n\nstatic double ic_phasor(double t, double R, double f, double L, double Vmax) {\n    double w = 2.0 * M_PI * f;\n    double Zr = R;\n    double Zi = w * L;\n    double denom = Zr * Zr + Zi * Zi;\n    double Ir = Vmax * Zr / denom;\n    double Ii = -Vmax * Zi / denom;\n    double Im = sqrt(Ir * Ir + Ii * Ii);\n    double theta = atan2(Ii, Ir);\n    return Im * cos(w * t + theta);\n}\n\nint main(void) {\n    double params[4][4] = {\n        {10.0, 50.0, 0.1, 220.0},\n        {8.0, 60.0, 0.08, 230.0},\n        {12.0, 40.0, 0.12, 210.0},\n        {15.0, 30.0, 0.2, 200.0}\n    };\n    double acc = 0.0;\n    for (int n = 0; n < 200000; ++n) {\n        for (int i = 0; i < 4; ++i) {\n            acc += ic_phasor(0.01, params[i][1], params[i][0], params[i][2], params[i][3]);\n        }\n    }\n    printf(\"%.13e\\n\", acc);\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_7a53d99fa5a9",
+      "kind": "call",
+      "func": "ic_phasor",
+      "symbol": "sqrt",
+      "anchor": "double Im = sqrt(Ir * Ir + Ii * Ii);"
+    },
+    {
+      "id": "E_102d59810e7f",
+      "kind": "call",
+      "func": "ic_phasor",
+      "symbol": "atan2",
+      "anchor": "double theta = atan2(Ii, Ir);"
+    },
+    {
+      "id": "E_bbc32322f0e9",
+      "kind": "call",
+      "func": "ic_phasor",
+      "symbol": "cos",
+      "anchor": "return Im * cos(w * t + theta);"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "ic_phasor",
+      "anchor": "acc += ic_phasor(0.01, params[i"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", acc);"
+    },
+    {
+      "id": "E_d71bf3648623",
+      "kind": "var",
+      "func": "ic_phasor",
+      "symbol": "t",
+      "anchor": "double ic_phasor(double t, double R, double f, d"
+    },
+    {
+      "id": "E_e4230044f1cf",
+      "kind": "var",
+      "func": "ic_phasor",
+      "symbol": "Ii",
+      "anchor": "double Ii = -Vmax * Zi / denom;"
+    },
+    {
+      "id": "E_11ee72479823",
+      "kind": "var",
+      "func": "ic_phasor",
+      "symbol": "Im",
+      "anchor": "double Im = sqrt(Ir * Ir + Ii *"
+    },
+    {
+      "id": "E_cf218f6d510e",
+      "kind": "var",
+      "func": "ic_phasor",
+      "symbol": "theta",
+      "anchor": "double theta = atan2(Ii, Ir);"
+    },
+    {
+      "id": "E_e4eea69753e2",
+      "kind": "var",
+      "func": "ic_phasor",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_ea4af4b6e39e",
+      "kind": "var",
+      "func": "ic_phasor",
+      "symbol": "R",
+      "anchor": "phasor(double t, double R, double f, double L, d"
+    },
+    {
+      "id": "E_a2a672f686ae",
+      "kind": "var",
+      "func": "ic_phasor",
+      "symbol": "f",
+      "anchor": "ble t, double R, double f, double L, double Vmax"
+    },
+    {
+      "id": "E_bba1a4fda67b",
+      "kind": "var",
+      "func": "ic_phasor",
+      "symbol": "L",
+      "anchor": "ble R, double f, double L, double Vmax) {"
+    },
+    {
+      "id": "E_9478362e007b",
+      "kind": "var",
+      "func": "ic_phasor",
+      "symbol": "Vmax",
+      "anchor": "ble f, double L, double Vmax) {"
+    },
+    {
+      "id": "E_4390460be3f3",
+      "kind": "var",
+      "func": "ic_phasor",
+      "symbol": "w",
+      "anchor": "double w = 2.0 * M_PI * f;"
+    },
+    {
+      "id": "E_8e01f2801756",
+      "kind": "var",
+      "func": "ic_phasor",
+      "symbol": "Zr",
+      "anchor": "double Zr = R;"
+    },
+    {
+      "id": "E_b3b582f4e169",
+      "kind": "var",
+      "func": "ic_phasor",
+      "symbol": "Zi",
+      "anchor": "double Zi = w * L;"
+    },
+    {
+      "id": "E_fafe51c3bc89",
+      "kind": "var",
+      "func": "ic_phasor",
+      "symbol": "denom",
+      "anchor": "double denom = Zr * Zr + Zi * Z"
+    },
+    {
+      "id": "E_497fdc4986e1",
+      "kind": "var",
+      "func": "ic_phasor",
+      "symbol": "Ir",
+      "anchor": "double Ir = Vmax * Zr / denom;"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "params",
+      "anchor": "double params[4][4] = {"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "acc",
+      "anchor": "double acc = 0.0;"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

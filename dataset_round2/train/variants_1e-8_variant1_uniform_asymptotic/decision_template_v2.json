@@ -1,0 +1,437 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260329/dataset_round2/train/variants_1e-8_variant1_uniform_asymptotic/base_config.json",
+  "entity_count": 23,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_c88fb5fcf4c7",
+      "path": "calls.airy_ai_prime_uniform[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant1_uniform_asymptotic.c",
+      "line": 10,
+      "column": 20,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_c80aa48c869a",
+      "path": "calls.airy_ai_prime_uniform[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant1_uniform_asymptotic.c",
+      "line": 11,
+      "column": 23,
+      "isParam": null,
+      "current_type": "pow",
+      "allowed_types": [
+        "pow",
+        "powf",
+        "powl"
+      ]
+    },
+    {
+      "id": "E_75d1740b388b",
+      "path": "calls.airy_ai_prime_uniform[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant1_uniform_asymptotic.c",
+      "line": 11,
+      "column": 45,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_98c978572421",
+      "path": "calls.airy_ai_prime_uniform[3].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant1_uniform_asymptotic.c",
+      "line": 12,
+      "column": 23,
+      "isParam": null,
+      "current_type": "exp",
+      "allowed_types": [
+        "exp",
+        "expf",
+        "expl"
+      ]
+    },
+    {
+      "id": "E_adc57320edcb",
+      "path": "calls.airy_ai_prime_uniform[4].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant1_uniform_asymptotic.c",
+      "line": 16,
+      "column": 20,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_64e50d15ce75",
+      "path": "calls.airy_ai_prime_uniform[5].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant1_uniform_asymptotic.c",
+      "line": 18,
+      "column": 22,
+      "isParam": null,
+      "current_type": "pow",
+      "allowed_types": [
+        "pow",
+        "powf",
+        "powl"
+      ]
+    },
+    {
+      "id": "E_db06f754a4d7",
+      "path": "calls.airy_ai_prime_uniform[6].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant1_uniform_asymptotic.c",
+      "line": 18,
+      "column": 38,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_dcfb2d25c06b",
+      "path": "calls.airy_ai_prime_uniform[7].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant1_uniform_asymptotic.c",
+      "line": 19,
+      "column": 22,
+      "isParam": null,
+      "current_type": "sin",
+      "allowed_types": [
+        "sin",
+        "sinf",
+        "sinl"
+      ]
+    },
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant1_uniform_asymptotic.c",
+      "line": 33,
+      "column": 20,
+      "isParam": null,
+      "current_type": "airy_ai_prime_uniform",
+      "allowed_types": [
+        "airy_ai_prime_uniform"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant1_uniform_asymptotic.c",
+      "line": 36,
+      "column": 5,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_91ff5ef7acfe",
+      "path": "local.airy_ai_prime_uniform[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "variant1_uniform_asymptotic.c",
+      "line": 6,
+      "column": 44,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_d58dbf0813cd",
+      "path": "local.airy_ai_prime_uniform[10].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "variant1_uniform_asymptotic.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_466dc9fcc884",
+      "path": "local.airy_ai_prime_uniform[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ax",
+      "file": "variant1_uniform_asymptotic.c",
+      "line": 7,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_d3809bc4149d",
+      "path": "local.airy_ai_prime_uniform[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "t",
+      "file": "variant1_uniform_asymptotic.c",
+      "line": 10,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_56d6e1ea73cd",
+      "path": "local.airy_ai_prime_uniform[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "pre",
+      "file": "variant1_uniform_asymptotic.c",
+      "line": 11,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_181cf6b9d0e9",
+      "path": "local.airy_ai_prime_uniform[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "expo",
+      "file": "variant1_uniform_asymptotic.c",
+      "line": 12,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_81662c44038a",
+      "path": "local.airy_ai_prime_uniform[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "t",
+      "file": "variant1_uniform_asymptotic.c",
+      "line": 16,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_da4489595eb5",
+      "path": "local.airy_ai_prime_uniform[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "phi",
+      "file": "variant1_uniform_asymptotic.c",
+      "line": 17,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_b881844f20ae",
+      "path": "local.airy_ai_prime_uniform[7].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "amp",
+      "file": "variant1_uniform_asymptotic.c",
+      "line": 18,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_696e1a1076f7",
+      "path": "local.airy_ai_prime_uniform[8].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x2",
+      "file": "variant1_uniform_asymptotic.c",
+      "line": 22,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_05e0bd960ea4",
+      "path": "local.airy_ai_prime_uniform[9].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x3",
+      "file": "variant1_uniform_asymptotic.c",
+      "line": 23,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "xs",
+      "file": "variant1_uniform_asymptotic.c",
+      "line": 29,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double[5]",
+      "allowed_types": [
+        "__fp16[5]",
+        "float[5]",
+        "double[5]",
+        "long double[5]",
+        "double-double[5]"
+      ]
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "path": "local.main[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "acc",
+      "file": "variant1_uniform_asymptotic.c",
+      "line": 30,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    }
+  ]
+}

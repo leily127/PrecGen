@@ -1,0 +1,369 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260329/dataset_round1/train/variants_1e-4_variant1_agm/base_config.json",
+  "entity_count": 19,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_00a2f48b2207",
+      "path": "calls.ellint_rd_agm[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant1_agm.c",
+      "line": 10,
+      "column": 24,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_5f67a842f279",
+      "path": "calls.ellint_rd_agm[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant1_agm.c",
+      "line": 11,
+      "column": 24,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_2f7094cdfb93",
+      "path": "calls.ellint_rd_agm[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant1_agm.c",
+      "line": 12,
+      "column": 24,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_0caf58f986e4",
+      "path": "calls.ellint_rd_agm[3].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant1_agm.c",
+      "line": 19,
+      "column": 12,
+      "isParam": null,
+      "current_type": "pow",
+      "allowed_types": [
+        "pow",
+        "powf",
+        "powl"
+      ]
+    },
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant1_agm.c",
+      "line": 25,
+      "column": 16,
+      "isParam": null,
+      "current_type": "ellint_rd_agm",
+      "allowed_types": [
+        "ellint_rd_agm"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant1_agm.c",
+      "line": 27,
+      "column": 5,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_82c61ab950f2",
+      "path": "local.ellint_rd_agm[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "variant1_agm.c",
+      "line": 6,
+      "column": 36,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_639676b1ee86",
+      "path": "local.ellint_rd_agm[10].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "lam",
+      "file": "variant1_agm.c",
+      "line": 13,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_eab9c52c3814",
+      "path": "local.ellint_rd_agm[11].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "variant1_agm.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_55412b4b7707",
+      "path": "local.ellint_rd_agm[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "y",
+      "file": "variant1_agm.c",
+      "line": 6,
+      "column": 46,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_2456c1b6d167",
+      "path": "local.ellint_rd_agm[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "z",
+      "file": "variant1_agm.c",
+      "line": 6,
+      "column": 56,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_6e4cfd8e057d",
+      "path": "local.ellint_rd_agm[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "an",
+      "file": "variant1_agm.c",
+      "line": 7,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ed6ff697a9ac",
+      "path": "local.ellint_rd_agm[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "xn",
+      "file": "variant1_agm.c",
+      "line": 8,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_d2417ceccbe3",
+      "path": "local.ellint_rd_agm[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "yn",
+      "file": "variant1_agm.c",
+      "line": 8,
+      "column": 20,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_8aa7b5ac3fb9",
+      "path": "local.ellint_rd_agm[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "zn",
+      "file": "variant1_agm.c",
+      "line": 8,
+      "column": 28,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_10906b41473a",
+      "path": "local.ellint_rd_agm[7].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "sqrtx",
+      "file": "variant1_agm.c",
+      "line": 10,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_184f6483f7e8",
+      "path": "local.ellint_rd_agm[8].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "sqrty",
+      "file": "variant1_agm.c",
+      "line": 11,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_d51521c6e736",
+      "path": "local.ellint_rd_agm[9].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "sqrtz",
+      "file": "variant1_agm.c",
+      "line": 12,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "acc",
+      "file": "variant1_agm.c",
+      "line": 23,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    }
+  ]
+}

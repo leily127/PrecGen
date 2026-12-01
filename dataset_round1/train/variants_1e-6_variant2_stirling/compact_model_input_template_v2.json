@@ -1,0 +1,121 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-6"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n/* Variant 2: Stirling approximation for pochhammer. */\n\nstatic double stirling_loggamma(double z) {\n    return (z - 0.5) * log(z) - z + 0.5 * log(2.0 * M_PI);\n}\n\nstatic double poch_stirling(double a, double x) {\n    double lg = stirling_loggamma(a + x) - stirling_loggamma(a);\n    return exp(lg);\n}\n\nint main(void) {\n    double acc = 0.0;\n    for (int i = 0; i < 200000; ++i) {\n        acc += poch_stirling(10.0, 0.5 + 1e-3 * (i % 1000));\n    }\n    printf(\"%.13e\\n\", acc);\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "poch_stirling",
+      "anchor": "acc += poch_stirling(10.0, 0.5"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", acc);"
+    },
+    {
+      "id": "E_71cbe602b744",
+      "kind": "call",
+      "func": "poch_stirling",
+      "symbol": "stirling_loggamma",
+      "anchor": "double lg = stirling_loggamma(a + x)"
+    },
+    {
+      "id": "E_62530561240b",
+      "kind": "call",
+      "func": "poch_stirling",
+      "symbol": "stirling_loggamma",
+      "anchor": "rling_loggamma(a + x) - stirling_loggamma(a);"
+    },
+    {
+      "id": "E_514d90dfcaaa",
+      "kind": "call",
+      "func": "poch_stirling",
+      "symbol": "exp",
+      "anchor": "return exp(lg);"
+    },
+    {
+      "id": "E_429bb3b36b7d",
+      "kind": "call",
+      "func": "stirling_loggamma",
+      "symbol": "log",
+      "anchor": "return (z - 0.5) * log(z) - z + 0.5 * log(2"
+    },
+    {
+      "id": "E_65e8458a2c47",
+      "kind": "call",
+      "func": "stirling_loggamma",
+      "symbol": "log",
+      "anchor": "5) * log(z) - z + 0.5 * log(2.0 * M_PI);"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "acc",
+      "anchor": "double acc = 0.0;"
+    },
+    {
+      "id": "E_9180fe84f27f",
+      "kind": "var",
+      "func": "poch_stirling",
+      "symbol": "a",
+      "anchor": "le poch_stirling(double a, double x) {"
+    },
+    {
+      "id": "E_d14dfc3f866c",
+      "kind": "var",
+      "func": "poch_stirling",
+      "symbol": "x",
+      "anchor": "irling(double a, double x) {"
+    },
+    {
+      "id": "E_0f02835c31a8",
+      "kind": "var",
+      "func": "poch_stirling",
+      "symbol": "lg",
+      "anchor": "double lg = stirling_loggamma(a"
+    },
+    {
+      "id": "E_780cd5d12fc0",
+      "kind": "var",
+      "func": "poch_stirling",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_3a90ee218949",
+      "kind": "var",
+      "func": "stirling_loggamma",
+      "symbol": "z",
+      "anchor": "tirling_loggamma(double z) {"
+    },
+    {
+      "id": "E_1431c703d3ba",
+      "kind": "var",
+      "func": "stirling_loggamma",
+      "symbol": "ret.",
+      "anchor": "ret."
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

@@ -1,0 +1,342 @@
+{
+    "calls": {
+        "init_array": [
+            {
+                "column": 34,
+                "file": "lu_plu.c",
+                "line": 21,
+                "type": "calloc"
+            },
+            {
+                "column": 3,
+                "file": "lu_plu.c",
+                "line": 27,
+                "type": "free"
+            }
+        ],
+        "kernel_ludcmp": null,
+        "main": [
+            {
+                "column": 34,
+                "file": "lu_plu.c",
+                "line": 80,
+                "type": "calloc"
+            },
+            {
+                "column": 34,
+                "file": "lu_plu.c",
+                "line": 81,
+                "type": "calloc"
+            },
+            {
+                "column": 34,
+                "file": "lu_plu.c",
+                "line": 82,
+                "type": "calloc"
+            },
+            {
+                "column": 34,
+                "file": "lu_plu.c",
+                "line": 83,
+                "type": "calloc"
+            },
+            {
+                "column": 3,
+                "file": "lu_plu.c",
+                "line": 84,
+                "type": "init_array"
+            },
+            {
+                "column": 3,
+                "file": "lu_plu.c",
+                "line": 85,
+                "type": "kernel_ludcmp"
+            },
+            {
+                "column": 3,
+                "file": "lu_plu.c",
+                "line": 86,
+                "type": "print_array"
+            },
+            {
+                "column": 3,
+                "file": "lu_plu.c",
+                "line": 87,
+                "type": "free"
+            },
+            {
+                "column": 19,
+                "file": "lu_plu.c",
+                "line": 87,
+                "type": "free"
+            },
+            {
+                "column": 35,
+                "file": "lu_plu.c",
+                "line": 87,
+                "type": "free"
+            },
+            {
+                "column": 51,
+                "file": "lu_plu.c",
+                "line": 87,
+                "type": "free"
+            }
+        ],
+        "print_array": [
+            {
+                "column": 22,
+                "file": "lu_plu.c",
+                "line": 41,
+                "type": "sqrtl"
+            },
+            {
+                "column": 3,
+                "file": "lu_plu.c",
+                "line": 41,
+                "type": "printf"
+            }
+        ]
+    },
+    "global": null,
+    "local": {
+        "init_array": [
+            {
+                "column": 45,
+                "file": "lu_plu.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 9,
+                "name": "A",
+                "range": [],
+                "type": "long double*"
+            },
+            {
+                "column": 61,
+                "file": "lu_plu.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 9,
+                "name": "b",
+                "range": [],
+                "type": "long double*"
+            },
+            {
+                "column": 77,
+                "file": "lu_plu.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 9,
+                "name": "x",
+                "range": [],
+                "type": "long double*"
+            },
+            {
+                "column": 93,
+                "file": "lu_plu.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 9,
+                "name": "y",
+                "range": [],
+                "type": "long double*"
+            },
+            {
+                "column": 15,
+                "file": "lu_plu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 11,
+                "name": "fn",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 16,
+                "file": "lu_plu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 21,
+                "name": "B",
+                "range": [],
+                "type": "long double*"
+            }
+        ],
+        "kernel_ludcmp": [
+            {
+                "column": 47,
+                "file": "lu_plu.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 44,
+                "name": "A",
+                "range": [],
+                "type": "long double*"
+            },
+            {
+                "column": 63,
+                "file": "lu_plu.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 44,
+                "name": "b",
+                "range": [],
+                "type": "long double*"
+            },
+            {
+                "column": 79,
+                "file": "lu_plu.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 44,
+                "name": "x",
+                "range": [],
+                "type": "long double*"
+            },
+            {
+                "column": 95,
+                "file": "lu_plu.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 44,
+                "name": "y",
+                "range": [],
+                "type": "long double*"
+            },
+            {
+                "column": 21,
+                "file": "lu_plu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 53,
+                "name": "tmp",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 19,
+                "file": "lu_plu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 57,
+                "name": "tb",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 17,
+                "file": "lu_plu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 67,
+                "name": "sum",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 17,
+                "file": "lu_plu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 72,
+                "name": "sum",
+                "range": [],
+                "type": "long double"
+            }
+        ],
+        "main": [
+            {
+                "column": 16,
+                "file": "lu_plu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 80,
+                "name": "A",
+                "range": [],
+                "type": "long double*"
+            },
+            {
+                "column": 16,
+                "file": "lu_plu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 81,
+                "name": "b",
+                "range": [],
+                "type": "long double*"
+            },
+            {
+                "column": 16,
+                "file": "lu_plu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 82,
+                "name": "x",
+                "range": [],
+                "type": "long double*"
+            },
+            {
+                "column": 16,
+                "file": "lu_plu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 83,
+                "name": "y",
+                "range": [],
+                "type": "long double*"
+            }
+        ],
+        "print_array": [
+            {
+                "column": 45,
+                "file": "lu_plu.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 30,
+                "name": "x",
+                "range": [],
+                "type": "long double*"
+            },
+            {
+                "column": 15,
+                "file": "lu_plu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 32,
+                "name": "sumsq",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 15,
+                "file": "lu_plu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 33,
+                "name": "count",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 15,
+                "file": "lu_plu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 34,
+                "name": "maxabs",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 17,
+                "file": "lu_plu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 36,
+                "name": "v",
+                "range": [],
+                "type": "long double"
+            }
+        ]
+    }
+}

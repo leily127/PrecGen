@@ -1,0 +1,233 @@
+{
+    "calls": {
+        "ex0": [
+            {
+                "column": 50,
+                "file": "variant3_se2.c",
+                "line": 15,
+                "type": "sin"
+            },
+            {
+                "column": 68,
+                "file": "variant3_se2.c",
+                "line": 16,
+                "type": "cos"
+            },
+            {
+                "column": 30,
+                "file": "variant3_se2.c",
+                "line": 17,
+                "type": "cos"
+            },
+            {
+                "column": 49,
+                "file": "variant3_se2.c",
+                "line": 17,
+                "type": "sin"
+            },
+            {
+                "column": 30,
+                "file": "variant3_se2.c",
+                "line": 18,
+                "type": "sin"
+            },
+            {
+                "column": 49,
+                "file": "variant3_se2.c",
+                "line": 18,
+                "type": "cos"
+            }
+        ],
+        "main": [
+            {
+                "column": 44,
+                "file": "variant3_se2.c",
+                "line": 28,
+                "type": "ex0"
+            },
+            {
+                "column": 5,
+                "file": "variant3_se2.c",
+                "line": 29,
+                "type": "printf"
+            }
+        ]
+    },
+    "global": null,
+    "local": {
+        "ex0": [
+            {
+                "column": 19,
+                "file": "variant3_se2.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 6,
+                "name": "sr",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 30,
+                "file": "variant3_se2.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 6,
+                "name": "sl",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "variant3_se2.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 7,
+                "name": "inv_l",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "variant3_se2.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 8,
+                "name": "c",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "variant3_se2.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 9,
+                "name": "x",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 21,
+                "file": "variant3_se2.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 9,
+                "name": "y",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 30,
+                "file": "variant3_se2.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 9,
+                "name": "theta",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "variant3_se2.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 11,
+                "name": "dl",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "variant3_se2.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 12,
+                "name": "dr",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "variant3_se2.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 13,
+                "name": "d",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "variant3_se2.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 14,
+                "name": "dtheta",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "variant3_se2.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 15,
+                "name": "s",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "variant3_se2.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 16,
+                "name": "cth",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "variant3_se2.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 17,
+                "name": "dx",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "variant3_se2.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 18,
+                "name": "dy",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 0,
+                "file": "variant3_se2.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 0,
+                "name": "ret.",
+                "range": [],
+                "type": "double"
+            }
+        ],
+        "main": [
+            {
+                "column": 12,
+                "file": "variant3_se2.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 27,
+                "name": "acc",
+                "range": [],
+                "type": "double"
+            }
+        ]
+    }
+}

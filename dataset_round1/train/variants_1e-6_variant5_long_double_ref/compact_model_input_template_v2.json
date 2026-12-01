@@ -1,0 +1,156 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-6"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n/* Variant 5: long double reference for lead-lag iteration. */\n\nstatic long double simulate(long double y, long double yd) {\n    long double eps = 0.01L;\n    long double Ac00 = 0.499L;\n    long double Ac01 = -0.05L;\n    long double Ac10 = 0.01L;\n    long double Ac11 = 1.0L;\n    long double Bc0 = 1.0L;\n    long double Cc0 = 564.48L;\n    long double xc0 = 0.0L, xc1 = 0.0L;\n    long double e = 1.0L;\n    while (e > eps) {\n        long double v = y - yd;\n        long double yc = fmaxl(-1.0L, fminl(1.0L, v));\n        xc0 = (Ac00 * xc0) + ((Ac01 * xc1) + (Bc0 * yc));\n        xc1 = (Ac10 * xc0) + ((Ac11 * xc1));\n        e = fabsl((yc - xc1));\n    }\n    long double yc_out = Cc0 * xc0;\n    return yc_out;\n}\n\nint main(void) {\n    long double acc = 0.0L;\n    for (int i = 0; i < 200000; ++i) acc += simulate(50.0L, 60.0L);\n    printf(\"%.13Le\\n\", acc);\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "simulate",
+      "anchor": "i < 200000; ++i) acc += simulate(50.0L, 60.0L);"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13Le\\n\", acc);"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "acc",
+      "anchor": "long double acc = 0.0L;"
+    },
+    {
+      "id": "E_3b811b169e4f",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "y",
+      "anchor": "le simulate(long double y, long double yd) {"
+    },
+    {
+      "id": "E_a49ad81a11a1",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "xc1",
+      "anchor": "long double xc0 = 0.0L, xc1 = 0.0L;"
+    },
+    {
+      "id": "E_e1f490a4ff3d",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "e",
+      "anchor": "long double e = 1.0L;"
+    },
+    {
+      "id": "E_144b1d718525",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "v",
+      "anchor": "long double v = y - yd;"
+    },
+    {
+      "id": "E_0211744ba824",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "yc",
+      "anchor": "long double yc = fmaxl(-1.0L, fminl("
+    },
+    {
+      "id": "E_c92eca75b188",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "yc_out",
+      "anchor": "long double yc_out = Cc0 * xc0;"
+    },
+    {
+      "id": "E_b3c0e051c75f",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_432e9493e8c0",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "yd",
+      "anchor": "g double y, long double yd) {"
+    },
+    {
+      "id": "E_11565f5bf30c",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "eps",
+      "anchor": "long double eps = 0.01L;"
+    },
+    {
+      "id": "E_a9c2650b7f07",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "Ac00",
+      "anchor": "long double Ac00 = 0.499L;"
+    },
+    {
+      "id": "E_2144807fa1f7",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "Ac01",
+      "anchor": "long double Ac01 = -0.05L;"
+    },
+    {
+      "id": "E_e01da4b49b5d",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "Ac10",
+      "anchor": "long double Ac10 = 0.01L;"
+    },
+    {
+      "id": "E_8e3b83259df5",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "Ac11",
+      "anchor": "long double Ac11 = 1.0L;"
+    },
+    {
+      "id": "E_fe0bf9a4c834",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "Bc0",
+      "anchor": "long double Bc0 = 1.0L;"
+    },
+    {
+      "id": "E_2cdd93793507",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "Cc0",
+      "anchor": "long double Cc0 = 564.48L;"
+    },
+    {
+      "id": "E_f188926b797d",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "xc0",
+      "anchor": "long double xc0 = 0.0L, xc1 = 0.0L;"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

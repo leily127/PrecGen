@@ -1,0 +1,398 @@
+{
+    "calls": {
+        "bench_fun": [
+            {
+                "column": 43,
+                "file": "precimonious_ex0.c",
+                "line": 55,
+                "type": "lcg_next"
+            },
+            {
+                "column": 20,
+                "file": "precimonious_ex0.c",
+                "line": 57,
+                "type": "fun"
+            }
+        ],
+        "fun": [
+            {
+                "column": 28,
+                "file": "precimonious_ex0.c",
+                "line": 29,
+                "type": "sin"
+            },
+            {
+                "column": 17,
+                "file": "precimonious_ex0.c",
+                "line": 35,
+                "type": "sqrt"
+            }
+        ],
+        "lcg_next": null,
+        "main": [
+            {
+                "column": 14,
+                "file": "precimonious_ex0.c",
+                "line": 67,
+                "type": "bench_fun"
+            },
+            {
+                "column": 9,
+                "file": "precimonious_ex0.c",
+                "line": 71,
+                "type": "printf"
+            }
+        ]
+    },
+    "global": null,
+    "local": {
+        "bench_fun": [
+            {
+                "column": 34,
+                "file": "precimonious_ex0.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 50,
+                "name": "iters",
+                "range": [],
+                "type": "uint64_t"
+            },
+            {
+                "column": 50,
+                "file": "precimonious_ex0.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 50,
+                "name": "seed",
+                "range": [],
+                "type": "uint64_t"
+            },
+            {
+                "column": 14,
+                "file": "precimonious_ex0.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 51,
+                "name": "rng",
+                "range": [],
+                "type": "uint64_t"
+            },
+            {
+                "column": 12,
+                "file": "precimonious_ex0.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 52,
+                "name": "acc",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "precimonious_ex0.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 53,
+                "name": "n_base",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 19,
+                "file": "precimonious_ex0.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 54,
+                "name": "i",
+                "range": [],
+                "type": "uint64_t"
+            },
+            {
+                "column": 16,
+                "file": "precimonious_ex0.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 56,
+                "name": "n_v",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "precimonious_ex0.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 57,
+                "name": "r",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 0,
+                "file": "precimonious_ex0.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 0,
+                "name": "ret.",
+                "range": [],
+                "type": "double"
+            }
+        ],
+        "fun": [
+            {
+                "column": 20,
+                "file": "precimonious_ex0.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 8,
+                "name": "n",
+                "range": [],
+                "type": "int64_t"
+            },
+            {
+                "column": 12,
+                "file": "precimonious_ex0.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 9,
+                "name": "dppi",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "precimonious_ex0.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 10,
+                "name": "h",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "precimonious_ex0.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 11,
+                "name": "t1",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "precimonious_ex0.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 12,
+                "name": "t2",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "precimonious_ex0.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 13,
+                "name": "s1",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "precimonious_ex0.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 14,
+                "name": "t1_1",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 13,
+                "file": "precimonious_ex0.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 15,
+                "name": "tmp",
+                "range": [],
+                "type": "int64_t"
+            },
+            {
+                "column": 13,
+                "file": "precimonious_ex0.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 16,
+                "name": "i",
+                "range": [],
+                "type": "int64_t"
+            },
+            {
+                "column": 16,
+                "file": "precimonious_ex0.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 19,
+                "name": "x",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 15,
+                "file": "precimonious_ex0.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 20,
+                "name": "tmp_3",
+                "range": [],
+                "type": "float"
+            },
+            {
+                "column": 15,
+                "file": "precimonious_ex0.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 21,
+                "name": "d1",
+                "range": [],
+                "type": "float"
+            },
+            {
+                "column": 16,
+                "file": "precimonious_ex0.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 22,
+                "name": "t1_4",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 17,
+                "file": "precimonious_ex0.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 23,
+                "name": "tmp_5",
+                "range": [],
+                "type": "int64_t"
+            },
+            {
+                "column": 17,
+                "file": "precimonious_ex0.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 24,
+                "name": "k",
+                "range": [],
+                "type": "int64_t"
+            },
+            {
+                "column": 19,
+                "file": "precimonious_ex0.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 27,
+                "name": "tmp_7",
+                "range": [],
+                "type": "float"
+            },
+            {
+                "column": 21,
+                "file": "precimonious_ex0.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 30,
+                "name": "tmp_8",
+                "range": [],
+                "type": "int64_t"
+            },
+            {
+                "column": 12,
+                "file": "precimonious_ex0.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 35,
+                "name": "s0",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "precimonious_ex0.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 36,
+                "name": "tmp_9",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 13,
+                "file": "precimonious_ex0.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 39,
+                "name": "tmp_10",
+                "range": [],
+                "type": "int64_t"
+            },
+            {
+                "column": 0,
+                "file": "precimonious_ex0.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 0,
+                "name": "ret.",
+                "range": [],
+                "type": "double"
+            }
+        ],
+        "lcg_next": [
+            {
+                "column": 43,
+                "file": "precimonious_ex0.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 46,
+                "name": "state",
+                "range": [],
+                "type": "uint64_t*"
+            }
+        ],
+        "main": [
+            {
+                "column": 14,
+                "file": "precimonious_ex0.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 64,
+                "name": "iters",
+                "range": [],
+                "type": "uint64_t"
+            },
+            {
+                "column": 14,
+                "file": "precimonious_ex0.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 65,
+                "name": "seed",
+                "range": [],
+                "type": "uint64_t"
+            },
+            {
+                "column": 12,
+                "file": "precimonious_ex0.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 66,
+                "name": "total",
+                "range": [],
+                "type": "double"
+            }
+        ]
+    }
+}

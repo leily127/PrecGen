@@ -1,0 +1,162 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260329/dataset_round1/val/variants_1e-4_variant10_long_double_ref/base_config.json",
+  "entity_count": 8,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_8a5cb9dc335f",
+      "path": "calls.expmult_ld[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant10_long_double_ref.c",
+      "line": 7,
+      "column": 16,
+      "isParam": null,
+      "current_type": "expl",
+      "allowed_types": [
+        "exp",
+        "expf",
+        "expl"
+      ]
+    },
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant10_long_double_ref.c",
+      "line": 14,
+      "column": 16,
+      "isParam": null,
+      "current_type": "expmult_ld",
+      "allowed_types": [
+        "expmult_ld"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant10_long_double_ref.c",
+      "line": 16,
+      "column": 5,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_d0464c248cbb",
+      "path": "local.expmult_ld[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "variant10_long_double_ref.c",
+      "line": 6,
+      "column": 43,
+      "isParam": true,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e4efb229a2e8",
+      "path": "local.expmult_ld[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "y",
+      "file": "variant10_long_double_ref.c",
+      "line": 6,
+      "column": 58,
+      "isParam": true,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_25644ab873cb",
+      "path": "local.expmult_ld[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "variant10_long_double_ref.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "x86_fp80",
+      "allowed_types": [
+        "x86_fp80"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "acc",
+      "file": "variant10_long_double_ref.c",
+      "line": 11,
+      "column": 17,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "path": "local.main[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "variant10_long_double_ref.c",
+      "line": 13,
+      "column": 21,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    }
+  ]
+}

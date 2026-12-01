@@ -1,0 +1,128 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-10"
+  },
+  "source_code": "#include <fenv.h>\n#include <math.h>\n#include <stdint.h>\n#include <stdio.h>\n\n#include <time.h>\n#include <stdbool.h>\n\n#define TRUE 1\n#define FALSE 0\n\ndouble ex0(double c) {\n\tdouble a = 3.0;\n\tdouble b = 6.0;\n\tdouble discr = (b * b) - ((a * c) * 4.0);\n\tdouble tmp_1 = 0;\n\tif (((b * b) - (a * c)) > 10.0) {\n\t\tdouble tmp_2;\n\t\tif (b > 0.0) {\n\t\t\ttmp_2 = (c * 2.0) / (-b - sqrt(discr));\n\t\t} else if (b < 0.0) {\n\t\t\ttmp_2 = (-b + sqrt(discr)) / (a * 2.0);\n\t\t} else {\n\t\t\ttmp_2 = (-b + sqrt(discr)) / (a * 2.0);\n\t\t}\n\t\ttmp_1 = tmp_2;\n\t} else {\n\t\ttmp_1 = (-b + sqrt(discr)) / (a * 2.0);\n\t}\n\treturn tmp_1;\n}\n\nint main() {\n\n    double c1 = 2.0;  // 示例1\n\n\tint count = 10000000;\n\tdouble result = 0;\n\twhile (count--)\n\t{\n\t\t/* code */\n\t\tresult = ex0(c1);\n\t}\n\n    // 输出结果\n    printf(\"%.13f\", result);\n    \n    return 0;\n}\n\n",
+  "candidates": [
+    {
+      "id": "E_56d3e2e0603e",
+      "kind": "call",
+      "func": "ex0",
+      "symbol": "sqrt",
+      "anchor": "p_2 = (c * 2.0) / (-b - sqrt(discr));"
+    },
+    {
+      "id": "E_7f802c6a6a15",
+      "kind": "call",
+      "func": "ex0",
+      "symbol": "sqrt",
+      "anchor": "tmp_2 = (-b + sqrt(discr)) / (a * 2.0)"
+    },
+    {
+      "id": "E_eda7e50ac546",
+      "kind": "call",
+      "func": "ex0",
+      "symbol": "sqrt",
+      "anchor": "tmp_2 = (-b + sqrt(discr)) / (a * 2.0)"
+    },
+    {
+      "id": "E_08598c93485c",
+      "kind": "call",
+      "func": "ex0",
+      "symbol": "sqrt",
+      "anchor": "tmp_1 = (-b + sqrt(discr)) / (a * 2.0)"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "ex0",
+      "anchor": "result = ex0(c1);"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13f\", result);"
+    },
+    {
+      "id": "E_022b7319c4e8",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "c",
+      "anchor": "double ex0(double c) {"
+    },
+    {
+      "id": "E_bd50bbea1fc9",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "a",
+      "anchor": "double a = 3.0;"
+    },
+    {
+      "id": "E_e7e457d769c6",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "b",
+      "anchor": "double b = 6.0;"
+    },
+    {
+      "id": "E_168d512a5b11",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "discr",
+      "anchor": "double discr = (b * b) - ((a *"
+    },
+    {
+      "id": "E_dc873e249653",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "tmp_1",
+      "anchor": "double tmp_1 = 0;"
+    },
+    {
+      "id": "E_73f343a9da59",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "tmp_2",
+      "anchor": "double tmp_2;"
+    },
+    {
+      "id": "E_494d5c3e58f9",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "c1",
+      "anchor": "double c1 = 2.0;  // 示例1"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "result",
+      "anchor": "double result = 0;"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

@@ -1,0 +1,403 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260329/dataset_round1/train/variants_1e-6_variant1_simpson/base_config.json",
+  "entity_count": 21,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_8992455178ef",
+      "path": "calls.arclen[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant1_simpson.c",
+      "line": 21,
+      "column": 21,
+      "isParam": null,
+      "current_type": "fun",
+      "allowed_types": [
+        "fun"
+      ]
+    },
+    {
+      "id": "E_da0f029231f2",
+      "path": "calls.arclen[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant1_simpson.c",
+      "line": 22,
+      "column": 22,
+      "isParam": null,
+      "current_type": "fun",
+      "allowed_types": [
+        "fun"
+      ]
+    },
+    {
+      "id": "E_cd78948d6b81",
+      "path": "calls.arclen[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant1_simpson.c",
+      "line": 24,
+      "column": 23,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_3a6dee252d10",
+      "path": "calls.fun[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant1_simpson.c",
+      "line": 11,
+      "column": 14,
+      "isParam": null,
+      "current_type": "sin",
+      "allowed_types": [
+        "sin",
+        "sinf",
+        "sinl"
+      ]
+    },
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant1_simpson.c",
+      "line": 33,
+      "column": 16,
+      "isParam": null,
+      "current_type": "arclen",
+      "allowed_types": [
+        "arclen"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant1_simpson.c",
+      "line": 35,
+      "column": 5,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_3b7076d6a864",
+      "path": "local.arclen[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "a",
+      "file": "variant1_simpson.c",
+      "line": 16,
+      "column": 29,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_c6c410f0af4a",
+      "path": "local.arclen[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "b",
+      "file": "variant1_simpson.c",
+      "line": 16,
+      "column": 39,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_4fed57d7a2cc",
+      "path": "local.arclen[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "h",
+      "file": "variant1_simpson.c",
+      "line": 17,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_f46a1a440be4",
+      "path": "local.arclen[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "s",
+      "file": "variant1_simpson.c",
+      "line": 18,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_5728d0748e5e",
+      "path": "local.arclen[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "variant1_simpson.c",
+      "line": 20,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ebe895e602c6",
+      "path": "local.arclen[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "fx",
+      "file": "variant1_simpson.c",
+      "line": 21,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_11539fae48f5",
+      "path": "local.arclen[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "fxh",
+      "file": "variant1_simpson.c",
+      "line": 22,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_5efce0079b28",
+      "path": "local.arclen[7].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "d",
+      "file": "variant1_simpson.c",
+      "line": 23,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_d9805e90e383",
+      "path": "local.arclen[8].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "term",
+      "file": "variant1_simpson.c",
+      "line": 24,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e3eff4b85fab",
+      "path": "local.arclen[9].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "variant1_simpson.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_62e12f258ddc",
+      "path": "local.fun[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "variant1_simpson.c",
+      "line": 6,
+      "column": 26,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_eba5bd4d91c2",
+      "path": "local.fun[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "t",
+      "file": "variant1_simpson.c",
+      "line": 7,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_810d912e2709",
+      "path": "local.fun[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "d",
+      "file": "variant1_simpson.c",
+      "line": 8,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_abad4c952249",
+      "path": "local.fun[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "variant1_simpson.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "acc",
+      "file": "variant1_simpson.c",
+      "line": 31,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    }
+  ]
+}

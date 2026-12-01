@@ -1,0 +1,184 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-6"
+  },
+  "source_code": "/**\n * This version is stamped on May 10, 2016\n *\n * Contact:\n * Louis-Noel Pouchet <pouchet.ohio-state.edu>\n * Tomofumi Yuki <tomofumi.yuki.fr>\n *\n * Web address: http://polybench.sourceforge.net\n */\n/* lu.c: this file is part of PolyBench/C */\n\n#include <stdio.h>\n#include <unistd.h>\n#include <string.h>\n#include <math.h>\n#include <stdlib.h>\n\n/* Include polybench common header. */\n/* Include benchmark-specific header. */\n/* Fixed dataset sizes (LARGE_DATASET). */\nstatic const int N = 2000;\n/* Begin inlined benchmark parameters */\n/* End inlined benchmark parameters */\n\n/* Array initialization. (保持原版完全不变) */\nstatic\nvoid init_array (int n,\n\t\t long double *A)\n{\n  int i, j;\n\n  for (i = 0; i < n; i++)\n    {\n      for (j = 0; j <= i; j++)\n\tA[(((size_t)(i)) * (n) + (j))]= (long double)(-j % n) / n + 1;\n      for (j = i+1; j < n; j++) {\n\tA[(((size_t)(i)) * (n) + (j))]= 0;\n      }\n      A[(((size_t)(i)) * (n) + (i))]= 1;\n    }\n\n  /* Make the matrix positive semi-definite. */\n  /* not necessary for LU, but using same code as cholesky */\n  int r,s,t;\n  long double *B = (long double*)calloc((size_t)(n) * (n), sizeof(long double));\n  for (r = 0; r < n; ++r)\n    for (s = 0; s < n; ++s)\n      B[(((size_t)(r)) * (n) + (s))]= 0;\n  for (t = 0; t < n; ++t)\n    for (r = 0; r < n; ++r)\n      for (s = 0; s < n; ++s)\n\tB[(((size_t)(r)) * (n) + (s))]+= A[(((size_t)(r)) * (n) + (t))]* A[(((size_t)(s)) * (n) + (t))];\n    for (r = 0; r < n; ++r)\n      for (s = 0; s < n; ++s)\n\tA[(((size_t)(r)) * (n) + (s))]= B[(((size_t)(r)) * (n) + (s))];\n  free((void*)B);\n\n}\n\n/* DCE code. Must scan the entire live-out data. (保持原版完全不变) */\nstatic\nvoid print_array(int n,\n\t\t long double *A)\n\n{\n  int i, j;\n  long double sumsq = 0.0L;\n  long double count = 0.0L;\n  long double diag_abs = 0.0L;\n  for (i = 0; i < n; i++)\n    {\n      diag_abs += fabsl(A[(((size_t)(i)) * (n) + (i))]);\n      for (j = 0; j < n; j++)\n        {\n          long double v = A[(((size_t)(i)) * (n) + (j))];\n          sumsq += v * v;\n          count += 1.0L;\n        }\n    }\n  printf(\"%.21Lg\\n\", sqrtl(sumsq / count) / (diag_abs / n + 1.0e-18L));\n}\n\n/* Main computational kernel. 仅仅改变这里的内部实现，函数签名不变 */\nstatic\nvoid kernel_lu(int n,\n\t\t long double *A)\n{\n  int i, j, k;\n  \n  /* 在核函数内部动态分配置换数组，避免修改外部接口 */\n  int *P = (int*)malloc((size_t)(n) * sizeof(int));\n\n  /* 初始化置换数组 */\n  for (i = 0; i < n; i++) {\n    P[i] = i;\n  }\n\n  for (k = 0; k < n; k++) {\n    \n    /* 1. 寻找主元行 */\n    int pivot_row = k;\n    long double max_val = fabsl(A[(((size_t)(k)) * (n) + (k))]);\n    \n    for (i = k + 1; i < n; i++) {\n      long double current_val = fabsl(A[(((size_t)(i)) * (n) + (k))]);\n      if (current_val > max_val) {\n        max_val = current_val;\n        pivot_row = i;\n      }\n    }\n\n    /* 2. 行交换 */\n    if (pivot_row != k) {\n      int temp_p = P[k];\n      P[k] = P[pivot_row];\n      P[pivot_row] = temp_p;\n\n      for (j = 0; j < n; j++) {\n        long double temp = A[(((size_t)(k)) * (n) + (j))];\n        A[(((size_t)(k)) * (n) + (j))] = A[(((size_t)(pivot_row)) * (n) + (j))];\n        A[(((size_t)(pivot_row)) * (n) + (j))] = temp;\n      }\n    }\n\n    /* 3. 计算乘子并更新剩余子矩阵 */\n    for (i = k + 1; i < n; i++) {\n      if (A[(((size_t)(k)) * (n) + (k))] != 0.0L) {\n        A[(((size_t)(i)) * (n) + (k))] /= A[(((size_t)(k)) * (n) + (k))];\n      }\n      for (j = k + 1; j < n; j++) {\n        A[(((size_t)(i)) * (n) + (j))] -= A[(((size_t)(i)) * (n) + (k))] * A[(((size_t)(k)) * (n) + (j))];\n      }\n    }\n  }\n\n  /* 核心计算完成后，在返回前释放内部数组 */\n  free(P);\n}\n\n/* main 函数完全保持原版，没有任何改动 */\nint main(void)\n{\n  /* Retrieve problem size. */\n  int n = N;\n\n  /* Variable declaration/allocation. */\n  long double *A = (long double*)calloc((size_t)(n) * (n), sizeof(long double));\n\n  /* Initialize array(s). */\n  init_array (n, A);\n\n  /* Run kernel. */\n  kernel_lu (n, A);\n\n  /* Prevent dead-code elimination. All live-out data must be printed\n     by the function call in argument. */\n  print_array(n, A);\n\n  /* Be clean. */\n  free((void*)A);\n\n  return 0;\n}",
+  "candidates": [
+    {
+      "id": "E_6c2b2292d151",
+      "kind": "call",
+      "func": "init_array",
+      "symbol": "calloc",
+      "anchor": "uble *B = (long double*)calloc((size_t)(n) * (n)"
+    },
+    {
+      "id": "E_dc82006ef3ff",
+      "kind": "call",
+      "func": "init_array",
+      "symbol": "free",
+      "anchor": "free((void*)B);"
+    },
+    {
+      "id": "E_77a4fdd9ec9e",
+      "kind": "call",
+      "func": "kernel_lu",
+      "symbol": "malloc",
+      "anchor": "int *P = (int*)malloc((size_t)(n) * siz"
+    },
+    {
+      "id": "E_8c45609c3d8a",
+      "kind": "call",
+      "func": "kernel_lu",
+      "symbol": "free",
+      "anchor": "free(P);"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "calloc",
+      "anchor": "uble *A = (long double*)calloc((size_t)(n) * (n)"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "init_array",
+      "anchor": "init_array (n, A);"
+    },
+    {
+      "id": "E_7d93576ef17b",
+      "kind": "call",
+      "func": "main",
+      "symbol": "kernel_lu",
+      "anchor": "kernel_lu (n, A);"
+    },
+    {
+      "id": "E_ae40a4668715",
+      "kind": "call",
+      "func": "main",
+      "symbol": "print_array",
+      "anchor": "print_array(n, A);"
+    },
+    {
+      "id": "E_981b54fc45b6",
+      "kind": "call",
+      "func": "main",
+      "symbol": "free",
+      "anchor": "free((void*)A);"
+    },
+    {
+      "id": "E_01db4b0341a3",
+      "kind": "call",
+      "func": "print_array",
+      "symbol": "sqrtl",
+      "anchor": "printf(\"%.21Lg\\n\", sqrtl(sumsq / count) / ("
+    },
+    {
+      "id": "E_913197caa357",
+      "kind": "call",
+      "func": "print_array",
+      "symbol": "printf",
+      "anchor": "printf(\"%.21Lg\\n\", sqrtl"
+    },
+    {
+      "id": "E_9fd43118b104",
+      "kind": "var",
+      "func": "init_array",
+      "symbol": "A",
+      "anchor": "long double *A)"
+    },
+    {
+      "id": "E_38ebb37913d5",
+      "kind": "var",
+      "func": "init_array",
+      "symbol": "B",
+      "anchor": "long double *B = (long double*)calloc"
+    },
+    {
+      "id": "E_b372d51632d9",
+      "kind": "var",
+      "func": "kernel_lu",
+      "symbol": "A",
+      "anchor": "long double *A)"
+    },
+    {
+      "id": "E_3d9015093da9",
+      "kind": "var",
+      "func": "kernel_lu",
+      "symbol": "max_val",
+      "anchor": "long double max_val = fabsl(A[(((siz"
+    },
+    {
+      "id": "E_a73f75996ce3",
+      "kind": "var",
+      "func": "kernel_lu",
+      "symbol": "current_val",
+      "anchor": "long double current_val = fabsl(A[(("
+    },
+    {
+      "id": "E_4e2cbd5be678",
+      "kind": "var",
+      "func": "kernel_lu",
+      "symbol": "temp",
+      "anchor": "long double temp = A[(((size_t)(k))"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "A",
+      "anchor": "long double *A = (long double*)calloc"
+    },
+    {
+      "id": "E_ef89bf1c36ab",
+      "kind": "var",
+      "func": "print_array",
+      "symbol": "A",
+      "anchor": "long double *A)"
+    },
+    {
+      "id": "E_e3711c41f850",
+      "kind": "var",
+      "func": "print_array",
+      "symbol": "sumsq",
+      "anchor": "long double sumsq = 0.0L;"
+    },
+    {
+      "id": "E_dd6ef8610b57",
+      "kind": "var",
+      "func": "print_array",
+      "symbol": "count",
+      "anchor": "long double count = 0.0L;"
+    },
+    {
+      "id": "E_1bd61fc55160",
+      "kind": "var",
+      "func": "print_array",
+      "symbol": "diag_abs",
+      "anchor": "long double diag_abs = 0.0L;"
+    },
+    {
+      "id": "E_2b79fe1c4337",
+      "kind": "var",
+      "func": "print_array",
+      "symbol": "v",
+      "anchor": "long double v = A[(((size_t)(i)) * ("
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

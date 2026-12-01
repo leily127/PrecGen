@@ -1,0 +1,361 @@
+{
+  "calls": {
+    "init_array": null,
+    "kernel_2mm": null,
+    "main": [
+      {
+        "column": 26,
+        "file": "2mm.c",
+        "line": 127,
+        "type": "calloc"
+      },
+      {
+        "column": 24,
+        "file": "2mm.c",
+        "line": 128,
+        "type": "calloc"
+      },
+      {
+        "column": 24,
+        "file": "2mm.c",
+        "line": 129,
+        "type": "calloc"
+      },
+      {
+        "column": 24,
+        "file": "2mm.c",
+        "line": 130,
+        "type": "calloc"
+      },
+      {
+        "column": 24,
+        "file": "2mm.c",
+        "line": 131,
+        "type": "calloc"
+      },
+      {
+        "column": 3,
+        "file": "2mm.c",
+        "line": 134,
+        "type": "init_array"
+      },
+      {
+        "column": 3,
+        "file": "2mm.c",
+        "line": 141,
+        "type": "kernel_2mm"
+      },
+      {
+        "column": 3,
+        "file": "2mm.c",
+        "line": 151,
+        "type": "print_array"
+      },
+      {
+        "column": 3,
+        "file": "2mm.c",
+        "line": 154,
+        "type": "free"
+      },
+      {
+        "column": 3,
+        "file": "2mm.c",
+        "line": 155,
+        "type": "free"
+      },
+      {
+        "column": 3,
+        "file": "2mm.c",
+        "line": 156,
+        "type": "free"
+      },
+      {
+        "column": 3,
+        "file": "2mm.c",
+        "line": 157,
+        "type": "free"
+      },
+      {
+        "column": 3,
+        "file": "2mm.c",
+        "line": 158,
+        "type": "free"
+      }
+    ],
+    "print_array": [
+      {
+        "column": 22,
+        "file": "2mm.c",
+        "line": 80,
+        "type": "sqrtl"
+      },
+      {
+        "column": 3,
+        "file": "2mm.c",
+        "line": 80,
+        "type": "printf"
+      }
+    ]
+  },
+  "global": null,
+  "local": {
+    "init_array": [
+      {
+        "column": 12,
+        "file": "2mm.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 35,
+        "name": "alpha",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 12,
+        "file": "2mm.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 36,
+        "name": "beta",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 12,
+        "file": "2mm.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 37,
+        "name": "A",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 12,
+        "file": "2mm.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 38,
+        "name": "B",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 12,
+        "file": "2mm.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 39,
+        "name": "C",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 12,
+        "file": "2mm.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 40,
+        "name": "D",
+        "range": [],
+        "type": "double*"
+      }
+    ],
+    "kernel_2mm": [
+      {
+        "column": 11,
+        "file": "2mm.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 90,
+        "name": "alpha",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 11,
+        "file": "2mm.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 91,
+        "name": "beta",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "2mm.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 92,
+        "name": "tmp",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 12,
+        "file": "2mm.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 93,
+        "name": "A",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 12,
+        "file": "2mm.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 94,
+        "name": "B",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 12,
+        "file": "2mm.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 95,
+        "name": "C",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 12,
+        "file": "2mm.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 96,
+        "name": "D",
+        "range": [],
+        "type": "double*"
+      }
+    ],
+    "main": [
+      {
+        "column": 10,
+        "file": "2mm.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 125,
+        "name": "alpha",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 10,
+        "file": "2mm.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 126,
+        "name": "beta",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 11,
+        "file": "2mm.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 127,
+        "name": "tmp",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 11,
+        "file": "2mm.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 128,
+        "name": "A",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 11,
+        "file": "2mm.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 129,
+        "name": "B",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 11,
+        "file": "2mm.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 130,
+        "name": "C",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 11,
+        "file": "2mm.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 131,
+        "name": "D",
+        "range": [],
+        "type": "double*"
+      }
+    ],
+    "print_array": [
+      {
+        "column": 12,
+        "file": "2mm.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 65,
+        "name": "D",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 15,
+        "file": "2mm.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 69,
+        "name": "sumsq",
+        "range": [],
+        "type": "long double"
+      },
+      {
+        "column": 15,
+        "file": "2mm.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 70,
+        "name": "sumabs",
+        "range": [],
+        "type": "long double"
+      },
+      {
+        "column": 15,
+        "file": "2mm.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 71,
+        "name": "count",
+        "range": [],
+        "type": "long double"
+      },
+      {
+        "column": 21,
+        "file": "2mm.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 75,
+        "name": "v",
+        "range": [],
+        "type": "long double"
+      }
+    ]
+  }
+}

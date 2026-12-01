@@ -1,0 +1,135 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-6"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n/* Variant 5: Heun (RK2) derivative estimator with adaptive h. */\n\nstatic double f(double x) { return pow(x, 1.5); }\n\nstatic double deriv_heun(double x) {\n    double h = 1e-3;\n    double k1 = (f(x + h) - f(x)) / h;\n    double k2 = (f(x + h/2.0) - f(x - h/2.0)) / h;\n    return 0.5 * (k1 + k2);\n}\n\nint main(void) {\n    double acc = 0.0;\n    for (int i = 0; i < 600000; ++i) {\n        double x = 0.5 + 0.0001 * (i % 1000);\n        acc += deriv_heun(x);\n    }\n    printf(\"%.13e\\n\", acc);\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_046be6220c54",
+      "kind": "call",
+      "func": "deriv_heun",
+      "symbol": "f",
+      "anchor": "double k1 = (f(x + h) - f(x)) / h;"
+    },
+    {
+      "id": "E_21cda2ffc0a1",
+      "kind": "call",
+      "func": "deriv_heun",
+      "symbol": "f",
+      "anchor": "double k1 = (f(x + h) - f(x)) / h;"
+    },
+    {
+      "id": "E_783d56b4b38a",
+      "kind": "call",
+      "func": "deriv_heun",
+      "symbol": "f",
+      "anchor": "double k2 = (f(x + h/2.0) - f(x - h/2"
+    },
+    {
+      "id": "E_fca6fe4e0a56",
+      "kind": "call",
+      "func": "deriv_heun",
+      "symbol": "f",
+      "anchor": "le k2 = (f(x + h/2.0) - f(x - h/2.0)) / h;"
+    },
+    {
+      "id": "E_80214ee1f91b",
+      "kind": "call",
+      "func": "f",
+      "symbol": "pow",
+      "anchor": "le f(double x) { return pow(x, 1.5); }"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "deriv_heun",
+      "anchor": "acc += deriv_heun(x);"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", acc);"
+    },
+    {
+      "id": "E_8b1d2da65310",
+      "kind": "var",
+      "func": "deriv_heun",
+      "symbol": "x",
+      "anchor": "ouble deriv_heun(double x) {"
+    },
+    {
+      "id": "E_49068bf63649",
+      "kind": "var",
+      "func": "deriv_heun",
+      "symbol": "h",
+      "anchor": "double h = 1e-3;"
+    },
+    {
+      "id": "E_2b5928479c84",
+      "kind": "var",
+      "func": "deriv_heun",
+      "symbol": "k1",
+      "anchor": "double k1 = (f(x + h) - f(x)) /"
+    },
+    {
+      "id": "E_136b72c14a4a",
+      "kind": "var",
+      "func": "deriv_heun",
+      "symbol": "k2",
+      "anchor": "double k2 = (f(x + h/2.0) - f(x"
+    },
+    {
+      "id": "E_ceb5835602d2",
+      "kind": "var",
+      "func": "deriv_heun",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_c750221853d6",
+      "kind": "var",
+      "func": "f",
+      "symbol": "x",
+      "anchor": "static double f(double x) { return pow(x, 1.5);"
+    },
+    {
+      "id": "E_71dbfaaeac15",
+      "kind": "var",
+      "func": "f",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "acc",
+      "anchor": "double acc = 0.0;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "x",
+      "anchor": "double x = 0.5 + 0.0001 * (i %"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-4"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n/* Variant 3: 5-point Gauss-Legendre for arc length integrand sqrt(1+(f')^2). */\n\nstatic double funp(double x) {\n    double d = 1.0;\n    double s = 1.0;\n    for (int k = 1; k <= 5; ++k) {\n        d *= 2.0;\n        s += cos(d * x);\n    }\n    return s;\n}\n\nstatic const double w[5] = {\n    0.2369268850, 0.4786286705, 0.5688888889, 0.4786286705, 0.2369268850\n};\nstatic const double z[5] = {\n    -0.9061798459, -0.5384693101, 0.0, 0.5384693101, 0.9061798459\n};\n\nstatic double arclen_gl5(void) {\n    double a = 0.0, b = M_PI;\n    double mid = 0.5 * (a + b);\n    double half = 0.5 * (b - a);\n    double s = 0.0;\n    for (int i = 0; i < 5; ++i) {\n        double x = mid + half * z[i];\n        double fp = funp(x);\n        s += w[i] * sqrt(1.0 + fp * fp);\n    }\n    return half * s;\n}\n\nint main(void) {\n    double acc = 0.0;\n    for (int i = 0; i < 2000; ++i) acc += arclen_gl5();\n    printf(\"%.13e\\n\", acc);\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_6ad729e17b0b",
+      "kind": "call",
+      "func": "arclen_gl5",
+      "symbol": "funp",
+      "anchor": "double fp = funp(x);"
+    },
+    {
+      "id": "E_98da4008398d",
+      "kind": "call",
+      "func": "arclen_gl5",
+      "symbol": "sqrt",
+      "anchor": "s += w[i] * sqrt(1.0 + fp * fp);"
+    },
+    {
+      "id": "E_c049d899a325",
+      "kind": "call",
+      "func": "funp",
+      "symbol": "cos",
+      "anchor": "s += cos(d * x);"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "arclen_gl5",
+      "anchor": "; i < 2000; ++i) acc += arclen_gl5();"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", acc);"
+    },
+    {
+      "id": "E_6e0515e49bdb",
+      "kind": "var",
+      "func": null,
+      "symbol": "z",
+      "anchor": "static const double z[5] = {"
+    },
+    {
+      "id": "E_e38adde9bc60",
+      "kind": "var",
+      "func": null,
+      "symbol": "w",
+      "anchor": "static const double w[5] = {"
+    },
+    {
+      "id": "E_7e4960953b91",
+      "kind": "var",
+      "func": "arclen_gl5",
+      "symbol": "a",
+      "anchor": "double a = 0.0, b = M_PI;"
+    },
+    {
+      "id": "E_27916daf7a15",
+      "kind": "var",
+      "func": "arclen_gl5",
+      "symbol": "b",
+      "anchor": "double a = 0.0, b = M_PI;"
+    },
+    {
+      "id": "E_71418d5c0e32",
+      "kind": "var",
+      "func": "arclen_gl5",
+      "symbol": "mid",
+      "anchor": "double mid = 0.5 * (a + b);"
+    },
+    {
+      "id": "E_9cd3064f7969",
+      "kind": "var",
+      "func": "arclen_gl5",
+      "symbol": "half",
+      "anchor": "double half = 0.5 * (b - a);"
+    },
+    {
+      "id": "E_c3ebe4b1bb2e",
+      "kind": "var",
+      "func": "arclen_gl5",
+      "symbol": "s",
+      "anchor": "double s = 0.0;"
+    },
+    {
+      "id": "E_1845bfe976b2",
+      "kind": "var",
+      "func": "arclen_gl5",
+      "symbol": "x",
+      "anchor": "double x = mid + half * z[i];"
+    },
+    {
+      "id": "E_5b2a40d20116",
+      "kind": "var",
+      "func": "arclen_gl5",
+      "symbol": "fp",
+      "anchor": "double fp = funp(x);"
+    },
+    {
+      "id": "E_40f62349d979",
+      "kind": "var",
+      "func": "arclen_gl5",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_3013a526bbfc",
+      "kind": "var",
+      "func": "funp",
+      "symbol": "x",
+      "anchor": "atic double funp(double x) {"
+    },
+    {
+      "id": "E_6c5b35cbfb12",
+      "kind": "var",
+      "func": "funp",
+      "symbol": "d",
+      "anchor": "double d = 1.0;"
+    },
+    {
+      "id": "E_92d0913d0117",
+      "kind": "var",
+      "func": "funp",
+      "symbol": "s",
+      "anchor": "double s = 1.0;"
+    },
+    {
+      "id": "E_f1b6aae4523a",
+      "kind": "var",
+      "func": "funp",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "acc",
+      "anchor": "double acc = 0.0;"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

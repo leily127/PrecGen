@@ -1,0 +1,84 @@
+{
+  "edits": [
+    {
+      "id": "E_0a48ca1b8f10",
+      "type": "float"
+    },
+    {
+      "id": "E_62df87cef1e6",
+      "type": "atanf"
+    },
+    {
+      "id": "E_838c251de158",
+      "type": "float"
+    },
+    {
+      "id": "E_8f3f481e1708",
+      "type": "cosf"
+    },
+    {
+      "id": "E_9589a9d1174c",
+      "type": "sinf"
+    },
+    {
+      "id": "E_9b3557e7793d",
+      "type": "cosf"
+    },
+    {
+      "id": "E_a18990f5467e",
+      "type": "float"
+    },
+    {
+      "id": "E_a914f3405cc5",
+      "type": "float"
+    },
+    {
+      "id": "E_aa1897de70f8",
+      "type": "cosf"
+    },
+    {
+      "id": "E_ac2231f92a28",
+      "type": "cosf"
+    },
+    {
+      "id": "E_b7c898899409",
+      "type": "sinf"
+    },
+    {
+      "id": "E_c189b059e13e",
+      "type": "sinf"
+    },
+    {
+      "id": "E_c2cd0008e702",
+      "type": "float"
+    },
+    {
+      "id": "E_d5d055049b01",
+      "type": "float"
+    },
+    {
+      "id": "E_d920c552ac9f",
+      "type": "float"
+    },
+    {
+      "id": "E_dc627b317ec6",
+      "type": "float"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "type": "float"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "type": "float"
+    },
+    {
+      "id": "E_f0bd3980de4d",
+      "type": "float"
+    },
+    {
+      "id": "E_f45078fb94f0",
+      "type": "float"
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-8"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n/* Variant 2: Uses spherical law of cosines rearranged. */\n\nstatic double azimuth_cos(double lat1, double lat2, double lon1, double lon2) {\n    double dLon = lon2 - lon1;\n    double num = sin(dLon) * cos(lat2);\n    double den = sin(lat2) * cos(lat1) - cos(lat2) * sin(lat1) * cos(dLon);\n    return atan(num / den);\n}\n\nint main(void) {\n    double lat1 = 0.7, lat2 = 0.5, lon1 = -1.2, lon2 = 0.3;\n    double acc = 0.0;\n    for (int i = 0; i < 3000000; ++i) {\n        acc += azimuth_cos(lat1, lat2, lon1, lon2);\n    }\n    printf(\"%.13e\\n\", acc);\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_9589a9d1174c",
+      "kind": "call",
+      "func": "azimuth_cos",
+      "symbol": "sin",
+      "anchor": "double num = sin(dLon) * cos(lat2);"
+    },
+    {
+      "id": "E_ac2231f92a28",
+      "kind": "call",
+      "func": "azimuth_cos",
+      "symbol": "cos",
+      "anchor": "ouble num = sin(dLon) * cos(lat2);"
+    },
+    {
+      "id": "E_c189b059e13e",
+      "kind": "call",
+      "func": "azimuth_cos",
+      "symbol": "sin",
+      "anchor": "double den = sin(lat2) * cos(lat1) -"
+    },
+    {
+      "id": "E_8f3f481e1708",
+      "kind": "call",
+      "func": "azimuth_cos",
+      "symbol": "cos",
+      "anchor": "ouble den = sin(lat2) * cos(lat1) - cos(lat2) *"
+    },
+    {
+      "id": "E_9b3557e7793d",
+      "kind": "call",
+      "func": "azimuth_cos",
+      "symbol": "cos",
+      "anchor": "sin(lat2) * cos(lat1) - cos(lat2) * sin(lat1) *"
+    },
+    {
+      "id": "E_b7c898899409",
+      "kind": "call",
+      "func": "azimuth_cos",
+      "symbol": "sin",
+      "anchor": "cos(lat1) - cos(lat2) * sin(lat1) * cos(dLon);"
+    },
+    {
+      "id": "E_aa1897de70f8",
+      "kind": "call",
+      "func": "azimuth_cos",
+      "symbol": "cos",
+      "anchor": "cos(lat2) * sin(lat1) * cos(dLon);"
+    },
+    {
+      "id": "E_62df87cef1e6",
+      "kind": "call",
+      "func": "azimuth_cos",
+      "symbol": "atan",
+      "anchor": "return atan(num / den);"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "azimuth_cos",
+      "anchor": "acc += azimuth_cos(lat1, lat2,"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", acc);"
+    },
+    {
+      "id": "E_f0bd3980de4d",
+      "kind": "var",
+      "func": "azimuth_cos",
+      "symbol": "lat1",
+      "anchor": "uble azimuth_cos(double lat1, double lat2, doubl"
+    },
+    {
+      "id": "E_dc627b317ec6",
+      "kind": "var",
+      "func": "azimuth_cos",
+      "symbol": "lat2",
+      "anchor": "cos(double lat1, double lat2, double lon1, doubl"
+    },
+    {
+      "id": "E_d5d055049b01",
+      "kind": "var",
+      "func": "azimuth_cos",
+      "symbol": "lon1",
+      "anchor": "t1, double lat2, double lon1, double lon2) {"
+    },
+    {
+      "id": "E_838c251de158",
+      "kind": "var",
+      "func": "azimuth_cos",
+      "symbol": "lon2",
+      "anchor": "t2, double lon1, double lon2) {"
+    },
+    {
+      "id": "E_a914f3405cc5",
+      "kind": "var",
+      "func": "azimuth_cos",
+      "symbol": "dLon",
+      "anchor": "double dLon = lon2 - lon1;"
+    },
+    {
+      "id": "E_a18990f5467e",
+      "kind": "var",
+      "func": "azimuth_cos",
+      "symbol": "num",
+      "anchor": "double num = sin(dLon) * cos(la"
+    },
+    {
+      "id": "E_c2cd0008e702",
+      "kind": "var",
+      "func": "azimuth_cos",
+      "symbol": "den",
+      "anchor": "double den = sin(lat2) * cos(la"
+    },
+    {
+      "id": "E_d920c552ac9f",
+      "kind": "var",
+      "func": "azimuth_cos",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "lat1",
+      "anchor": "double lat1 = 0.7, lat2 = 0.5,"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "lat2",
+      "anchor": "double lat1 = 0.7, lat2 = 0.5, lon1 = -1.2,"
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "kind": "var",
+      "func": "main",
+      "symbol": "lon1",
+      "anchor": "lat1 = 0.7, lat2 = 0.5, lon1 = -1.2, lon2 = 0.3;"
+    },
+    {
+      "id": "E_f45078fb94f0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "lon2",
+      "anchor": "at2 = 0.5, lon1 = -1.2, lon2 = 0.3;"
+    },
+    {
+      "id": "E_c9f4727db745",
+      "kind": "var",
+      "func": "main",
+      "symbol": "acc",
+      "anchor": "double acc = 0.0;"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

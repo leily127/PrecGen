@@ -1,0 +1,184 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-4"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n/* Auto-generated variant from Mix-Pendulum: iter_sparse */\n\ndouble ex0(double t0, double w0, double N)\n{\n    double h = 0.01;\n    double L = 2.0;\n    double g = 9.80665;\n    double t = t0;\n    double w = w0;\n    double n = 0.0;\n    while (n < N)\n    {\n        double k1w = (-g / L) * sin(t);\n        double k2t = w + (h / 2.0) * k1w;\n        double t_1 = t + h * k2t;\n        double k2w = (-g / L) * sin(t + (h / 2.0) * w);\n        double w_2 = w + h * k2w;\n        t = t_1;\n        w = w_2;\n        n += 1.0;\n    }\n    return t;\n}\n\nint main()\n{\n    double t0 = 0.0;\n    double w0 = 1.0;\n    double N = 700;\n    double result = 0;\n    int count = 20000;\n    while (count--)\n    {\n        result = ex0(t0, w0, N);\n    }\n    printf(\"%.13e\\n\", result);\n    return 0;\n}",
+  "candidates": [
+    {
+      "id": "E_56d3e2e0603e",
+      "kind": "call",
+      "func": "ex0",
+      "symbol": "sin",
+      "anchor": "double k1w = (-g / L) * sin(t);"
+    },
+    {
+      "id": "E_7f802c6a6a15",
+      "kind": "call",
+      "func": "ex0",
+      "symbol": "sin",
+      "anchor": "double k2w = (-g / L) * sin(t + (h / 2.0) * w);"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "ex0",
+      "anchor": "result = ex0(t0, w0, N);"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", result"
+    },
+    {
+      "id": "E_022b7319c4e8",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "t0",
+      "anchor": "double ex0(double t0, double w0, double N)"
+    },
+    {
+      "id": "E_5a0fc8fc8676",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "k2t",
+      "anchor": "double k2t = w + (h / 2.0) * k1"
+    },
+    {
+      "id": "E_c5b1e8668b41",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "t_1",
+      "anchor": "double t_1 = t + h * k2t;"
+    },
+    {
+      "id": "E_7d05dbcf6bb4",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "k2w",
+      "anchor": "double k2w = (-g / L) * sin(t +"
+    },
+    {
+      "id": "E_96af93e20a84",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "w_2",
+      "anchor": "double w_2 = w + h * k2w;"
+    },
+    {
+      "id": "E_b14895a75288",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_bd50bbea1fc9",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "w0",
+      "anchor": "e ex0(double t0, double w0, double N)"
+    },
+    {
+      "id": "E_e7e457d769c6",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "N",
+      "anchor": "e t0, double w0, double N)"
+    },
+    {
+      "id": "E_168d512a5b11",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "h",
+      "anchor": "double h = 0.01;"
+    },
+    {
+      "id": "E_dc873e249653",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "L",
+      "anchor": "double L = 2.0;"
+    },
+    {
+      "id": "E_73f343a9da59",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "g",
+      "anchor": "double g = 9.80665;"
+    },
+    {
+      "id": "E_494d5c3e58f9",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "t",
+      "anchor": "double t = t0;"
+    },
+    {
+      "id": "E_082569c784af",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "w",
+      "anchor": "double w = w0;"
+    },
+    {
+      "id": "E_3e2123396f8e",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "n",
+      "anchor": "double n = 0.0;"
+    },
+    {
+      "id": "E_2312b26d875e",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "k1w",
+      "anchor": "double k1w = (-g / L) * sin(t);"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "t0",
+      "anchor": "double t0 = 0.0;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "w0",
+      "anchor": "double w0 = 1.0;"
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "kind": "var",
+      "func": "main",
+      "symbol": "N",
+      "anchor": "double N = 700;"
+    },
+    {
+      "id": "E_f45078fb94f0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "result",
+      "anchor": "double result = 0;"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "calls": {
+    "expmult_logscale": [
+      {
+        "column": 21,
+        "file": "variant7_log_scaling.c",
+        "line": 7,
+        "type": "logf"
+      },
+      {
+        "column": 18,
+        "file": "variant7_log_scaling.c",
+        "line": 9,
+        "type": "expf"
+      }
+    ],
+    "main": [
+      {
+        "column": 16,
+        "file": "variant7_log_scaling.c",
+        "line": 16,
+        "type": "expmult_logscale"
+      },
+      {
+        "column": 5,
+        "file": "variant7_log_scaling.c",
+        "line": 18,
+        "type": "printf"
+      }
+    ]
+  },
+  "global": null,
+  "local": {
+    "expmult_logscale": [
+      {
+        "column": 39,
+        "file": "variant7_log_scaling.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 6,
+        "name": "x",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 49,
+        "file": "variant7_log_scaling.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 6,
+        "name": "y",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "variant7_log_scaling.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 7,
+        "name": "lx",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "variant7_log_scaling.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 8,
+        "name": "sgn",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 0,
+        "file": "variant7_log_scaling.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 0,
+        "name": "ret.",
+        "range": [],
+        "type": "float"
+      }
+    ],
+    "main": [
+      {
+        "column": 12,
+        "file": "variant7_log_scaling.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 13,
+        "name": "acc",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 16,
+        "file": "variant7_log_scaling.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 15,
+        "name": "x",
+        "range": [],
+        "type": "float"
+      }
+    ]
+  }
+}

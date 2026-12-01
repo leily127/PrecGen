@@ -1,0 +1,100 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-4"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n/* Variant 8: Dual-number derivative for f(x)=cos(x)-x. */\n\ntypedef struct { double val, der; } dual;\n\nstatic dual f_dual(dual x) {\n    return (dual){cos(x.val) - x.val, -sin(x.val) * x.der - x.der};\n}\n\nint main(void) {\n    dual x = {0.5, 1.0};\n    double acc = 0.0;\n    for (int i = 0; i < 100000; ++i) {\n        dual fx = f_dual(x);\n        x.val -= fx.val / fx.der;\n        acc += x.val;\n    }\n    printf(\"%.13e\\n\", acc);\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_7d47781a06c3",
+      "kind": "call",
+      "func": "f_dual",
+      "symbol": "cos",
+      "anchor": "return (dual){cos(x.val) - x.val, -sin"
+    },
+    {
+      "id": "E_c2ffcf3aadcf",
+      "kind": "call",
+      "func": "f_dual",
+      "symbol": "sin",
+      "anchor": "l){cos(x.val) - x.val, -sin(x.val) * x.der - x.d"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "f_dual",
+      "anchor": "dual fx = f_dual(x);"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", acc);"
+    },
+    {
+      "id": "E_ddb2e7005cbe",
+      "kind": "var",
+      "func": "f_dual",
+      "symbol": "x",
+      "anchor": "static dual f_dual(dual x) {"
+    },
+    {
+      "id": "E_479b2d30eb64",
+      "kind": "var",
+      "func": "f_dual",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "x",
+      "anchor": "dual x = {0.5, 1.0};"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "acc",
+      "anchor": "double acc = 0.0;"
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "kind": "var",
+      "func": "main",
+      "symbol": "fx",
+      "anchor": "dual fx = f_dual(x);"
+    },
+    {
+      "id": "E_22ffa65cfa5f",
+      "kind": "var",
+      "func": null,
+      "symbol": null,
+      "anchor": null
+    },
+    {
+      "id": "E_4b09c5a90a3d",
+      "kind": "var",
+      "func": null,
+      "symbol": null,
+      "anchor": null
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

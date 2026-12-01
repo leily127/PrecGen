@@ -1,0 +1,211 @@
+{
+    "calls": {
+        "ex0": [
+            {
+                "column": 19,
+                "file": "Mix-Hartman.c",
+                "line": 11,
+                "type": "exp"
+            },
+            {
+                "column": 19,
+                "file": "Mix-Hartman.c",
+                "line": 12,
+                "type": "exp"
+            },
+            {
+                "column": 19,
+                "file": "Mix-Hartman.c",
+                "line": 13,
+                "type": "exp"
+            },
+            {
+                "column": 19,
+                "file": "Mix-Hartman.c",
+                "line": 14,
+                "type": "exp"
+            }
+        ],
+        "main": [
+            {
+                "column": 18,
+                "file": "Mix-Hartman.c",
+                "line": 27,
+                "type": "ex0"
+            },
+            {
+                "column": 5,
+                "file": "Mix-Hartman.c",
+                "line": 29,
+                "type": "printf"
+            }
+        ]
+    },
+    "global": null,
+    "local": {
+        "ex0": [
+            {
+                "column": 19,
+                "file": "Mix-Hartman.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 5,
+                "name": "x1",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 30,
+                "file": "Mix-Hartman.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 5,
+                "name": "x2",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 41,
+                "file": "Mix-Hartman.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 5,
+                "name": "x3",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Hartman.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 7,
+                "name": "e1",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Hartman.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 8,
+                "name": "e2",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Hartman.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 9,
+                "name": "e3",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Hartman.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 10,
+                "name": "e4",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Hartman.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 11,
+                "name": "exp1",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Hartman.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 12,
+                "name": "exp2",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Hartman.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 13,
+                "name": "exp3",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Hartman.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 14,
+                "name": "exp4",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 0,
+                "file": "Mix-Hartman.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 0,
+                "name": "ret.",
+                "range": [],
+                "type": "double"
+            }
+        ],
+        "main": [
+            {
+                "column": 12,
+                "file": "Mix-Hartman.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 20,
+                "name": "x1",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Hartman.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 21,
+                "name": "x2",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Hartman.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 22,
+                "name": "x3",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Hartman.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 23,
+                "name": "result",
+                "range": [],
+                "type": "double"
+            }
+        ]
+    }
+}

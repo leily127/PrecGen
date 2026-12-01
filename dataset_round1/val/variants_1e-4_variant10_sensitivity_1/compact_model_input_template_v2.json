@@ -1,0 +1,219 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-4"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n/* Variant 10: Finite-difference sensitivity of arc length to scaling factor on sin terms. */\n\nstatic double fun_scaled(double x, double s) {\n    double t = x;\n    double d = 1.0;\n    for (int k = 1; k <= 5; ++k) {\n        d *= 2.0;\n        t += s * sin(d * x) / d;\n    }\n    return t;\n}\n\nstatic double arclen_sens(double s) {\n    double a = 0.0, b = M_PI;\n    double h = 0.001;\n    double x = a;\n    double acc = 0.0;\n    while (x < b) {\n        double f0 = fun_scaled(x, s);\n        double f1 = fun_scaled(x + h, s);\n        double d = f1 - f0;\n        acc += sqrt(h * h + d * d);\n        x += h;\n    }\n    return acc;\n}\n\nstatic double d_arclen_ds(void) {\n    double h = 1e-4;\n    double f1 = arclen_sens(1.0 + h);\n    double f0 = arclen_sens(1.0 - h);\n    return (f1 - f0) / (2.0 * h);\n}\n\nint main(void) {\n    double acc = 0.0;\n    for (int i = 0; i < 200; ++i) acc += d_arclen_ds();\n    printf(\"%.13e\\n\", acc);\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_44594bfa9bd5",
+      "kind": "call",
+      "func": "arclen_sens",
+      "symbol": "fun_scaled",
+      "anchor": "double f0 = fun_scaled(x, s);"
+    },
+    {
+      "id": "E_be0a470fbc1e",
+      "kind": "call",
+      "func": "arclen_sens",
+      "symbol": "fun_scaled",
+      "anchor": "double f1 = fun_scaled(x + h, s);"
+    },
+    {
+      "id": "E_de8a6b410c36",
+      "kind": "call",
+      "func": "arclen_sens",
+      "symbol": "sqrt",
+      "anchor": "acc += sqrt(h * h + d * d);"
+    },
+    {
+      "id": "E_d2238b4c4ce9",
+      "kind": "call",
+      "func": "d_arclen_ds",
+      "symbol": "arclen_sens",
+      "anchor": "double f1 = arclen_sens(1.0 + h);"
+    },
+    {
+      "id": "E_d469db282792",
+      "kind": "call",
+      "func": "d_arclen_ds",
+      "symbol": "arclen_sens",
+      "anchor": "double f0 = arclen_sens(1.0 - h);"
+    },
+    {
+      "id": "E_4d448c9036a0",
+      "kind": "call",
+      "func": "fun_scaled",
+      "symbol": "sin",
+      "anchor": "t += s * sin(d * x) / d;"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "d_arclen_ds",
+      "anchor": "0; i < 200; ++i) acc += d_arclen_ds();"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", acc);"
+    },
+    {
+      "id": "E_5244f368f10b",
+      "kind": "var",
+      "func": "arclen_sens",
+      "symbol": "s",
+      "anchor": "uble arclen_sens(double s) {"
+    },
+    {
+      "id": "E_f6210ffef58c",
+      "kind": "var",
+      "func": "arclen_sens",
+      "symbol": "a",
+      "anchor": "double a = 0.0, b = M_PI;"
+    },
+    {
+      "id": "E_f04dd1b5cc0d",
+      "kind": "var",
+      "func": "arclen_sens",
+      "symbol": "b",
+      "anchor": "double a = 0.0, b = M_PI;"
+    },
+    {
+      "id": "E_910617203094",
+      "kind": "var",
+      "func": "arclen_sens",
+      "symbol": "h",
+      "anchor": "double h = 0.001;"
+    },
+    {
+      "id": "E_e07b2048e2ae",
+      "kind": "var",
+      "func": "arclen_sens",
+      "symbol": "x",
+      "anchor": "double x = a;"
+    },
+    {
+      "id": "E_4e27b9e3d1ec",
+      "kind": "var",
+      "func": "arclen_sens",
+      "symbol": "acc",
+      "anchor": "double acc = 0.0;"
+    },
+    {
+      "id": "E_25ebab163cf4",
+      "kind": "var",
+      "func": "arclen_sens",
+      "symbol": "f0",
+      "anchor": "double f0 = fun_scaled(x, s);"
+    },
+    {
+      "id": "E_3c0aefa3a962",
+      "kind": "var",
+      "func": "arclen_sens",
+      "symbol": "f1",
+      "anchor": "double f1 = fun_scaled(x + h, s"
+    },
+    {
+      "id": "E_dabc69702e2c",
+      "kind": "var",
+      "func": "arclen_sens",
+      "symbol": "d",
+      "anchor": "double d = f1 - f0;"
+    },
+    {
+      "id": "E_3d11bfcbbb17",
+      "kind": "var",
+      "func": "arclen_sens",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_aa2ce86707a0",
+      "kind": "var",
+      "func": "d_arclen_ds",
+      "symbol": "h",
+      "anchor": "double h = 1e-4;"
+    },
+    {
+      "id": "E_3c4414a5facd",
+      "kind": "var",
+      "func": "d_arclen_ds",
+      "symbol": "f1",
+      "anchor": "double f1 = arclen_sens(1.0 + h"
+    },
+    {
+      "id": "E_ecc0a8b5173a",
+      "kind": "var",
+      "func": "d_arclen_ds",
+      "symbol": "f0",
+      "anchor": "double f0 = arclen_sens(1.0 - h"
+    },
+    {
+      "id": "E_e2edb7ec7a41",
+      "kind": "var",
+      "func": "d_arclen_ds",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_f0fe023375f4",
+      "kind": "var",
+      "func": "fun_scaled",
+      "symbol": "x",
+      "anchor": "ouble fun_scaled(double x, double s) {"
+    },
+    {
+      "id": "E_83df8475f911",
+      "kind": "var",
+      "func": "fun_scaled",
+      "symbol": "s",
+      "anchor": "scaled(double x, double s) {"
+    },
+    {
+      "id": "E_3b6e8a58cb19",
+      "kind": "var",
+      "func": "fun_scaled",
+      "symbol": "t",
+      "anchor": "double t = x;"
+    },
+    {
+      "id": "E_8b0ce0b54bba",
+      "kind": "var",
+      "func": "fun_scaled",
+      "symbol": "d",
+      "anchor": "double d = 1.0;"
+    },
+    {
+      "id": "E_2442002cd075",
+      "kind": "var",
+      "func": "fun_scaled",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "acc",
+      "anchor": "double acc = 0.0;"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

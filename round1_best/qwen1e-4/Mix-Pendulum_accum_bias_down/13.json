@@ -1,0 +1,229 @@
+{
+  "calls": {
+    "ex0": [
+      {
+        "column": 33,
+        "file": "Mix-Pendulum.c",
+        "line": 15,
+        "type": "sinf"
+      },
+      {
+        "column": 33,
+        "file": "Mix-Pendulum.c",
+        "line": 18,
+        "type": "sinf"
+      }
+    ],
+    "main": [
+      {
+        "column": 18,
+        "file": "Mix-Pendulum.c",
+        "line": 36,
+        "type": "ex0"
+      },
+      {
+        "column": 5,
+        "file": "Mix-Pendulum.c",
+        "line": 38,
+        "type": "printf"
+      }
+    ]
+  },
+  "global": null,
+  "local": {
+    "ex0": [
+      {
+        "column": 19,
+        "file": "Mix-Pendulum.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 5,
+        "name": "t0",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 30,
+        "file": "Mix-Pendulum.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 5,
+        "name": "w0",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 41,
+        "file": "Mix-Pendulum.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 5,
+        "name": "N",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "Mix-Pendulum.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 7,
+        "name": "h",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "Mix-Pendulum.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 8,
+        "name": "L",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "Mix-Pendulum.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 9,
+        "name": "g",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "Mix-Pendulum.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 10,
+        "name": "t",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "Mix-Pendulum.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 11,
+        "name": "w",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "Mix-Pendulum.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 12,
+        "name": "n",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 16,
+        "file": "Mix-Pendulum.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 15,
+        "name": "k1w",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 16,
+        "file": "Mix-Pendulum.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 16,
+        "name": "k2t",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 16,
+        "file": "Mix-Pendulum.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 17,
+        "name": "t_1",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 16,
+        "file": "Mix-Pendulum.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 18,
+        "name": "k2w",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 16,
+        "file": "Mix-Pendulum.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 19,
+        "name": "w_2",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 0,
+        "file": "Mix-Pendulum.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 0,
+        "name": "ret.",
+        "range": [],
+        "type": "float"
+      }
+    ],
+    "main": [
+      {
+        "column": 12,
+        "file": "Mix-Pendulum.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 29,
+        "name": "t0",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "Mix-Pendulum.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 30,
+        "name": "w0",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "Mix-Pendulum.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 31,
+        "name": "N",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "Mix-Pendulum.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 32,
+        "name": "result",
+        "range": [],
+        "type": "float"
+      }
+    ]
+  }
+}

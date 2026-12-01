@@ -1,0 +1,408 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-6"
+  },
+  "source_code": "#include <stdio.h>\n#include <math.h>\n\n/* Based on Airy function derivative scaling - replaced Chebyshev series with asymptotic expansions */\n\ntypedef enum {\n    PREC_SINGLE,\n    PREC_DOUBLE,\n    PREC_APPROX\n} gsl_prec_t;\n\ntypedef struct {\n    double val;\n    double err;\n} sf_result;\n\n#define GSL_SUCCESS 0\n#define GSL_EDOM    1\n#define GSL_DBL_EPSILON 2.2204460492503131e-16\n#define M_PI 3.14159265358979323846\n\n/* Asymptotic expansion coefficients for Airy Ai'(x) for large positive x */\nstatic const double ai_deriv_pos_large_coeffs[] = {\n    1.0,\n    -0.625,\n    0.36328125,\n    -0.431005859375,\n    0.819720458984375,\n    -2.31391448974609375\n};\n\nstatic const int ai_deriv_pos_large_ncoeffs = 6;\n\n/* Asymptotic expansion coefficients for Airy Ai'(x) for large negative x */\nstatic const double ai_deriv_neg_large_coeffs[] = {\n    1.0,\n    0.1875,\n    0.24609375,\n    0.7021484375,\n    3.10400390625,\n    18.937744140625\n};\n\nstatic const int ai_deriv_neg_large_ncoeffs = 6;\n\nstatic double factorial(int n) {\n    if (n <= 1) return 1.0;\n    double result = 1.0;\n    for (int i = 2; i <= n; i++) {\n        result *= i;\n    }\n    return result;\n}\n\nstatic double asymptotic_ai_deriv_positive(double x) {\n    double z = pow(x, 1.5) * 2.0 / 3.0;\n    double sqrt_x = sqrt(x);\n    double prefactor = -exp(-z) * sqrt_x / M_PI;\n    \n    double sum = 0.0;\n    double term = 1.0;\n    \n    for (int k = 0; k < ai_deriv_pos_large_ncoeffs; k++) {\n        sum += ai_deriv_pos_large_coeffs[k] * term;\n        term *= (k + 1.0) * (3 * k + 1.0) / (9.0 * pow(x, 3.0));\n    }\n    \n    return prefactor * sum;\n}\n\nstatic double asymptotic_ai_deriv_negative(double x) {\n    double abs_x = -x;\n    double sqrt_abs_x = sqrt(abs_x);\n    double z = 2.0 * pow(abs_x, 1.5) / 3.0;\n    \n    double cos_term = cos(z + M_PI/4.0);\n    double sin_term = sin(z + M_PI/4.0);\n    \n    double sqrt_sqrt_abs_x = sqrt(sqrt_abs_x);\n    double prefactor = sqrt_sqrt_abs_x / M_PI;\n    \n    // Calculate the asymptotic expansion for the derivative\n    double sum_cos = 0.0, sum_sin = 0.0;\n    double term = 1.0;\n    \n    for (int k = 0; k < ai_deriv_neg_large_ncoeffs; k++) {\n        if (k % 2 == 0) {\n            sum_cos += ai_deriv_neg_large_coeffs[k] * term;\n        } else {\n            sum_sin += ai_deriv_neg_large_coeffs[k] * term;\n        }\n        term /= (9.0 * pow(abs_x, 3.0)) * (k + 1.0) * (3 * k + 1.0);\n    }\n    \n    return prefactor * (cos_term * sum_cos - sin_term * sum_sin);\n}\n\nstatic double airy_ai_deriv_scaled(double x) {\n    if (x > 10.0) {\n        // For very large positive x, the scaled version approaches 0\n        return asymptotic_ai_deriv_positive(x) * exp(2.0 * x * sqrt(x) / 3.0);\n    } else if (x < -10.0) {\n        // For very large negative x, use asymptotic form\n        return asymptotic_ai_deriv_negative(x) * exp(x * sqrt(-x) / 3.0);\n    } else {\n        // For moderate values, use series expansion around 0\n        // This is a simplified approximation using first few terms\n        double x2 = x * x;\n        double x3 = x2 * x;\n        \n        // Taylor-like expansion around zero for Ai'(x)\n        // This is an approximation based on known series\n        double result = -0.2598908552700621 +  // First term for derivative\n                       0.0371272650385803 * x +\n                       0.000618787750643005 * x2 +\n                       0.0000154696937660751 * x3;\n        \n        if (x > 0) {\n            // Apply scaling factor for positive x\n            double scale = exp(2.0 * x * sqrt(x) / 3.0);\n            return result * scale;\n        } else {\n            // Apply scaling factor for negative x  \n            double scale = exp(x * sqrt(-x) / 3.0);\n            return result * scale;\n        }\n    }\n}\n\nint main() {\n    double x = 2.0;\n    sf_result result;\n    int count = 1000000;\n    int status = 99;\n    \n    while (count--) {\n        double unscaled_val = airy_ai_deriv_scaled(x);\n        // Since we're implementing the scaled version directly, \n        // the value is already appropriately scaled\n        result.val = unscaled_val;\n        result.err = GSL_DBL_EPSILON * fabs(result.val);\n        status = GSL_SUCCESS;\n    }\n    \n    if (status == GSL_SUCCESS)\n        printf(\"%.13e\\n\", result.val);\n    else\n        // printf(\"Calculation failed, status code: %d\\n\", status);\n    return 0;\n}",
+  "candidates": [
+    {
+      "id": "E_55d6b310018e",
+      "kind": "call",
+      "func": "airy_ai_deriv_scaled",
+      "symbol": "asymptotic_ai_deriv_positive",
+      "anchor": "return asymptotic_ai_deriv_posi"
+    },
+    {
+      "id": "E_e2ba807e279f",
+      "kind": "call",
+      "func": "airy_ai_deriv_scaled",
+      "symbol": "sqrt",
+      "anchor": "tive(x) * exp(2.0 * x * sqrt(x) / 3.0);"
+    },
+    {
+      "id": "E_423878cbc193",
+      "kind": "call",
+      "func": "airy_ai_deriv_scaled",
+      "symbol": "exp",
+      "anchor": "_ai_deriv_positive(x) * exp(2.0 * x * sqrt(x) /"
+    },
+    {
+      "id": "E_8de6b63efbae",
+      "kind": "call",
+      "func": "airy_ai_deriv_scaled",
+      "symbol": "asymptotic_ai_deriv_negative",
+      "anchor": "return asymptotic_ai_deriv_nega"
+    },
+    {
+      "id": "E_2776234bf0d6",
+      "kind": "call",
+      "func": "airy_ai_deriv_scaled",
+      "symbol": "sqrt",
+      "anchor": "v_negative(x) * exp(x * sqrt(-x) / 3.0);"
+    },
+    {
+      "id": "E_2cffec48ecf7",
+      "kind": "call",
+      "func": "airy_ai_deriv_scaled",
+      "symbol": "exp",
+      "anchor": "_ai_deriv_negative(x) * exp(x * sqrt(-x) / 3.0);"
+    },
+    {
+      "id": "E_88e80da5905a",
+      "kind": "call",
+      "func": "airy_ai_deriv_scaled",
+      "symbol": "sqrt",
+      "anchor": "e scale = exp(2.0 * x * sqrt(x) / 3.0);"
+    },
+    {
+      "id": "E_da433047854a",
+      "kind": "call",
+      "func": "airy_ai_deriv_scaled",
+      "symbol": "exp",
+      "anchor": "double scale = exp(2.0 * x * sqrt(x) /"
+    },
+    {
+      "id": "E_fd8772baad4e",
+      "kind": "call",
+      "func": "airy_ai_deriv_scaled",
+      "symbol": "sqrt",
+      "anchor": "double scale = exp(x * sqrt(-x) / 3.0);"
+    },
+    {
+      "id": "E_de03349f4c09",
+      "kind": "call",
+      "func": "airy_ai_deriv_scaled",
+      "symbol": "exp",
+      "anchor": "double scale = exp(x * sqrt(-x) / 3.0);"
+    },
+    {
+      "id": "E_dc93a1f92faf",
+      "kind": "call",
+      "func": "asymptotic_ai_deriv_negative",
+      "symbol": "sqrt",
+      "anchor": "double sqrt_abs_x = sqrt(abs_x);"
+    },
+    {
+      "id": "E_9271cbb01095",
+      "kind": "call",
+      "func": "asymptotic_ai_deriv_negative",
+      "symbol": "pow",
+      "anchor": "double z = 2.0 * pow(abs_x, 1.5) / 3.0;"
+    },
+    {
+      "id": "E_de022eb0a9e3",
+      "kind": "call",
+      "func": "asymptotic_ai_deriv_negative",
+      "symbol": "cos",
+      "anchor": "double cos_term = cos(z + M_PI/4.0);"
+    },
+    {
+      "id": "E_3d232ca776b7",
+      "kind": "call",
+      "func": "asymptotic_ai_deriv_negative",
+      "symbol": "sin",
+      "anchor": "double sin_term = sin(z + M_PI/4.0);"
+    },
+    {
+      "id": "E_9eeca9f297fe",
+      "kind": "call",
+      "func": "asymptotic_ai_deriv_negative",
+      "symbol": "sqrt",
+      "anchor": "ouble sqrt_sqrt_abs_x = sqrt(sqrt_abs_x);"
+    },
+    {
+      "id": "E_3768e51c2ad6",
+      "kind": "call",
+      "func": "asymptotic_ai_deriv_negative",
+      "symbol": "pow",
+      "anchor": "term /= (9.0 * pow(abs_x, 3.0)) * (k +"
+    },
+    {
+      "id": "E_6d9901cf7fe3",
+      "kind": "call",
+      "func": "asymptotic_ai_deriv_positive",
+      "symbol": "pow",
+      "anchor": "double z = pow(x, 1.5) * 2.0 / 3.0;"
+    },
+    {
+      "id": "E_3c9d46aa3921",
+      "kind": "call",
+      "func": "asymptotic_ai_deriv_positive",
+      "symbol": "sqrt",
+      "anchor": "double sqrt_x = sqrt(x);"
+    },
+    {
+      "id": "E_fcbf2628cd91",
+      "kind": "call",
+      "func": "asymptotic_ai_deriv_positive",
+      "symbol": "exp",
+      "anchor": "double prefactor = -exp(-z) * sqrt_x / M_PI;"
+    },
+    {
+      "id": "E_3c31ea4746ed",
+      "kind": "call",
+      "func": "asymptotic_ai_deriv_positive",
+      "symbol": "pow",
+      "anchor": "(3 * k + 1.0) / (9.0 * pow(x, 3.0));"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "airy_ai_deriv_scaled",
+      "anchor": "double unscaled_val = airy_ai_deriv_scaled(x);"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", result"
+    },
+    {
+      "id": "E_6e0515e49bdb",
+      "kind": "var",
+      "func": null,
+      "symbol": "ai_deriv_pos_large_coeffs",
+      "anchor": "static const double ai_deriv_pos_large_coeffs[]"
+    },
+    {
+      "id": "E_e38adde9bc60",
+      "kind": "var",
+      "func": null,
+      "symbol": "ai_deriv_neg_large_coeffs",
+      "anchor": "static const double ai_deriv_neg_large_coeffs[]"
+    },
+    {
+      "id": "E_801b9e45034e",
+      "kind": "var",
+      "func": "airy_ai_deriv_scaled",
+      "symbol": "x",
+      "anchor": "_ai_deriv_scaled(double x) {"
+    },
+    {
+      "id": "E_f945ec95470e",
+      "kind": "var",
+      "func": "airy_ai_deriv_scaled",
+      "symbol": "x2",
+      "anchor": "double x2 = x * x;"
+    },
+    {
+      "id": "E_45cae3e4b0cf",
+      "kind": "var",
+      "func": "airy_ai_deriv_scaled",
+      "symbol": "x3",
+      "anchor": "double x3 = x2 * x;"
+    },
+    {
+      "id": "E_dc4bd50b3257",
+      "kind": "var",
+      "func": "airy_ai_deriv_scaled",
+      "symbol": "result",
+      "anchor": "double result = -0.259890855270"
+    },
+    {
+      "id": "E_5988a533f5ac",
+      "kind": "var",
+      "func": "airy_ai_deriv_scaled",
+      "symbol": "scale",
+      "anchor": "double scale = exp(2.0 * x * sq"
+    },
+    {
+      "id": "E_fd6449fea7e2",
+      "kind": "var",
+      "func": "airy_ai_deriv_scaled",
+      "symbol": "scale",
+      "anchor": "double scale = exp(x * sqrt(-x)"
+    },
+    {
+      "id": "E_7f5146fee9f5",
+      "kind": "var",
+      "func": "airy_ai_deriv_scaled",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_906b095ce8a4",
+      "kind": "var",
+      "func": "asymptotic_ai_deriv_negative",
+      "symbol": "x",
+      "anchor": "i_deriv_negative(double x) {"
+    },
+    {
+      "id": "E_8efce843ec41",
+      "kind": "var",
+      "func": "asymptotic_ai_deriv_negative",
+      "symbol": "term",
+      "anchor": "double term = 1.0;"
+    },
+    {
+      "id": "E_ba3a0bcdac11",
+      "kind": "var",
+      "func": "asymptotic_ai_deriv_negative",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_9f90e8fc008c",
+      "kind": "var",
+      "func": "asymptotic_ai_deriv_negative",
+      "symbol": "abs_x",
+      "anchor": "double abs_x = -x;"
+    },
+    {
+      "id": "E_2579bff24056",
+      "kind": "var",
+      "func": "asymptotic_ai_deriv_negative",
+      "symbol": "sqrt_abs_x",
+      "anchor": "double sqrt_abs_x = sqrt(abs_x)"
+    },
+    {
+      "id": "E_f6e3a851d862",
+      "kind": "var",
+      "func": "asymptotic_ai_deriv_negative",
+      "symbol": "z",
+      "anchor": "double z = 2.0 * pow(abs_x, 1.5"
+    },
+    {
+      "id": "E_ca08ee8283fb",
+      "kind": "var",
+      "func": "asymptotic_ai_deriv_negative",
+      "symbol": "cos_term",
+      "anchor": "double cos_term = cos(z + M_PI/"
+    },
+    {
+      "id": "E_9800142c0a56",
+      "kind": "var",
+      "func": "asymptotic_ai_deriv_negative",
+      "symbol": "sin_term",
+      "anchor": "double sin_term = sin(z + M_PI/"
+    },
+    {
+      "id": "E_4f84a4650ce2",
+      "kind": "var",
+      "func": "asymptotic_ai_deriv_negative",
+      "symbol": "sqrt_sqrt_abs_x",
+      "anchor": "double sqrt_sqrt_abs_x = sqrt(s"
+    },
+    {
+      "id": "E_a38a58463b9e",
+      "kind": "var",
+      "func": "asymptotic_ai_deriv_negative",
+      "symbol": "prefactor",
+      "anchor": "double prefactor = sqrt_sqrt_ab"
+    },
+    {
+      "id": "E_a229cb7ccb3f",
+      "kind": "var",
+      "func": "asymptotic_ai_deriv_negative",
+      "symbol": "sum_cos",
+      "anchor": "double sum_cos = 0.0, sum_sin ="
+    },
+    {
+      "id": "E_45d5d3dc08af",
+      "kind": "var",
+      "func": "asymptotic_ai_deriv_negative",
+      "symbol": "sum_sin",
+      "anchor": "double sum_cos = 0.0, sum_sin = 0.0;"
+    },
+    {
+      "id": "E_85f16939d08f",
+      "kind": "var",
+      "func": "asymptotic_ai_deriv_positive",
+      "symbol": "x",
+      "anchor": "i_deriv_positive(double x) {"
+    },
+    {
+      "id": "E_ae84971f59f6",
+      "kind": "var",
+      "func": "asymptotic_ai_deriv_positive",
+      "symbol": "z",
+      "anchor": "double z = pow(x, 1.5) * 2.0 /"
+    },
+    {
+      "id": "E_f9da19f3e3a0",
+      "kind": "var",
+      "func": "asymptotic_ai_deriv_positive",
+      "symbol": "sqrt_x",
+      "anchor": "double sqrt_x = sqrt(x);"
+    },
+    {
+      "id": "E_37250e2af8ff",
+      "kind": "var",
+      "func": "asymptotic_ai_deriv_positive",
+      "symbol": "prefactor",
+      "anchor": "double prefactor = -exp(-z) * s"
+    },
+    {
+      "id": "E_4977a1889cca",
+      "kind": "var",
+      "func": "asymptotic_ai_deriv_positive",
+      "symbol": "sum",
+      "anchor": "double sum = 0.0;"
+    },
+    {
+      "id": "E_1fcca58625cc",
+      "kind": "var",
+      "func": "asymptotic_ai_deriv_positive",
+      "symbol": "term",
+      "anchor": "double term = 1.0;"
+    },
+    {
+      "id": "E_65b25600b4a1",
+      "kind": "var",
+      "func": "asymptotic_ai_deriv_positive",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "x",
+      "anchor": "double x = 2.0;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "result",
+      "anchor": "sf_result result;"
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "kind": "var",
+      "func": "main",
+      "symbol": "unscaled_val",
+      "anchor": "double unscaled_val = airy_ai_d"
+    },
+    {
+      "id": "E_2772014e0e62",
+      "kind": "var",
+      "func": null,
+      "symbol": null,
+      "anchor": null
+    },
+    {
+      "id": "E_06d9b1fe544d",
+      "kind": "var",
+      "func": null,
+      "symbol": null,
+      "anchor": null
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

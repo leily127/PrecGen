@@ -1,0 +1,120 @@
+{
+  "edits": [
+    {
+      "id": "E_148fc5015810",
+      "type": "const double"
+    },
+    {
+      "id": "E_1f4a48a0bd99",
+      "type": "const double"
+    },
+    {
+      "id": "E_290efd8bea93",
+      "type": "const double"
+    },
+    {
+      "id": "E_3b32dff744bb",
+      "type": "double"
+    },
+    {
+      "id": "E_3f0ba5e84336",
+      "type": "sqrt"
+    },
+    {
+      "id": "E_4161bafa647f",
+      "type": "cos"
+    },
+    {
+      "id": "E_41e96f4fef62",
+      "type": "sin"
+    },
+    {
+      "id": "E_49399d55a708",
+      "type": "float"
+    },
+    {
+      "id": "E_587814b7ccf7",
+      "type": "atan2"
+    },
+    {
+      "id": "E_5fbf7630a6d5",
+      "type": "const float"
+    },
+    {
+      "id": "E_6289b7737a41",
+      "type": "const double"
+    },
+    {
+      "id": "E_636473c3666d",
+      "type": "const double"
+    },
+    {
+      "id": "E_69a9f9f2bc9d",
+      "type": "const double"
+    },
+    {
+      "id": "E_6c279d4662dc",
+      "type": "const float"
+    },
+    {
+      "id": "E_7491f9b2dc3f",
+      "type": "float"
+    },
+    {
+      "id": "E_75a78f163e98",
+      "type": "const double"
+    },
+    {
+      "id": "E_83e0aa0b1fa5",
+      "type": "double"
+    },
+    {
+      "id": "E_8f9989ba49bc",
+      "type": "const double"
+    },
+    {
+      "id": "E_935998e8d8ec",
+      "type": "const float"
+    },
+    {
+      "id": "E_9556b976676c",
+      "type": "const float"
+    },
+    {
+      "id": "E_95a1eebdd8a4",
+      "type": "double"
+    },
+    {
+      "id": "E_a0ad9c1ef4d8",
+      "type": "const double"
+    },
+    {
+      "id": "E_b3bffdee458a",
+      "type": "cos"
+    },
+    {
+      "id": "E_c9878897c600",
+      "type": "double"
+    },
+    {
+      "id": "E_c9f4727db745",
+      "type": "float"
+    },
+    {
+      "id": "E_e6e0e1afd780",
+      "type": "const double"
+    },
+    {
+      "id": "E_e796b406ab04",
+      "type": "const double"
+    },
+    {
+      "id": "E_f1b8f9d0189e",
+      "type": "sin"
+    },
+    {
+      "id": "E_f45078fb94f0",
+      "type": "float"
+    }
+  ]
+}

@@ -1,0 +1,660 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260329/dataset_round1/train/polybench_variants_1e-6_eigen-jacobi/base_config.json",
+  "entity_count": 36,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_6c2b2292d151",
+      "path": "calls.init_array[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "eigen-jacobi.c",
+      "line": 26,
+      "column": 34,
+      "isParam": null,
+      "current_type": "calloc",
+      "allowed_types": [
+        "calloc"
+      ]
+    },
+    {
+      "id": "E_dc82006ef3ff",
+      "path": "calls.init_array[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "eigen-jacobi.c",
+      "line": 32,
+      "column": 3,
+      "isParam": null,
+      "current_type": "free",
+      "allowed_types": [
+        "free"
+      ]
+    },
+    {
+      "id": "E_20724a8f5007",
+      "path": "calls.kernel_evd[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "eigen-jacobi.c",
+      "line": 59,
+      "column": 34,
+      "isParam": null,
+      "current_type": "calloc",
+      "allowed_types": [
+        "calloc"
+      ]
+    },
+    {
+      "id": "E_83d605de3e92",
+      "path": "calls.kernel_evd[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "eigen-jacobi.c",
+      "line": 85,
+      "column": 35,
+      "isParam": null,
+      "current_type": "sqrtl",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_b94a9a15ba14",
+      "path": "calls.kernel_evd[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "eigen-jacobi.c",
+      "line": 87,
+      "column": 37,
+      "isParam": null,
+      "current_type": "sqrtl",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_a42d31ee183d",
+      "path": "calls.kernel_evd[3].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "eigen-jacobi.c",
+      "line": 90,
+      "column": 34,
+      "isParam": null,
+      "current_type": "sqrtl",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_c7d525f77629",
+      "path": "calls.kernel_evd[4].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "eigen-jacobi.c",
+      "line": 131,
+      "column": 3,
+      "isParam": null,
+      "current_type": "free",
+      "allowed_types": [
+        "free"
+      ]
+    },
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "eigen-jacobi.c",
+      "line": 136,
+      "column": 34,
+      "isParam": null,
+      "current_type": "calloc",
+      "allowed_types": [
+        "calloc"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "eigen-jacobi.c",
+      "line": 138,
+      "column": 3,
+      "isParam": null,
+      "current_type": "init_array",
+      "allowed_types": [
+        "init_array"
+      ]
+    },
+    {
+      "id": "E_7d93576ef17b",
+      "path": "calls.main[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "eigen-jacobi.c",
+      "line": 141,
+      "column": 3,
+      "isParam": null,
+      "current_type": "kernel_evd",
+      "allowed_types": [
+        "kernel_evd"
+      ]
+    },
+    {
+      "id": "E_ae40a4668715",
+      "path": "calls.main[3].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "eigen-jacobi.c",
+      "line": 143,
+      "column": 3,
+      "isParam": null,
+      "current_type": "print_array",
+      "allowed_types": [
+        "print_array"
+      ]
+    },
+    {
+      "id": "E_981b54fc45b6",
+      "path": "calls.main[4].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "eigen-jacobi.c",
+      "line": 145,
+      "column": 3,
+      "isParam": null,
+      "current_type": "free",
+      "allowed_types": [
+        "free"
+      ]
+    },
+    {
+      "id": "E_01db4b0341a3",
+      "path": "calls.print_array[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "eigen-jacobi.c",
+      "line": 49,
+      "column": 22,
+      "isParam": null,
+      "current_type": "sqrtl",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_913197caa357",
+      "path": "calls.print_array[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "eigen-jacobi.c",
+      "line": 49,
+      "column": 3,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_9fd43118b104",
+      "path": "local.init_array[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "A",
+      "file": "eigen-jacobi.c",
+      "line": 17,
+      "column": 45,
+      "isParam": true,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_38ebb37913d5",
+      "path": "local.init_array[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "B",
+      "file": "eigen-jacobi.c",
+      "line": 26,
+      "column": 16,
+      "isParam": false,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_1bddad4c3045",
+      "path": "local.kernel_evd[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "A",
+      "file": "eigen-jacobi.c",
+      "line": 53,
+      "column": 44,
+      "isParam": true,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_24cc75a28a57",
+      "path": "local.kernel_evd[10].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "a_ik",
+      "file": "eigen-jacobi.c",
+      "line": 96,
+      "column": 27,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_0315f796197c",
+      "path": "local.kernel_evd[11].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "a_jk",
+      "file": "eigen-jacobi.c",
+      "line": 97,
+      "column": 27,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_6d27f93c1de0",
+      "path": "local.kernel_evd[12].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "v_ki",
+      "file": "eigen-jacobi.c",
+      "line": 117,
+      "column": 25,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_fa969bc0420b",
+      "path": "local.kernel_evd[13].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "v_kj",
+      "file": "eigen-jacobi.c",
+      "line": 118,
+      "column": 25,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_c1cb135256ec",
+      "path": "local.kernel_evd[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "EPS",
+      "file": "eigen-jacobi.c",
+      "line": 56,
+      "column": 15,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_b50e217c4eb5",
+      "path": "local.kernel_evd[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "V",
+      "file": "eigen-jacobi.c",
+      "line": 59,
+      "column": 16,
+      "isParam": false,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_1f59a9ccdb1d",
+      "path": "local.kernel_evd[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "a_ij",
+      "file": "eigen-jacobi.c",
+      "line": 72,
+      "column": 21,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_0e5bd0fce1b4",
+      "path": "local.kernel_evd[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "a_ii",
+      "file": "eigen-jacobi.c",
+      "line": 78,
+      "column": 23,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_c57b3b3a5612",
+      "path": "local.kernel_evd[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "a_jj",
+      "file": "eigen-jacobi.c",
+      "line": 79,
+      "column": 23,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_693d7523b4fa",
+      "path": "local.kernel_evd[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "theta",
+      "file": "eigen-jacobi.c",
+      "line": 82,
+      "column": 23,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_00d0462b45a9",
+      "path": "local.kernel_evd[7].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "t",
+      "file": "eigen-jacobi.c",
+      "line": 83,
+      "column": 23,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_855b20b3e8fe",
+      "path": "local.kernel_evd[8].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "c",
+      "file": "eigen-jacobi.c",
+      "line": 90,
+      "column": 23,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_5554dc70cbbc",
+      "path": "local.kernel_evd[9].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "s",
+      "file": "eigen-jacobi.c",
+      "line": 91,
+      "column": 23,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "A",
+      "file": "eigen-jacobi.c",
+      "line": 136,
+      "column": 16,
+      "isParam": false,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_ef89bf1c36ab",
+      "path": "local.print_array[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "A",
+      "file": "eigen-jacobi.c",
+      "line": 36,
+      "column": 45,
+      "isParam": true,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_e3711c41f850",
+      "path": "local.print_array[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "sumsq",
+      "file": "eigen-jacobi.c",
+      "line": 38,
+      "column": 15,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_dd6ef8610b57",
+      "path": "local.print_array[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "count",
+      "file": "eigen-jacobi.c",
+      "line": 39,
+      "column": 15,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_1bd61fc55160",
+      "path": "local.print_array[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "diag_abs",
+      "file": "eigen-jacobi.c",
+      "line": 40,
+      "column": 15,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_2b79fe1c4337",
+      "path": "local.print_array[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "v",
+      "file": "eigen-jacobi.c",
+      "line": 44,
+      "column": 19,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,231 @@
+{
+    "calls": {
+        "init_array": [
+            {
+                "column": 34,
+                "file": "lpu.c",
+                "line": 34,
+                "type": "calloc"
+            },
+            {
+                "column": 3,
+                "file": "lpu.c",
+                "line": 45,
+                "type": "free"
+            }
+        ],
+        "kernel_lu": [
+            {
+                "column": 34,
+                "file": "lpu.c",
+                "line": 78,
+                "type": "calloc"
+            },
+            {
+                "column": 34,
+                "file": "lpu.c",
+                "line": 79,
+                "type": "calloc"
+            },
+            {
+                "column": 3,
+                "file": "lpu.c",
+                "line": 132,
+                "type": "free"
+            },
+            {
+                "column": 3,
+                "file": "lpu.c",
+                "line": 133,
+                "type": "free"
+            }
+        ],
+        "main": [
+            {
+                "column": 34,
+                "file": "lpu.c",
+                "line": 143,
+                "type": "calloc"
+            },
+            {
+                "column": 3,
+                "file": "lpu.c",
+                "line": 146,
+                "type": "init_array"
+            },
+            {
+                "column": 3,
+                "file": "lpu.c",
+                "line": 149,
+                "type": "kernel_lu"
+            },
+            {
+                "column": 3,
+                "file": "lpu.c",
+                "line": 152,
+                "type": "print_array"
+            },
+            {
+                "column": 3,
+                "file": "lpu.c",
+                "line": 155,
+                "type": "free"
+            }
+        ],
+        "print_array": [
+            {
+                "column": 22,
+                "file": "lpu.c",
+                "line": 67,
+                "type": "sqrt"
+            },
+            {
+                "column": 3,
+                "file": "lpu.c",
+                "line": 67,
+                "type": "printf"
+            }
+        ]
+    },
+    "global": null,
+    "local": {
+        "init_array": [
+            {
+                "column": 17,
+                "file": "lpu.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 19,
+                "name": "A",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 16,
+                "file": "lpu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 34,
+                "name": "B",
+                "range": [],
+                "type": "double*"
+            }
+        ],
+        "kernel_lu": [
+            {
+                "column": 17,
+                "file": "lpu.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 73,
+                "name": "A",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 16,
+                "file": "lpu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 78,
+                "name": "L",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 16,
+                "file": "lpu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 79,
+                "name": "U",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 19,
+                "file": "lpu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 104,
+                "name": "l_val",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 19,
+                "file": "lpu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 115,
+                "name": "u_val",
+                "range": [],
+                "type": "double"
+            }
+        ],
+        "main": [
+            {
+                "column": 16,
+                "file": "lpu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 143,
+                "name": "A",
+                "range": [],
+                "type": "double*"
+            }
+        ],
+        "print_array": [
+            {
+                "column": 17,
+                "file": "lpu.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 51,
+                "name": "A",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 15,
+                "file": "lpu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 54,
+                "name": "sumsq",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 15,
+                "file": "lpu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 55,
+                "name": "count",
+                "range": [],
+                "type": "float"
+            },
+            {
+                "column": 15,
+                "file": "lpu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 56,
+                "name": "diag_abs",
+                "range": [],
+                "type": "float"
+            },
+            {
+                "column": 23,
+                "file": "lpu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 62,
+                "name": "v",
+                "range": [],
+                "type": "float"
+            }
+        ]
+    }
+}

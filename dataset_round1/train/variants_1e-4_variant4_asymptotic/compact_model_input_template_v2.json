@@ -1,0 +1,114 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-4"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n/* Variant 4: Asymptotic approximation for large n Laguerre at fixed x. */\n\nstatic double laguerre_asymp(int n, double a, double x) {\n    double t = 2.0 * sqrt(n * x);\n    double val = exp(x / 2.0) * pow(x, -a / 2.0 - 0.25) * cos(t - a * M_PI / 2.0 - M_PI / 4.0) / sqrt(M_PI);\n    return val;\n}\n\nint main(void) {\n    double acc = 0.0;\n    for (int i = 0; i < 400000; ++i) {\n        acc += laguerre_asymp(20, 0.5, 1.2);\n    }\n    printf(\"%.13e\\n\", acc);\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_4f389777ed34",
+      "kind": "call",
+      "func": "laguerre_asymp",
+      "symbol": "sqrt",
+      "anchor": "double t = 2.0 * sqrt(n * x);"
+    },
+    {
+      "id": "E_d9247925e317",
+      "kind": "call",
+      "func": "laguerre_asymp",
+      "symbol": "exp",
+      "anchor": "double val = exp(x / 2.0) * pow(x, -a"
+    },
+    {
+      "id": "E_a19029eb30cf",
+      "kind": "call",
+      "func": "laguerre_asymp",
+      "symbol": "pow",
+      "anchor": "le val = exp(x / 2.0) * pow(x, -a / 2.0 - 0.25)"
+    },
+    {
+      "id": "E_0a9b5a5c3d5f",
+      "kind": "call",
+      "func": "laguerre_asymp",
+      "symbol": "cos",
+      "anchor": "w(x, -a / 2.0 - 0.25) * cos(t - a * M_PI / 2.0 -"
+    },
+    {
+      "id": "E_1e6320599b5f",
+      "kind": "call",
+      "func": "laguerre_asymp",
+      "symbol": "sqrt",
+      "anchor": "I / 2.0 - M_PI / 4.0) / sqrt(M_PI);"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "laguerre_asymp",
+      "anchor": "acc += laguerre_asymp(20, 0.5,"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", acc);"
+    },
+    {
+      "id": "E_648b29ff4924",
+      "kind": "var",
+      "func": "laguerre_asymp",
+      "symbol": "a",
+      "anchor": "rre_asymp(int n, double a, double x) {"
+    },
+    {
+      "id": "E_c95cfb4dd4ab",
+      "kind": "var",
+      "func": "laguerre_asymp",
+      "symbol": "x",
+      "anchor": "int n, double a, double x) {"
+    },
+    {
+      "id": "E_adac79bd78f7",
+      "kind": "var",
+      "func": "laguerre_asymp",
+      "symbol": "t",
+      "anchor": "double t = 2.0 * sqrt(n * x);"
+    },
+    {
+      "id": "E_219d73d9e7f0",
+      "kind": "var",
+      "func": "laguerre_asymp",
+      "symbol": "val",
+      "anchor": "double val = exp(x / 2.0) * pow"
+    },
+    {
+      "id": "E_189876a5eb22",
+      "kind": "var",
+      "func": "laguerre_asymp",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "acc",
+      "anchor": "double acc = 0.0;"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

@@ -1,0 +1,311 @@
+{
+    "calls": {
+        "init_array": [
+            {
+                "column": 34,
+                "file": "mix-svd.c",
+                "line": 44,
+                "type": "calloc"
+            },
+            {
+                "column": 3,
+                "file": "mix-svd.c",
+                "line": 55,
+                "type": "free"
+            }
+        ],
+        "kernel_svd": [
+            {
+                "column": 34,
+                "file": "mix-svd.c",
+                "line": 111,
+                "type": "sqrtl"
+            },
+            {
+                "column": 32,
+                "file": "mix-svd.c",
+                "line": 118,
+                "type": "sqrtl"
+            },
+            {
+                "column": 34,
+                "file": "mix-svd.c",
+                "line": 120,
+                "type": "sqrtl"
+            },
+            {
+                "column": 34,
+                "file": "mix-svd.c",
+                "line": 123,
+                "type": "sqrtl"
+            }
+        ],
+        "main": [
+            {
+                "column": 34,
+                "file": "mix-svd.c",
+                "line": 150,
+                "type": "calloc"
+            },
+            {
+                "column": 3,
+                "file": "mix-svd.c",
+                "line": 153,
+                "type": "init_array"
+            },
+            {
+                "column": 3,
+                "file": "mix-svd.c",
+                "line": 157,
+                "type": "kernel_svd"
+            },
+            {
+                "column": 3,
+                "file": "mix-svd.c",
+                "line": 161,
+                "type": "print_array"
+            },
+            {
+                "column": 3,
+                "file": "mix-svd.c",
+                "line": 164,
+                "type": "free"
+            }
+        ],
+        "print_array": [
+            {
+                "column": 22,
+                "file": "mix-svd.c",
+                "line": 77,
+                "type": "sqrtl"
+            },
+            {
+                "column": 3,
+                "file": "mix-svd.c",
+                "line": 77,
+                "type": "printf"
+            }
+        ]
+    },
+    "global": null,
+    "local": {
+        "init_array": [
+            {
+                "column": 19,
+                "file": "mix-svd.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 28,
+                "name": "A",
+                "range": [],
+                "type": "long double*"
+            },
+            {
+                "column": 16,
+                "file": "mix-svd.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 44,
+                "name": "B",
+                "range": [],
+                "type": "long double*"
+            }
+        ],
+        "kernel_svd": [
+            {
+                "column": 19,
+                "file": "mix-svd.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 84,
+                "name": "A",
+                "range": [],
+                "type": "long double*"
+            },
+            {
+                "column": 15,
+                "file": "mix-svd.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 88,
+                "name": "EPS",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 21,
+                "file": "mix-svd.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 97,
+                "name": "alpha",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 21,
+                "file": "mix-svd.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 98,
+                "name": "beta",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 21,
+                "file": "mix-svd.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 99,
+                "name": "gamma",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 23,
+                "file": "mix-svd.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 103,
+                "name": "A_ij",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 23,
+                "file": "mix-svd.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 104,
+                "name": "A_ik",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 23,
+                "file": "mix-svd.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 115,
+                "name": "zeta",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 23,
+                "file": "mix-svd.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 116,
+                "name": "t",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 23,
+                "file": "mix-svd.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 123,
+                "name": "c",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 23,
+                "file": "mix-svd.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 124,
+                "name": "s",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 25,
+                "file": "mix-svd.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 128,
+                "name": "A_ij",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 25,
+                "file": "mix-svd.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 129,
+                "name": "A_ik",
+                "range": [],
+                "type": "long double"
+            }
+        ],
+        "main": [
+            {
+                "column": 16,
+                "file": "mix-svd.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 150,
+                "name": "A",
+                "range": [],
+                "type": "long double*"
+            }
+        ],
+        "print_array": [
+            {
+                "column": 19,
+                "file": "mix-svd.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 61,
+                "name": "A",
+                "range": [],
+                "type": "long double*"
+            },
+            {
+                "column": 15,
+                "file": "mix-svd.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 64,
+                "name": "sumsq",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 15,
+                "file": "mix-svd.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 65,
+                "name": "count",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 15,
+                "file": "mix-svd.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 66,
+                "name": "diag_abs",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 23,
+                "file": "mix-svd.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 72,
+                "name": "v",
+                "range": [],
+                "type": "long double"
+            }
+        ]
+    }
+}

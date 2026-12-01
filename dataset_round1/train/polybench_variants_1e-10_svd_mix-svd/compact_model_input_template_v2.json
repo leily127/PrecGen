@@ -1,0 +1,261 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-10"
+  },
+  "source_code": "/**\n * This version is stamped on May 10, 2016\n *\n * Contact:\n * Louis-Noel Pouchet <pouchet.ohio-state.edu>\n * Tomofumi Yuki <tomofumi.yuki.fr>\n *\n * Web address: http://polybench.sourceforge.net\n */\n/* svd.c: this file is part of PolyBench/C */\n\n#include <stdio.h>\n#include <unistd.h>\n#include <string.h>\n#include <math.h>\n#include <stdlib.h>\n\n/* Include polybench common header. */\n/* Include benchmark-specific header. */\n/* Fixed dataset sizes (LARGE_DATASET). */\nstatic const int N = 2000;\n/* Begin inlined benchmark parameters */\n/* End inlined benchmark parameters */\n\n/* Array initialization. (完全保持原版不变) */\nstatic\nvoid init_array (int n,\n     long double *A)\n{\n  int i, j;\n\n  for (i = 0; i < n; i++)\n    {\n      for (j = 0; j <= i; j++)\n  A[(((size_t)(i)) * (n) + (j))]= (long double)(-j % n) / n + 1;\n      for (j = i+1; j < n; j++) {\n  A[(((size_t)(i)) * (n) + (j))]= 0;\n      }\n      A[(((size_t)(i)) * (n) + (i))]= 1;\n    }\n\n  /* Make the matrix positive semi-definite. */\n  int r,s,t;\n  long double *B = (long double*)calloc((size_t)(n) * (n), sizeof(long double));\n  for (r = 0; r < n; ++r)\n    for (s = 0; s < n; ++s)\n      B[(((size_t)(r)) * (n) + (s))]= 0;\n  for (t = 0; t < n; ++t)\n    for (r = 0; r < n; ++r)\n      for (s = 0; s < n; ++s)\n  B[(((size_t)(r)) * (n) + (s))]+= A[(((size_t)(r)) * (n) + (t))]* A[(((size_t)(s)) * (n) + (t))];\n    for (r = 0; r < n; ++r)\n      for (s = 0; s < n; ++s)\n  A[(((size_t)(r)) * (n) + (s))]= B[(((size_t)(r)) * (n) + (s))];\n  free((void*)B);\n}\n\n/* DCE code. Must scan the entire live-out data. (完全保持原版不变) */\nstatic\nvoid print_array(int n,\n     long double *A)\n{\n  int i, j;\n  long double sumsq = 0.0L;\n  long double count = 0.0L;\n  long double diag_abs = 0.0L;\n  for (i = 0; i < n; i++)\n    {\n      diag_abs += fabsl(A[(((size_t)(i)) * (n) + (i))]);\n      for (j = 0; j < n; j++)\n        {\n          long double v = A[(((size_t)(i)) * (n) + (j))];\n          sumsq += v * v;\n          count += 1.0L;\n        }\n    }\n  printf(\"%.21Lg\\n\", sqrtl(sumsq / count) / (diag_abs / n + 1.0e-18L));\n}\n\n/* Main computational kernel. \n   One-sided Jacobi SVD (Hestenes Method) */\nstatic\nvoid kernel_svd(int n,\n     long double *A)\n{\n  int i, j, k, sweep;\n  int MAX_SWEEPS = 10;          /* 最大扫描次数 */\n  long double EPS = 1e-14L;     /* 正交化容差阈值 */\n\n  for (sweep = 0; sweep < MAX_SWEEPS; sweep++) {\n    int converged = 1;\n\n    /* 遍历所有列对 (j, k) */\n    for (j = 0; j < n - 1; j++) {\n      for (k = j + 1; k < n; k++) {\n        \n        long double alpha = 0.0L;\n        long double beta = 0.0L;\n        long double gamma = 0.0L;\n\n        /* 计算两列的内积与各自的二范数平方 */\n        for (i = 0; i < n; i++) {\n          long double A_ij = A[(((size_t)(i)) * (n) + (j))];\n          long double A_ik = A[(((size_t)(i)) * (n) + (k))];\n          alpha += A_ij * A_ij;\n          beta  += A_ik * A_ik;\n          gamma += A_ij * A_ik;\n        }\n\n        /* 检查两列是否已经正交 */\n        if (fabsl(gamma) > EPS * sqrtl(alpha * beta)) {\n          converged = 0;\n          \n          /* 计算 Jacobi 旋转参数 (Givens 角度推导) */\n          long double zeta = (beta - alpha) / (2.0L * gamma);\n          long double t;\n          if (zeta > 0.0L) {\n            t = 1.0L / (zeta + sqrtl(1.0L + zeta * zeta));\n          } else {\n            t = -1.0L / (-zeta + sqrtl(1.0L + zeta * zeta));\n          }\n          \n          long double c = 1.0L / sqrtl(1.0L + t * t);\n          long double s = c * t;\n\n          /* 对第 j 列和第 k 列应用平面旋转 */\n          for (i = 0; i < n; i++) {\n            long double A_ij = A[(((size_t)(i)) * (n) + (j))];\n            long double A_ik = A[(((size_t)(i)) * (n) + (k))];\n            A[(((size_t)(i)) * (n) + (j))] = c * A_ij - s * A_ik;\n            A[(((size_t)(i)) * (n) + (k))] = s * A_ij + c * A_ik;\n          }\n        }\n      }\n    }\n    \n    /* 如果所有列都已经相互正交，提前退出迭代 */\n    if (converged) {\n      break;\n    }\n  }\n}\n\nint main(void)\n{\n  /* Retrieve problem size. */\n  int n = N;\n\n  /* Variable declaration/allocation. */\n  long double *A = (long double*)calloc((size_t)(n) * (n), sizeof(long double));\n\n  /* Initialize array(s). */\n  init_array (n, A);\n\n  /* Run kernel. \n     注意：这里函数名替换为 kernel_svd，传参保持不变 */\n  kernel_svd (n, A);\n\n  /* Prevent dead-code elimination. All live-out data must be printed\n     by the function call in argument. */\n  print_array(n, A);\n\n  /* Be clean. */\n  free((void*)A);\n\n  return 0;\n}",
+  "candidates": [
+    {
+      "id": "E_6c2b2292d151",
+      "kind": "call",
+      "func": "init_array",
+      "symbol": "calloc",
+      "anchor": "uble *B = (long double*)calloc((size_t)(n) * (n)"
+    },
+    {
+      "id": "E_dc82006ef3ff",
+      "kind": "call",
+      "func": "init_array",
+      "symbol": "free",
+      "anchor": "free((void*)B);"
+    },
+    {
+      "id": "E_fa7577bb8e1b",
+      "kind": "call",
+      "func": "kernel_svd",
+      "symbol": "sqrtl",
+      "anchor": "f (fabsl(gamma) > EPS * sqrtl(alpha * beta)) {"
+    },
+    {
+      "id": "E_34a4a500e042",
+      "kind": "call",
+      "func": "kernel_svd",
+      "symbol": "sqrtl",
+      "anchor": "t = 1.0L / (zeta + sqrtl(1.0L + zeta * zeta"
+    },
+    {
+      "id": "E_da545f773a85",
+      "kind": "call",
+      "func": "kernel_svd",
+      "symbol": "sqrtl",
+      "anchor": "t = -1.0L / (-zeta + sqrtl(1.0L + zeta * zeta"
+    },
+    {
+      "id": "E_c75ce9701add",
+      "kind": "call",
+      "func": "kernel_svd",
+      "symbol": "sqrtl",
+      "anchor": "long double c = 1.0L / sqrtl(1.0L + t * t);"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "calloc",
+      "anchor": "uble *A = (long double*)calloc((size_t)(n) * (n)"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "init_array",
+      "anchor": "init_array (n, A);"
+    },
+    {
+      "id": "E_7d93576ef17b",
+      "kind": "call",
+      "func": "main",
+      "symbol": "kernel_svd",
+      "anchor": "kernel_svd (n, A);"
+    },
+    {
+      "id": "E_ae40a4668715",
+      "kind": "call",
+      "func": "main",
+      "symbol": "print_array",
+      "anchor": "print_array(n, A);"
+    },
+    {
+      "id": "E_981b54fc45b6",
+      "kind": "call",
+      "func": "main",
+      "symbol": "free",
+      "anchor": "free((void*)A);"
+    },
+    {
+      "id": "E_01db4b0341a3",
+      "kind": "call",
+      "func": "print_array",
+      "symbol": "sqrtl",
+      "anchor": "printf(\"%.21Lg\\n\", sqrtl(sumsq / count) / ("
+    },
+    {
+      "id": "E_913197caa357",
+      "kind": "call",
+      "func": "print_array",
+      "symbol": "printf",
+      "anchor": "printf(\"%.21Lg\\n\", sqrtl"
+    },
+    {
+      "id": "E_9fd43118b104",
+      "kind": "var",
+      "func": "init_array",
+      "symbol": "A",
+      "anchor": "long double *A)"
+    },
+    {
+      "id": "E_38ebb37913d5",
+      "kind": "var",
+      "func": "init_array",
+      "symbol": "B",
+      "anchor": "long double *B = (long double*)calloc"
+    },
+    {
+      "id": "E_1bbcc255ae69",
+      "kind": "var",
+      "func": "kernel_svd",
+      "symbol": "A",
+      "anchor": "long double *A)"
+    },
+    {
+      "id": "E_6e89897c0a6c",
+      "kind": "var",
+      "func": "kernel_svd",
+      "symbol": "s",
+      "anchor": "long double s = c * t;"
+    },
+    {
+      "id": "E_a694b767e87a",
+      "kind": "var",
+      "func": "kernel_svd",
+      "symbol": "A_ij",
+      "anchor": "long double A_ij = A[(((size_t)(i))"
+    },
+    {
+      "id": "E_9c16f60091ef",
+      "kind": "var",
+      "func": "kernel_svd",
+      "symbol": "A_ik",
+      "anchor": "long double A_ik = A[(((size_t)(i))"
+    },
+    {
+      "id": "E_4717b5e915cd",
+      "kind": "var",
+      "func": "kernel_svd",
+      "symbol": "EPS",
+      "anchor": "long double EPS = 1e-14L;     /* 正交化"
+    },
+    {
+      "id": "E_d2bdc3315f9f",
+      "kind": "var",
+      "func": "kernel_svd",
+      "symbol": "alpha",
+      "anchor": "long double alpha = 0.0L;"
+    },
+    {
+      "id": "E_d5b8686488e8",
+      "kind": "var",
+      "func": "kernel_svd",
+      "symbol": "beta",
+      "anchor": "long double beta = 0.0L;"
+    },
+    {
+      "id": "E_5e873e5695f7",
+      "kind": "var",
+      "func": "kernel_svd",
+      "symbol": "gamma",
+      "anchor": "long double gamma = 0.0L;"
+    },
+    {
+      "id": "E_2d44d0b829d1",
+      "kind": "var",
+      "func": "kernel_svd",
+      "symbol": "A_ij",
+      "anchor": "long double A_ij = A[(((size_t)(i))"
+    },
+    {
+      "id": "E_6d3aa3ef6c10",
+      "kind": "var",
+      "func": "kernel_svd",
+      "symbol": "A_ik",
+      "anchor": "long double A_ik = A[(((size_t)(i))"
+    },
+    {
+      "id": "E_845d62e7e719",
+      "kind": "var",
+      "func": "kernel_svd",
+      "symbol": "zeta",
+      "anchor": "long double zeta = (beta - alpha) /"
+    },
+    {
+      "id": "E_762c744b2e98",
+      "kind": "var",
+      "func": "kernel_svd",
+      "symbol": "t",
+      "anchor": "long double t;"
+    },
+    {
+      "id": "E_bacbf75582cc",
+      "kind": "var",
+      "func": "kernel_svd",
+      "symbol": "c",
+      "anchor": "long double c = 1.0L / sqrtl(1.0L +"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "A",
+      "anchor": "long double *A = (long double*)calloc"
+    },
+    {
+      "id": "E_ef89bf1c36ab",
+      "kind": "var",
+      "func": "print_array",
+      "symbol": "A",
+      "anchor": "long double *A)"
+    },
+    {
+      "id": "E_e3711c41f850",
+      "kind": "var",
+      "func": "print_array",
+      "symbol": "sumsq",
+      "anchor": "long double sumsq = 0.0L;"
+    },
+    {
+      "id": "E_dd6ef8610b57",
+      "kind": "var",
+      "func": "print_array",
+      "symbol": "count",
+      "anchor": "long double count = 0.0L;"
+    },
+    {
+      "id": "E_1bd61fc55160",
+      "kind": "var",
+      "func": "print_array",
+      "symbol": "diag_abs",
+      "anchor": "long double diag_abs = 0.0L;"
+    },
+    {
+      "id": "E_2b79fe1c4337",
+      "kind": "var",
+      "func": "print_array",
+      "symbol": "v",
+      "anchor": "long double v = A[(((size_t)(i)) * ("
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

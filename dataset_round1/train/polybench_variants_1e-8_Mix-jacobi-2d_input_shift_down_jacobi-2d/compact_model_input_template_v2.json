@@ -1,0 +1,163 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-8"
+  },
+  "source_code": "/* Auto-generated variant from Mix-jacobi-2d: input_shift_down */\n/**\n * This version is stamped on May 10, 2016\n *\n * Contact:\n *   Louis-Noel Pouchet <pouchet.ohio-state.edu>\n *   Tomofumi Yuki <tomofumi.yuki.fr>\n *\n * Web address: http://polybench.sourceforge.net\n */\n/* jacobi-2d.c: this file is part of PolyBench/C */\n\n#include <stdio.h>\n#include <unistd.h>\n#include <string.h>\n#include <math.h>\n#include <stdlib.h>\n\n/* Include polybench common header. */\n/* Include benchmark-specific header. */\n/* Fixed dataset sizes (LARGE_DATASET). */\nstatic const int TSTEPS = 500;\nstatic const int N = 1300;\n/* Begin inlined benchmark parameters */\n/* End inlined benchmark parameters */\n\n/* Array initialization. */\nstatic\nvoid init_array (int n,\n\t\t long double *A,\n\t\t long double *B)\n{\n  int i, j;\n\n  for (i = 0; i < n; i++)\n    for (j = 0; j < n; j++)\n      {\n\tA[(((size_t)(i)) * (n) + (j))]= ((long double) i*(j+2) + 2) / n;\n\tB[(((size_t)(i)) * (n) + (j))]= ((long double) i*(j+3) + 3) / n;\n      }\n}\n\n/* DCE code. Must scan the entire live-out data.\n   Can be used also to check the correctness of the output. */\nstatic\nvoid print_array(int n,\n\t\t double *A)\n\n{\n  int i, j;\n  long double sumsq = 0.0L;\n  long double sumabs = 0.0L;\n  long double count = 0.0L;\n  for (i = 0; i < n; i++)\n    for (j = 0; j < n; j++)\n      {\n        long double v = (long double)A[(((size_t)(i)) * (n) + (j))];\n        sumsq += v * v;\n        sumabs += fabsl(v);\n        count += 1.0L;\n      }\n  printf(\"%.21Lg\\n\", sqrtl(sumsq / count) / (sumabs / count + 1.0e-18L));\n}\n\n/* Main computational kernel. The whole function will be timed,\n   including the call and return. */\nstatic\nvoid kernel_jacobi_2d(int tsteps,\n\t\t int n,\n\t\t long double *A,\n\t\t long double *B)\n{\n  int t, i, j;\n  for (t = 0; t < tsteps; t++)\n    {\n      for (i = 1; i < n - 1; i++)\n\tfor (j = 1; j < n - 1; j++)\n\t  B[(((size_t)(i)) * (n) + (j))]= 0.18 * (A[(((size_t)(i)) * (n) + (j))]+ A[(((size_t)(i)) * (n) + (j-1))]+ A[(((size_t)(i)) * (n) + (1+j))]+ A[(((size_t)(1+i)) * (n) + (j))]+ A[(((size_t)(i-1)) * (n) + (j))]);\n      for (i = 1; i < n - 1; i++)\n\tfor (j = 1; j < n - 1; j++)\n\t  A[(((size_t)(i)) * (n) + (j))]= 0.18 * (B[(((size_t)(i)) * (n) + (j))]+ B[(((size_t)(i)) * (n) + (j-1))]+ B[(((size_t)(i)) * (n) + (1+j))]+ B[(((size_t)(1+i)) * (n) + (j))]+ B[(((size_t)(i-1)) * (n) + (j))]);\n    }\n}\n\nint main(void)\n{\n  /* Retrieve problem size. */\n  int n = N;\n  int tsteps = TSTEPS;\n\n  /* Variable declaration/allocation. */\n  long double *A = (long double*)calloc((size_t)(n) * (n), sizeof(long double));\n  long double *B = (long double*)calloc((size_t)(n) * (n), sizeof(long double));\n\n  /* Initialize array(s). */\n  init_array (n, A, B);\n\n  /* Run kernel. */\n  kernel_jacobi_2d(tsteps, n, A, B);\n\n  /* Prevent dead-code elimination. All live-out data must be printed\n     by the function call in argument. */\n  print_array(n, A);\n\n  /* Be clean. */\n  free((void*)A);\n  free((void*)B);\n\n  return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "calloc",
+      "anchor": "uble *A = (long double*)calloc((size_t)(n) * (n)"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "calloc",
+      "anchor": "uble *B = (long double*)calloc((size_t)(n) * (n)"
+    },
+    {
+      "id": "E_7d93576ef17b",
+      "kind": "call",
+      "func": "main",
+      "symbol": "init_array",
+      "anchor": "init_array (n, A, B);"
+    },
+    {
+      "id": "E_ae40a4668715",
+      "kind": "call",
+      "func": "main",
+      "symbol": "kernel_jacobi_2d",
+      "anchor": "kernel_jacobi_2d(tsteps,"
+    },
+    {
+      "id": "E_981b54fc45b6",
+      "kind": "call",
+      "func": "main",
+      "symbol": "print_array",
+      "anchor": "print_array(n, A);"
+    },
+    {
+      "id": "E_1819a91568b4",
+      "kind": "call",
+      "func": "main",
+      "symbol": "free",
+      "anchor": "free((void*)A);"
+    },
+    {
+      "id": "E_58a7817805af",
+      "kind": "call",
+      "func": "main",
+      "symbol": "free",
+      "anchor": "free((void*)B);"
+    },
+    {
+      "id": "E_01db4b0341a3",
+      "kind": "call",
+      "func": "print_array",
+      "symbol": "sqrtl",
+      "anchor": "printf(\"%.21Lg\\n\", sqrtl(sumsq / count) / ("
+    },
+    {
+      "id": "E_913197caa357",
+      "kind": "call",
+      "func": "print_array",
+      "symbol": "printf",
+      "anchor": "printf(\"%.21Lg\\n\", sqrtl"
+    },
+    {
+      "id": "E_9fd43118b104",
+      "kind": "var",
+      "func": "init_array",
+      "symbol": "A",
+      "anchor": "long double *A,"
+    },
+    {
+      "id": "E_38ebb37913d5",
+      "kind": "var",
+      "func": "init_array",
+      "symbol": "B",
+      "anchor": "long double *B)"
+    },
+    {
+      "id": "E_c30653633307",
+      "kind": "var",
+      "func": "kernel_jacobi_2d",
+      "symbol": "A",
+      "anchor": "long double *A,"
+    },
+    {
+      "id": "E_711d572f16a7",
+      "kind": "var",
+      "func": "kernel_jacobi_2d",
+      "symbol": "B",
+      "anchor": "long double *B)"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "A",
+      "anchor": "long double *A = (long double*)calloc"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "B",
+      "anchor": "long double *B = (long double*)calloc"
+    },
+    {
+      "id": "E_ef89bf1c36ab",
+      "kind": "var",
+      "func": "print_array",
+      "symbol": "A",
+      "anchor": "double *A)"
+    },
+    {
+      "id": "E_e3711c41f850",
+      "kind": "var",
+      "func": "print_array",
+      "symbol": "sumsq",
+      "anchor": "long double sumsq = 0.0L;"
+    },
+    {
+      "id": "E_dd6ef8610b57",
+      "kind": "var",
+      "func": "print_array",
+      "symbol": "sumabs",
+      "anchor": "long double sumabs = 0.0L;"
+    },
+    {
+      "id": "E_1bd61fc55160",
+      "kind": "var",
+      "func": "print_array",
+      "symbol": "count",
+      "anchor": "long double count = 0.0L;"
+    },
+    {
+      "id": "E_2b79fe1c4337",
+      "kind": "var",
+      "func": "print_array",
+      "symbol": "v",
+      "anchor": "long double v = (long double)A[(((si"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

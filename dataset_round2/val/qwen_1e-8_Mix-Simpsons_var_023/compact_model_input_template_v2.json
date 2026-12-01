@@ -1,0 +1,135 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-8"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n#define ITERS 1\n\n// Using double for function evaluation where precision demands are lower\ndouble fun_float(double x)\n{\n    const double pi = 3.14159265358979323846; // Approximation of pi as float\n    return sin(pi * x); // MIXED_PRECISION_CANDIDATE: Use single-precision trig\n}\n\nint main(int argc, char **argv)\n{\n    int l;\n    const int n = 1000000;\n    \n    // Critical accumulator and interval control in double\n    double a = 0.0;\n    double b = 1.0;\n    double h = (b - a) / (2.0 * n);\n    double s1 = 0.0;\n    double x = a;\n    \n    // Fuzz remains small but compatible with double arithmetic\n    double fuzz = 1e-12;\n\n    for (l = 0; l < ITERS; l++)\n    {\n        x = a;\n        s1 = (double)fun_float((float)x); // Convert to double for eval, back to double\n\n    L100:\n        x = x + h;\n        s1 = s1 + 4.0 * (double)fun_float((float)x);\n        x = x + h;\n        if (x + fuzz >= b)\n            goto L110;\n        s1 = s1 + 2.0 * (double)fun_float((float)x);\n        goto L100;\n\n    L110:\n        s1 = s1 + (double)fun_float((float)x);\n    }\n\n    printf(\"%.16e\\n\", h * s1 / 3.0);\n    return 0;\n}",
+  "candidates": [
+    {
+      "id": "E_4ac6fd0d7926",
+      "kind": "call",
+      "func": "fun_float",
+      "symbol": "sin",
+      "anchor": "return sin(pi * x); // MIXED_PR"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "fun_float",
+      "anchor": "s1 = (double)fun_float((float)x); //"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "fun_float",
+      "anchor": "s1 = s1 + 4.0 * (double)fun_float((float)x);"
+    },
+    {
+      "id": "E_7d93576ef17b",
+      "kind": "call",
+      "func": "main",
+      "symbol": "fun_float",
+      "anchor": "s1 = s1 + 2.0 * (double)fun_float((float)x);"
+    },
+    {
+      "id": "E_ae40a4668715",
+      "kind": "call",
+      "func": "main",
+      "symbol": "fun_float",
+      "anchor": "s1 = s1 + (double)fun_float((float)x);"
+    },
+    {
+      "id": "E_981b54fc45b6",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.16e\\n\", h * s1"
+    },
+    {
+      "id": "E_a465502a5f3f",
+      "kind": "var",
+      "func": "fun_float",
+      "symbol": "x",
+      "anchor": "double fun_float(double x)"
+    },
+    {
+      "id": "E_aa0d28910a62",
+      "kind": "var",
+      "func": "fun_float",
+      "symbol": "pi",
+      "anchor": "const double pi = 3.14159265358979323"
+    },
+    {
+      "id": "E_0dabbfc982dd",
+      "kind": "var",
+      "func": "fun_float",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "argv",
+      "anchor": "t main(int argc, char **argv)"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "a",
+      "anchor": "double a = 0.0;"
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "kind": "var",
+      "func": "main",
+      "symbol": "b",
+      "anchor": "double b = 1.0;"
+    },
+    {
+      "id": "E_f45078fb94f0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "h",
+      "anchor": "double h = (b - a) / (2.0 * n);"
+    },
+    {
+      "id": "E_c9f4727db745",
+      "kind": "var",
+      "func": "main",
+      "symbol": "s1",
+      "anchor": "double s1 = 0.0;"
+    },
+    {
+      "id": "E_95305e235cdb",
+      "kind": "var",
+      "func": "main",
+      "symbol": "x",
+      "anchor": "double x = a;"
+    },
+    {
+      "id": "E_566aad0791df",
+      "kind": "var",
+      "func": "main",
+      "symbol": "fuzz",
+      "anchor": "double fuzz = 1e-12;"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

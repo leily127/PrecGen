@@ -1,0 +1,141 @@
+{
+    "calls": {
+        "ex0": [
+            {
+                "column": 30,
+                "file": "Mix-Smartroot_var_001.c",
+                "line": 20,
+                "type": "sqrt"
+            },
+            {
+                "column": 18,
+                "file": "Mix-Smartroot_var_001.c",
+                "line": 22,
+                "type": "sqrt"
+            },
+            {
+                "column": 18,
+                "file": "Mix-Smartroot_var_001.c",
+                "line": 24,
+                "type": "sqrt"
+            },
+            {
+                "column": 17,
+                "file": "Mix-Smartroot_var_001.c",
+                "line": 28,
+                "type": "sqrt"
+            }
+        ],
+        "main": [
+            {
+                "column": 12,
+                "file": "Mix-Smartroot_var_001.c",
+                "line": 42,
+                "type": "ex0"
+            },
+            {
+                "column": 5,
+                "file": "Mix-Smartroot_var_001.c",
+                "line": 46,
+                "type": "printf"
+            }
+        ]
+    },
+    "global": null,
+    "local": {
+        "ex0": [
+            {
+                "column": 19,
+                "file": "Mix-Smartroot_var_001.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 12,
+                "name": "c",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 9,
+                "file": "Mix-Smartroot_var_001.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 13,
+                "name": "a",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 9,
+                "file": "Mix-Smartroot_var_001.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 14,
+                "name": "b",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 9,
+                "file": "Mix-Smartroot_var_001.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 15,
+                "name": "discr",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 9,
+                "file": "Mix-Smartroot_var_001.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 16,
+                "name": "tmp_1",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 10,
+                "file": "Mix-Smartroot_var_001.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 18,
+                "name": "tmp_2",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 0,
+                "file": "Mix-Smartroot_var_001.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 0,
+                "name": "ret.",
+                "range": [],
+                "type": "double"
+            }
+        ],
+        "main": [
+            {
+                "column": 12,
+                "file": "Mix-Smartroot_var_001.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 35,
+                "name": "c1",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 9,
+                "file": "Mix-Smartroot_var_001.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 38,
+                "name": "result",
+                "range": [],
+                "type": "double"
+            }
+        ]
+    }
+}

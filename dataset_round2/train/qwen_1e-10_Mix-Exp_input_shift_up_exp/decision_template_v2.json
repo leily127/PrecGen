@@ -1,0 +1,486 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260329/dataset_round2/train/qwen_1e-10_Mix-Exp_input_shift_up_exp/base_config.json",
+  "entity_count": 26,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_f32da9d708b7",
+      "path": "calls.gsl_sf_exp_mult_e[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "exp.c",
+      "line": 25,
+      "column": 23,
+      "isParam": null,
+      "current_type": "exp",
+      "allowed_types": [
+        "exp",
+        "expf",
+        "expl"
+      ]
+    },
+    {
+      "id": "E_7865582f5553",
+      "path": "calls.gsl_sf_exp_mult_e[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "exp.c",
+      "line": 31,
+      "column": 24,
+      "isParam": null,
+      "current_type": "log",
+      "allowed_types": [
+        "log",
+        "logf",
+        "logl"
+      ]
+    },
+    {
+      "id": "E_fa0c55d50ed5",
+      "path": "calls.gsl_sf_exp_mult_e[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "exp.c",
+      "line": 35,
+      "column": 7,
+      "isParam": null,
+      "current_type": "gsl_error",
+      "allowed_types": [
+        "gsl_error"
+      ]
+    },
+    {
+      "id": "E_81c729f80d68",
+      "path": "calls.gsl_sf_exp_mult_e[3].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "exp.c",
+      "line": 38,
+      "column": 7,
+      "isParam": null,
+      "current_type": "gsl_error",
+      "allowed_types": [
+        "gsl_error"
+      ]
+    },
+    {
+      "id": "E_562ef663e521",
+      "path": "calls.gsl_sf_exp_mult_e[4].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "exp.c",
+      "line": 47,
+      "column": 27,
+      "isParam": null,
+      "current_type": "exp",
+      "allowed_types": [
+        "exp",
+        "expf",
+        "expl"
+      ]
+    },
+    {
+      "id": "E_a46828d4d6d4",
+      "path": "calls.gsl_sf_exp_mult_e[5].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "exp.c",
+      "line": 47,
+      "column": 38,
+      "isParam": null,
+      "current_type": "exp",
+      "allowed_types": [
+        "exp",
+        "expf",
+        "expl"
+      ]
+    },
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "exp.c",
+      "line": 68,
+      "column": 16,
+      "isParam": null,
+      "current_type": "gsl_sf_exp_mult_e",
+      "allowed_types": [
+        "gsl_sf_exp_mult_e"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "exp.c",
+      "line": 74,
+      "column": 9,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_32cdc26acaaf",
+      "path": "local.gsl_sf_exp_mult_e[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "exp.c",
+      "line": 13,
+      "column": 36,
+      "isParam": true,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_b915a95d47cb",
+      "path": "local.gsl_sf_exp_mult_e[10].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "a",
+      "file": "exp.c",
+      "line": 44,
+      "column": 20,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_23f948c2ab01",
+      "path": "local.gsl_sf_exp_mult_e[11].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "b",
+      "file": "exp.c",
+      "line": 45,
+      "column": 20,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_d10d197dc562",
+      "path": "local.gsl_sf_exp_mult_e[12].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "berr",
+      "file": "exp.c",
+      "line": 46,
+      "column": 20,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_e44df40c9f19",
+      "path": "local.gsl_sf_exp_mult_e[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "y",
+      "file": "exp.c",
+      "line": 13,
+      "column": 52,
+      "isParam": true,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_0158d1524cbe",
+      "path": "local.gsl_sf_exp_mult_e[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "result",
+      "file": "exp.c",
+      "line": 13,
+      "column": 71,
+      "isParam": true,
+      "current_type": "gsl_sf_result*",
+      "allowed_types": [
+        "gsl_sf_result*"
+      ]
+    },
+    {
+      "id": "E_96e59b24bc6c",
+      "path": "local.gsl_sf_exp_mult_e[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ay",
+      "file": "exp.c",
+      "line": 15,
+      "column": 16,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_05866cb3a3a2",
+      "path": "local.gsl_sf_exp_mult_e[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ex",
+      "file": "exp.c",
+      "line": 25,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_fcb6d60aea61",
+      "path": "local.gsl_sf_exp_mult_e[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ly",
+      "file": "exp.c",
+      "line": 31,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_cd8090582482",
+      "path": "local.gsl_sf_exp_mult_e[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "lnr",
+      "file": "exp.c",
+      "line": 32,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_8806397df185",
+      "path": "local.gsl_sf_exp_mult_e[7].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "sy",
+      "file": "exp.c",
+      "line": 41,
+      "column": 20,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_58072421614c",
+      "path": "local.gsl_sf_exp_mult_e[8].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "M",
+      "file": "exp.c",
+      "line": 42,
+      "column": 20,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_87f642d9de27",
+      "path": "local.gsl_sf_exp_mult_e[9].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "N",
+      "file": "exp.c",
+      "line": 43,
+      "column": 20,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "exp.c",
+      "line": 58,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "path": "local.main[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "y",
+      "file": "exp.c",
+      "line": 59,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "path": "local.main[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "result",
+      "file": "exp.c",
+      "line": 62,
+      "column": 19,
+      "isParam": false,
+      "current_type": "gsl_sf_result",
+      "allowed_types": [
+        "gsl_sf_result"
+      ]
+    },
+    {
+      "id": "E_2575d61ac6e6",
+      "path": "structs.gsl_sf_result_struct[0].type",
+      "scope": "structs",
+      "entity_mode": "var_type",
+      "name": null,
+      "file": null,
+      "line": null,
+      "column": null,
+      "isParam": null,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_b35cf0fe2501",
+      "path": "structs.gsl_sf_result_struct[1].type",
+      "scope": "structs",
+      "entity_mode": "var_type",
+      "name": null,
+      "file": null,
+      "line": null,
+      "column": null,
+      "isParam": null,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    }
+  ]
+}

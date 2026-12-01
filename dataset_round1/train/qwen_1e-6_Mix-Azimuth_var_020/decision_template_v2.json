@@ -1,0 +1,680 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260329/dataset_round1/train/qwen_1e-6_Mix-Azimuth_var_020/base_config.json",
+  "entity_count": 36,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_85388e817479",
+      "path": "calls.ex0_mixed[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Azimuth_var_020.c",
+      "line": 10,
+      "column": 21,
+      "isParam": null,
+      "current_type": "sin",
+      "allowed_types": [
+        "sin",
+        "sinf",
+        "sinl"
+      ]
+    },
+    {
+      "id": "E_8e9918746202",
+      "path": "calls.ex0_mixed[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Azimuth_var_020.c",
+      "line": 11,
+      "column": 21,
+      "isParam": null,
+      "current_type": "cos",
+      "allowed_types": [
+        "cos",
+        "cosf",
+        "cosl"
+      ]
+    },
+    {
+      "id": "E_09506e1f49d8",
+      "path": "calls.ex0_mixed[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Azimuth_var_020.c",
+      "line": 12,
+      "column": 21,
+      "isParam": null,
+      "current_type": "sin",
+      "allowed_types": [
+        "sin",
+        "sinf",
+        "sinl"
+      ]
+    },
+    {
+      "id": "E_131e8b2de49b",
+      "path": "calls.ex0_mixed[3].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Azimuth_var_020.c",
+      "line": 13,
+      "column": 21,
+      "isParam": null,
+      "current_type": "cos",
+      "allowed_types": [
+        "cos",
+        "cosf",
+        "cosl"
+      ]
+    },
+    {
+      "id": "E_5fc7867d3237",
+      "path": "calls.ex0_mixed[4].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Azimuth_var_020.c",
+      "line": 14,
+      "column": 21,
+      "isParam": null,
+      "current_type": "sin",
+      "allowed_types": [
+        "sin",
+        "sinf",
+        "sinl"
+      ]
+    },
+    {
+      "id": "E_3e3eb136d5e7",
+      "path": "calls.ex0_mixed[5].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Azimuth_var_020.c",
+      "line": 15,
+      "column": 21,
+      "isParam": null,
+      "current_type": "cos",
+      "allowed_types": [
+        "cos",
+        "cosf",
+        "cosl"
+      ]
+    },
+    {
+      "id": "E_c4dc391bf14b",
+      "path": "calls.ex0_mixed[6].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Azimuth_var_020.c",
+      "line": 22,
+      "column": 16,
+      "isParam": null,
+      "current_type": "atanf",
+      "allowed_types": [
+        "atan",
+        "atanf",
+        "atanl"
+      ]
+    },
+    {
+      "id": "E_5641e24a6d8b",
+      "path": "calls.ex0_mixed[7].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Azimuth_var_020.c",
+      "line": 25,
+      "column": 16,
+      "isParam": null,
+      "current_type": "atanf",
+      "allowed_types": [
+        "atan",
+        "atanf",
+        "atanl"
+      ]
+    },
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Azimuth_var_020.c",
+      "line": 45,
+      "column": 30,
+      "isParam": null,
+      "current_type": "ex0_mixed",
+      "allowed_types": [
+        "ex0_mixed"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Azimuth_var_020.c",
+      "line": 48,
+      "column": 5,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_3e0faec1e636",
+      "path": "local.ex0_mixed[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "lat1",
+      "file": "Mix-Azimuth_var_020.c",
+      "line": 7,
+      "column": 25,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_734f99dafbf6",
+      "path": "local.ex0_mixed[10].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "c_dLon",
+      "file": "Mix-Azimuth_var_020.c",
+      "line": 15,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_a95f1a6bea8d",
+      "path": "local.ex0_mixed[11].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "numerator",
+      "file": "Mix-Azimuth_var_020.c",
+      "line": 17,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_23d759a65c74",
+      "path": "local.ex0_mixed[12].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "denominator",
+      "file": "Mix-Azimuth_var_020.c",
+      "line": 18,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_b063bc67061a",
+      "path": "local.ex0_mixed[13].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "r",
+      "file": "Mix-Azimuth_var_020.c",
+      "line": 25,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_cbc3067f748d",
+      "path": "local.ex0_mixed[14].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "Mix-Azimuth_var_020.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_49c61402ad44",
+      "path": "local.ex0_mixed[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "lat2",
+      "file": "Mix-Azimuth_var_020.c",
+      "line": 7,
+      "column": 38,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_86717216bc56",
+      "path": "local.ex0_mixed[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "lon1",
+      "file": "Mix-Azimuth_var_020.c",
+      "line": 7,
+      "column": 51,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_4407388692a9",
+      "path": "local.ex0_mixed[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "lon2",
+      "file": "Mix-Azimuth_var_020.c",
+      "line": 7,
+      "column": 64,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_fa8ff2bde10b",
+      "path": "local.ex0_mixed[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "dLon",
+      "file": "Mix-Azimuth_var_020.c",
+      "line": 9,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_897b5eda8ee5",
+      "path": "local.ex0_mixed[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "s_lat1",
+      "file": "Mix-Azimuth_var_020.c",
+      "line": 10,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_6c006b7a927a",
+      "path": "local.ex0_mixed[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "c_lat1",
+      "file": "Mix-Azimuth_var_020.c",
+      "line": 11,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_4ecc826c6cf5",
+      "path": "local.ex0_mixed[7].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "s_lat2",
+      "file": "Mix-Azimuth_var_020.c",
+      "line": 12,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_a17a50bd1ea7",
+      "path": "local.ex0_mixed[8].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "c_lat2",
+      "file": "Mix-Azimuth_var_020.c",
+      "line": 13,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_77acdfeef119",
+      "path": "local.ex0_mixed[9].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "s_dLon",
+      "file": "Mix-Azimuth_var_020.c",
+      "line": 14,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "argv",
+      "file": "Mix-Azimuth_var_020.c",
+      "line": 29,
+      "column": 27,
+      "isParam": true,
+      "current_type": "char**",
+      "allowed_types": [
+        "char**"
+      ]
+    },
+    {
+      "id": "E_94e5e70b7e12",
+      "path": "local.main[10].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "temp_result",
+      "file": "Mix-Azimuth_var_020.c",
+      "line": 45,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "path": "local.main[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "lat1",
+      "file": "Mix-Azimuth_var_020.c",
+      "line": 31,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "path": "local.main[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "lon1",
+      "file": "Mix-Azimuth_var_020.c",
+      "line": 32,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_f45078fb94f0",
+      "path": "local.main[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "lat2",
+      "file": "Mix-Azimuth_var_020.c",
+      "line": 33,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_c9f4727db745",
+      "path": "local.main[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "lon2",
+      "file": "Mix-Azimuth_var_020.c",
+      "line": 34,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_95305e235cdb",
+      "path": "local.main[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "f_lat1",
+      "file": "Mix-Azimuth_var_020.c",
+      "line": 36,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_566aad0791df",
+      "path": "local.main[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "f_lon1",
+      "file": "Mix-Azimuth_var_020.c",
+      "line": 37,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_b3ba977585a6",
+      "path": "local.main[7].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "f_lat2",
+      "file": "Mix-Azimuth_var_020.c",
+      "line": 38,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_cf11e68d0a9d",
+      "path": "local.main[8].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "f_lon2",
+      "file": "Mix-Azimuth_var_020.c",
+      "line": 39,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_5a2c4eb3681c",
+      "path": "local.main[9].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "result",
+      "file": "Mix-Azimuth_var_020.c",
+      "line": 41,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    }
+  ]
+}

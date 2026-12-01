@@ -1,0 +1,205 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-6"
+  },
+  "source_code": "#include <stdlib.h>\n#include <gsl/gsl_math.h>\n#include <gsl/gsl_errno.h>\n#include <gsl/gsl_sf_gamma.h>\n#include <gsl/gsl_sf_exp.h>\n/* Auto-generated variant from Mix-Exp: input_shift_down */\n\n#include <time.h>\n#include <stdbool.h>\n\n#include \"error.h\"\n\nint gsl_sf_exp_mult_e(const double x, const double y, gsl_sf_result * result)\n{\n  const double ay  = fabs(y);\n\n  if(y == 0.0) {\n    result->val = 0.0;\n    result->err = 0.0;\n    return GSL_SUCCESS;\n  }\n  else if(   ( x < 0.5*GSL_LOG_DBL_MAX   &&   x > 0.5*GSL_LOG_DBL_MIN)\n          && (ay < 0.8*GSL_SQRT_DBL_MAX  &&  ay > 1.2*GSL_SQRT_DBL_MIN)\n    ) {\n    const double ex = exp(x);\n    result->val = y * ex;\n    result->err = (1.8 + fabs(x)) * GSL_DBL_EPSILON * fabs(result->val);\n    return GSL_SUCCESS;\n  }\n  else {\n    const double ly  = log(ay);\n    const double lnr = x + ly;\n\n    if(lnr > GSL_LOG_DBL_MAX - 0.01) {\n      OVERFLOW_ERROR(result);\n    }\n    else if(lnr < GSL_LOG_DBL_MIN + 0.01) {\n      UNDERFLOW_ERROR(result);\n    }\n    else {\n      const double sy   = GSL_SIGN(y);\n      const double M    = floor(x);\n      const double N    = floor(ly);\n      const double a    = x  - M;\n      const double b    = ly - N;\n      const double berr = 2.0 * GSL_DBL_EPSILON * (fabs(ly) + fabs(N));\n      result->val  = sy * exp(M+N) * exp(a+b);\n      result->err  = berr * fabs(result->val);\n      result->err += 2.0 * GSL_DBL_EPSILON * (M + N + 1.0) * fabs(result->val);\n      return GSL_SUCCESS;\n    }\n  }\n}\n\nint main() {\n\n    // 定义 x 和 y\n    double x = 1.35;\n    double y = 1.8;\n\n    // 创建 gsl_sf_result 结构体，用于保存结果和误差\n    gsl_sf_result result;\n    int count = 5000000;\n    int status = 99;\n\n    while (count--)\n    {\n      status = gsl_sf_exp_mult_e(x, y, &result);\n    }\n\n    // 根据返回状态判断是否成功\n    if (status == GSL_SUCCESS) {\n        // 输出结果和误差\n        printf(\"%.13E\\n\", result.val);\n        // printf(\"Error: %f\\n\", result.err);\n    } else {\n        // printf(\"Error in computation\\n\");\n    }\n\n    return 0;\n}",
+  "candidates": [
+    {
+      "id": "E_f32da9d708b7",
+      "kind": "call",
+      "func": "gsl_sf_exp_mult_e",
+      "symbol": "exp",
+      "anchor": "const double ex = exp(x);"
+    },
+    {
+      "id": "E_7865582f5553",
+      "kind": "call",
+      "func": "gsl_sf_exp_mult_e",
+      "symbol": "log",
+      "anchor": "const double ly  = log(ay);"
+    },
+    {
+      "id": "E_fa0c55d50ed5",
+      "kind": "call",
+      "func": "gsl_sf_exp_mult_e",
+      "symbol": "gsl_error",
+      "anchor": "OVERFLOW_ERROR(result);"
+    },
+    {
+      "id": "E_81c729f80d68",
+      "kind": "call",
+      "func": "gsl_sf_exp_mult_e",
+      "symbol": "gsl_error",
+      "anchor": "UNDERFLOW_ERROR(result);"
+    },
+    {
+      "id": "E_562ef663e521",
+      "kind": "call",
+      "func": "gsl_sf_exp_mult_e",
+      "symbol": "exp",
+      "anchor": "result->val  = sy * exp(M+N) * exp(a+b);"
+    },
+    {
+      "id": "E_a46828d4d6d4",
+      "kind": "call",
+      "func": "gsl_sf_exp_mult_e",
+      "symbol": "exp",
+      "anchor": ">val  = sy * exp(M+N) * exp(a+b);"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "gsl_sf_exp_mult_e",
+      "anchor": "status = gsl_sf_exp_mult_e(x, y,"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13E\\n\", result"
+    },
+    {
+      "id": "E_32cdc26acaaf",
+      "kind": "var",
+      "func": "gsl_sf_exp_mult_e",
+      "symbol": "x",
+      "anchor": "exp_mult_e(const double x, const double y, gsl_s"
+    },
+    {
+      "id": "E_b915a95d47cb",
+      "kind": "var",
+      "func": "gsl_sf_exp_mult_e",
+      "symbol": "a",
+      "anchor": "const double a    = x  - M;"
+    },
+    {
+      "id": "E_23f948c2ab01",
+      "kind": "var",
+      "func": "gsl_sf_exp_mult_e",
+      "symbol": "b",
+      "anchor": "const double b    = ly - N;"
+    },
+    {
+      "id": "E_d10d197dc562",
+      "kind": "var",
+      "func": "gsl_sf_exp_mult_e",
+      "symbol": "berr",
+      "anchor": "const double berr = 2.0 * GSL_DBL_EPS"
+    },
+    {
+      "id": "E_e44df40c9f19",
+      "kind": "var",
+      "func": "gsl_sf_exp_mult_e",
+      "symbol": "y",
+      "anchor": "double x, const double y, gsl_sf_result * resul"
+    },
+    {
+      "id": "E_0158d1524cbe",
+      "kind": "var",
+      "func": "gsl_sf_exp_mult_e",
+      "symbol": "result",
+      "anchor": "uble y, gsl_sf_result * result)"
+    },
+    {
+      "id": "E_96e59b24bc6c",
+      "kind": "var",
+      "func": "gsl_sf_exp_mult_e",
+      "symbol": "ay",
+      "anchor": "const double ay  = fabs(y);"
+    },
+    {
+      "id": "E_05866cb3a3a2",
+      "kind": "var",
+      "func": "gsl_sf_exp_mult_e",
+      "symbol": "ex",
+      "anchor": "const double ex = exp(x);"
+    },
+    {
+      "id": "E_fcb6d60aea61",
+      "kind": "var",
+      "func": "gsl_sf_exp_mult_e",
+      "symbol": "ly",
+      "anchor": "const double ly  = log(ay);"
+    },
+    {
+      "id": "E_cd8090582482",
+      "kind": "var",
+      "func": "gsl_sf_exp_mult_e",
+      "symbol": "lnr",
+      "anchor": "const double lnr = x + ly;"
+    },
+    {
+      "id": "E_8806397df185",
+      "kind": "var",
+      "func": "gsl_sf_exp_mult_e",
+      "symbol": "sy",
+      "anchor": "const double sy   = GSL_SIGN(y);"
+    },
+    {
+      "id": "E_58072421614c",
+      "kind": "var",
+      "func": "gsl_sf_exp_mult_e",
+      "symbol": "M",
+      "anchor": "const double M    = floor(x);"
+    },
+    {
+      "id": "E_87f642d9de27",
+      "kind": "var",
+      "func": "gsl_sf_exp_mult_e",
+      "symbol": "N",
+      "anchor": "const double N    = floor(ly);"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "x",
+      "anchor": "double x = 1.35;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "y",
+      "anchor": "double y = 1.8;"
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "kind": "var",
+      "func": "main",
+      "symbol": "result",
+      "anchor": "gsl_sf_result result;"
+    },
+    {
+      "id": "E_2575d61ac6e6",
+      "kind": "var",
+      "func": null,
+      "symbol": null,
+      "anchor": null
+    },
+    {
+      "id": "E_b35cf0fe2501",
+      "kind": "var",
+      "func": null,
+      "symbol": null,
+      "anchor": null
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

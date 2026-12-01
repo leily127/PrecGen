@@ -1,0 +1,184 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-4"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n/* Variant 9: long double reference for RK4 pendulum. */\n\nstatic long double simulate(long double t0, long double w0, int N) {\n    long double h = 0.01L;\n    long double L = 2.0L;\n    long double g = 9.80665L;\n    long double t = t0, w = w0;\n    for (int i = 0; i < N; ++i) {\n        long double k1t = w;\n        long double k1w = -(g / L) * sinl(t);\n        long double k2t = w + 0.5L * h * k1w;\n        long double k2w = -(g / L) * sinl(t + 0.5L * h * k1t);\n        long double k3t = w + 0.5L * h * k2w;\n        long double k3w = -(g / L) * sinl(t + 0.5L * h * k2t);\n        long double k4t = w + h * k3w;\n        long double k4w = -(g / L) * sinl(t + h * k3t);\n        t += (h / 6.0L) * (k1t + 2*k2t + 2*k3t + k4t);\n        w += (h / 6.0L) * (k1w + 2*k2w + 2*k3w + k4w);\n    }\n    return t;\n}\n\nint main(void) {\n    long double acc = 0.0L;\n    for (int i = 0; i < 20000; ++i) acc += simulate(0.0L, 1.0L, 1000);\n    printf(\"%.13Le\\n\", acc);\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "simulate",
+      "anchor": "i < 20000; ++i) acc += simulate(0.0L, 1.0L, 100"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13Le\\n\", acc);"
+    },
+    {
+      "id": "E_9225a2ef900e",
+      "kind": "call",
+      "func": "simulate",
+      "symbol": "sinl",
+      "anchor": "double k1w = -(g / L) * sinl(t);"
+    },
+    {
+      "id": "E_d04846cad1bc",
+      "kind": "call",
+      "func": "simulate",
+      "symbol": "sinl",
+      "anchor": "double k2w = -(g / L) * sinl(t + 0.5L * h * k1t)"
+    },
+    {
+      "id": "E_c993dae91c65",
+      "kind": "call",
+      "func": "simulate",
+      "symbol": "sinl",
+      "anchor": "double k3w = -(g / L) * sinl(t + 0.5L * h * k2t)"
+    },
+    {
+      "id": "E_65f92b2bc06c",
+      "kind": "call",
+      "func": "simulate",
+      "symbol": "sinl",
+      "anchor": "double k4w = -(g / L) * sinl(t + h * k3t);"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "acc",
+      "anchor": "long double acc = 0.0L;"
+    },
+    {
+      "id": "E_3b811b169e4f",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "t0",
+      "anchor": "le simulate(long double t0, long double w0, int"
+    },
+    {
+      "id": "E_a49ad81a11a1",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "k2w",
+      "anchor": "long double k2w = -(g / L) * sinl(t"
+    },
+    {
+      "id": "E_e1f490a4ff3d",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "k3t",
+      "anchor": "long double k3t = w + 0.5L * h * k2w"
+    },
+    {
+      "id": "E_144b1d718525",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "k3w",
+      "anchor": "long double k3w = -(g / L) * sinl(t"
+    },
+    {
+      "id": "E_0211744ba824",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "k4t",
+      "anchor": "long double k4t = w + h * k3w;"
+    },
+    {
+      "id": "E_c92eca75b188",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "k4w",
+      "anchor": "long double k4w = -(g / L) * sinl(t"
+    },
+    {
+      "id": "E_b3c0e051c75f",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_432e9493e8c0",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "w0",
+      "anchor": "double t0, long double w0, int N) {"
+    },
+    {
+      "id": "E_11565f5bf30c",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "h",
+      "anchor": "long double h = 0.01L;"
+    },
+    {
+      "id": "E_a9c2650b7f07",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "L",
+      "anchor": "long double L = 2.0L;"
+    },
+    {
+      "id": "E_2144807fa1f7",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "g",
+      "anchor": "long double g = 9.80665L;"
+    },
+    {
+      "id": "E_e01da4b49b5d",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "t",
+      "anchor": "long double t = t0, w = w0;"
+    },
+    {
+      "id": "E_8e3b83259df5",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "w",
+      "anchor": "long double t = t0, w = w0;"
+    },
+    {
+      "id": "E_fe0bf9a4c834",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "k1t",
+      "anchor": "long double k1t = w;"
+    },
+    {
+      "id": "E_2cdd93793507",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "k1w",
+      "anchor": "long double k1w = -(g / L) * sinl(t)"
+    },
+    {
+      "id": "E_f188926b797d",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "k2t",
+      "anchor": "long double k2t = w + 0.5L * h * k1w"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

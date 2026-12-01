@@ -1,0 +1,196 @@
+{
+    "calls": {
+        "init_array": [
+            {
+                "column": 34,
+                "file": "ldu.c",
+                "line": 45,
+                "type": "calloc"
+            },
+            {
+                "column": 3,
+                "file": "ldu.c",
+                "line": 56,
+                "type": "free"
+            }
+        ],
+        "kernel_lu": null,
+        "main": [
+            {
+                "column": 34,
+                "file": "ldu.c",
+                "line": 128,
+                "type": "calloc"
+            },
+            {
+                "column": 3,
+                "file": "ldu.c",
+                "line": 131,
+                "type": "init_array"
+            },
+            {
+                "column": 3,
+                "file": "ldu.c",
+                "line": 134,
+                "type": "kernel_lu"
+            },
+            {
+                "column": 3,
+                "file": "ldu.c",
+                "line": 138,
+                "type": "print_array"
+            },
+            {
+                "column": 3,
+                "file": "ldu.c",
+                "line": 141,
+                "type": "free"
+            }
+        ],
+        "print_array": [
+            {
+                "column": 22,
+                "file": "ldu.c",
+                "line": 80,
+                "type": "sqrtl"
+            },
+            {
+                "column": 3,
+                "file": "ldu.c",
+                "line": 80,
+                "type": "printf"
+            }
+        ]
+    },
+    "global": null,
+    "local": {
+        "init_array": [
+            {
+                "column": 17,
+                "file": "ldu.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 28,
+                "name": "A",
+                "range": [],
+                "type": "float*"
+            },
+            {
+                "column": 16,
+                "file": "ldu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 45,
+                "name": "B",
+                "range": [],
+                "type": "float*"
+            }
+        ],
+        "kernel_lu": [
+            {
+                "column": 17,
+                "file": "ldu.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 87,
+                "name": "A",
+                "range": [],
+                "type": "float*"
+            },
+            {
+                "column": 17,
+                "file": "ldu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 94,
+                "name": "d_val",
+                "range": [],
+                "type": "float"
+            },
+            {
+                "column": 21,
+                "file": "ldu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 105,
+                "name": "u_val",
+                "range": [],
+                "type": "float"
+            },
+            {
+                "column": 21,
+                "file": "ldu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 112,
+                "name": "l_val",
+                "range": [],
+                "type": "float"
+            }
+        ],
+        "main": [
+            {
+                "column": 16,
+                "file": "ldu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 128,
+                "name": "A",
+                "range": [],
+                "type": "float*"
+            }
+        ],
+        "print_array": [
+            {
+                "column": 17,
+                "file": "ldu.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 63,
+                "name": "A",
+                "range": [],
+                "type": "float*"
+            },
+            {
+                "column": 15,
+                "file": "ldu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 67,
+                "name": "sumsq",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 15,
+                "file": "ldu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 68,
+                "name": "count",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 15,
+                "file": "ldu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 69,
+                "name": "diag_abs",
+                "range": [],
+                "type": "float"
+            },
+            {
+                "column": 23,
+                "file": "ldu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 75,
+                "name": "v",
+                "range": [],
+                "type": "float"
+            }
+        ]
+    }
+}

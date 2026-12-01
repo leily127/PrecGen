@@ -1,0 +1,217 @@
+{
+  "calls": {
+    "init_array": null,
+    "kernel_doitgen": null,
+    "main": [
+      {
+        "column": 24,
+        "file": "doitgen.c",
+        "line": 102,
+        "type": "calloc"
+      },
+      {
+        "column": 26,
+        "file": "doitgen.c",
+        "line": 103,
+        "type": "calloc"
+      },
+      {
+        "column": 25,
+        "file": "doitgen.c",
+        "line": 104,
+        "type": "calloc"
+      },
+      {
+        "column": 3,
+        "file": "doitgen.c",
+        "line": 107,
+        "type": "init_array"
+      },
+      {
+        "column": 3,
+        "file": "doitgen.c",
+        "line": 112,
+        "type": "kernel_doitgen"
+      },
+      {
+        "column": 3,
+        "file": "doitgen.c",
+        "line": 119,
+        "type": "print_array"
+      },
+      {
+        "column": 3,
+        "file": "doitgen.c",
+        "line": 122,
+        "type": "free"
+      },
+      {
+        "column": 3,
+        "file": "doitgen.c",
+        "line": 123,
+        "type": "free"
+      },
+      {
+        "column": 3,
+        "file": "doitgen.c",
+        "line": 124,
+        "type": "free"
+      }
+    ],
+    "print_array": [
+      {
+        "column": 22,
+        "file": "doitgen.c",
+        "line": 69,
+        "type": "sqrtl"
+      },
+      {
+        "column": 3,
+        "file": "doitgen.c",
+        "line": 69,
+        "type": "printf"
+      }
+    ]
+  },
+  "global": null,
+  "local": {
+    "init_array": [
+      {
+        "column": 12,
+        "file": "doitgen.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 33,
+        "name": "A",
+        "range": [],
+        "type": "float*"
+      },
+      {
+        "column": 12,
+        "file": "doitgen.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 34,
+        "name": "C4",
+        "range": [],
+        "type": "float*"
+      }
+    ],
+    "kernel_doitgen": [
+      {
+        "column": 12,
+        "file": "doitgen.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 77,
+        "name": "A",
+        "range": [],
+        "type": "float*"
+      },
+      {
+        "column": 12,
+        "file": "doitgen.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 78,
+        "name": "C4",
+        "range": [],
+        "type": "float*"
+      },
+      {
+        "column": 12,
+        "file": "doitgen.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 79,
+        "name": "sum",
+        "range": [],
+        "type": "float*"
+      }
+    ],
+    "main": [
+      {
+        "column": 11,
+        "file": "doitgen.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 102,
+        "name": "A",
+        "range": [],
+        "type": "float*"
+      },
+      {
+        "column": 11,
+        "file": "doitgen.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 103,
+        "name": "sum",
+        "range": [],
+        "type": "float*"
+      },
+      {
+        "column": 11,
+        "file": "doitgen.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 104,
+        "name": "C4",
+        "range": [],
+        "type": "float*"
+      }
+    ],
+    "print_array": [
+      {
+        "column": 12,
+        "file": "doitgen.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 53,
+        "name": "A",
+        "range": [],
+        "type": "float*"
+      },
+      {
+        "column": 15,
+        "file": "doitgen.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 57,
+        "name": "sumsq",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 15,
+        "file": "doitgen.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 58,
+        "name": "sumabs",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 15,
+        "file": "doitgen.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 59,
+        "name": "count",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 23,
+        "file": "doitgen.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 64,
+        "name": "v",
+        "range": [],
+        "type": "double"
+      }
+    ]
+  }
+}

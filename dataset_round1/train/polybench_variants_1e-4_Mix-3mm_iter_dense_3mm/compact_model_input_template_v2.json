@@ -1,0 +1,317 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-4"
+  },
+  "source_code": "/* Auto-generated variant from Mix-3mm: iter_dense */\n/**\n * This version is stamped on May 10, 2016\n *\n * Contact:\n *   Louis-Noel Pouchet <pouchet.ohio-state.edu>\n *   Tomofumi Yuki <tomofumi.yuki.fr>\n *\n * Web address: http://polybench.sourceforge.net\n */\n/* 3mm.c: this file is part of PolyBench/C */\n\n#include <stdio.h>\n#include <unistd.h>\n#include <string.h>\n#include <math.h>\n#include <stdlib.h>\n\n/* Include polybench common header. */\n/* Include benchmark-specific header. */\n/* Fixed dataset sizes (LARGE_DATASET). */\nstatic const int NI = 800;\nstatic const int NJ = 900;\nstatic const int NK = 1000;\nstatic const int NL = 1100;\nstatic const int NM = 1200;\n/* Begin inlined benchmark parameters */\n/* End inlined benchmark parameters */\n\n/* Array initialization. */\nstatic\nvoid init_array(int ni,\n\t\t int nj,\n\t\t int nk,\n\t\t int nl,\n\t\t int nm,\n\t\t double *A,\n\t\t double *B,\n\t\t double *C,\n\t\t double *D)\n{\n  int i, j;\n\n  for (i = 0; i < ni; i++)\n    for (j = 0; j < nk; j++)\n      A[(((size_t)(i)) * (nk) + (j))]= (double) ((i*j+1) % ni) / (5*ni);\n  for (i = 0; i < nk; i++)\n    for (j = 0; j < nj; j++)\n      B[(((size_t)(i)) * (nj) + (j))]= (double) ((i*(j+1)+2) % nj) / (5*nj);\n  for (i = 0; i < nj; i++)\n    for (j = 0; j < nm; j++)\n      C[(((size_t)(i)) * (nm) + (j))]= (double) (i*(j+3) % nl) / (5*nl);\n  for (i = 0; i < nm; i++)\n    for (j = 0; j < nl; j++)\n      D[(((size_t)(i)) * (nl) + (j))]= (double) ((i*(j+2)+2) % nk) / (5*nk);\n}\n\n/* DCE code. Must scan the entire live-out data.\n   Can be used also to check the correctness of the output. */\nstatic\nvoid print_array(int ni,\n\t\t int nl,\n\t\t double *G)\n\n{\n  int i, j;\n  long double sumsq = 0.0L;\n  long double sumabs = 0.0L;\n  long double count = 0.0L;\n  for (i = 0; i < ni; i++)\n    for (j = 0; j < nl; j++)\n      {\n        long double v = (long double)G[(((size_t)(i)) * (nl) + (j))];\n        sumsq += v * v;\n        sumabs += fabsl(v);\n        count += 1.0L;\n      }\n  printf(\"%.21Lg\\n\", sqrtl(sumsq / count) / (sumabs / count + 1.0e-18L));\n}\n\n/* Main computational kernel. The whole function will be timed,\n   including the call and return. */\nstatic\nvoid kernel_3mm(int ni,\n\t\t int nj,\n\t\t int nk,\n\t\t int nl,\n\t\t int nm,\n\t\t double *E,\n\t\t double *A,\n\t\t double *B,\n\t\t double *F,\n\t\t double *C,\n\t\t double *D,\n\t\t double *G)\n{\n  int i, j, k;\n  /* E := A*B */\n  for (i = 0; i < ni; i++)\n    for (j = 0; j < nj; j++)\n      {\n\tE[(((size_t)(i)) * (nj) + (j))]= 0.0;\n\tfor (k = 0; k < nk; ++k)\n\t  E[(((size_t)(i)) * (nj) + (j))]+= A[(((size_t)(i)) * (nk) + (k))]* B[(((size_t)(k)) * (nj) + (j))];\n      }\n  /* F := C*D */\n  for (i = 0; i < nj; i++)\n    for (j = 0; j < nl; j++)\n      {\n\tF[(((size_t)(i)) * (nl) + (j))]= 0.0;\n\tfor (k = 0; k < nm; ++k)\n\t  F[(((size_t)(i)) * (nl) + (j))]+= C[(((size_t)(i)) * (nm) + (k))]* D[(((size_t)(k)) * (nl) + (j))];\n      }\n  /* G := E*F */\n  for (i = 0; i < ni; i++)\n    for (j = 0; j < nl; j++)\n      {\n\tG[(((size_t)(i)) * (nl) + (j))]= 0.0;\n\tfor (k = 0; k < nj; ++k)\n\t  G[(((size_t)(i)) * (nl) + (j))]+= E[(((size_t)(i)) * (nj) + (k))]* F[(((size_t)(k)) * (nl) + (j))];\n      }\n}\n\nint main(void)\n{\n  /* Retrieve problem size. */\n  int ni = NI;\n  int nj = NJ;\n  int nk = NK;\n  int nl = NL;\n  int nm = NM;\n\n  /* Variable declaration/allocation. */\n  double *E = (double*)calloc((size_t)(ni) * (nj), sizeof(double));\n  double *A = (double*)calloc((size_t)(ni) * (nk), sizeof(double));\n  double *B = (double*)calloc((size_t)(nk) * (nj), sizeof(double));\n  double *F = (double*)calloc((size_t)(nj) * (nl), sizeof(double));\n  double *C = (double*)calloc((size_t)(nj) * (nm), sizeof(double));\n  double *D = (double*)calloc((size_t)(nm) * (nl), sizeof(double));\n  double *G = (double*)calloc((size_t)(ni) * (nl), sizeof(double));\n\n  /* Initialize array(s). */\n  init_array (ni, nj, nk, nl, nm,\n\t      A,\n\t      B,\n\t      C,\n\t      D);\n\n  /* Run kernel. */\n  kernel_3mm (ni, nj, nk, nl, nm,\n\t      E,\n\t      A,\n\t      B,\n\t      F,\n\t      C,\n\t      D,\n\t      G);\n\n  /* Prevent dead-code elimination. All live-out data must be printed\n     by the function call in argument. */\n  print_array(ni, nl,  G);\n\n  /* Be clean. */\n  free((void*)E);\n  free((void*)A);\n  free((void*)B);\n  free((void*)F);\n  free((void*)C);\n  free((void*)D);\n  free((void*)G);\n\n  return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "calloc",
+      "anchor": "double *E = (double*)calloc((size_t)(ni) * (n"
+    },
+    {
+      "id": "E_44717677c2c9",
+      "kind": "call",
+      "func": "main",
+      "symbol": "free",
+      "anchor": "free((void*)E);"
+    },
+    {
+      "id": "E_d622ccc4e631",
+      "kind": "call",
+      "func": "main",
+      "symbol": "free",
+      "anchor": "free((void*)A);"
+    },
+    {
+      "id": "E_2a3c2b1a963b",
+      "kind": "call",
+      "func": "main",
+      "symbol": "free",
+      "anchor": "free((void*)B);"
+    },
+    {
+      "id": "E_8ec27cef095d",
+      "kind": "call",
+      "func": "main",
+      "symbol": "free",
+      "anchor": "free((void*)F);"
+    },
+    {
+      "id": "E_698a6cecae4c",
+      "kind": "call",
+      "func": "main",
+      "symbol": "free",
+      "anchor": "free((void*)C);"
+    },
+    {
+      "id": "E_6582a32693c3",
+      "kind": "call",
+      "func": "main",
+      "symbol": "free",
+      "anchor": "free((void*)D);"
+    },
+    {
+      "id": "E_9c7395f3c8c7",
+      "kind": "call",
+      "func": "main",
+      "symbol": "free",
+      "anchor": "free((void*)G);"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "calloc",
+      "anchor": "double *A = (double*)calloc((size_t)(ni) * (n"
+    },
+    {
+      "id": "E_7d93576ef17b",
+      "kind": "call",
+      "func": "main",
+      "symbol": "calloc",
+      "anchor": "double *B = (double*)calloc((size_t)(nk) * (n"
+    },
+    {
+      "id": "E_ae40a4668715",
+      "kind": "call",
+      "func": "main",
+      "symbol": "calloc",
+      "anchor": "double *F = (double*)calloc((size_t)(nj) * (n"
+    },
+    {
+      "id": "E_981b54fc45b6",
+      "kind": "call",
+      "func": "main",
+      "symbol": "calloc",
+      "anchor": "double *C = (double*)calloc((size_t)(nj) * (n"
+    },
+    {
+      "id": "E_1819a91568b4",
+      "kind": "call",
+      "func": "main",
+      "symbol": "calloc",
+      "anchor": "double *D = (double*)calloc((size_t)(nm) * (n"
+    },
+    {
+      "id": "E_58a7817805af",
+      "kind": "call",
+      "func": "main",
+      "symbol": "calloc",
+      "anchor": "double *G = (double*)calloc((size_t)(ni) * (n"
+    },
+    {
+      "id": "E_fcaf91e7e5be",
+      "kind": "call",
+      "func": "main",
+      "symbol": "init_array",
+      "anchor": "init_array (ni, nj, nk,"
+    },
+    {
+      "id": "E_b9d567e6767e",
+      "kind": "call",
+      "func": "main",
+      "symbol": "kernel_3mm",
+      "anchor": "kernel_3mm (ni, nj, nk,"
+    },
+    {
+      "id": "E_cf563fc89bf1",
+      "kind": "call",
+      "func": "main",
+      "symbol": "print_array",
+      "anchor": "print_array(ni, nl,  G);"
+    },
+    {
+      "id": "E_01db4b0341a3",
+      "kind": "call",
+      "func": "print_array",
+      "symbol": "sqrtl",
+      "anchor": "printf(\"%.21Lg\\n\", sqrtl(sumsq / count) / ("
+    },
+    {
+      "id": "E_913197caa357",
+      "kind": "call",
+      "func": "print_array",
+      "symbol": "printf",
+      "anchor": "printf(\"%.21Lg\\n\", sqrtl"
+    },
+    {
+      "id": "E_9fd43118b104",
+      "kind": "var",
+      "func": "init_array",
+      "symbol": "A",
+      "anchor": "double *A,"
+    },
+    {
+      "id": "E_38ebb37913d5",
+      "kind": "var",
+      "func": "init_array",
+      "symbol": "B",
+      "anchor": "double *B,"
+    },
+    {
+      "id": "E_6d6a6a92328c",
+      "kind": "var",
+      "func": "init_array",
+      "symbol": "C",
+      "anchor": "double *C,"
+    },
+    {
+      "id": "E_a90281860be2",
+      "kind": "var",
+      "func": "init_array",
+      "symbol": "D",
+      "anchor": "double *D)"
+    },
+    {
+      "id": "E_510dce86c736",
+      "kind": "var",
+      "func": "kernel_3mm",
+      "symbol": "E",
+      "anchor": "double *E,"
+    },
+    {
+      "id": "E_b857182325db",
+      "kind": "var",
+      "func": "kernel_3mm",
+      "symbol": "A",
+      "anchor": "double *A,"
+    },
+    {
+      "id": "E_1a44d036cf9f",
+      "kind": "var",
+      "func": "kernel_3mm",
+      "symbol": "B",
+      "anchor": "double *B,"
+    },
+    {
+      "id": "E_035acfa1bce2",
+      "kind": "var",
+      "func": "kernel_3mm",
+      "symbol": "F",
+      "anchor": "double *F,"
+    },
+    {
+      "id": "E_da97ce550bd8",
+      "kind": "var",
+      "func": "kernel_3mm",
+      "symbol": "C",
+      "anchor": "double *C,"
+    },
+    {
+      "id": "E_0b35b03bb520",
+      "kind": "var",
+      "func": "kernel_3mm",
+      "symbol": "D",
+      "anchor": "double *D,"
+    },
+    {
+      "id": "E_4a4bc8efd650",
+      "kind": "var",
+      "func": "kernel_3mm",
+      "symbol": "G",
+      "anchor": "double *G)"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "E",
+      "anchor": "double *E = (double*)calloc((siz"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "A",
+      "anchor": "double *A = (double*)calloc((siz"
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "kind": "var",
+      "func": "main",
+      "symbol": "B",
+      "anchor": "double *B = (double*)calloc((siz"
+    },
+    {
+      "id": "E_f45078fb94f0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "F",
+      "anchor": "double *F = (double*)calloc((siz"
+    },
+    {
+      "id": "E_c9f4727db745",
+      "kind": "var",
+      "func": "main",
+      "symbol": "C",
+      "anchor": "double *C = (double*)calloc((siz"
+    },
+    {
+      "id": "E_95305e235cdb",
+      "kind": "var",
+      "func": "main",
+      "symbol": "D",
+      "anchor": "double *D = (double*)calloc((siz"
+    },
+    {
+      "id": "E_566aad0791df",
+      "kind": "var",
+      "func": "main",
+      "symbol": "G",
+      "anchor": "double *G = (double*)calloc((siz"
+    },
+    {
+      "id": "E_ef89bf1c36ab",
+      "kind": "var",
+      "func": "print_array",
+      "symbol": "G",
+      "anchor": "double *G)"
+    },
+    {
+      "id": "E_e3711c41f850",
+      "kind": "var",
+      "func": "print_array",
+      "symbol": "sumsq",
+      "anchor": "long double sumsq = 0.0L;"
+    },
+    {
+      "id": "E_dd6ef8610b57",
+      "kind": "var",
+      "func": "print_array",
+      "symbol": "sumabs",
+      "anchor": "long double sumabs = 0.0L;"
+    },
+    {
+      "id": "E_1bd61fc55160",
+      "kind": "var",
+      "func": "print_array",
+      "symbol": "count",
+      "anchor": "long double count = 0.0L;"
+    },
+    {
+      "id": "E_2b79fe1c4337",
+      "kind": "var",
+      "func": "print_array",
+      "symbol": "v",
+      "anchor": "long double v = (long double)G[(((si"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

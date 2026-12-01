@@ -1,0 +1,719 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260329/dataset_round1/train/qwen_1e-6_Mix-Log_var_001/base_config.json",
+  "entity_count": 39,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_113c5d298641",
+      "path": "calls.gsl_sf_log_1plusx_e[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Log_var_001.c",
+      "line": 157,
+      "column": 5,
+      "isParam": null,
+      "current_type": "cheb_eval_e",
+      "allowed_types": [
+        "cheb_eval_e"
+      ]
+    },
+    {
+      "id": "E_cdc243c3e20c",
+      "path": "calls.gsl_sf_log_1plusx_e[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Log_var_001.c",
+      "line": 163,
+      "column": 19,
+      "isParam": null,
+      "current_type": "log",
+      "allowed_types": [
+        "log",
+        "logf",
+        "logl"
+      ]
+    },
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Log_var_001.c",
+      "line": 189,
+      "column": 16,
+      "isParam": null,
+      "current_type": "gsl_sf_log_1plusx_e",
+      "allowed_types": [
+        "gsl_sf_log_1plusx_e"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Log_var_001.c",
+      "line": 195,
+      "column": 9,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_6e0515e49bdb",
+      "path": "global[0].type",
+      "scope": "global",
+      "entity_mode": "var_type",
+      "name": "lopx_cs",
+      "file": "Mix-Log_var_001.c",
+      "line": 82,
+      "column": null,
+      "isParam": null,
+      "current_type": "cheb_series",
+      "allowed_types": [
+        "cheb_series"
+      ]
+    },
+    {
+      "id": "E_e38adde9bc60",
+      "path": "global[1].type",
+      "scope": "global",
+      "entity_mode": "var_type",
+      "name": "lopx_data",
+      "file": "Mix-Log_var_001.c",
+      "line": 59,
+      "column": null,
+      "isParam": null,
+      "current_type": "double[21]",
+      "allowed_types": [
+        "__fp16[21]",
+        "float[21]",
+        "double[21]",
+        "long double[21]",
+        "double-double[21]"
+      ]
+    },
+    {
+      "id": "E_a0759c27d2b2",
+      "path": "local.cheb_eval_e[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "cs",
+      "file": "Mix-Log_var_001.c",
+      "line": 20,
+      "column": 51,
+      "isParam": true,
+      "current_type": "const cheb_series*",
+      "allowed_types": [
+        "const cheb_series*"
+      ]
+    },
+    {
+      "id": "E_4f69897cfa7d",
+      "path": "local.cheb_eval_e[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "Mix-Log_var_001.c",
+      "line": 20,
+      "column": 68,
+      "isParam": true,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_b551db27db2c",
+      "path": "local.cheb_eval_e[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "result",
+      "file": "Mix-Log_var_001.c",
+      "line": 20,
+      "column": 87,
+      "isParam": true,
+      "current_type": "gsl_sf_result*",
+      "allowed_types": [
+        "gsl_sf_result*"
+      ]
+    },
+    {
+      "id": "E_385b89964c8a",
+      "path": "local.cheb_eval_e[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "d",
+      "file": "Mix-Log_var_001.c",
+      "line": 23,
+      "column": 10,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_4c43f143841a",
+      "path": "local.cheb_eval_e[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "dd",
+      "file": "Mix-Log_var_001.c",
+      "line": 24,
+      "column": 10,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_828c891ab4f7",
+      "path": "local.cheb_eval_e[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "y",
+      "file": "Mix-Log_var_001.c",
+      "line": 26,
+      "column": 10,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_6d97dd7eb643",
+      "path": "local.cheb_eval_e[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "y2",
+      "file": "Mix-Log_var_001.c",
+      "line": 27,
+      "column": 10,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_daf6db6b24d1",
+      "path": "local.cheb_eval_e[7].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "e",
+      "file": "Mix-Log_var_001.c",
+      "line": 29,
+      "column": 10,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_35998fab9977",
+      "path": "local.cheb_eval_e[8].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "temp",
+      "file": "Mix-Log_var_001.c",
+      "line": 32,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_2f12304ba3fd",
+      "path": "local.cheb_eval_e[9].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "temp",
+      "file": "Mix-Log_var_001.c",
+      "line": 39,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_aeec48d29b8c",
+      "path": "local.gsl_sf_log_1plusx_e[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "Mix-Log_var_001.c",
+      "line": 132,
+      "column": 34,
+      "isParam": true,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_9a506448def4",
+      "path": "local.gsl_sf_log_1plusx_e[10].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "c9",
+      "file": "Mix-Log_var_001.c",
+      "line": 148,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_9321b0fa45cf",
+      "path": "local.gsl_sf_log_1plusx_e[11].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "t",
+      "file": "Mix-Log_var_001.c",
+      "line": 149,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_9588f9eca473",
+      "path": "local.gsl_sf_log_1plusx_e[12].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "t",
+      "file": "Mix-Log_var_001.c",
+      "line": 155,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_2de2ebfd7569",
+      "path": "local.gsl_sf_log_1plusx_e[13].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "c",
+      "file": "Mix-Log_var_001.c",
+      "line": 156,
+      "column": 19,
+      "isParam": false,
+      "current_type": "gsl_sf_result",
+      "allowed_types": [
+        "gsl_sf_result"
+      ]
+    },
+    {
+      "id": "E_cb98162afdc9",
+      "path": "local.gsl_sf_log_1plusx_e[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "result",
+      "file": "Mix-Log_var_001.c",
+      "line": 132,
+      "column": 53,
+      "isParam": true,
+      "current_type": "gsl_sf_result*",
+      "allowed_types": [
+        "gsl_sf_result*"
+      ]
+    },
+    {
+      "id": "E_28971a4f98f6",
+      "path": "local.gsl_sf_log_1plusx_e[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "c1",
+      "file": "Mix-Log_var_001.c",
+      "line": 140,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_555373ec302a",
+      "path": "local.gsl_sf_log_1plusx_e[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "c2",
+      "file": "Mix-Log_var_001.c",
+      "line": 141,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_8b0d2b9e82ca",
+      "path": "local.gsl_sf_log_1plusx_e[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "c3",
+      "file": "Mix-Log_var_001.c",
+      "line": 142,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_c2b88033325e",
+      "path": "local.gsl_sf_log_1plusx_e[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "c4",
+      "file": "Mix-Log_var_001.c",
+      "line": 143,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_1d41cf982866",
+      "path": "local.gsl_sf_log_1plusx_e[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "c5",
+      "file": "Mix-Log_var_001.c",
+      "line": 144,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_22814df870d3",
+      "path": "local.gsl_sf_log_1plusx_e[7].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "c6",
+      "file": "Mix-Log_var_001.c",
+      "line": 145,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_afc3ffa2f8e2",
+      "path": "local.gsl_sf_log_1plusx_e[8].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "c7",
+      "file": "Mix-Log_var_001.c",
+      "line": 146,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_bb1775fcf142",
+      "path": "local.gsl_sf_log_1plusx_e[9].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "c8",
+      "file": "Mix-Log_var_001.c",
+      "line": 147,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "Mix-Log_var_001.c",
+      "line": 177,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "path": "local.main[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "result",
+      "file": "Mix-Log_var_001.c",
+      "line": 180,
+      "column": 19,
+      "isParam": false,
+      "current_type": "gsl_sf_result",
+      "allowed_types": [
+        "gsl_sf_result"
+      ]
+    },
+    {
+      "id": "E_1bfa1a5eb99a",
+      "path": "structs.cheb_series_struct[0].type",
+      "scope": "structs",
+      "entity_mode": "var_type",
+      "name": null,
+      "file": null,
+      "line": null,
+      "column": null,
+      "isParam": null,
+      "current_type": "double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_0d45b32e0bb3",
+      "path": "structs.cheb_series_struct[1].type",
+      "scope": "structs",
+      "entity_mode": "var_type",
+      "name": null,
+      "file": null,
+      "line": null,
+      "column": null,
+      "isParam": null,
+      "current_type": "integer",
+      "allowed_types": [
+        "integer"
+      ]
+    },
+    {
+      "id": "E_1289ae0fdda1",
+      "path": "structs.cheb_series_struct[2].type",
+      "scope": "structs",
+      "entity_mode": "var_type",
+      "name": null,
+      "file": null,
+      "line": null,
+      "column": null,
+      "isParam": null,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_18842697c9a2",
+      "path": "structs.cheb_series_struct[3].type",
+      "scope": "structs",
+      "entity_mode": "var_type",
+      "name": null,
+      "file": null,
+      "line": null,
+      "column": null,
+      "isParam": null,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_36827675b092",
+      "path": "structs.cheb_series_struct[4].type",
+      "scope": "structs",
+      "entity_mode": "var_type",
+      "name": null,
+      "file": null,
+      "line": null,
+      "column": null,
+      "isParam": null,
+      "current_type": "integer",
+      "allowed_types": [
+        "integer"
+      ]
+    },
+    {
+      "id": "E_2575d61ac6e6",
+      "path": "structs.gsl_sf_result_struct[0].type",
+      "scope": "structs",
+      "entity_mode": "var_type",
+      "name": null,
+      "file": null,
+      "line": null,
+      "column": null,
+      "isParam": null,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_b35cf0fe2501",
+      "path": "structs.gsl_sf_result_struct[1].type",
+      "scope": "structs",
+      "entity_mode": "var_type",
+      "name": null,
+      "file": null,
+      "line": null,
+      "column": null,
+      "isParam": null,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    }
+  ]
+}

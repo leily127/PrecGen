@@ -1,0 +1,275 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-6"
+  },
+  "source_code": "/**\n * Eigenvalue Decomposition (EVD) using Cyclic Jacobi Method\n * Targets Diagonalizable Square Matrices (Symmetric Matrices)\n * Compatible with PolyBench/C lu.c structure\n */\n\n#include <stdio.h>\n#include <unistd.h>\n#include <string.h>\n#include <math.h>\n#include <stdlib.h>\n\nstatic const int N = 2000;\n\n/* Array initialization. \n   保留原始生成对称正定矩阵的逻辑，实对称矩阵必然可对角化 */\nstatic void init_array (int n, long double *A) {\n  int i, j;\n  for (i = 0; i < n; i++) {\n    for (j = 0; j <= i; j++) A[(((size_t)(i)) * (n) + (j))]= (long double)(-j % n) / n + 1;\n    for (j = i+1; j < n; j++) A[(((size_t)(i)) * (n) + (j))]= 0;\n    A[(((size_t)(i)) * (n) + (i))]= 1;\n  }\n\n  int r,s,t;\n  long double *B = (long double*)calloc((size_t)(n) * (n), sizeof(long double));\n  for (r = 0; r < n; ++r) for (s = 0; s < n; ++s) B[(((size_t)(r)) * (n) + (s))]= 0;\n  for (t = 0; t < n; ++t) for (r = 0; r < n; ++r) for (s = 0; s < n; ++s)\n    B[(((size_t)(r)) * (n) + (s))]+= A[(((size_t)(r)) * (n) + (t))]* A[(((size_t)(s)) * (n) + (t))];\n  for (r = 0; r < n; ++r) for (s = 0; s < n; ++s)\n    A[(((size_t)(r)) * (n) + (s))]= B[(((size_t)(r)) * (n) + (s))];\n  free((void*)B);\n}\n\n/* 校验输出，读取对角线特征值及残余非对角元计算 Checksum */\nstatic void print_array(int n, long double *A) {\n  int i, j;\n  long double sumsq = 0.0L;\n  long double count = 0.0L;\n  long double diag_abs = 0.0L;\n  for (i = 0; i < n; i++) {\n    diag_abs += fabsl(A[(((size_t)(i)) * (n) + (i))]);\n    for (j = 0; j < n; j++) {\n      long double v = A[(((size_t)(i)) * (n) + (j))];\n      sumsq += v * v;\n      count += 1.0L;\n    }\n  }\n  printf(\"%.21Lg\\n\", sqrtl(sumsq / count) / (diag_abs / n + 1.0e-18L));\n}\n\n/* 核心核函数：循环雅可比特征值算法 (Cyclic Jacobi EVD) */\nstatic void kernel_evd(int n, long double *A) {\n  int i, j, k, sweep;\n  int MAX_SWEEPS = 15;        /* 最大扫描次数 */\n  long double EPS = 1e-14L;   /* 零阈值 */\n  \n  /* 在内部动态分配特征向量矩阵 V，以保证外部接口不变 */\n  long double *V = (long double*)calloc((size_t)(n) * (n), sizeof(long double));\n  \n  /* 初始化 V 为单位矩阵 */\n  for (i = 0; i < n; i++) {\n    V[(((size_t)(i)) * (n) + (i))] = 1.0L;\n  }\n\n  /* 循环进行 Jacobi 旋转，逐步消去非对角元 */\n  for (sweep = 0; sweep < MAX_SWEEPS; sweep++) {\n    int converged = 1;\n\n    for (i = 0; i < n - 1; i++) {\n      for (j = i + 1; j < n; j++) {\n        long double a_ij = A[(((size_t)(i)) * (n) + (j))];\n        \n        /* 若非对角元绝对值大于阈值，则进行旋转 */\n        if (fabsl(a_ij) > EPS) {\n          converged = 0;\n          \n          long double a_ii = A[(((size_t)(i)) * (n) + (i))];\n          long double a_jj = A[(((size_t)(j)) * (n) + (j))];\n\n          /* 计算旋转角度 theta 的参数 */\n          long double theta = (a_jj - a_ii) / (2.0L * a_ij);\n          long double t;\n          if (theta >= 0.0L) {\n              t = 1.0L / (theta + sqrtl(1.0L + theta * theta));\n          } else {\n              t = -1.0L / (-theta + sqrtl(1.0L + theta * theta));\n          }\n          \n          long double c = 1.0L / sqrtl(1.0L + t * t);\n          long double s = c * t;\n\n          /* 更新矩阵 A 的元素 (A = R^T * A * R) */\n          for (k = 0; k < n; k++) {\n            if (k != i && k != j) {\n              long double a_ik = A[(((size_t)(i)) * (n) + (k))];\n              long double a_jk = A[(((size_t)(j)) * (n) + (k))];\n              \n              A[(((size_t)(i)) * (n) + (k))] = c * a_ik - s * a_jk;\n              A[(((size_t)(k)) * (n) + (i))] = A[(((size_t)(i)) * (n) + (k))]; /* 保持对称性 */\n              \n              A[(((size_t)(j)) * (n) + (k))] = s * a_ik + c * a_jk;\n              A[(((size_t)(k)) * (n) + (j))] = A[(((size_t)(j)) * (n) + (k))]; /* 保持对称性 */\n            }\n          }\n          \n          /* 更新对角线元素 (即逼近中的特征值) */\n          A[(((size_t)(i)) * (n) + (i))] = c * c * a_ii - 2.0L * s * c * a_ij + s * s * a_jj;\n          A[(((size_t)(j)) * (n) + (j))] = s * s * a_ii + 2.0L * s * c * a_ij + c * c * a_jj;\n          \n          /* 被操作的非对角元置零 */\n          A[(((size_t)(i)) * (n) + (j))] = 0.0L;\n          A[(((size_t)(j)) * (n) + (i))] = 0.0L;\n\n          /* 更新特征向量矩阵 V (V = V * R) */\n          for (k = 0; k < n; k++) {\n            long double v_ki = V[(((size_t)(k)) * (n) + (i))];\n            long double v_kj = V[(((size_t)(k)) * (n) + (j))];\n            V[(((size_t)(k)) * (n) + (i))] = c * v_ki - s * v_kj;\n            V[(((size_t)(k)) * (n) + (j))] = s * v_ki + c * v_kj;\n          }\n        }\n      }\n    }\n    \n    /* 若所有非对角元均小于阈值，则提前结束迭代 */\n    if (converged) break;\n  }\n  \n  /* 内存清理 */\n  free(V);\n}\n\nint main(void) {\n  int n = N;\n  long double *A = (long double*)calloc((size_t)(n) * (n), sizeof(long double));\n\n  init_array (n, A);\n  \n  /* 调用特征值分解 */\n  kernel_evd (n, A);\n  \n  print_array(n, A);\n\n  free((void*)A);\n  return 0;\n}",
+  "candidates": [
+    {
+      "id": "E_6c2b2292d151",
+      "kind": "call",
+      "func": "init_array",
+      "symbol": "calloc",
+      "anchor": "uble *B = (long double*)calloc((size_t)(n) * (n)"
+    },
+    {
+      "id": "E_dc82006ef3ff",
+      "kind": "call",
+      "func": "init_array",
+      "symbol": "free",
+      "anchor": "free((void*)B);"
+    },
+    {
+      "id": "E_20724a8f5007",
+      "kind": "call",
+      "func": "kernel_evd",
+      "symbol": "calloc",
+      "anchor": "uble *V = (long double*)calloc((size_t)(n) * (n)"
+    },
+    {
+      "id": "E_83d605de3e92",
+      "kind": "call",
+      "func": "kernel_evd",
+      "symbol": "sqrtl",
+      "anchor": "t = 1.0L / (theta + sqrtl(1.0L + theta * the"
+    },
+    {
+      "id": "E_b94a9a15ba14",
+      "kind": "call",
+      "func": "kernel_evd",
+      "symbol": "sqrtl",
+      "anchor": "t = -1.0L / (-theta + sqrtl(1.0L + theta * the"
+    },
+    {
+      "id": "E_a42d31ee183d",
+      "kind": "call",
+      "func": "kernel_evd",
+      "symbol": "sqrtl",
+      "anchor": "long double c = 1.0L / sqrtl(1.0L + t * t);"
+    },
+    {
+      "id": "E_c7d525f77629",
+      "kind": "call",
+      "func": "kernel_evd",
+      "symbol": "free",
+      "anchor": "free(V);"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "calloc",
+      "anchor": "uble *A = (long double*)calloc((size_t)(n) * (n)"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "init_array",
+      "anchor": "init_array (n, A);"
+    },
+    {
+      "id": "E_7d93576ef17b",
+      "kind": "call",
+      "func": "main",
+      "symbol": "kernel_evd",
+      "anchor": "kernel_evd (n, A);"
+    },
+    {
+      "id": "E_ae40a4668715",
+      "kind": "call",
+      "func": "main",
+      "symbol": "print_array",
+      "anchor": "print_array(n, A);"
+    },
+    {
+      "id": "E_981b54fc45b6",
+      "kind": "call",
+      "func": "main",
+      "symbol": "free",
+      "anchor": "free((void*)A);"
+    },
+    {
+      "id": "E_01db4b0341a3",
+      "kind": "call",
+      "func": "print_array",
+      "symbol": "sqrtl",
+      "anchor": "printf(\"%.21Lg\\n\", sqrtl(sumsq / count) / ("
+    },
+    {
+      "id": "E_913197caa357",
+      "kind": "call",
+      "func": "print_array",
+      "symbol": "printf",
+      "anchor": "printf(\"%.21Lg\\n\", sqrtl"
+    },
+    {
+      "id": "E_9fd43118b104",
+      "kind": "var",
+      "func": "init_array",
+      "symbol": "A",
+      "anchor": "ay (int n, long double *A) {"
+    },
+    {
+      "id": "E_38ebb37913d5",
+      "kind": "var",
+      "func": "init_array",
+      "symbol": "B",
+      "anchor": "long double *B = (long double*)calloc"
+    },
+    {
+      "id": "E_1bddad4c3045",
+      "kind": "var",
+      "func": "kernel_evd",
+      "symbol": "A",
+      "anchor": "evd(int n, long double *A) {"
+    },
+    {
+      "id": "E_24cc75a28a57",
+      "kind": "var",
+      "func": "kernel_evd",
+      "symbol": "a_ik",
+      "anchor": "long double a_ik = A[(((size_t)(i))"
+    },
+    {
+      "id": "E_0315f796197c",
+      "kind": "var",
+      "func": "kernel_evd",
+      "symbol": "a_jk",
+      "anchor": "long double a_jk = A[(((size_t)(j))"
+    },
+    {
+      "id": "E_6d27f93c1de0",
+      "kind": "var",
+      "func": "kernel_evd",
+      "symbol": "v_ki",
+      "anchor": "long double v_ki = V[(((size_t)(k))"
+    },
+    {
+      "id": "E_fa969bc0420b",
+      "kind": "var",
+      "func": "kernel_evd",
+      "symbol": "v_kj",
+      "anchor": "long double v_kj = V[(((size_t)(k))"
+    },
+    {
+      "id": "E_c1cb135256ec",
+      "kind": "var",
+      "func": "kernel_evd",
+      "symbol": "EPS",
+      "anchor": "long double EPS = 1e-14L;   /* 零阈值 *"
+    },
+    {
+      "id": "E_b50e217c4eb5",
+      "kind": "var",
+      "func": "kernel_evd",
+      "symbol": "V",
+      "anchor": "long double *V = (long double*)calloc"
+    },
+    {
+      "id": "E_1f59a9ccdb1d",
+      "kind": "var",
+      "func": "kernel_evd",
+      "symbol": "a_ij",
+      "anchor": "long double a_ij = A[(((size_t)(i))"
+    },
+    {
+      "id": "E_0e5bd0fce1b4",
+      "kind": "var",
+      "func": "kernel_evd",
+      "symbol": "a_ii",
+      "anchor": "long double a_ii = A[(((size_t)(i))"
+    },
+    {
+      "id": "E_c57b3b3a5612",
+      "kind": "var",
+      "func": "kernel_evd",
+      "symbol": "a_jj",
+      "anchor": "long double a_jj = A[(((size_t)(j))"
+    },
+    {
+      "id": "E_693d7523b4fa",
+      "kind": "var",
+      "func": "kernel_evd",
+      "symbol": "theta",
+      "anchor": "long double theta = (a_jj - a_ii) /"
+    },
+    {
+      "id": "E_00d0462b45a9",
+      "kind": "var",
+      "func": "kernel_evd",
+      "symbol": "t",
+      "anchor": "long double t;"
+    },
+    {
+      "id": "E_855b20b3e8fe",
+      "kind": "var",
+      "func": "kernel_evd",
+      "symbol": "c",
+      "anchor": "long double c = 1.0L / sqrtl(1.0L +"
+    },
+    {
+      "id": "E_5554dc70cbbc",
+      "kind": "var",
+      "func": "kernel_evd",
+      "symbol": "s",
+      "anchor": "long double s = c * t;"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "A",
+      "anchor": "long double *A = (long double*)calloc"
+    },
+    {
+      "id": "E_ef89bf1c36ab",
+      "kind": "var",
+      "func": "print_array",
+      "symbol": "A",
+      "anchor": "ray(int n, long double *A) {"
+    },
+    {
+      "id": "E_e3711c41f850",
+      "kind": "var",
+      "func": "print_array",
+      "symbol": "sumsq",
+      "anchor": "long double sumsq = 0.0L;"
+    },
+    {
+      "id": "E_dd6ef8610b57",
+      "kind": "var",
+      "func": "print_array",
+      "symbol": "count",
+      "anchor": "long double count = 0.0L;"
+    },
+    {
+      "id": "E_1bd61fc55160",
+      "kind": "var",
+      "func": "print_array",
+      "symbol": "diag_abs",
+      "anchor": "long double diag_abs = 0.0L;"
+    },
+    {
+      "id": "E_2b79fe1c4337",
+      "kind": "var",
+      "func": "print_array",
+      "symbol": "v",
+      "anchor": "long double v = A[(((size_t)(i)) * ("
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

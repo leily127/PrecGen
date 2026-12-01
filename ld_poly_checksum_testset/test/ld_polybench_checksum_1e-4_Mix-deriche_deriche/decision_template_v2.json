@@ -1,0 +1,1134 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260318/ld_poly_checksum_testset/test/ld_polybench_checksum_1e-4_Mix-deriche_deriche/base_config.json",
+  "entity_count": 62,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_9964c9eb9b23",
+      "path": "calls.kernel_deriche[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "deriche.c",
+      "line": 85,
+      "column": 13,
+      "isParam": null,
+      "current_type": "expl",
+      "allowed_types": [
+        "exp",
+        "expf",
+        "expl"
+      ]
+    },
+    {
+      "id": "E_dd5c4f1e640d",
+      "path": "calls.kernel_deriche[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "deriche.c",
+      "line": 85,
+      "column": 32,
+      "isParam": null,
+      "current_type": "expl",
+      "allowed_types": [
+        "exp",
+        "expf",
+        "expl"
+      ]
+    },
+    {
+      "id": "E_95c2374d23ea",
+      "path": "calls.kernel_deriche[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "deriche.c",
+      "line": 85,
+      "column": 61,
+      "isParam": null,
+      "current_type": "expl",
+      "allowed_types": [
+        "exp",
+        "expf",
+        "expl"
+      ]
+    },
+    {
+      "id": "E_9c3dfdab33cd",
+      "path": "calls.kernel_deriche[3].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "deriche.c",
+      "line": 85,
+      "column": 74,
+      "isParam": null,
+      "current_type": "expl",
+      "allowed_types": [
+        "exp",
+        "expf",
+        "expl"
+      ]
+    },
+    {
+      "id": "E_587ee84af91b",
+      "path": "calls.kernel_deriche[4].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "deriche.c",
+      "line": 87,
+      "column": 16,
+      "isParam": null,
+      "current_type": "expl",
+      "allowed_types": [
+        "exp",
+        "expf",
+        "expl"
+      ]
+    },
+    {
+      "id": "E_25ab23009d88",
+      "path": "calls.kernel_deriche[5].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "deriche.c",
+      "line": 88,
+      "column": 16,
+      "isParam": null,
+      "current_type": "expl",
+      "allowed_types": [
+        "exp",
+        "expf",
+        "expl"
+      ]
+    },
+    {
+      "id": "E_fe29b6e0d036",
+      "path": "calls.kernel_deriche[6].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "deriche.c",
+      "line": 89,
+      "column": 17,
+      "isParam": null,
+      "current_type": "expl",
+      "allowed_types": [
+        "exp",
+        "expf",
+        "expl"
+      ]
+    },
+    {
+      "id": "E_ff6f2dd8242c",
+      "path": "calls.kernel_deriche[7].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "deriche.c",
+      "line": 90,
+      "column": 10,
+      "isParam": null,
+      "current_type": "powl",
+      "allowed_types": [
+        "pow",
+        "powf",
+        "powl"
+      ]
+    },
+    {
+      "id": "E_53e382f0eec1",
+      "path": "calls.kernel_deriche[8].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "deriche.c",
+      "line": 91,
+      "column": 10,
+      "isParam": null,
+      "current_type": "expl",
+      "allowed_types": [
+        "exp",
+        "expf",
+        "expl"
+      ]
+    },
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "deriche.c",
+      "line": 164,
+      "column": 38,
+      "isParam": null,
+      "current_type": "calloc",
+      "allowed_types": [
+        "calloc"
+      ]
+    },
+    {
+      "id": "E_44717677c2c9",
+      "path": "calls.main[10].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "deriche.c",
+      "line": 183,
+      "column": 3,
+      "isParam": null,
+      "current_type": "free",
+      "allowed_types": [
+        "free"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "deriche.c",
+      "line": 165,
+      "column": 39,
+      "isParam": null,
+      "current_type": "calloc",
+      "allowed_types": [
+        "calloc"
+      ]
+    },
+    {
+      "id": "E_7d93576ef17b",
+      "path": "calls.main[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "deriche.c",
+      "line": 166,
+      "column": 35,
+      "isParam": null,
+      "current_type": "calloc",
+      "allowed_types": [
+        "calloc"
+      ]
+    },
+    {
+      "id": "E_ae40a4668715",
+      "path": "calls.main[3].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "deriche.c",
+      "line": 167,
+      "column": 35,
+      "isParam": null,
+      "current_type": "calloc",
+      "allowed_types": [
+        "calloc"
+      ]
+    },
+    {
+      "id": "E_981b54fc45b6",
+      "path": "calls.main[4].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "deriche.c",
+      "line": 170,
+      "column": 3,
+      "isParam": null,
+      "current_type": "init_array",
+      "allowed_types": [
+        "init_array"
+      ]
+    },
+    {
+      "id": "E_1819a91568b4",
+      "path": "calls.main[5].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "deriche.c",
+      "line": 173,
+      "column": 3,
+      "isParam": null,
+      "current_type": "kernel_deriche",
+      "allowed_types": [
+        "kernel_deriche"
+      ]
+    },
+    {
+      "id": "E_58a7817805af",
+      "path": "calls.main[6].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "deriche.c",
+      "line": 177,
+      "column": 3,
+      "isParam": null,
+      "current_type": "print_array",
+      "allowed_types": [
+        "print_array"
+      ]
+    },
+    {
+      "id": "E_fcaf91e7e5be",
+      "path": "calls.main[7].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "deriche.c",
+      "line": 180,
+      "column": 3,
+      "isParam": null,
+      "current_type": "free",
+      "allowed_types": [
+        "free"
+      ]
+    },
+    {
+      "id": "E_b9d567e6767e",
+      "path": "calls.main[8].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "deriche.c",
+      "line": 181,
+      "column": 3,
+      "isParam": null,
+      "current_type": "free",
+      "allowed_types": [
+        "free"
+      ]
+    },
+    {
+      "id": "E_cf563fc89bf1",
+      "path": "calls.main[9].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "deriche.c",
+      "line": 182,
+      "column": 3,
+      "isParam": null,
+      "current_type": "free",
+      "allowed_types": [
+        "free"
+      ]
+    },
+    {
+      "id": "E_01db4b0341a3",
+      "path": "calls.print_array[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "deriche.c",
+      "line": 62,
+      "column": 22,
+      "isParam": null,
+      "current_type": "sqrtl",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_913197caa357",
+      "path": "calls.print_array[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "deriche.c",
+      "line": 62,
+      "column": 3,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_9fd43118b104",
+      "path": "local.init_array[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "alpha",
+      "file": "deriche.c",
+      "line": 30,
+      "column": 17,
+      "isParam": true,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_38ebb37913d5",
+      "path": "local.init_array[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "imgIn",
+      "file": "deriche.c",
+      "line": 31,
+      "column": 17,
+      "isParam": true,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_6d6a6a92328c",
+      "path": "local.init_array[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "imgOut",
+      "file": "deriche.c",
+      "line": 32,
+      "column": 17,
+      "isParam": true,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_3b6ccd82250c",
+      "path": "local.kernel_deriche[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "alpha",
+      "file": "deriche.c",
+      "line": 71,
+      "column": 16,
+      "isParam": true,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ba870e1fe896",
+      "path": "local.kernel_deriche[10].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "xp2",
+      "file": "deriche.c",
+      "line": 78,
+      "column": 22,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_a8187774d518",
+      "path": "local.kernel_deriche[11].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "tp1",
+      "file": "deriche.c",
+      "line": 79,
+      "column": 17,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_f2fe717648ec",
+      "path": "local.kernel_deriche[12].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "tp2",
+      "file": "deriche.c",
+      "line": 79,
+      "column": 22,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_2430229cfcaa",
+      "path": "local.kernel_deriche[13].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "yp1",
+      "file": "deriche.c",
+      "line": 80,
+      "column": 17,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_94e8ab88b1d8",
+      "path": "local.kernel_deriche[14].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "yp2",
+      "file": "deriche.c",
+      "line": 80,
+      "column": 22,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_7cf368882bf1",
+      "path": "local.kernel_deriche[15].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "k",
+      "file": "deriche.c",
+      "line": 82,
+      "column": 17,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ede25d6ae3e4",
+      "path": "local.kernel_deriche[16].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "a1",
+      "file": "deriche.c",
+      "line": 83,
+      "column": 17,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_2e63b5a2ba27",
+      "path": "local.kernel_deriche[17].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "a2",
+      "file": "deriche.c",
+      "line": 83,
+      "column": 21,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_75cddeeb5a94",
+      "path": "local.kernel_deriche[18].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "a3",
+      "file": "deriche.c",
+      "line": 83,
+      "column": 25,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e57d934a2494",
+      "path": "local.kernel_deriche[19].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "a4",
+      "file": "deriche.c",
+      "line": 83,
+      "column": 29,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_b7ae8610ebca",
+      "path": "local.kernel_deriche[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "imgIn",
+      "file": "deriche.c",
+      "line": 72,
+      "column": 17,
+      "isParam": true,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_6935e8dcab90",
+      "path": "local.kernel_deriche[20].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "a5",
+      "file": "deriche.c",
+      "line": 83,
+      "column": 33,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_c8f5ea6c3fee",
+      "path": "local.kernel_deriche[21].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "a6",
+      "file": "deriche.c",
+      "line": 83,
+      "column": 37,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e0ee2f7e735d",
+      "path": "local.kernel_deriche[22].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "a7",
+      "file": "deriche.c",
+      "line": 83,
+      "column": 41,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_cd7d9f5380b0",
+      "path": "local.kernel_deriche[23].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "a8",
+      "file": "deriche.c",
+      "line": 83,
+      "column": 45,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_68be16b5753a",
+      "path": "local.kernel_deriche[24].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "b1",
+      "file": "deriche.c",
+      "line": 84,
+      "column": 17,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_9e576750d89a",
+      "path": "local.kernel_deriche[25].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "b2",
+      "file": "deriche.c",
+      "line": 84,
+      "column": 21,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e4db259b8bc3",
+      "path": "local.kernel_deriche[26].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "c1",
+      "file": "deriche.c",
+      "line": 84,
+      "column": 25,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_9c6ca82e67dd",
+      "path": "local.kernel_deriche[27].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "c2",
+      "file": "deriche.c",
+      "line": 84,
+      "column": 29,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_9c9c459dd87f",
+      "path": "local.kernel_deriche[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "imgOut",
+      "file": "deriche.c",
+      "line": 73,
+      "column": 17,
+      "isParam": true,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_021afc27a376",
+      "path": "local.kernel_deriche[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "y1",
+      "file": "deriche.c",
+      "line": 74,
+      "column": 17,
+      "isParam": true,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_e6fbdf49a09e",
+      "path": "local.kernel_deriche[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "y2",
+      "file": "deriche.c",
+      "line": 75,
+      "column": 17,
+      "isParam": true,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_4ac0ff126639",
+      "path": "local.kernel_deriche[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "xm1",
+      "file": "deriche.c",
+      "line": 77,
+      "column": 17,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_20e0686c64a5",
+      "path": "local.kernel_deriche[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "tm1",
+      "file": "deriche.c",
+      "line": 77,
+      "column": 22,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_43bac4ad5d9b",
+      "path": "local.kernel_deriche[7].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ym1",
+      "file": "deriche.c",
+      "line": 77,
+      "column": 27,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_777c8bafe71c",
+      "path": "local.kernel_deriche[8].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ym2",
+      "file": "deriche.c",
+      "line": 77,
+      "column": 32,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_a63338fb7e39",
+      "path": "local.kernel_deriche[9].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "xp1",
+      "file": "deriche.c",
+      "line": 78,
+      "column": 17,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "alpha",
+      "file": "deriche.c",
+      "line": 163,
+      "column": 15,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "path": "local.main[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "imgIn",
+      "file": "deriche.c",
+      "line": 164,
+      "column": 16,
+      "isParam": false,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "path": "local.main[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "imgOut",
+      "file": "deriche.c",
+      "line": 165,
+      "column": 16,
+      "isParam": false,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_f45078fb94f0",
+      "path": "local.main[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "y1",
+      "file": "deriche.c",
+      "line": 166,
+      "column": 16,
+      "isParam": false,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_c9f4727db745",
+      "path": "local.main[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "y2",
+      "file": "deriche.c",
+      "line": 167,
+      "column": 16,
+      "isParam": false,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_ef89bf1c36ab",
+      "path": "local.print_array[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "imgOut",
+      "file": "deriche.c",
+      "line": 49,
+      "column": 17,
+      "isParam": true,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_e3711c41f850",
+      "path": "local.print_array[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "sumsq",
+      "file": "deriche.c",
+      "line": 53,
+      "column": 15,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_dd6ef8610b57",
+      "path": "local.print_array[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "count",
+      "file": "deriche.c",
+      "line": 54,
+      "column": 15,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_1bd61fc55160",
+      "path": "local.print_array[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "v",
+      "file": "deriche.c",
+      "line": 58,
+      "column": 21,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    }
+  ]
+}

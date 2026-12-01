@@ -1,0 +1,128 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-4"
+  },
+  "source_code": "#include <fenv.h>\n#include <math.h>\n#include <stdint.h>\n#include <stdio.h>\n\n#define TRUE 1\n#define FALSE 0\n\n// Mixed-precision implementation: Use double for non-critical computations.\ndouble ex0_mixed(double c) {\n    double a = 3.0; // MIXED_PRECISION_CANDIDATE\n    double b = 6.0; // MIXED_PRECISION_CANDIDATE\n    double discr = (b * b) - ((a * c) * 4.0);\n    double tmp_1 = 0.0;\n    if (((b * b) - (a * c)) > 10.0f) {\n        double tmp_2;\n        if (b > 0.0f) {\n            tmp_2 = (c * 2.0f) / (-b - sqrt(discr)); // Critical section remains in float\n        } else if (b < 0.0f) {\n            tmp_2 = (-b + sqrt(discr)) / (a * 2.0); // Critical section remains in float\n        } else {\n            tmp_2 = (-b + sqrt(discr)) / (a * 2.0); // Critical section remains in float\n        }\n        tmp_1 = tmp_2;\n    } else {\n        tmp_1 = (-b + sqrt(discr)) / (a * 2.0); // Critical section remains in float\n    }\n    return tmp_1;\n}\n\nint main() {\n    double c1 = 2.0; // Input remains in double for compatibility.\n\n    int count = 10000000;\n    double result = 0.0;\n    while (count--) {\n        result = (double)ex0_mixed((float)c1); // Cast to ensure output matches original precision.\n    }\n\n    // Output result with same format as original.\n    printf(\"%.13f\", result);\n\n    return 0;\n}",
+  "candidates": [
+    {
+      "id": "E_85388e817479",
+      "kind": "call",
+      "func": "ex0_mixed",
+      "symbol": "sqrt",
+      "anchor": "_2 = (c * 2.0f) / (-b - sqrt(discr)); // Critica"
+    },
+    {
+      "id": "E_8e9918746202",
+      "kind": "call",
+      "func": "ex0_mixed",
+      "symbol": "sqrt",
+      "anchor": "tmp_2 = (-b + sqrt(discr)) / (a * 2.0)"
+    },
+    {
+      "id": "E_09506e1f49d8",
+      "kind": "call",
+      "func": "ex0_mixed",
+      "symbol": "sqrt",
+      "anchor": "tmp_2 = (-b + sqrt(discr)) / (a * 2.0)"
+    },
+    {
+      "id": "E_131e8b2de49b",
+      "kind": "call",
+      "func": "ex0_mixed",
+      "symbol": "sqrt",
+      "anchor": "tmp_1 = (-b + sqrt(discr)) / (a * 2.0)"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "ex0_mixed",
+      "anchor": "result = (double)ex0_mixed((float)c1); //"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13f\", result);"
+    },
+    {
+      "id": "E_3e0faec1e636",
+      "kind": "var",
+      "func": "ex0_mixed",
+      "symbol": "c",
+      "anchor": "double ex0_mixed(double c) {"
+    },
+    {
+      "id": "E_49c61402ad44",
+      "kind": "var",
+      "func": "ex0_mixed",
+      "symbol": "a",
+      "anchor": "double a = 3.0; // MIXED_PRECIS"
+    },
+    {
+      "id": "E_86717216bc56",
+      "kind": "var",
+      "func": "ex0_mixed",
+      "symbol": "b",
+      "anchor": "double b = 6.0; // MIXED_PRECIS"
+    },
+    {
+      "id": "E_4407388692a9",
+      "kind": "var",
+      "func": "ex0_mixed",
+      "symbol": "discr",
+      "anchor": "double discr = (b * b) - ((a *"
+    },
+    {
+      "id": "E_fa8ff2bde10b",
+      "kind": "var",
+      "func": "ex0_mixed",
+      "symbol": "tmp_1",
+      "anchor": "double tmp_1 = 0.0;"
+    },
+    {
+      "id": "E_897b5eda8ee5",
+      "kind": "var",
+      "func": "ex0_mixed",
+      "symbol": "tmp_2",
+      "anchor": "double tmp_2;"
+    },
+    {
+      "id": "E_6c006b7a927a",
+      "kind": "var",
+      "func": "ex0_mixed",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "c1",
+      "anchor": "double c1 = 2.0; // Input remai"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "result",
+      "anchor": "double result = 0.0;"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

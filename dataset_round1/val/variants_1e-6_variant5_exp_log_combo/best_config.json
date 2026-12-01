@@ -1,0 +1,89 @@
+{
+  "calls": {
+    "exp_log_combo": [
+      {
+        "column": 16,
+        "file": "variant5_exp_log_combo.c",
+        "line": 7,
+        "type": "logf"
+      },
+      {
+        "column": 12,
+        "file": "variant5_exp_log_combo.c",
+        "line": 8,
+        "type": "expf"
+      }
+    ],
+    "main": [
+      {
+        "column": 16,
+        "file": "variant5_exp_log_combo.c",
+        "line": 15,
+        "type": "exp_log_combo"
+      },
+      {
+        "column": 5,
+        "file": "variant5_exp_log_combo.c",
+        "line": 17,
+        "type": "printf"
+      }
+    ]
+  },
+  "global": null,
+  "local": {
+    "exp_log_combo": [
+      {
+        "column": 36,
+        "file": "variant5_exp_log_combo.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 6,
+        "name": "x",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "variant5_exp_log_combo.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 7,
+        "name": "l",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 0,
+        "file": "variant5_exp_log_combo.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 0,
+        "name": "ret.",
+        "range": [],
+        "type": "float"
+      }
+    ],
+    "main": [
+      {
+        "column": 12,
+        "file": "variant5_exp_log_combo.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 12,
+        "name": "acc",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "variant5_exp_log_combo.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 14,
+        "name": "x",
+        "range": [],
+        "type": "float"
+      }
+    ]
+  }
+}

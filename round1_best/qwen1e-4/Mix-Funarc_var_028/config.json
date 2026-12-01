@@ -1,0 +1,145 @@
+{
+    "calls": {
+        "fun": [
+            {
+                "column": 15,
+                "file": "Mix-Funarc_var_028.c",
+                "line": 16,
+                "type": "sin"
+            }
+        ],
+        "main": [
+            {
+                "column": 12,
+                "file": "Mix-Funarc_var_028.c",
+                "line": 37,
+                "type": "acos"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Funarc_var_028.c",
+                "line": 43,
+                "type": "fun"
+            },
+            {
+                "column": 17,
+                "file": "Mix-Funarc_var_028.c",
+                "line": 44,
+                "type": "sqrt"
+            },
+            {
+                "column": 5,
+                "file": "Mix-Funarc_var_028.c",
+                "line": 52,
+                "type": "printf"
+            }
+        ]
+    },
+    "global": null,
+    "local": {
+        "fun": [
+            {
+                "column": 19,
+                "file": "Mix-Funarc_var_028.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 9,
+                "name": "x",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 10,
+                "file": "Mix-Funarc_var_028.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 11,
+                "name": "t1",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 10,
+                "file": "Mix-Funarc_var_028.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 12,
+                "name": "d1",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 0,
+                "file": "Mix-Funarc_var_028.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 0,
+                "name": "ret.",
+                "range": [],
+                "type": "double"
+            }
+        ],
+        "main": [
+            {
+                "column": 10,
+                "file": "Mix-Funarc_var_028.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 28,
+                "name": "h",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 10,
+                "file": "Mix-Funarc_var_028.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 29,
+                "name": "t1",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 10,
+                "file": "Mix-Funarc_var_028.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 30,
+                "name": "t2",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 10,
+                "file": "Mix-Funarc_var_028.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 31,
+                "name": "dppi",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 10,
+                "file": "Mix-Funarc_var_028.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 32,
+                "name": "ans",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 10,
+                "file": "Mix-Funarc_var_028.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 33,
+                "name": "s1",
+                "range": [],
+                "type": "double"
+            }
+        ]
+    }
+}

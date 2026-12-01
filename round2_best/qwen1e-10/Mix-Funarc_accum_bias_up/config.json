@@ -1,0 +1,145 @@
+{
+    "calls": {
+        "fun": [
+            {
+                "column": 15,
+                "file": "Mix-Funarc.c",
+                "line": 17,
+                "type": "sin"
+            }
+        ],
+        "main": [
+            {
+                "column": 12,
+                "file": "Mix-Funarc.c",
+                "line": 38,
+                "type": "acos"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Funarc.c",
+                "line": 44,
+                "type": "fun"
+            },
+            {
+                "column": 17,
+                "file": "Mix-Funarc.c",
+                "line": 45,
+                "type": "sqrt"
+            },
+            {
+                "column": 5,
+                "file": "Mix-Funarc.c",
+                "line": 51,
+                "type": "printf"
+            }
+        ]
+    },
+    "global": null,
+    "local": {
+        "fun": [
+            {
+                "column": 29,
+                "file": "Mix-Funarc.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 10,
+                "name": "x",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 15,
+                "file": "Mix-Funarc.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 12,
+                "name": "t1",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 15,
+                "file": "Mix-Funarc.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 13,
+                "name": "d1",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 0,
+                "file": "Mix-Funarc.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 0,
+                "name": "ret.",
+                "range": [],
+                "type": "x86_fp80"
+            }
+        ],
+        "main": [
+            {
+                "column": 15,
+                "file": "Mix-Funarc.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 29,
+                "name": "h",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 15,
+                "file": "Mix-Funarc.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 30,
+                "name": "t1",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 15,
+                "file": "Mix-Funarc.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 31,
+                "name": "t2",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 15,
+                "file": "Mix-Funarc.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 32,
+                "name": "dppi",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 15,
+                "file": "Mix-Funarc.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 33,
+                "name": "ans",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 15,
+                "file": "Mix-Funarc.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 34,
+                "name": "s1",
+                "range": [],
+                "type": "long double"
+            }
+        ]
+    }
+}

@@ -1,0 +1,285 @@
+{
+  "calls": {
+    "ex0": [
+      {
+        "column": 30,
+        "file": "Mix-IC_var_044.c",
+        "line": 20,
+        "type": "sqrtf"
+      },
+      {
+        "column": 21,
+        "file": "Mix-IC_var_044.c",
+        "line": 25,
+        "type": "cosf"
+      },
+      {
+        "column": 21,
+        "file": "Mix-IC_var_044.c",
+        "line": 26,
+        "type": "sinf"
+      }
+    ],
+    "main": [
+      {
+        "column": 19,
+        "file": "Mix-IC_var_044.c",
+        "line": 46,
+        "type": "ex0"
+      },
+      {
+        "column": 5,
+        "file": "Mix-IC_var_044.c",
+        "line": 48,
+        "type": "printf"
+      }
+    ]
+  },
+  "global": null,
+  "local": {
+    "ex0": [
+      {
+        "column": 19,
+        "file": "Mix-IC_var_044.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 8,
+        "name": "t",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 29,
+        "file": "Mix-IC_var_044.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 8,
+        "name": "resistance",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 48,
+        "file": "Mix-IC_var_044.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 8,
+        "name": "frequency",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 66,
+        "file": "Mix-IC_var_044.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 8,
+        "name": "inductance",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 85,
+        "file": "Mix-IC_var_044.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 8,
+        "name": "maxVoltage",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 18,
+        "file": "Mix-IC_var_044.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 10,
+        "name": "pi",
+        "range": [],
+        "type": "const float"
+      },
+      {
+        "column": 18,
+        "file": "Mix-IC_var_044.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 11,
+        "name": "omega",
+        "range": [],
+        "type": "const float"
+      },
+      {
+        "column": 12,
+        "file": "Mix-IC_var_044.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 14,
+        "name": "XL",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "Mix-IC_var_044.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 15,
+        "name": "Z_mag_sq",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "Mix-IC_var_044.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 20,
+        "name": "inv_Z_mag",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "Mix-IC_var_044.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 21,
+        "name": "cos_phi",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "Mix-IC_var_044.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 22,
+        "name": "sin_phi",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "Mix-IC_var_044.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 24,
+        "name": "wt",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "Mix-IC_var_044.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 25,
+        "name": "cos_wt",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "Mix-IC_var_044.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 26,
+        "name": "sin_wt",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "Mix-IC_var_044.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 28,
+        "name": "maxCurrent",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "Mix-IC_var_044.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 29,
+        "name": "phase_corrected_cos",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 0,
+        "file": "Mix-IC_var_044.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 0,
+        "name": "ret.",
+        "range": [],
+        "type": "float"
+      }
+    ],
+    "main": [
+      {
+        "column": 12,
+        "file": "Mix-IC_var_044.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 36,
+        "name": "t",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "Mix-IC_var_044.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 37,
+        "name": "resistance",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "Mix-IC_var_044.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 38,
+        "name": "frequency",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "Mix-IC_var_044.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 39,
+        "name": "inductance",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "Mix-IC_var_044.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 40,
+        "name": "maxVoltage",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "Mix-IC_var_044.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 42,
+        "name": "current",
+        "range": [],
+        "type": "float"
+      }
+    ]
+  }
+}

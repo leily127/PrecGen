@@ -1,0 +1,194 @@
+{
+    "calls": {
+        "arclen_gl5": [
+            {
+                "column": 21,
+                "file": "variant3_gauss_legendre.c",
+                "line": 30,
+                "type": "funp"
+            },
+            {
+                "column": 21,
+                "file": "variant3_gauss_legendre.c",
+                "line": 31,
+                "type": "sqrt"
+            }
+        ],
+        "funp": [
+            {
+                "column": 14,
+                "file": "variant3_gauss_legendre.c",
+                "line": 11,
+                "type": "cos"
+            }
+        ],
+        "main": [
+            {
+                "column": 43,
+                "file": "variant3_gauss_legendre.c",
+                "line": 38,
+                "type": "arclen_gl5"
+            },
+            {
+                "column": 5,
+                "file": "variant3_gauss_legendre.c",
+                "line": 39,
+                "type": "printf"
+            }
+        ]
+    },
+    "global": [
+        {
+            "file": "variant3_gauss_legendre.c",
+            "isStatic": true,
+            "line": 19,
+            "name": "z",
+            "type": ""
+        },
+        {
+            "file": "variant3_gauss_legendre.c",
+            "isStatic": true,
+            "line": 16,
+            "name": "w",
+            "type": ""
+        }
+    ],
+    "local": {
+        "arclen_gl5": [
+            {
+                "column": 12,
+                "file": "variant3_gauss_legendre.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 24,
+                "name": "a",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 21,
+                "file": "variant3_gauss_legendre.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 24,
+                "name": "b",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "variant3_gauss_legendre.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 25,
+                "name": "mid",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "variant3_gauss_legendre.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 26,
+                "name": "half",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "variant3_gauss_legendre.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 27,
+                "name": "s",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "variant3_gauss_legendre.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 29,
+                "name": "x",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "variant3_gauss_legendre.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 30,
+                "name": "fp",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 0,
+                "file": "variant3_gauss_legendre.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 0,
+                "name": "ret.",
+                "range": [],
+                "type": "double"
+            }
+        ],
+        "funp": [
+            {
+                "column": 27,
+                "file": "variant3_gauss_legendre.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 6,
+                "name": "x",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "variant3_gauss_legendre.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 7,
+                "name": "d",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "variant3_gauss_legendre.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 8,
+                "name": "s",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 0,
+                "file": "variant3_gauss_legendre.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 0,
+                "name": "ret.",
+                "range": [],
+                "type": "double"
+            }
+        ],
+        "main": [
+            {
+                "column": 12,
+                "file": "variant3_gauss_legendre.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 37,
+                "name": "acc",
+                "range": [],
+                "type": "double"
+            }
+        ]
+    }
+}

@@ -1,0 +1,293 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260329/dataset_round2/train/qwen_1e-6_Mix-Smartroot_var_043/base_config.json",
+  "entity_count": 15,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_85388e817479",
+      "path": "calls.ex0_mixed[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Smartroot_var_043.c",
+      "line": 18,
+      "column": 40,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_8e9918746202",
+      "path": "calls.ex0_mixed[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Smartroot_var_043.c",
+      "line": 20,
+      "column": 27,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_09506e1f49d8",
+      "path": "calls.ex0_mixed[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Smartroot_var_043.c",
+      "line": 22,
+      "column": 27,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_131e8b2de49b",
+      "path": "calls.ex0_mixed[3].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Smartroot_var_043.c",
+      "line": 26,
+      "column": 23,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Smartroot_var_043.c",
+      "line": 37,
+      "column": 26,
+      "isParam": null,
+      "current_type": "ex0_mixed",
+      "allowed_types": [
+        "ex0_mixed"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Smartroot_var_043.c",
+      "line": 41,
+      "column": 5,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_3e0faec1e636",
+      "path": "local.ex0_mixed[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "c",
+      "file": "Mix-Smartroot_var_043.c",
+      "line": 10,
+      "column": 25,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_49c61402ad44",
+      "path": "local.ex0_mixed[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "a",
+      "file": "Mix-Smartroot_var_043.c",
+      "line": 11,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_86717216bc56",
+      "path": "local.ex0_mixed[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "b",
+      "file": "Mix-Smartroot_var_043.c",
+      "line": 12,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_4407388692a9",
+      "path": "local.ex0_mixed[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "discr",
+      "file": "Mix-Smartroot_var_043.c",
+      "line": 13,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_fa8ff2bde10b",
+      "path": "local.ex0_mixed[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "tmp_1",
+      "file": "Mix-Smartroot_var_043.c",
+      "line": 14,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_897b5eda8ee5",
+      "path": "local.ex0_mixed[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "tmp_2",
+      "file": "Mix-Smartroot_var_043.c",
+      "line": 16,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_6c006b7a927a",
+      "path": "local.ex0_mixed[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "Mix-Smartroot_var_043.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "c1",
+      "file": "Mix-Smartroot_var_043.c",
+      "line": 32,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "path": "local.main[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "result",
+      "file": "Mix-Smartroot_var_043.c",
+      "line": 35,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    }
+  ]
+}

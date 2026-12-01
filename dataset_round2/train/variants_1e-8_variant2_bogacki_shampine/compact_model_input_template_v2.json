@@ -1,0 +1,93 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-8"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n/* Variant 2: Bogacki-Shampine 3(2) for y'=-y. */\n\nint main(void) {\n    double y = 1.0;\n    double t = 0.0, h = 0.01;\n    double acc = 0.0;\n    for (int i = 0; i < 100000; ++i) {\n        double k1 = -y;\n        double k2 = -(y + 0.5*h*k1);\n        double k3 = -(y + 0.75*h*k2);\n        double y3 = y + h*(2.0/9.0*k1 + 1.0/3.0*k2 + 4.0/9.0*k3);\n        double k4 = -y3;\n        y = y3;\n        t += h;\n        acc += y + 0.1 * (k4 - k3);\n    }\n    printf(\"%.13e\\n\", acc);\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", acc);"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "y",
+      "anchor": "double y = 1.0;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "t",
+      "anchor": "double t = 0.0, h = 0.01;"
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "kind": "var",
+      "func": "main",
+      "symbol": "h",
+      "anchor": "double t = 0.0, h = 0.01;"
+    },
+    {
+      "id": "E_f45078fb94f0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "acc",
+      "anchor": "double acc = 0.0;"
+    },
+    {
+      "id": "E_c9f4727db745",
+      "kind": "var",
+      "func": "main",
+      "symbol": "k1",
+      "anchor": "double k1 = -y;"
+    },
+    {
+      "id": "E_95305e235cdb",
+      "kind": "var",
+      "func": "main",
+      "symbol": "k2",
+      "anchor": "double k2 = -(y + 0.5*h*k1);"
+    },
+    {
+      "id": "E_566aad0791df",
+      "kind": "var",
+      "func": "main",
+      "symbol": "k3",
+      "anchor": "double k3 = -(y + 0.75*h*k2);"
+    },
+    {
+      "id": "E_b3ba977585a6",
+      "kind": "var",
+      "func": "main",
+      "symbol": "y3",
+      "anchor": "double y3 = y + h*(2.0/9.0*k1 +"
+    },
+    {
+      "id": "E_cf11e68d0a9d",
+      "kind": "var",
+      "func": "main",
+      "symbol": "k4",
+      "anchor": "double k4 = -y3;"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

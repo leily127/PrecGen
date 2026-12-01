@@ -1,0 +1,348 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260329/dataset_round2/train/variants_1e-8_variant7_kahan_sum/base_config.json",
+  "entity_count": 18,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_91ba58a376e9",
+      "path": "calls.deriv_multi[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant7_kahan_sum.c",
+      "line": 13,
+      "column": 21,
+      "isParam": null,
+      "current_type": "f",
+      "allowed_types": [
+        "f"
+      ]
+    },
+    {
+      "id": "E_f2b6a440814a",
+      "path": "calls.deriv_multi[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant7_kahan_sum.c",
+      "line": 13,
+      "column": 32,
+      "isParam": null,
+      "current_type": "f",
+      "allowed_types": [
+        "f"
+      ]
+    },
+    {
+      "id": "E_80214ee1f91b",
+      "path": "calls.f[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant7_kahan_sum.c",
+      "line": 6,
+      "column": 36,
+      "isParam": null,
+      "current_type": "pow",
+      "allowed_types": [
+        "pow",
+        "powf",
+        "powl"
+      ]
+    },
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant7_kahan_sum.c",
+      "line": 26,
+      "column": 16,
+      "isParam": null,
+      "current_type": "deriv_multi",
+      "allowed_types": [
+        "deriv_multi"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant7_kahan_sum.c",
+      "line": 28,
+      "column": 5,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_3df3d9d3a232",
+      "path": "local.deriv_multi[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "variant7_kahan_sum.c",
+      "line": 8,
+      "column": 34,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_62f72f9c9ba5",
+      "path": "local.deriv_multi[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "hs",
+      "file": "variant7_kahan_sum.c",
+      "line": 9,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double[4]",
+      "allowed_types": [
+        "__fp16[4]",
+        "float[4]",
+        "double[4]",
+        "long double[4]",
+        "double-double[4]"
+      ]
+    },
+    {
+      "id": "E_b82cfae8150c",
+      "path": "local.deriv_multi[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "sum",
+      "file": "variant7_kahan_sum.c",
+      "line": 10,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_cb7565d1426d",
+      "path": "local.deriv_multi[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "c",
+      "file": "variant7_kahan_sum.c",
+      "line": 10,
+      "column": 23,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_62bb6914e107",
+      "path": "local.deriv_multi[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "h",
+      "file": "variant7_kahan_sum.c",
+      "line": 12,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_47e20d14462f",
+      "path": "local.deriv_multi[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "d",
+      "file": "variant7_kahan_sum.c",
+      "line": 13,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_b8d3fbafac4f",
+      "path": "local.deriv_multi[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "y",
+      "file": "variant7_kahan_sum.c",
+      "line": 14,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_506a6ca6cdb7",
+      "path": "local.deriv_multi[7].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "t",
+      "file": "variant7_kahan_sum.c",
+      "line": 15,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_5c54bf1ff85b",
+      "path": "local.deriv_multi[8].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "variant7_kahan_sum.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_c750221853d6",
+      "path": "local.f[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "variant7_kahan_sum.c",
+      "line": 6,
+      "column": 24,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_71dbfaaeac15",
+      "path": "local.f[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "variant7_kahan_sum.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "acc",
+      "file": "variant7_kahan_sum.c",
+      "line": 23,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "path": "local.main[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "variant7_kahan_sum.c",
+      "line": 25,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    }
+  ]
+}

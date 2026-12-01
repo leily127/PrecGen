@@ -1,0 +1,369 @@
+{
+  "calls": {
+    "init_array": null,
+    "kernel_adi": null,
+    "main": [
+      {
+        "column": 34,
+        "file": "adi.c",
+        "line": 137,
+        "type": "calloc"
+      },
+      {
+        "column": 34,
+        "file": "adi.c",
+        "line": 138,
+        "type": "calloc"
+      },
+      {
+        "column": 34,
+        "file": "adi.c",
+        "line": 139,
+        "type": "calloc"
+      },
+      {
+        "column": 34,
+        "file": "adi.c",
+        "line": 140,
+        "type": "calloc"
+      },
+      {
+        "column": 3,
+        "file": "adi.c",
+        "line": 143,
+        "type": "init_array"
+      },
+      {
+        "column": 3,
+        "file": "adi.c",
+        "line": 146,
+        "type": "kernel_adi"
+      },
+      {
+        "column": 3,
+        "file": "adi.c",
+        "line": 150,
+        "type": "print_array"
+      },
+      {
+        "column": 3,
+        "file": "adi.c",
+        "line": 153,
+        "type": "free"
+      },
+      {
+        "column": 3,
+        "file": "adi.c",
+        "line": 154,
+        "type": "free"
+      },
+      {
+        "column": 3,
+        "file": "adi.c",
+        "line": 155,
+        "type": "free"
+      },
+      {
+        "column": 3,
+        "file": "adi.c",
+        "line": 156,
+        "type": "free"
+      }
+    ],
+    "print_array": [
+      {
+        "column": 22,
+        "file": "adi.c",
+        "line": 60,
+        "type": "sqrt"
+      },
+      {
+        "column": 3,
+        "file": "adi.c",
+        "line": 60,
+        "type": "printf"
+      }
+    ]
+  },
+  "global": null,
+  "local": {
+    "init_array": [
+      {
+        "column": 17,
+        "file": "adi.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 30,
+        "name": "u",
+        "range": [],
+        "type": "double*"
+      }
+    ],
+    "kernel_adi": [
+      {
+        "column": 17,
+        "file": "adi.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 72,
+        "name": "u",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 17,
+        "file": "adi.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 73,
+        "name": "v",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 17,
+        "file": "adi.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 74,
+        "name": "p",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 17,
+        "file": "adi.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 75,
+        "name": "q",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 15,
+        "file": "adi.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 78,
+        "name": "DX",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 19,
+        "file": "adi.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 78,
+        "name": "DY",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 23,
+        "file": "adi.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 78,
+        "name": "DT",
+        "range": [],
+        "type": "long double"
+      },
+      {
+        "column": 15,
+        "file": "adi.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 79,
+        "name": "B1",
+        "range": [],
+        "type": "long double"
+      },
+      {
+        "column": 19,
+        "file": "adi.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 79,
+        "name": "B2",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 15,
+        "file": "adi.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 80,
+        "name": "mul1",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 21,
+        "file": "adi.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 80,
+        "name": "mul2",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 15,
+        "file": "adi.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 81,
+        "name": "a",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 18,
+        "file": "adi.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 81,
+        "name": "b",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 21,
+        "file": "adi.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 81,
+        "name": "c",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 24,
+        "file": "adi.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 81,
+        "name": "d",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 27,
+        "file": "adi.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 81,
+        "name": "e",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 30,
+        "file": "adi.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 81,
+        "name": "f",
+        "range": [],
+        "type": "double"
+      }
+    ],
+    "main": [
+      {
+        "column": 16,
+        "file": "adi.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 137,
+        "name": "u",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 16,
+        "file": "adi.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 138,
+        "name": "v",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 16,
+        "file": "adi.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 139,
+        "name": "p",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 16,
+        "file": "adi.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 140,
+        "name": "q",
+        "range": [],
+        "type": "double*"
+      }
+    ],
+    "print_array": [
+      {
+        "column": 12,
+        "file": "adi.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 45,
+        "name": "u",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 15,
+        "file": "adi.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 49,
+        "name": "sumsq",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 15,
+        "file": "adi.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 50,
+        "name": "sumabs",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 15,
+        "file": "adi.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 51,
+        "name": "count",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 21,
+        "file": "adi.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 55,
+        "name": "v",
+        "range": [],
+        "type": "double"
+      }
+    ]
+  }
+}

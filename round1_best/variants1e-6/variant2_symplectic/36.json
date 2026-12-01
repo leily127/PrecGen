@@ -1,0 +1,123 @@
+{
+  "calls": {
+    "main": [
+      {
+        "column": 44,
+        "file": "variant2_symplectic.c",
+        "line": 20,
+        "type": "simulate"
+      },
+      {
+        "column": 5,
+        "file": "variant2_symplectic.c",
+        "line": 21,
+        "type": "printf"
+      }
+    ],
+    "simulate": [
+      {
+        "column": 30,
+        "file": "variant2_symplectic.c",
+        "line": 12,
+        "type": "sinf"
+      }
+    ]
+  },
+  "global": null,
+  "local": {
+    "main": [
+      {
+        "column": 12,
+        "file": "variant2_symplectic.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 19,
+        "name": "acc",
+        "range": [],
+        "type": "double"
+      }
+    ],
+    "simulate": [
+      {
+        "column": 31,
+        "file": "variant2_symplectic.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 6,
+        "name": "t0",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 42,
+        "file": "variant2_symplectic.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 6,
+        "name": "w0",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "variant2_symplectic.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 7,
+        "name": "h",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant2_symplectic.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 8,
+        "name": "L",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant2_symplectic.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 9,
+        "name": "g",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant2_symplectic.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 10,
+        "name": "t",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 20,
+        "file": "variant2_symplectic.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 10,
+        "name": "w",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 0,
+        "file": "variant2_symplectic.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 0,
+        "name": "ret.",
+        "range": [],
+        "type": "float"
+      }
+    ]
+  }
+}

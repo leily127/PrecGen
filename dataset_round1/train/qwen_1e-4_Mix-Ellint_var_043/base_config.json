@@ -1,0 +1,689 @@
+{
+    "calls": {
+        "ellint_E": [
+            {
+                "column": 16,
+                "file": "Mix-Ellint_var_043.c",
+                "line": 34,
+                "type": "sqrt"
+            },
+            {
+                "column": 16,
+                "file": "Mix-Ellint_var_043.c",
+                "line": 36,
+                "type": "cos"
+            },
+            {
+                "column": 17,
+                "file": "Mix-Ellint_var_043.c",
+                "line": 37,
+                "type": "sin"
+            },
+            {
+                "column": 25,
+                "file": "Mix-Ellint_var_043.c",
+                "line": 41,
+                "type": "sqrt"
+            },
+            {
+                "column": 24,
+                "file": "Mix-Ellint_var_043.c",
+                "line": 42,
+                "type": "sin"
+            },
+            {
+                "column": 49,
+                "file": "Mix-Ellint_var_043.c",
+                "line": 42,
+                "type": "sqrt"
+            },
+            {
+                "column": 35,
+                "file": "Mix-Ellint_var_043.c",
+                "line": 42,
+                "type": "ellint_F"
+            },
+            {
+                "column": 14,
+                "file": "Mix-Ellint_var_043.c",
+                "line": 45,
+                "type": "sin"
+            },
+            {
+                "column": 13,
+                "file": "Mix-Ellint_var_043.c",
+                "line": 46,
+                "type": "cos"
+            }
+        ],
+        "ellint_F": [
+            {
+                "column": 32,
+                "file": "Mix-Ellint_var_043.c",
+                "line": 12,
+                "type": "sqrt"
+            },
+            {
+                "column": 25,
+                "file": "Mix-Ellint_var_043.c",
+                "line": 18,
+                "type": "sqrt"
+            },
+            {
+                "column": 23,
+                "file": "Mix-Ellint_var_043.c",
+                "line": 20,
+                "type": "sin"
+            },
+            {
+                "column": 19,
+                "file": "Mix-Ellint_var_043.c",
+                "line": 21,
+                "type": "asin"
+            }
+        ],
+        "gsl_sf_ellint_RD": [
+            {
+                "column": 21,
+                "file": "Mix-Ellint_var_043.c",
+                "line": 61,
+                "type": "sqrt"
+            },
+            {
+                "column": 33,
+                "file": "Mix-Ellint_var_043.c",
+                "line": 61,
+                "type": "sqrt"
+            },
+            {
+                "column": 45,
+                "file": "Mix-Ellint_var_043.c",
+                "line": 61,
+                "type": "sqrt"
+            },
+            {
+                "column": 23,
+                "file": "Mix-Ellint_var_043.c",
+                "line": 62,
+                "type": "sqrt"
+            },
+            {
+                "column": 33,
+                "file": "Mix-Ellint_var_043.c",
+                "line": 62,
+                "type": "sqrt"
+            },
+            {
+                "column": 43,
+                "file": "Mix-Ellint_var_043.c",
+                "line": 62,
+                "type": "sqrt"
+            },
+            {
+                "column": 25,
+                "file": "Mix-Ellint_var_043.c",
+                "line": 63,
+                "type": "sqrt"
+            },
+            {
+                "column": 37,
+                "file": "Mix-Ellint_var_043.c",
+                "line": 63,
+                "type": "sqrt"
+            },
+            {
+                "column": 49,
+                "file": "Mix-Ellint_var_043.c",
+                "line": 63,
+                "type": "sqrt"
+            },
+            {
+                "column": 20,
+                "file": "Mix-Ellint_var_043.c",
+                "line": 64,
+                "type": "sqrt"
+            },
+            {
+                "column": 30,
+                "file": "Mix-Ellint_var_043.c",
+                "line": 64,
+                "type": "sqrt"
+            },
+            {
+                "column": 40,
+                "file": "Mix-Ellint_var_043.c",
+                "line": 64,
+                "type": "sqrt"
+            },
+            {
+                "column": 25,
+                "file": "Mix-Ellint_var_043.c",
+                "line": 68,
+                "type": "sqrt"
+            },
+            {
+                "column": 20,
+                "file": "Mix-Ellint_var_043.c",
+                "line": 68,
+                "type": "atan"
+            },
+            {
+                "column": 25,
+                "file": "Mix-Ellint_var_043.c",
+                "line": 69,
+                "type": "sqrt"
+            },
+            {
+                "column": 20,
+                "file": "Mix-Ellint_var_043.c",
+                "line": 69,
+                "type": "atan"
+            },
+            {
+                "column": 34,
+                "file": "Mix-Ellint_var_043.c",
+                "line": 72,
+                "type": "sqrt"
+            },
+            {
+                "column": 20,
+                "file": "Mix-Ellint_var_043.c",
+                "line": 72,
+                "type": "ellint_F"
+            },
+            {
+                "column": 34,
+                "file": "Mix-Ellint_var_043.c",
+                "line": 73,
+                "type": "sqrt"
+            },
+            {
+                "column": 20,
+                "file": "Mix-Ellint_var_043.c",
+                "line": 73,
+                "type": "ellint_E"
+            },
+            {
+                "column": 50,
+                "file": "Mix-Ellint_var_043.c",
+                "line": 76,
+                "type": "sqrt"
+            },
+            {
+                "column": 22,
+                "file": "Mix-Ellint_var_043.c",
+                "line": 78,
+                "type": "sqrt"
+            },
+            {
+                "column": 30,
+                "file": "Mix-Ellint_var_043.c",
+                "line": 78,
+                "type": "sqrt"
+            },
+            {
+                "column": 38,
+                "file": "Mix-Ellint_var_043.c",
+                "line": 78,
+                "type": "sqrt"
+            },
+            {
+                "column": 17,
+                "file": "Mix-Ellint_var_043.c",
+                "line": 78,
+                "type": "pow"
+            },
+            {
+                "column": 35,
+                "file": "Mix-Ellint_var_043.c",
+                "line": 79,
+                "type": "pow"
+            }
+        ],
+        "main": [
+            {
+                "column": 22,
+                "file": "Mix-Ellint_var_043.c",
+                "line": 92,
+                "type": "gsl_sf_ellint_RD"
+            },
+            {
+                "column": 5,
+                "file": "Mix-Ellint_var_043.c",
+                "line": 95,
+                "type": "printf"
+            }
+        ]
+    },
+    "global": null,
+    "local": {
+        "ellint_E": [
+            {
+                "column": 31,
+                "file": "Mix-Ellint_var_043.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 30,
+                "name": "phi",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 43,
+                "file": "Mix-Ellint_var_043.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 30,
+                "name": "k",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 18,
+                "file": "Mix-Ellint_var_043.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 32,
+                "name": "tol",
+                "range": [],
+                "type": "const double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Ellint_var_043.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 33,
+                "name": "a",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Ellint_var_043.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 34,
+                "name": "g",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Ellint_var_043.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 35,
+                "name": "s",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Ellint_var_043.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 36,
+                "name": "c",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Ellint_var_043.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 37,
+                "name": "ss",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "Mix-Ellint_var_043.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 40,
+                "name": "a_next",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "Mix-Ellint_var_043.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 41,
+                "name": "g_next",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "Mix-Ellint_var_043.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 43,
+                "name": "sinp",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 0,
+                "file": "Mix-Ellint_var_043.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 0,
+                "name": "ret.",
+                "range": [],
+                "type": "double"
+            }
+        ],
+        "ellint_F": [
+            {
+                "column": 31,
+                "file": "Mix-Ellint_var_043.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 8,
+                "name": "phi",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 43,
+                "file": "Mix-Ellint_var_043.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 8,
+                "name": "k",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 18,
+                "file": "Mix-Ellint_var_043.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 10,
+                "name": "tol",
+                "range": [],
+                "type": "const double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Ellint_var_043.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 11,
+                "name": "a",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Ellint_var_043.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 12,
+                "name": "g",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Ellint_var_043.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 13,
+                "name": "phi_rad",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "Mix-Ellint_var_043.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 17,
+                "name": "a_next",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "Mix-Ellint_var_043.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 18,
+                "name": "g_next",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "Mix-Ellint_var_043.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 20,
+                "name": "sinp",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 0,
+                "file": "Mix-Ellint_var_043.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 0,
+                "name": "ret.",
+                "range": [],
+                "type": "double"
+            }
+        ],
+        "gsl_sf_ellint_RD": [
+            {
+                "column": 32,
+                "file": "Mix-Ellint_var_043.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 54,
+                "name": "x",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 42,
+                "file": "Mix-Ellint_var_043.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 54,
+                "name": "y",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 52,
+                "file": "Mix-Ellint_var_043.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 54,
+                "name": "z",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Ellint_var_043.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 61,
+                "name": "lambda",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Ellint_var_043.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 62,
+                "name": "root_sum",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Ellint_var_043.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 63,
+                "name": "ksq",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Ellint_var_043.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 68,
+                "name": "alpha",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Ellint_var_043.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 69,
+                "name": "beta",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Ellint_var_043.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 70,
+                "name": "phi",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Ellint_var_043.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 72,
+                "name": "F_val",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Ellint_var_043.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 73,
+                "name": "E_val",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Ellint_var_043.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 75,
+                "name": "diff",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Ellint_var_043.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 76,
+                "name": "correction",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Ellint_var_043.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 78,
+                "name": "mu",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Ellint_var_043.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 79,
+                "name": "scaling",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 0,
+                "file": "Mix-Ellint_var_043.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 0,
+                "name": "ret.",
+                "range": [],
+                "type": "double"
+            }
+        ],
+        "main": [
+            {
+                "column": 12,
+                "file": "Mix-Ellint_var_043.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 85,
+                "name": "x",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Ellint_var_043.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 86,
+                "name": "y",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Ellint_var_043.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 87,
+                "name": "z",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Ellint_var_043.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 90,
+                "name": "result_val",
+                "range": [],
+                "type": "double"
+            }
+        ]
+    }
+}

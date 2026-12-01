@@ -1,0 +1,235 @@
+{
+  "calls": {
+    "gsl_sf_exp_mult_e": [
+      {
+        "column": 23,
+        "file": "exp.c",
+        "line": 25,
+        "type": "expf"
+      },
+      {
+        "column": 24,
+        "file": "exp.c",
+        "line": 31,
+        "type": "logf"
+      },
+      {
+        "column": 7,
+        "file": "exp.c",
+        "line": 35,
+        "type": "gsl_error"
+      },
+      {
+        "column": 7,
+        "file": "exp.c",
+        "line": 38,
+        "type": "gsl_error"
+      },
+      {
+        "column": 27,
+        "file": "exp.c",
+        "line": 47,
+        "type": "expf"
+      },
+      {
+        "column": 38,
+        "file": "exp.c",
+        "line": 47,
+        "type": "expf"
+      }
+    ],
+    "main": [
+      {
+        "column": 16,
+        "file": "exp.c",
+        "line": 68,
+        "type": "gsl_sf_exp_mult_e"
+      },
+      {
+        "column": 9,
+        "file": "exp.c",
+        "line": 74,
+        "type": "printf"
+      }
+    ]
+  },
+  "global": null,
+  "local": {
+    "gsl_sf_exp_mult_e": [
+      {
+        "column": 36,
+        "file": "exp.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 13,
+        "name": "x",
+        "range": [],
+        "type": "const float"
+      },
+      {
+        "column": 52,
+        "file": "exp.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 13,
+        "name": "y",
+        "range": [],
+        "type": "const float"
+      },
+      {
+        "column": 71,
+        "file": "exp.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 13,
+        "name": "result",
+        "range": [],
+        "type": "gsl_sf_result*"
+      },
+      {
+        "column": 16,
+        "file": "exp.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 15,
+        "name": "ay",
+        "range": [],
+        "type": "const float"
+      },
+      {
+        "column": 18,
+        "file": "exp.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 25,
+        "name": "ex",
+        "range": [],
+        "type": "const float"
+      },
+      {
+        "column": 18,
+        "file": "exp.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 31,
+        "name": "ly",
+        "range": [],
+        "type": "const float"
+      },
+      {
+        "column": 18,
+        "file": "exp.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 32,
+        "name": "lnr",
+        "range": [],
+        "type": "const float"
+      },
+      {
+        "column": 20,
+        "file": "exp.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 41,
+        "name": "sy",
+        "range": [],
+        "type": "const float"
+      },
+      {
+        "column": 20,
+        "file": "exp.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 42,
+        "name": "M",
+        "range": [],
+        "type": "const double"
+      },
+      {
+        "column": 20,
+        "file": "exp.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 43,
+        "name": "N",
+        "range": [],
+        "type": "const double"
+      },
+      {
+        "column": 20,
+        "file": "exp.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 44,
+        "name": "a",
+        "range": [],
+        "type": "const float"
+      },
+      {
+        "column": 20,
+        "file": "exp.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 45,
+        "name": "b",
+        "range": [],
+        "type": "const float"
+      },
+      {
+        "column": 20,
+        "file": "exp.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 46,
+        "name": "berr",
+        "range": [],
+        "type": "const float"
+      }
+    ],
+    "main": [
+      {
+        "column": 12,
+        "file": "exp.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 58,
+        "name": "x",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "exp.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 59,
+        "name": "y",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 19,
+        "file": "exp.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 62,
+        "name": "result",
+        "range": [],
+        "type": "gsl_sf_result"
+      }
+    ]
+  },
+  "structs": {
+    "gsl_sf_result_struct": [
+      {
+        "member_index": 0,
+        "type": "float"
+      },
+      {
+        "member_index": 1,
+        "type": "float"
+      }
+    ]
+  }
+}

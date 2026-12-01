@@ -1,0 +1,443 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-8"
+  },
+  "source_code": "#include <stdio.h>\n#include <gsl/gsl_sf_bessel.h>\n#include <gsl/gsl_math.h>\n#include <gsl/gsl_errno.h>\n#include <gsl/gsl_mode.h>\n#include <gsl/gsl_sf_trig.h>\n#include \"error.h\"\n#include \"eval.h\"\n#include <gsl/gsl_sf_result.h>\n/* Auto-generated variant from Mix-BJ1: accum_bias_up */\n\n#define ROOT_EIGHT (2.0 * M_SQRT2)\n\n/*-*-*-*-*-*-*-*-*-*-*-* Private Section *-*-*-*-*-*-*-*-*-*-*-*/\n\n/* based on SLATEC besj0, 1977 version, w. fullerton */\n\n/* chebyshev expansions for Bessel functions\n\n series for bj0        on the interval  0.          to  1.60000d+01\n                                        with weighted error   7.47e-18\n                                         log weighted error  17.13\n                               significant figures required  16.98\n                                    decimal places required  17.68\n\n*/\nstruct cheb_series_struct {\n  double * c;   /* coefficients                */\n  int order;    /* order of expansion          */\n  double a;     /* lower interval point        */\n  double b;     /* upper interval point        */\n  int order_sp; /* effective single precision order */\n};\ntypedef struct cheb_series_struct cheb_series;\n\nextern const cheb_series _gsl_sf_bessel_amp_phase_bm1_cs;\nextern const cheb_series _gsl_sf_bessel_amp_phase_bth1_cs;\n\n\n/* These are of use in calculating the oscillating\n * Bessel functions.\n *   cos(y - pi/4 + eps)\n *   sin(y - pi/4 + eps)\n */\nint gsl_sf_bessel_cos_pi4_e(double y, double eps, gsl_sf_result * result);\nint gsl_sf_bessel_sin_pi4_e(double y, double eps, gsl_sf_result * result);\n\nstatic double bj1_data[12] = {\n    -0.11726141513332787,\n    -0.25361521830790640,\n    0.050127080984469569,\n    -0.004631514809625081,\n    0.000247996229415914,\n    -0.000008678948686278,\n    0.000000214293917143,\n    -0.000000003936093079,\n    0.000000000055911823,\n    -0.000000000000632761,\n    0.000000000000005840,\n    -0.000000000000000044,\n};\nstatic cheb_series bj1_cs = {\n    bj1_data,\n    11,\n    -1, 1,\n    8};\n\nstatic inline int\ncheb_eval_e(const cheb_series *cs,\n            const double cx,\n            gsl_sf_result *result)\n{\n  double x = cx;\n\n  int j;\n  double d = 0.0;\n  double dd = 0.0;\n\n  double y = (2.0 * x - cs->a - cs->b) / (cs->b - cs->a);\n  double y2 = 2.0 * y;\n\n  double e = 0.0;\n\n  for (j = cs->order; j >= 1; j--)\n  {\n    double temp = d;\n    d = y2 * d - dd + cs->c[j];\n    e += fabs(y2 * temp) + fabs(dd) + fabs(cs->c[j]);\n    dd = temp;\n  }\n\n  {\n    double temp = d;\n    d = y * d - dd + 0.51 * cs->c[0];\n    e += fabs(y * temp) + fabs(dd) + 0.51 * fabs(cs->c[0]);\n  }\n\n  result->val = d;\n  result->err = GSL_DBL_EPSILON * e + fabs(cs->c[cs->order]);\n\n  return GSL_SUCCESS;\n}\n\nint gsl_sf_bessel_sin_pi4_e(double y, double eps, gsl_sf_result *result)\n{\n  const double sy = sin(y);\n  const double cy = cos(y);\n  const double s = sy + cy;\n  const double d = sy - cy;\n  const double abs_sum = fabs(cy) + fabs(sy);\n  double seps;\n  double ceps;\n  if (fabs(eps) < GSL_ROOT5_DBL_EPSILON)\n  {\n    const double e2 = eps * eps;\n    seps = eps * (1.0 - e2 / 6.0 * (1.0 - e2 / 20.0));\n    ceps = 1.0 - e2 / 2.0 * (1.0 - e2 / 12.0);\n  }\n  else\n  {\n    seps = sin(eps);\n    ceps = cos(eps);\n  }\n  result->val = (ceps * d + seps * s) / M_SQRT2;\n  result->err = 2.0 * GSL_DBL_EPSILON * (fabs(ceps) + fabs(seps)) * abs_sum / M_SQRT2;\n\n  /* Try to account for error in evaluation of sin(y), cos(y).\n   * See above.\n   * FIXME ?\n   */\n  if (y > 1.0 / GSL_DBL_EPSILON)\n  {\n    result->err *= 0.5 * y;\n  }\n  else if (y > 1.0 / GSL_SQRT_DBL_EPSILON)\n  {\n    result->err *= 256.0 * y * GSL_SQRT_DBL_EPSILON;\n  }\n\n  return GSL_SUCCESS;\n}\n\n/*-*-*-*-*-*-*-*-*-*-*-* Functions with Error Codes *-*-*-*-*-*-*-*-*-*-*-*/\n\nint gsl_sf_bessel_J1_e(const double x, gsl_sf_result *result)\n{\n  double y = fabs(x);\n\n  /* CHECK_POINTER(result) */\n\n  if (y == 0.0)\n  {\n    result->val = 0.0;\n    result->err = 0.0;\n    return GSL_SUCCESS;\n  }\n  else if (y < 2.0 * GSL_DBL_MIN)\n  {\n    UNDERFLOW_ERROR(result);\n  }\n  else if (y < ROOT_EIGHT * GSL_SQRT_DBL_EPSILON)\n  {\n    result->val = 0.5 * x;\n    result->err = 0.0;\n    return GSL_SUCCESS;\n  }\n  else if (y < 4.0)\n  {\n    gsl_sf_result c;\n    cheb_eval_e(&bj1_cs, 0.125 * y * y - 1.0, &c);\n    result->val = x * (0.25 + c.val);\n    result->err = fabs(x * c.err);\n    return GSL_SUCCESS;\n  }\n  else\n  {\n    /* Because the leading term in the phase is y,\n     * which we assume is exactly known, the error\n     * in the cos() evaluation is bounded.\n     */\n    const double z = 32.0 / (y * y) - 1.0;\n    gsl_sf_result ca;\n    gsl_sf_result ct;\n    gsl_sf_result sp;\n    const int stat_ca = cheb_eval_e(&_gsl_sf_bessel_amp_phase_bm1_cs, z, &ca);\n    const int stat_ct = cheb_eval_e(&_gsl_sf_bessel_amp_phase_bth1_cs, z, &ct);\n    const int stat_sp = gsl_sf_bessel_sin_pi4_e(y, ct.val / y, &sp);\n    const double sqrty = sqrt(y);\n    const double ampl = (0.75 + ca.val) / sqrty;\n    result->val = (x < 0.0 ? -ampl : ampl) * sp.val;\n    result->err = fabs(sp.val) * ca.err / sqrty + fabs(ampl) * sp.err;\n    result->err += GSL_DBL_EPSILON * fabs(result->val);\n    return GSL_ERROR_SELECT_3(stat_ca, stat_ct, stat_sp);\n  }\n}\n\n/*-*-*-*-*-*-*-*-*-* Functions w/ Natural Prototypes *-*-*-*-*-*-*-*-*-*-*/\n\ndouble gsl_sf_bessel_J1(const double x)\n{\n  EVAL_RESULT(gsl_sf_bessel_J1_e(x, &result));\n}\n\nint main(void)\n{\n  double x = 5.0;\n  double result = 0.0;\n  int count = 2000000;\n  while (count--)\n  {\n    result = gsl_sf_bessel_J1(x);\n  }\n  printf(\"%.13e\\n\", result);\n  return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_fb4d1aa62b49",
+      "kind": "call",
+      "func": "gsl_sf_bessel_J1",
+      "symbol": "gsl_sf_bessel_J1_e",
+      "anchor": "EVAL_RESULT(gsl_sf_besse"
+    },
+    {
+      "id": "E_c01aeb4856da",
+      "kind": "call",
+      "func": "gsl_sf_bessel_J1",
+      "symbol": "gsl_error",
+      "anchor": "EVAL_RESULT(gsl_sf_besse"
+    },
+    {
+      "id": "E_2ac17c316b02",
+      "kind": "call",
+      "func": "gsl_sf_bessel_J1_e",
+      "symbol": "gsl_error",
+      "anchor": "UNDERFLOW_ERROR(result);"
+    },
+    {
+      "id": "E_4080b7121da1",
+      "kind": "call",
+      "func": "gsl_sf_bessel_J1_e",
+      "symbol": "cheb_eval_e",
+      "anchor": "cheb_eval_e(&bj1_cs, 0.1"
+    },
+    {
+      "id": "E_f6afd1ec61c5",
+      "kind": "call",
+      "func": "gsl_sf_bessel_J1_e",
+      "symbol": "cheb_eval_e",
+      "anchor": "const int stat_ca = cheb_eval_e(&_gsl_sf_bes"
+    },
+    {
+      "id": "E_1e37be2d5ff6",
+      "kind": "call",
+      "func": "gsl_sf_bessel_J1_e",
+      "symbol": "cheb_eval_e",
+      "anchor": "const int stat_ct = cheb_eval_e(&_gsl_sf_bes"
+    },
+    {
+      "id": "E_3df91a539832",
+      "kind": "call",
+      "func": "gsl_sf_bessel_J1_e",
+      "symbol": "gsl_sf_bessel_sin_pi4_e",
+      "anchor": "const int stat_sp = gsl_sf_bessel_sin_pi4_e("
+    },
+    {
+      "id": "E_f8e734e2e64d",
+      "kind": "call",
+      "func": "gsl_sf_bessel_J1_e",
+      "symbol": "sqrt",
+      "anchor": "const double sqrty = sqrt(y);"
+    },
+    {
+      "id": "E_607d86309999",
+      "kind": "call",
+      "func": "gsl_sf_bessel_sin_pi4_e",
+      "symbol": "sin",
+      "anchor": "const double sy = sin(y);"
+    },
+    {
+      "id": "E_8cbf2f5a4752",
+      "kind": "call",
+      "func": "gsl_sf_bessel_sin_pi4_e",
+      "symbol": "cos",
+      "anchor": "const double cy = cos(y);"
+    },
+    {
+      "id": "E_ee96660056bd",
+      "kind": "call",
+      "func": "gsl_sf_bessel_sin_pi4_e",
+      "symbol": "sin",
+      "anchor": "seps = sin(eps);"
+    },
+    {
+      "id": "E_e71d046e84d4",
+      "kind": "call",
+      "func": "gsl_sf_bessel_sin_pi4_e",
+      "symbol": "cos",
+      "anchor": "ceps = cos(eps);"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "gsl_sf_bessel_J1",
+      "anchor": "result = gsl_sf_bessel_J1(x);"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", result"
+    },
+    {
+      "id": "E_6e0515e49bdb",
+      "kind": "var",
+      "func": null,
+      "symbol": "bj1_cs",
+      "anchor": "static cheb_series bj1_cs = {"
+    },
+    {
+      "id": "E_e38adde9bc60",
+      "kind": "var",
+      "func": null,
+      "symbol": "bj1_data",
+      "anchor": "static double bj1_data[12] = {"
+    },
+    {
+      "id": "E_a0759c27d2b2",
+      "kind": "var",
+      "func": "cheb_eval_e",
+      "symbol": "cs",
+      "anchor": "al_e(const cheb_series *cs,"
+    },
+    {
+      "id": "E_fe1647b5436b",
+      "kind": "var",
+      "func": "cheb_eval_e",
+      "symbol": "temp",
+      "anchor": "double temp = d;"
+    },
+    {
+      "id": "E_4f69897cfa7d",
+      "kind": "var",
+      "func": "cheb_eval_e",
+      "symbol": "cx",
+      "anchor": "const double cx,"
+    },
+    {
+      "id": "E_b551db27db2c",
+      "kind": "var",
+      "func": "cheb_eval_e",
+      "symbol": "result",
+      "anchor": "gsl_sf_result *result)"
+    },
+    {
+      "id": "E_385b89964c8a",
+      "kind": "var",
+      "func": "cheb_eval_e",
+      "symbol": "x",
+      "anchor": "double x = cx;"
+    },
+    {
+      "id": "E_4c43f143841a",
+      "kind": "var",
+      "func": "cheb_eval_e",
+      "symbol": "d",
+      "anchor": "double d = 0.0;"
+    },
+    {
+      "id": "E_828c891ab4f7",
+      "kind": "var",
+      "func": "cheb_eval_e",
+      "symbol": "dd",
+      "anchor": "double dd = 0.0;"
+    },
+    {
+      "id": "E_6d97dd7eb643",
+      "kind": "var",
+      "func": "cheb_eval_e",
+      "symbol": "y",
+      "anchor": "double y = (2.0 * x - cs->a - c"
+    },
+    {
+      "id": "E_daf6db6b24d1",
+      "kind": "var",
+      "func": "cheb_eval_e",
+      "symbol": "y2",
+      "anchor": "double y2 = 2.0 * y;"
+    },
+    {
+      "id": "E_35998fab9977",
+      "kind": "var",
+      "func": "cheb_eval_e",
+      "symbol": "e",
+      "anchor": "double e = 0.0;"
+    },
+    {
+      "id": "E_2f12304ba3fd",
+      "kind": "var",
+      "func": "cheb_eval_e",
+      "symbol": "temp",
+      "anchor": "double temp = d;"
+    },
+    {
+      "id": "E_c6d1cb585f87",
+      "kind": "var",
+      "func": "gsl_sf_bessel_J1",
+      "symbol": "x",
+      "anchor": "_bessel_J1(const double x)"
+    },
+    {
+      "id": "E_6f246c7377ab",
+      "kind": "var",
+      "func": "gsl_sf_bessel_J1",
+      "symbol": "result",
+      "anchor": "EVAL_RESULT(gsl_sf_besse"
+    },
+    {
+      "id": "E_831c7156b434",
+      "kind": "var",
+      "func": "gsl_sf_bessel_J1",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_61c3501bfc94",
+      "kind": "var",
+      "func": "gsl_sf_bessel_J1_e",
+      "symbol": "x",
+      "anchor": "essel_J1_e(const double x, gsl_sf_result *result"
+    },
+    {
+      "id": "E_07af731a2774",
+      "kind": "var",
+      "func": "gsl_sf_bessel_J1_e",
+      "symbol": "result",
+      "anchor": "ouble x, gsl_sf_result *result)"
+    },
+    {
+      "id": "E_9cd31fa31451",
+      "kind": "var",
+      "func": "gsl_sf_bessel_J1_e",
+      "symbol": "y",
+      "anchor": "double y = fabs(x);"
+    },
+    {
+      "id": "E_9602485502ea",
+      "kind": "var",
+      "func": "gsl_sf_bessel_J1_e",
+      "symbol": "c",
+      "anchor": "gsl_sf_result c;"
+    },
+    {
+      "id": "E_eb9b0ee67496",
+      "kind": "var",
+      "func": "gsl_sf_bessel_J1_e",
+      "symbol": "z",
+      "anchor": "const double z = 32.0 / (y * y) - 1.0"
+    },
+    {
+      "id": "E_a451c2b6321f",
+      "kind": "var",
+      "func": "gsl_sf_bessel_J1_e",
+      "symbol": "ca",
+      "anchor": "gsl_sf_result ca;"
+    },
+    {
+      "id": "E_f1ee99a04042",
+      "kind": "var",
+      "func": "gsl_sf_bessel_J1_e",
+      "symbol": "ct",
+      "anchor": "gsl_sf_result ct;"
+    },
+    {
+      "id": "E_ac799518a501",
+      "kind": "var",
+      "func": "gsl_sf_bessel_J1_e",
+      "symbol": "sp",
+      "anchor": "gsl_sf_result sp;"
+    },
+    {
+      "id": "E_8c78c8dc6c03",
+      "kind": "var",
+      "func": "gsl_sf_bessel_J1_e",
+      "symbol": "sqrty",
+      "anchor": "const double sqrty = sqrt(y);"
+    },
+    {
+      "id": "E_dab9de9cf652",
+      "kind": "var",
+      "func": "gsl_sf_bessel_J1_e",
+      "symbol": "ampl",
+      "anchor": "const double ampl = (0.75 + ca.val) /"
+    },
+    {
+      "id": "E_a07e7b65a507",
+      "kind": "var",
+      "func": "gsl_sf_bessel_sin_pi4_e",
+      "symbol": "y",
+      "anchor": "bessel_sin_pi4_e(double y, double eps, gsl_sf_re"
+    },
+    {
+      "id": "E_4b0ca2aa5cc7",
+      "kind": "var",
+      "func": "gsl_sf_bessel_sin_pi4_e",
+      "symbol": "e2",
+      "anchor": "const double e2 = eps * eps;"
+    },
+    {
+      "id": "E_a1ca49a24e22",
+      "kind": "var",
+      "func": "gsl_sf_bessel_sin_pi4_e",
+      "symbol": "eps",
+      "anchor": "_pi4_e(double y, double eps, gsl_sf_result *resu"
+    },
+    {
+      "id": "E_5ff69f750f0e",
+      "kind": "var",
+      "func": "gsl_sf_bessel_sin_pi4_e",
+      "symbol": "result",
+      "anchor": "ble eps, gsl_sf_result *result)"
+    },
+    {
+      "id": "E_957111d926f7",
+      "kind": "var",
+      "func": "gsl_sf_bessel_sin_pi4_e",
+      "symbol": "sy",
+      "anchor": "const double sy = sin(y);"
+    },
+    {
+      "id": "E_558d3d219df2",
+      "kind": "var",
+      "func": "gsl_sf_bessel_sin_pi4_e",
+      "symbol": "cy",
+      "anchor": "const double cy = cos(y);"
+    },
+    {
+      "id": "E_834ce17e0a95",
+      "kind": "var",
+      "func": "gsl_sf_bessel_sin_pi4_e",
+      "symbol": "s",
+      "anchor": "const double s = sy + cy;"
+    },
+    {
+      "id": "E_00738be64ef6",
+      "kind": "var",
+      "func": "gsl_sf_bessel_sin_pi4_e",
+      "symbol": "d",
+      "anchor": "const double d = sy - cy;"
+    },
+    {
+      "id": "E_91a42b3e439f",
+      "kind": "var",
+      "func": "gsl_sf_bessel_sin_pi4_e",
+      "symbol": "abs_sum",
+      "anchor": "const double abs_sum = fabs(cy) + fab"
+    },
+    {
+      "id": "E_9ad74b8f6ccd",
+      "kind": "var",
+      "func": "gsl_sf_bessel_sin_pi4_e",
+      "symbol": "seps",
+      "anchor": "double seps;"
+    },
+    {
+      "id": "E_1c03c2a953e0",
+      "kind": "var",
+      "func": "gsl_sf_bessel_sin_pi4_e",
+      "symbol": "ceps",
+      "anchor": "double ceps;"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "x",
+      "anchor": "double x = 5.0;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "result",
+      "anchor": "double result = 0.0;"
+    },
+    {
+      "id": "E_1bfa1a5eb99a",
+      "kind": "var",
+      "func": null,
+      "symbol": null,
+      "anchor": null
+    },
+    {
+      "id": "E_0d45b32e0bb3",
+      "kind": "var",
+      "func": null,
+      "symbol": null,
+      "anchor": null
+    },
+    {
+      "id": "E_1289ae0fdda1",
+      "kind": "var",
+      "func": null,
+      "symbol": null,
+      "anchor": null
+    },
+    {
+      "id": "E_18842697c9a2",
+      "kind": "var",
+      "func": null,
+      "symbol": null,
+      "anchor": null
+    },
+    {
+      "id": "E_36827675b092",
+      "kind": "var",
+      "func": null,
+      "symbol": null,
+      "anchor": null
+    },
+    {
+      "id": "E_2575d61ac6e6",
+      "kind": "var",
+      "func": null,
+      "symbol": null,
+      "anchor": null
+    },
+    {
+      "id": "E_b35cf0fe2501",
+      "kind": "var",
+      "func": null,
+      "symbol": null,
+      "anchor": null
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

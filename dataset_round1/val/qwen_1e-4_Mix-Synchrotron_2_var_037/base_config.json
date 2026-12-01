@@ -1,0 +1,192 @@
+{
+    "calls": {
+        "asymptotic_series": [
+            {
+                "column": 21,
+                "file": "Mix-Synchrotron_2_var_037.c",
+                "line": 33,
+                "type": "exp"
+            },
+            {
+                "column": 19,
+                "file": "Mix-Synchrotron_2_var_037.c",
+                "line": 36,
+                "type": "exp"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Synchrotron_2_var_037.c",
+                "line": 38,
+                "type": "sqrt"
+            }
+        ],
+        "compute_synchrotron": [
+            {
+                "column": 16,
+                "file": "Mix-Synchrotron_2_var_037.c",
+                "line": 43,
+                "type": "power_series"
+            },
+            {
+                "column": 16,
+                "file": "Mix-Synchrotron_2_var_037.c",
+                "line": 45,
+                "type": "asymptotic_series"
+            }
+        ],
+        "main": [
+            {
+                "column": 18,
+                "file": "Mix-Synchrotron_2_var_037.c",
+                "line": 54,
+                "type": "compute_synchrotron"
+            },
+            {
+                "column": 5,
+                "file": "Mix-Synchrotron_2_var_037.c",
+                "line": 57,
+                "type": "printf"
+            }
+        ],
+        "power_series": null
+    },
+    "global": [
+        {
+            "file": "Mix-Synchrotron_2_var_037.c",
+            "isStatic": true,
+            "line": 6,
+            "name": "synchrotron_coeffs",
+            "type": ""
+        }
+    ],
+    "local": {
+        "asymptotic_series": [
+            {
+                "column": 33,
+                "file": "Mix-Synchrotron_2_var_037.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 31,
+                "name": "x",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Synchrotron_2_var_037.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 32,
+                "name": "sum",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Synchrotron_2_var_037.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 33,
+                "name": "factor",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 0,
+                "file": "Mix-Synchrotron_2_var_037.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 0,
+                "name": "ret.",
+                "range": [],
+                "type": "double"
+            }
+        ],
+        "compute_synchrotron": [
+            {
+                "column": 35,
+                "file": "Mix-Synchrotron_2_var_037.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 41,
+                "name": "x",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 0,
+                "file": "Mix-Synchrotron_2_var_037.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 0,
+                "name": "ret.",
+                "range": [],
+                "type": "double"
+            }
+        ],
+        "main": [
+            {
+                "column": 12,
+                "file": "Mix-Synchrotron_2_var_037.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 50,
+                "name": "x",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Synchrotron_2_var_037.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 51,
+                "name": "result",
+                "range": [],
+                "type": "double"
+            }
+        ],
+        "power_series": [
+            {
+                "column": 28,
+                "file": "Mix-Synchrotron_2_var_037.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 21,
+                "name": "x",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Synchrotron_2_var_037.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 22,
+                "name": "sum",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Synchrotron_2_var_037.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 23,
+                "name": "term",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 0,
+                "file": "Mix-Synchrotron_2_var_037.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 0,
+                "name": "ret.",
+                "range": [],
+                "type": "double"
+            }
+        ]
+    }
+}

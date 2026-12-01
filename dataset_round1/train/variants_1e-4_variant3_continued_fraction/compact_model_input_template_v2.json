@@ -1,0 +1,247 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-4"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n/* Variant 3: Continued fraction for Ai'/Ai, then recover Ai' using scaled Ai from asymptotic. */\n\nstatic double ai_scaled(double x) {\n    /* Simple asymptotic scaled Ai(x) ~ 1/(2 sqrt(pi) x^{1/4}) exp(-2/3 x^{3/2}) */\n    double t = sqrt(x);\n    return (1.0 / (2.0 * sqrt(M_PI))) * pow(x, -0.25) * exp(-2.0 * x * t / 3.0);\n}\n\nstatic double cfrac_ai_prime_over_ai(double x) {\n    /* Lentz-Thompson-Barnett for continued fraction of Ai'/Ai for x>0 */\n    double tiny = 1e-30;\n    double f = 0.0;\n    double C = tiny;\n    double D = 0.0;\n    for (int k = 1; k < 200; ++k) {\n        double a = (k % 2 == 1) ? 0.0 : (k / 2.0) * x;\n        double b = (k % 2 == 1) ? 1.0 : -1.0;\n        D = b + a * D;\n        if (fabs(D) < tiny) D = tiny;\n        C = b + a / C;\n        if (fabs(C) < tiny) C = tiny;\n        D = 1.0 / D;\n        double delta = C * D;\n        f = (k == 1) ? delta : f * delta;\n        if (fabs(delta - 1.0) < 1e-12) break;\n    }\n    return -f * sqrt(x); /* rough mapping, serves as a stress kernel */\n}\n\nstatic double airy_ai_prime_cf(double x) {\n    if (x <= 0.0) {\n        /* Fallback small-x Taylor */\n        double x2 = x * x;\n        double x3 = x2 * x;\n        return -0.2588194037928068 + 0.0 * x + 0.1294097018964034 * x2 - 0.0238095238095238 * x3;\n    }\n    double ai_scaled_val = ai_scaled(x);\n    double ratio = cfrac_ai_prime_over_ai(x);\n    double ai_unscaled = ai_scaled_val * exp(2.0 * x * sqrt(x) / 3.0); /* undo scale */\n    return ratio * ai_unscaled;\n}\n\nint main(void) {\n    double acc = 0.0;\n    for (int i = 0; i < 200000; ++i) {\n        double x = 0.1 + 0.00001 * (i % 100);\n        acc += airy_ai_prime_cf(x);\n    }\n    printf(\"%.13e\\n\", acc);\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_6a8bf477ab5f",
+      "kind": "call",
+      "func": "ai_scaled",
+      "symbol": "sqrt",
+      "anchor": "double t = sqrt(x);"
+    },
+    {
+      "id": "E_65be47603725",
+      "kind": "call",
+      "func": "ai_scaled",
+      "symbol": "sqrt",
+      "anchor": "return (1.0 / (2.0 * sqrt(M_PI))) * pow(x, -0"
+    },
+    {
+      "id": "E_bd3684cf0280",
+      "kind": "call",
+      "func": "ai_scaled",
+      "symbol": "pow",
+      "anchor": "/ (2.0 * sqrt(M_PI))) * pow(x, -0.25) * exp(-2.0"
+    },
+    {
+      "id": "E_4a3535d4cef0",
+      "kind": "call",
+      "func": "ai_scaled",
+      "symbol": "exp",
+      "anchor": "PI))) * pow(x, -0.25) * exp(-2.0 * x * t / 3.0);"
+    },
+    {
+      "id": "E_ddbaee4531be",
+      "kind": "call",
+      "func": "airy_ai_prime_cf",
+      "symbol": "ai_scaled",
+      "anchor": "double ai_scaled_val = ai_scaled(x);"
+    },
+    {
+      "id": "E_bbab53398c71",
+      "kind": "call",
+      "func": "airy_ai_prime_cf",
+      "symbol": "cfrac_ai_prime_over_ai",
+      "anchor": "double ratio = cfrac_ai_prime_over_ai(x"
+    },
+    {
+      "id": "E_d7bc222f6e16",
+      "kind": "call",
+      "func": "airy_ai_prime_cf",
+      "symbol": "sqrt",
+      "anchor": "led_val * exp(2.0 * x * sqrt(x) / 3.0); /* undo"
+    },
+    {
+      "id": "E_76ec22c18391",
+      "kind": "call",
+      "func": "airy_ai_prime_cf",
+      "symbol": "exp",
+      "anchor": "caled = ai_scaled_val * exp(2.0 * x * sqrt(x) /"
+    },
+    {
+      "id": "E_1378a65fc151",
+      "kind": "call",
+      "func": "cfrac_ai_prime_over_ai",
+      "symbol": "sqrt",
+      "anchor": "return -f * sqrt(x); /* rough mappin"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "airy_ai_prime_cf",
+      "anchor": "acc += airy_ai_prime_cf(x);"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", acc);"
+    },
+    {
+      "id": "E_3199515ab2cb",
+      "kind": "var",
+      "func": "ai_scaled",
+      "symbol": "x",
+      "anchor": "double ai_scaled(double x) {"
+    },
+    {
+      "id": "E_b847224441a2",
+      "kind": "var",
+      "func": "ai_scaled",
+      "symbol": "t",
+      "anchor": "double t = sqrt(x);"
+    },
+    {
+      "id": "E_36f22c64f670",
+      "kind": "var",
+      "func": "ai_scaled",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_73015adea296",
+      "kind": "var",
+      "func": "airy_ai_prime_cf",
+      "symbol": "x",
+      "anchor": "airy_ai_prime_cf(double x) {"
+    },
+    {
+      "id": "E_ef3600dcab2a",
+      "kind": "var",
+      "func": "airy_ai_prime_cf",
+      "symbol": "x2",
+      "anchor": "double x2 = x * x;"
+    },
+    {
+      "id": "E_aaf13c5278aa",
+      "kind": "var",
+      "func": "airy_ai_prime_cf",
+      "symbol": "x3",
+      "anchor": "double x3 = x2 * x;"
+    },
+    {
+      "id": "E_5945b9dc4eda",
+      "kind": "var",
+      "func": "airy_ai_prime_cf",
+      "symbol": "ai_scaled_val",
+      "anchor": "double ai_scaled_val = ai_scale"
+    },
+    {
+      "id": "E_3d88eb818555",
+      "kind": "var",
+      "func": "airy_ai_prime_cf",
+      "symbol": "ratio",
+      "anchor": "double ratio = cfrac_ai_prime_o"
+    },
+    {
+      "id": "E_85c06006e40b",
+      "kind": "var",
+      "func": "airy_ai_prime_cf",
+      "symbol": "ai_unscaled",
+      "anchor": "double ai_unscaled = ai_scaled_"
+    },
+    {
+      "id": "E_f8804a781a7c",
+      "kind": "var",
+      "func": "airy_ai_prime_cf",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_48bdaabe26ae",
+      "kind": "var",
+      "func": "cfrac_ai_prime_over_ai",
+      "symbol": "x",
+      "anchor": "ai_prime_over_ai(double x) {"
+    },
+    {
+      "id": "E_f46087cac35e",
+      "kind": "var",
+      "func": "cfrac_ai_prime_over_ai",
+      "symbol": "tiny",
+      "anchor": "double tiny = 1e-30;"
+    },
+    {
+      "id": "E_60dc8d8f4ddc",
+      "kind": "var",
+      "func": "cfrac_ai_prime_over_ai",
+      "symbol": "f",
+      "anchor": "double f = 0.0;"
+    },
+    {
+      "id": "E_a91c4087f08e",
+      "kind": "var",
+      "func": "cfrac_ai_prime_over_ai",
+      "symbol": "C",
+      "anchor": "double C = tiny;"
+    },
+    {
+      "id": "E_c547f8e7a98d",
+      "kind": "var",
+      "func": "cfrac_ai_prime_over_ai",
+      "symbol": "D",
+      "anchor": "double D = 0.0;"
+    },
+    {
+      "id": "E_1081a848ce9f",
+      "kind": "var",
+      "func": "cfrac_ai_prime_over_ai",
+      "symbol": "a",
+      "anchor": "double a = (k % 2 == 1) ? 0.0 :"
+    },
+    {
+      "id": "E_4d62380530e7",
+      "kind": "var",
+      "func": "cfrac_ai_prime_over_ai",
+      "symbol": "b",
+      "anchor": "double b = (k % 2 == 1) ? 1.0 :"
+    },
+    {
+      "id": "E_d0d4738f4c91",
+      "kind": "var",
+      "func": "cfrac_ai_prime_over_ai",
+      "symbol": "delta",
+      "anchor": "double delta = C * D;"
+    },
+    {
+      "id": "E_6278d1176597",
+      "kind": "var",
+      "func": "cfrac_ai_prime_over_ai",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "acc",
+      "anchor": "double acc = 0.0;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "x",
+      "anchor": "double x = 0.1 + 0.00001 * (i %"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

@@ -1,0 +1,227 @@
+{
+    "calls": {
+        "init_array": null,
+        "kernel_trisolv": null,
+        "main": [
+            {
+                "column": 34,
+                "file": "trisolv.c",
+                "line": 89,
+                "type": "calloc"
+            },
+            {
+                "column": 34,
+                "file": "trisolv.c",
+                "line": 90,
+                "type": "calloc"
+            },
+            {
+                "column": 34,
+                "file": "trisolv.c",
+                "line": 91,
+                "type": "calloc"
+            },
+            {
+                "column": 3,
+                "file": "trisolv.c",
+                "line": 94,
+                "type": "init_array"
+            },
+            {
+                "column": 3,
+                "file": "trisolv.c",
+                "line": 97,
+                "type": "kernel_trisolv"
+            },
+            {
+                "column": 3,
+                "file": "trisolv.c",
+                "line": 101,
+                "type": "print_array"
+            },
+            {
+                "column": 3,
+                "file": "trisolv.c",
+                "line": 104,
+                "type": "free"
+            },
+            {
+                "column": 3,
+                "file": "trisolv.c",
+                "line": 105,
+                "type": "free"
+            },
+            {
+                "column": 3,
+                "file": "trisolv.c",
+                "line": 106,
+                "type": "free"
+            }
+        ],
+        "print_array": [
+            {
+                "column": 22,
+                "file": "trisolv.c",
+                "line": 62,
+                "type": "sqrt"
+            },
+            {
+                "column": 3,
+                "file": "trisolv.c",
+                "line": 62,
+                "type": "printf"
+            }
+        ]
+    },
+    "global": null,
+    "local": {
+        "init_array": [
+            {
+                "column": 17,
+                "file": "trisolv.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 28,
+                "name": "L",
+                "range": [],
+                "type": "float*"
+            },
+            {
+                "column": 17,
+                "file": "trisolv.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 29,
+                "name": "x",
+                "range": [],
+                "type": "float*"
+            },
+            {
+                "column": 17,
+                "file": "trisolv.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 30,
+                "name": "b",
+                "range": [],
+                "type": "float*"
+            }
+        ],
+        "kernel_trisolv": [
+            {
+                "column": 17,
+                "file": "trisolv.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 69,
+                "name": "L",
+                "range": [],
+                "type": "float*"
+            },
+            {
+                "column": 17,
+                "file": "trisolv.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 70,
+                "name": "x",
+                "range": [],
+                "type": "float*"
+            },
+            {
+                "column": 17,
+                "file": "trisolv.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 71,
+                "name": "b",
+                "range": [],
+                "type": "float*"
+            }
+        ],
+        "main": [
+            {
+                "column": 16,
+                "file": "trisolv.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 89,
+                "name": "L",
+                "range": [],
+                "type": "float*"
+            },
+            {
+                "column": 16,
+                "file": "trisolv.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 90,
+                "name": "x",
+                "range": [],
+                "type": "float*"
+            },
+            {
+                "column": 16,
+                "file": "trisolv.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 91,
+                "name": "b",
+                "range": [],
+                "type": "long double*"
+            }
+        ],
+        "print_array": [
+            {
+                "column": 17,
+                "file": "trisolv.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 47,
+                "name": "x",
+                "range": [],
+                "type": "float*"
+            },
+            {
+                "column": 15,
+                "file": "trisolv.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 51,
+                "name": "sumsq",
+                "range": [],
+                "type": "float"
+            },
+            {
+                "column": 15,
+                "file": "trisolv.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 52,
+                "name": "count",
+                "range": [],
+                "type": "float"
+            },
+            {
+                "column": 15,
+                "file": "trisolv.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 53,
+                "name": "maxabs",
+                "range": [],
+                "type": "float"
+            },
+            {
+                "column": 19,
+                "file": "trisolv.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 56,
+                "name": "v",
+                "range": [],
+                "type": "float"
+            }
+        ]
+    }
+}

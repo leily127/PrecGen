@@ -1,0 +1,388 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260329/dataset_round1/train/variants_1e-4_variant8_vectorized/base_config.json",
+  "entity_count": 20,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_1a8da8579259",
+      "path": "calls.hartmann3[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant8_vectorized.c",
+      "line": 11,
+      "column": 19,
+      "isParam": null,
+      "current_type": "exp",
+      "allowed_types": [
+        "exp",
+        "expf",
+        "expl"
+      ]
+    },
+    {
+      "id": "E_94ea3d15064b",
+      "path": "calls.hartmann3[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant8_vectorized.c",
+      "line": 12,
+      "column": 19,
+      "isParam": null,
+      "current_type": "exp",
+      "allowed_types": [
+        "exp",
+        "expf",
+        "expl"
+      ]
+    },
+    {
+      "id": "E_7ac19dd881fb",
+      "path": "calls.hartmann3[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant8_vectorized.c",
+      "line": 13,
+      "column": 19,
+      "isParam": null,
+      "current_type": "exp",
+      "allowed_types": [
+        "exp",
+        "expf",
+        "expl"
+      ]
+    },
+    {
+      "id": "E_b32367ee1a54",
+      "path": "calls.hartmann3[3].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant8_vectorized.c",
+      "line": 14,
+      "column": 19,
+      "isParam": null,
+      "current_type": "exp",
+      "allowed_types": [
+        "exp",
+        "expf",
+        "expl"
+      ]
+    },
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant8_vectorized.c",
+      "line": 26,
+      "column": 20,
+      "isParam": null,
+      "current_type": "hartmann3",
+      "allowed_types": [
+        "hartmann3"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant8_vectorized.c",
+      "line": 29,
+      "column": 5,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_5ef939652caa",
+      "path": "local.hartmann3[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x1",
+      "file": "variant8_vectorized.c",
+      "line": 6,
+      "column": 32,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_dbbc0cead834",
+      "path": "local.hartmann3[10].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "exp4",
+      "file": "variant8_vectorized.c",
+      "line": 14,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_abfe4d73de39",
+      "path": "local.hartmann3[11].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "variant8_vectorized.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_683101b591cd",
+      "path": "local.hartmann3[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x2",
+      "file": "variant8_vectorized.c",
+      "line": 6,
+      "column": 43,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_98084cbcdaa8",
+      "path": "local.hartmann3[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x3",
+      "file": "variant8_vectorized.c",
+      "line": 6,
+      "column": 54,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_089021718952",
+      "path": "local.hartmann3[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "e1",
+      "file": "variant8_vectorized.c",
+      "line": 7,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_1f3075fdbbd3",
+      "path": "local.hartmann3[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "e2",
+      "file": "variant8_vectorized.c",
+      "line": 8,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_32e12bc923d7",
+      "path": "local.hartmann3[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "e3",
+      "file": "variant8_vectorized.c",
+      "line": 9,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_baa0c89f5fa1",
+      "path": "local.hartmann3[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "e4",
+      "file": "variant8_vectorized.c",
+      "line": 10,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_0840130efac0",
+      "path": "local.hartmann3[7].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "exp1",
+      "file": "variant8_vectorized.c",
+      "line": 11,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_82b2426cd3f5",
+      "path": "local.hartmann3[8].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "exp2",
+      "file": "variant8_vectorized.c",
+      "line": 12,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_0b1246515da4",
+      "path": "local.hartmann3[9].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "exp3",
+      "file": "variant8_vectorized.c",
+      "line": 13,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "xs",
+      "file": "variant8_vectorized.c",
+      "line": 19,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double[24]",
+      "allowed_types": [
+        "__fp16[24]",
+        "float[24]",
+        "double[24]",
+        "long double[24]",
+        "double-double[24]"
+      ]
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "path": "local.main[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "acc",
+      "file": "variant8_vectorized.c",
+      "line": 23,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    }
+  ]
+}

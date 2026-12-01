@@ -1,0 +1,226 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-8"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n#include <stdlib.h>\n\n/* Variant 3: Lead-lag with noise in measurement. */\n\nstatic double randn(void) {\n    double u1 = rand() / (double)RAND_MAX;\n    double u2 = rand() / (double)RAND_MAX;\n    return sqrt(-2.0 * log(u1 + 1e-12)) * cos(2.0 * M_PI * u2);\n}\n\nstatic double simulate(double y, double yd) {\n    double eps = 0.01;\n    double Ac00 = 0.499;\n    double Ac01 = -0.05;\n    double Ac10 = 0.01;\n    double Ac11 = 1.0;\n    double Bc0 = 1.0;\n    double Cc0 = 564.48;\n    double xc0 = 0.0, xc1 = 0.0;\n    double e = 1.0;\n    while (e > eps) {\n        double v = y - yd + 0.1 * randn();\n        double yc = fmax(-1.0, fmin(1.0, v));\n        xc0 = (Ac00 * xc0) + ((Ac01 * xc1) + (Bc0 * yc));\n        xc1 = (Ac10 * xc0) + ((Ac11 * xc1));\n        e = fabs((yc - xc1));\n    }\n    double yc_out = Cc0 * xc0;\n    return yc_out;\n}\n\nint main(void) {\n    srand(999);\n    double acc = 0.0;\n    for (int i = 0; i < 200000; ++i) acc += simulate(50.0, 60.0);\n    printf(\"%.13e\\n\", acc);\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "srand",
+      "anchor": "srand(999);"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "simulate",
+      "anchor": "i < 200000; ++i) acc += simulate(50.0, 60.0);"
+    },
+    {
+      "id": "E_7d93576ef17b",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", acc);"
+    },
+    {
+      "id": "E_d6bdf2432e36",
+      "kind": "call",
+      "func": "randn",
+      "symbol": "rand",
+      "anchor": "double u1 = rand() / (double)RAND_MA"
+    },
+    {
+      "id": "E_42d390b9d571",
+      "kind": "call",
+      "func": "randn",
+      "symbol": "rand",
+      "anchor": "double u2 = rand() / (double)RAND_MA"
+    },
+    {
+      "id": "E_093982a78134",
+      "kind": "call",
+      "func": "randn",
+      "symbol": "log",
+      "anchor": "return sqrt(-2.0 * log(u1 + 1e-12)) * cos(2"
+    },
+    {
+      "id": "E_65851f5b5e6d",
+      "kind": "call",
+      "func": "randn",
+      "symbol": "sqrt",
+      "anchor": "return sqrt(-2.0 * log(u1 + 1e-"
+    },
+    {
+      "id": "E_1ccf0748e5c7",
+      "kind": "call",
+      "func": "randn",
+      "symbol": "cos",
+      "anchor": ".0 * log(u1 + 1e-12)) * cos(2.0 * M_PI * u2);"
+    },
+    {
+      "id": "E_9225a2ef900e",
+      "kind": "call",
+      "func": "simulate",
+      "symbol": "randn",
+      "anchor": "uble v = y - yd + 0.1 * randn();"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "acc",
+      "anchor": "double acc = 0.0;"
+    },
+    {
+      "id": "E_a263c6d3fb45",
+      "kind": "var",
+      "func": "randn",
+      "symbol": "u1",
+      "anchor": "double u1 = rand() / (double)RA"
+    },
+    {
+      "id": "E_91aaab439505",
+      "kind": "var",
+      "func": "randn",
+      "symbol": "u2",
+      "anchor": "double u2 = rand() / (double)RA"
+    },
+    {
+      "id": "E_c08dad8097b4",
+      "kind": "var",
+      "func": "randn",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_3b811b169e4f",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "y",
+      "anchor": "double simulate(double y, double yd) {"
+    },
+    {
+      "id": "E_a49ad81a11a1",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "xc1",
+      "anchor": "double xc0 = 0.0, xc1 = 0.0;"
+    },
+    {
+      "id": "E_e1f490a4ff3d",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "e",
+      "anchor": "double e = 1.0;"
+    },
+    {
+      "id": "E_144b1d718525",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "v",
+      "anchor": "double v = y - yd + 0.1 * randn"
+    },
+    {
+      "id": "E_0211744ba824",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "yc",
+      "anchor": "double yc = fmax(-1.0, fmin(1.0"
+    },
+    {
+      "id": "E_c92eca75b188",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "yc_out",
+      "anchor": "double yc_out = Cc0 * xc0;"
+    },
+    {
+      "id": "E_b3c0e051c75f",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_432e9493e8c0",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "yd",
+      "anchor": "mulate(double y, double yd) {"
+    },
+    {
+      "id": "E_11565f5bf30c",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "eps",
+      "anchor": "double eps = 0.01;"
+    },
+    {
+      "id": "E_a9c2650b7f07",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "Ac00",
+      "anchor": "double Ac00 = 0.499;"
+    },
+    {
+      "id": "E_2144807fa1f7",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "Ac01",
+      "anchor": "double Ac01 = -0.05;"
+    },
+    {
+      "id": "E_e01da4b49b5d",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "Ac10",
+      "anchor": "double Ac10 = 0.01;"
+    },
+    {
+      "id": "E_8e3b83259df5",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "Ac11",
+      "anchor": "double Ac11 = 1.0;"
+    },
+    {
+      "id": "E_fe0bf9a4c834",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "Bc0",
+      "anchor": "double Bc0 = 1.0;"
+    },
+    {
+      "id": "E_2cdd93793507",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "Cc0",
+      "anchor": "double Cc0 = 564.48;"
+    },
+    {
+      "id": "E_f188926b797d",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "xc0",
+      "anchor": "double xc0 = 0.0, xc1 = 0.0;"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

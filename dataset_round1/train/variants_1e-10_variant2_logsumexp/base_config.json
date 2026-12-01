@@ -1,0 +1,231 @@
+{
+    "calls": {
+        "hartmann3_lse": [
+            {
+                "column": 23,
+                "file": "variant2_logsumexp.c",
+                "line": 11,
+                "type": "log"
+            },
+            {
+                "column": 23,
+                "file": "variant2_logsumexp.c",
+                "line": 12,
+                "type": "log"
+            },
+            {
+                "column": 23,
+                "file": "variant2_logsumexp.c",
+                "line": 13,
+                "type": "log"
+            },
+            {
+                "column": 23,
+                "file": "variant2_logsumexp.c",
+                "line": 14,
+                "type": "log"
+            },
+            {
+                "column": 16,
+                "file": "variant2_logsumexp.c",
+                "line": 16,
+                "type": "exp"
+            },
+            {
+                "column": 30,
+                "file": "variant2_logsumexp.c",
+                "line": 16,
+                "type": "exp"
+            },
+            {
+                "column": 44,
+                "file": "variant2_logsumexp.c",
+                "line": 16,
+                "type": "exp"
+            },
+            {
+                "column": 58,
+                "file": "variant2_logsumexp.c",
+                "line": 16,
+                "type": "exp"
+            },
+            {
+                "column": 13,
+                "file": "variant2_logsumexp.c",
+                "line": 17,
+                "type": "exp"
+            }
+        ],
+        "main": [
+            {
+                "column": 16,
+                "file": "variant2_logsumexp.c",
+                "line": 23,
+                "type": "hartmann3_lse"
+            },
+            {
+                "column": 5,
+                "file": "variant2_logsumexp.c",
+                "line": 25,
+                "type": "printf"
+            }
+        ]
+    },
+    "global": null,
+    "local": {
+        "hartmann3_lse": [
+            {
+                "column": 36,
+                "file": "variant2_logsumexp.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 6,
+                "name": "x1",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 47,
+                "file": "variant2_logsumexp.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 6,
+                "name": "x2",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 58,
+                "file": "variant2_logsumexp.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 6,
+                "name": "x3",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "variant2_logsumexp.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 7,
+                "name": "e1",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "variant2_logsumexp.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 8,
+                "name": "e2",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "variant2_logsumexp.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 9,
+                "name": "e3",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "variant2_logsumexp.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 10,
+                "name": "e4",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "variant2_logsumexp.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 11,
+                "name": "t1",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "variant2_logsumexp.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 12,
+                "name": "t2",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "variant2_logsumexp.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 13,
+                "name": "t3",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "variant2_logsumexp.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 14,
+                "name": "t4",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "variant2_logsumexp.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 15,
+                "name": "m",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "variant2_logsumexp.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 16,
+                "name": "s",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 0,
+                "file": "variant2_logsumexp.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 0,
+                "name": "ret.",
+                "range": [],
+                "type": "double"
+            }
+        ],
+        "main": [
+            {
+                "column": 12,
+                "file": "variant2_logsumexp.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 21,
+                "name": "acc",
+                "range": [],
+                "type": "double"
+            }
+        ]
+    }
+}

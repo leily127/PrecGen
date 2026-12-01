@@ -1,0 +1,124 @@
+{
+  "edits": [
+    {
+      "id": "E_0a48ca1b8f10",
+      "type": "float"
+    },
+    {
+      "id": "E_2f7f87a01758",
+      "type": "float"
+    },
+    {
+      "id": "E_52850e61a911",
+      "type": "float"
+    },
+    {
+      "id": "E_566aad0791df",
+      "type": "float"
+    },
+    {
+      "id": "E_5a2c4eb3681c",
+      "type": "float"
+    },
+    {
+      "id": "E_5b75c1f2fdb7",
+      "type": "sinf"
+    },
+    {
+      "id": "E_60085d3774a1",
+      "type": "cosf"
+    },
+    {
+      "id": "E_742301f56082",
+      "type": "float"
+    },
+    {
+      "id": "E_848995bb6608",
+      "type": "float"
+    },
+    {
+      "id": "E_8d48470af039",
+      "type": "float"
+    },
+    {
+      "id": "E_8f0de6620403",
+      "type": "float"
+    },
+    {
+      "id": "E_94e5e70b7e12",
+      "type": "float"
+    },
+    {
+      "id": "E_95305e235cdb",
+      "type": "float"
+    },
+    {
+      "id": "E_955b56c5eb5b",
+      "type": "float"
+    },
+    {
+      "id": "E_ae1ddeacbf61",
+      "type": "cosf"
+    },
+    {
+      "id": "E_b0aebf9ba3ee",
+      "type": "float"
+    },
+    {
+      "id": "E_b3ba977585a6",
+      "type": "float"
+    },
+    {
+      "id": "E_c3720d921189",
+      "type": "cosf"
+    },
+    {
+      "id": "E_c9f4727db745",
+      "type": "float"
+    },
+    {
+      "id": "E_cc3ec8dc085f",
+      "type": "float"
+    },
+    {
+      "id": "E_cf11e68d0a9d",
+      "type": "float"
+    },
+    {
+      "id": "E_d398fdf63f21",
+      "type": "float"
+    },
+    {
+      "id": "E_d4a5fbf085b9",
+      "type": "sinf"
+    },
+    {
+      "id": "E_db2698175d2e",
+      "type": "float"
+    },
+    {
+      "id": "E_dbe81ae6bcbd",
+      "type": "float"
+    },
+    {
+      "id": "E_dfa4d247f2b4",
+      "type": "float"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "type": "float"
+    },
+    {
+      "id": "E_e6821996de10",
+      "type": "float"
+    },
+    {
+      "id": "E_ec3b53ea8101",
+      "type": "sinf"
+    },
+    {
+      "id": "E_f45078fb94f0",
+      "type": "float"
+    }
+  ]
+}

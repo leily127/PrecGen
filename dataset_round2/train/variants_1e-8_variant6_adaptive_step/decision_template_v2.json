@@ -1,0 +1,401 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260329/dataset_round2/train/variants_1e-8_variant6_adaptive_step/base_config.json",
+  "entity_count": 21,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_06e7c5328508",
+      "path": "calls.arclen_adaptive[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant6_adaptive_step.c",
+      "line": 21,
+      "column": 39,
+      "isParam": null,
+      "current_type": "sin",
+      "allowed_types": [
+        "sin",
+        "sinf",
+        "sinl"
+      ]
+    },
+    {
+      "id": "E_48eb8bb4b309",
+      "path": "calls.arclen_adaptive[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant6_adaptive_step.c",
+      "line": 23,
+      "column": 21,
+      "isParam": null,
+      "current_type": "fun",
+      "allowed_types": [
+        "fun"
+      ]
+    },
+    {
+      "id": "E_7626092649e4",
+      "path": "calls.arclen_adaptive[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant6_adaptive_step.c",
+      "line": 24,
+      "column": 21,
+      "isParam": null,
+      "current_type": "fun",
+      "allowed_types": [
+        "fun"
+      ]
+    },
+    {
+      "id": "E_a44e7b1dddc8",
+      "path": "calls.arclen_adaptive[3].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant6_adaptive_step.c",
+      "line": 26,
+      "column": 14,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_3a6dee252d10",
+      "path": "calls.fun[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant6_adaptive_step.c",
+      "line": 11,
+      "column": 14,
+      "isParam": null,
+      "current_type": "sin",
+      "allowed_types": [
+        "sin",
+        "sinf",
+        "sinl"
+      ]
+    },
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant6_adaptive_step.c",
+      "line": 34,
+      "column": 43,
+      "isParam": null,
+      "current_type": "arclen_adaptive",
+      "allowed_types": [
+        "arclen_adaptive"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant6_adaptive_step.c",
+      "line": 35,
+      "column": 5,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_93b41efe34b5",
+      "path": "local.arclen_adaptive[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "a",
+      "file": "variant6_adaptive_step.c",
+      "line": 17,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_410db2ef0323",
+      "path": "local.arclen_adaptive[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "b",
+      "file": "variant6_adaptive_step.c",
+      "line": 17,
+      "column": 21,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_de61f60dee54",
+      "path": "local.arclen_adaptive[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "variant6_adaptive_step.c",
+      "line": 18,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_6282ab25cef5",
+      "path": "local.arclen_adaptive[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "s",
+      "file": "variant6_adaptive_step.c",
+      "line": 19,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_2b3d8dbfdea7",
+      "path": "local.arclen_adaptive[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "h",
+      "file": "variant6_adaptive_step.c",
+      "line": 21,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_04043e0e8605",
+      "path": "local.arclen_adaptive[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "f0",
+      "file": "variant6_adaptive_step.c",
+      "line": 23,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_1285e479f625",
+      "path": "local.arclen_adaptive[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "f1",
+      "file": "variant6_adaptive_step.c",
+      "line": 24,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_aadc42884bf7",
+      "path": "local.arclen_adaptive[7].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "d",
+      "file": "variant6_adaptive_step.c",
+      "line": 25,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_d062dd9fff58",
+      "path": "local.arclen_adaptive[8].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "variant6_adaptive_step.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_62e12f258ddc",
+      "path": "local.fun[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "variant6_adaptive_step.c",
+      "line": 6,
+      "column": 26,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_eba5bd4d91c2",
+      "path": "local.fun[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "t",
+      "file": "variant6_adaptive_step.c",
+      "line": 7,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_810d912e2709",
+      "path": "local.fun[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "d",
+      "file": "variant6_adaptive_step.c",
+      "line": 8,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_abad4c952249",
+      "path": "local.fun[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "variant6_adaptive_step.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "acc",
+      "file": "variant6_adaptive_step.c",
+      "line": 33,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    }
+  ]
+}

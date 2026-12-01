@@ -1,0 +1,489 @@
+{
+    "calls": {
+        "airy_deriv_scaled_asymptotic": [
+            {
+                "column": 25,
+                "file": "Mix-Airy_der_var_015.c",
+                "line": 70,
+                "type": "sqrt"
+            },
+            {
+                "column": 42,
+                "file": "Mix-Airy_der_var_015.c",
+                "line": 72,
+                "type": "sqrt"
+            },
+            {
+                "column": 53,
+                "file": "Mix-Airy_der_var_015.c",
+                "line": 72,
+                "type": "pow"
+            },
+            {
+                "column": 22,
+                "file": "Mix-Airy_der_var_015.c",
+                "line": 75,
+                "type": "polynomial_eval"
+            },
+            {
+                "column": 35,
+                "file": "Mix-Airy_der_var_015.c",
+                "line": 77,
+                "type": "exp"
+            },
+            {
+                "column": 29,
+                "file": "Mix-Airy_der_var_015.c",
+                "line": 84,
+                "type": "sqrt"
+            },
+            {
+                "column": 27,
+                "file": "Mix-Airy_der_var_015.c",
+                "line": 86,
+                "type": "sin"
+            },
+            {
+                "column": 27,
+                "file": "Mix-Airy_der_var_015.c",
+                "line": 87,
+                "type": "cos"
+            },
+            {
+                "column": 26,
+                "file": "Mix-Airy_der_var_015.c",
+                "line": 90,
+                "type": "polynomial_eval"
+            },
+            {
+                "column": 26,
+                "file": "Mix-Airy_der_var_015.c",
+                "line": 91,
+                "type": "polynomial_eval"
+            },
+            {
+                "column": 47,
+                "file": "Mix-Airy_der_var_015.c",
+                "line": 96,
+                "type": "sqrt"
+            },
+            {
+                "column": 29,
+                "file": "Mix-Airy_der_var_015.c",
+                "line": 118,
+                "type": "sqrt"
+            },
+            {
+                "column": 28,
+                "file": "Mix-Airy_der_var_015.c",
+                "line": 120,
+                "type": "exp"
+            },
+            {
+                "column": 40,
+                "file": "Mix-Airy_der_var_015.c",
+                "line": 120,
+                "type": "sqrt"
+            },
+            {
+                "column": 33,
+                "file": "Mix-Airy_der_var_015.c",
+                "line": 125,
+                "type": "sqrt"
+            },
+            {
+                "column": 27,
+                "file": "Mix-Airy_der_var_015.c",
+                "line": 127,
+                "type": "cos"
+            },
+            {
+                "column": 40,
+                "file": "Mix-Airy_der_var_015.c",
+                "line": 127,
+                "type": "sqrt"
+            }
+        ],
+        "main": [
+            {
+                "column": 18,
+                "file": "Mix-Airy_der_var_015.c",
+                "line": 143,
+                "type": "airy_deriv_scaled_asymptotic"
+            },
+            {
+                "column": 9,
+                "file": "Mix-Airy_der_var_015.c",
+                "line": 147,
+                "type": "printf"
+            }
+        ],
+        "polynomial_eval": null
+    },
+    "global": [
+        {
+            "file": "Mix-Airy_der_var_015.c",
+            "isStatic": true,
+            "line": 17,
+            "name": "aip_large_pos_coeffs",
+            "type": "double[10]"
+        },
+        {
+            "file": "Mix-Airy_der_var_015.c",
+            "isStatic": true,
+            "line": 30,
+            "name": "aip_large_neg_coeffs",
+            "type": "double[10]"
+        }
+    ],
+    "local": {
+        "airy_deriv_scaled_asymptotic": [
+            {
+                "column": 41,
+                "file": "Mix-Airy_der_var_015.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 64,
+                "name": "x",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 61,
+                "file": "Mix-Airy_der_var_015.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 64,
+                "name": "mode",
+                "range": [],
+                "type": "precision_mode_t"
+            },
+            {
+                "column": 78,
+                "file": "Mix-Airy_der_var_015.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 64,
+                "name": "result",
+                "range": [],
+                "type": "sf_result*"
+            },
+            {
+                "column": 18,
+                "file": "Mix-Airy_der_var_015.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 65,
+                "name": "pi",
+                "range": [],
+                "type": "const double"
+            },
+            {
+                "column": 18,
+                "file": "Mix-Airy_der_var_015.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 66,
+                "name": "pi_3_4",
+                "range": [],
+                "type": "const double"
+            },
+            {
+                "column": 16,
+                "file": "Mix-Airy_der_var_015.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 70,
+                "name": "sqrt_x",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "Mix-Airy_der_var_015.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 71,
+                "name": "xi",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "Mix-Airy_der_var_015.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 72,
+                "name": "prefactor",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "Mix-Airy_der_var_015.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 75,
+                "name": "sum",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "Mix-Airy_der_var_015.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 83,
+                "name": "abs_x",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "Mix-Airy_der_var_015.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 84,
+                "name": "sqrt_abs_x",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "Mix-Airy_der_var_015.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 85,
+                "name": "xi",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "Mix-Airy_der_var_015.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 86,
+                "name": "sin_term",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "Mix-Airy_der_var_015.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 87,
+                "name": "cos_term",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "Mix-Airy_der_var_015.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 90,
+                "name": "sum_sin",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "Mix-Airy_der_var_015.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 91,
+                "name": "sum_cos",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "Mix-Airy_der_var_015.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 93,
+                "name": "sin_part",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "Mix-Airy_der_var_015.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 94,
+                "name": "cos_part",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 20,
+                "file": "Mix-Airy_der_var_015.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 105,
+                "name": "x2",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 20,
+                "file": "Mix-Airy_der_var_015.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 106,
+                "name": "x3",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 20,
+                "file": "Mix-Airy_der_var_015.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 107,
+                "name": "x4",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 20,
+                "file": "Mix-Airy_der_var_015.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 118,
+                "name": "sqrt_x",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 20,
+                "file": "Mix-Airy_der_var_015.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 119,
+                "name": "arg",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 20,
+                "file": "Mix-Airy_der_var_015.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 124,
+                "name": "abs_x",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 20,
+                "file": "Mix-Airy_der_var_015.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 125,
+                "name": "sqrt_abs_x",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 20,
+                "file": "Mix-Airy_der_var_015.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 126,
+                "name": "phase",
+                "range": [],
+                "type": "double"
+            }
+        ],
+        "main": [
+            {
+                "column": 12,
+                "file": "Mix-Airy_der_var_015.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 136,
+                "name": "x",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 22,
+                "file": "Mix-Airy_der_var_015.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 137,
+                "name": "mode",
+                "range": [],
+                "type": "precision_mode_t"
+            },
+            {
+                "column": 15,
+                "file": "Mix-Airy_der_var_015.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 138,
+                "name": "result",
+                "range": [],
+                "type": "sf_result"
+            }
+        ],
+        "polynomial_eval": [
+            {
+                "column": 45,
+                "file": "Mix-Airy_der_var_015.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 56,
+                "name": "coeffs",
+                "range": [],
+                "type": "const double*"
+            },
+            {
+                "column": 67,
+                "file": "Mix-Airy_der_var_015.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 56,
+                "name": "x",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Airy_der_var_015.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 57,
+                "name": "result",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 0,
+                "file": "Mix-Airy_der_var_015.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 0,
+                "name": "ret.",
+                "range": [],
+                "type": "double"
+            }
+        ]
+    },
+    "structs": {
+        "sf_result": [
+            {
+                "member_index": 0,
+                "type": "double"
+            },
+            {
+                "member_index": 1,
+                "type": "double"
+            }
+        ]
+    }
+}

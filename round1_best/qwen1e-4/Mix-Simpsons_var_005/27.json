@@ -1,0 +1,407 @@
+{
+  "calls": {
+    "fun": [
+      {
+        "column": 12,
+        "file": "Mix-Simpsons_var_005.c",
+        "line": 31,
+        "type": "sinf"
+      }
+    ],
+    "gauss_legendre_nodes_weights_4pt": [
+      {
+        "column": 27,
+        "file": "Mix-Simpsons_var_005.c",
+        "line": 9,
+        "type": "sqrtf"
+      },
+      {
+        "column": 47,
+        "file": "Mix-Simpsons_var_005.c",
+        "line": 10,
+        "type": "sqrtf"
+      },
+      {
+        "column": 24,
+        "file": "Mix-Simpsons_var_005.c",
+        "line": 10,
+        "type": "sqrtf"
+      },
+      {
+        "column": 47,
+        "file": "Mix-Simpsons_var_005.c",
+        "line": 11,
+        "type": "sqrtf"
+      },
+      {
+        "column": 24,
+        "file": "Mix-Simpsons_var_005.c",
+        "line": 11,
+        "type": "sqrtf"
+      },
+      {
+        "column": 46,
+        "file": "Mix-Simpsons_var_005.c",
+        "line": 12,
+        "type": "sqrtf"
+      },
+      {
+        "column": 23,
+        "file": "Mix-Simpsons_var_005.c",
+        "line": 12,
+        "type": "sqrtf"
+      },
+      {
+        "column": 46,
+        "file": "Mix-Simpsons_var_005.c",
+        "line": 13,
+        "type": "sqrtf"
+      },
+      {
+        "column": 23,
+        "file": "Mix-Simpsons_var_005.c",
+        "line": 13,
+        "type": "sqrtf"
+      },
+      {
+        "column": 31,
+        "file": "Mix-Simpsons_var_005.c",
+        "line": 15,
+        "type": "sqrtf"
+      },
+      {
+        "column": 31,
+        "file": "Mix-Simpsons_var_005.c",
+        "line": 16,
+        "type": "sqrtf"
+      },
+      {
+        "column": 31,
+        "file": "Mix-Simpsons_var_005.c",
+        "line": 17,
+        "type": "sqrtf"
+      },
+      {
+        "column": 31,
+        "file": "Mix-Simpsons_var_005.c",
+        "line": 18,
+        "type": "sqrtf"
+      }
+    ],
+    "main": [
+      {
+        "column": 5,
+        "file": "Mix-Simpsons_var_005.c",
+        "line": 42,
+        "type": "gauss_legendre_nodes_weights_4pt"
+      },
+      {
+        "column": 13,
+        "file": "Mix-Simpsons_var_005.c",
+        "line": 53,
+        "type": "gauss_legendre_nodes_weights_4pt"
+      },
+      {
+        "column": 49,
+        "file": "Mix-Simpsons_var_005.c",
+        "line": 56,
+        "type": "fun"
+      },
+      {
+        "column": 5,
+        "file": "Mix-Simpsons_var_005.c",
+        "line": 61,
+        "type": "printf"
+      }
+    ]
+  },
+  "global": null,
+  "local": {
+    "fun": [
+      {
+        "column": 19,
+        "file": "Mix-Simpsons_var_005.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 29,
+        "name": "x",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 18,
+        "file": "Mix-Simpsons_var_005.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 30,
+        "name": "pi",
+        "range": [],
+        "type": "const double"
+      },
+      {
+        "column": 0,
+        "file": "Mix-Simpsons_var_005.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 0,
+        "name": "ret.",
+        "range": [],
+        "type": "double"
+      }
+    ],
+    "gauss_legendre_nodes_weights_4pt": [
+      {
+        "column": 46,
+        "file": "Mix-Simpsons_var_005.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 8,
+        "name": "a",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 56,
+        "file": "Mix-Simpsons_var_005.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 8,
+        "name": "b",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 66,
+        "file": "Mix-Simpsons_var_005.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 8,
+        "name": "x",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 79,
+        "file": "Mix-Simpsons_var_005.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 8,
+        "name": "w",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 18,
+        "file": "Mix-Simpsons_var_005.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 9,
+        "name": "sqrt15",
+        "range": [],
+        "type": "const float"
+      },
+      {
+        "column": 18,
+        "file": "Mix-Simpsons_var_005.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 10,
+        "name": "t1",
+        "range": [],
+        "type": "const float"
+      },
+      {
+        "column": 18,
+        "file": "Mix-Simpsons_var_005.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 11,
+        "name": "t2",
+        "range": [],
+        "type": "const float"
+      },
+      {
+        "column": 18,
+        "file": "Mix-Simpsons_var_005.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 12,
+        "name": "t3",
+        "range": [],
+        "type": "const float"
+      },
+      {
+        "column": 18,
+        "file": "Mix-Simpsons_var_005.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 13,
+        "name": "t4",
+        "range": [],
+        "type": "const float"
+      },
+      {
+        "column": 18,
+        "file": "Mix-Simpsons_var_005.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 15,
+        "name": "w1",
+        "range": [],
+        "type": "const float"
+      },
+      {
+        "column": 18,
+        "file": "Mix-Simpsons_var_005.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 16,
+        "name": "w2",
+        "range": [],
+        "type": "const float"
+      },
+      {
+        "column": 18,
+        "file": "Mix-Simpsons_var_005.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 17,
+        "name": "w3",
+        "range": [],
+        "type": "const double"
+      },
+      {
+        "column": 18,
+        "file": "Mix-Simpsons_var_005.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 18,
+        "name": "w4",
+        "range": [],
+        "type": "const double"
+      },
+      {
+        "column": 12,
+        "file": "Mix-Simpsons_var_005.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 20,
+        "name": "c1",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "Mix-Simpsons_var_005.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 21,
+        "name": "c2",
+        "range": [],
+        "type": "double"
+      }
+    ],
+    "main": [
+      {
+        "column": 27,
+        "file": "Mix-Simpsons_var_005.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 34,
+        "name": "argv",
+        "range": [],
+        "type": "char**"
+      },
+      {
+        "column": 12,
+        "file": "Mix-Simpsons_var_005.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 37,
+        "name": "a",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 21,
+        "file": "Mix-Simpsons_var_005.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 37,
+        "name": "b",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "Mix-Simpsons_var_005.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 38,
+        "name": "total_integral",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "Mix-Simpsons_var_005.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 41,
+        "name": "x_local",
+        "range": [],
+        "type": "double[4]"
+      },
+      {
+        "column": 24,
+        "file": "Mix-Simpsons_var_005.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 41,
+        "name": "w_local",
+        "range": [],
+        "type": "double[4]"
+      },
+      {
+        "column": 20,
+        "file": "Mix-Simpsons_var_005.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 49,
+        "name": "sub_a",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 20,
+        "file": "Mix-Simpsons_var_005.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 50,
+        "name": "sub_b",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 20,
+        "file": "Mix-Simpsons_var_005.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 52,
+        "name": "x_scaled",
+        "range": [],
+        "type": "double[4]"
+      },
+      {
+        "column": 33,
+        "file": "Mix-Simpsons_var_005.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 52,
+        "name": "w_scaled",
+        "range": [],
+        "type": "double[4]"
+      }
+    ]
+  }
+}

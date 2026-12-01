@@ -1,0 +1,342 @@
+{
+    "calls": {
+        "init_array": [
+            {
+                "column": 34,
+                "file": "ilu_decomposition.c",
+                "line": 21,
+                "type": "calloc"
+            },
+            {
+                "column": 3,
+                "file": "ilu_decomposition.c",
+                "line": 27,
+                "type": "free"
+            }
+        ],
+        "kernel_ludcmp": null,
+        "main": [
+            {
+                "column": 34,
+                "file": "ilu_decomposition.c",
+                "line": 76,
+                "type": "calloc"
+            },
+            {
+                "column": 34,
+                "file": "ilu_decomposition.c",
+                "line": 77,
+                "type": "calloc"
+            },
+            {
+                "column": 34,
+                "file": "ilu_decomposition.c",
+                "line": 78,
+                "type": "calloc"
+            },
+            {
+                "column": 34,
+                "file": "ilu_decomposition.c",
+                "line": 79,
+                "type": "calloc"
+            },
+            {
+                "column": 3,
+                "file": "ilu_decomposition.c",
+                "line": 80,
+                "type": "init_array"
+            },
+            {
+                "column": 3,
+                "file": "ilu_decomposition.c",
+                "line": 81,
+                "type": "kernel_ludcmp"
+            },
+            {
+                "column": 3,
+                "file": "ilu_decomposition.c",
+                "line": 82,
+                "type": "print_array"
+            },
+            {
+                "column": 3,
+                "file": "ilu_decomposition.c",
+                "line": 83,
+                "type": "free"
+            },
+            {
+                "column": 19,
+                "file": "ilu_decomposition.c",
+                "line": 83,
+                "type": "free"
+            },
+            {
+                "column": 35,
+                "file": "ilu_decomposition.c",
+                "line": 83,
+                "type": "free"
+            },
+            {
+                "column": 51,
+                "file": "ilu_decomposition.c",
+                "line": 83,
+                "type": "free"
+            }
+        ],
+        "print_array": [
+            {
+                "column": 22,
+                "file": "ilu_decomposition.c",
+                "line": 41,
+                "type": "sqrt"
+            },
+            {
+                "column": 3,
+                "file": "ilu_decomposition.c",
+                "line": 41,
+                "type": "printf"
+            }
+        ]
+    },
+    "global": null,
+    "local": {
+        "init_array": [
+            {
+                "column": 45,
+                "file": "ilu_decomposition.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 9,
+                "name": "A",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 61,
+                "file": "ilu_decomposition.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 9,
+                "name": "b",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 77,
+                "file": "ilu_decomposition.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 9,
+                "name": "x",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 93,
+                "file": "ilu_decomposition.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 9,
+                "name": "y",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 15,
+                "file": "ilu_decomposition.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 11,
+                "name": "fn",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "ilu_decomposition.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 21,
+                "name": "B",
+                "range": [],
+                "type": "double*"
+            }
+        ],
+        "kernel_ludcmp": [
+            {
+                "column": 47,
+                "file": "ilu_decomposition.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 44,
+                "name": "A",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 63,
+                "file": "ilu_decomposition.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 44,
+                "name": "b",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 79,
+                "file": "ilu_decomposition.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 44,
+                "name": "x",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 95,
+                "file": "ilu_decomposition.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 44,
+                "name": "y",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 15,
+                "file": "ilu_decomposition.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 46,
+                "name": "tau",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 19,
+                "file": "ilu_decomposition.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 49,
+                "name": "w",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 17,
+                "file": "ilu_decomposition.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 63,
+                "name": "sum",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 17,
+                "file": "ilu_decomposition.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 68,
+                "name": "sum",
+                "range": [],
+                "type": "double"
+            }
+        ],
+        "main": [
+            {
+                "column": 16,
+                "file": "ilu_decomposition.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 76,
+                "name": "A",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 16,
+                "file": "ilu_decomposition.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 77,
+                "name": "b",
+                "range": [],
+                "type": "long double*"
+            },
+            {
+                "column": 16,
+                "file": "ilu_decomposition.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 78,
+                "name": "x",
+                "range": [],
+                "type": "long double*"
+            },
+            {
+                "column": 16,
+                "file": "ilu_decomposition.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 79,
+                "name": "y",
+                "range": [],
+                "type": "long double*"
+            }
+        ],
+        "print_array": [
+            {
+                "column": 45,
+                "file": "ilu_decomposition.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 30,
+                "name": "x",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 15,
+                "file": "ilu_decomposition.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 32,
+                "name": "sumsq",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 15,
+                "file": "ilu_decomposition.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 33,
+                "name": "count",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 15,
+                "file": "ilu_decomposition.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 34,
+                "name": "maxabs",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 17,
+                "file": "ilu_decomposition.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 36,
+                "name": "v",
+                "range": [],
+                "type": "double"
+            }
+        ]
+    }
+}

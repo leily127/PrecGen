@@ -1,0 +1,296 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-6"
+  },
+  "source_code": "#include <stdio.h>\n#include <gsl/gsl_math.h>\n#include <gsl/gsl_errno.h>\n#include <gsl/gsl_sf_log.h>\n\n#include <time.h>\n#include <stdbool.h>\n\n#include \"error.h\"\n\nstruct cheb_series_struct {\n  double * c;   /* coefficients                */\n  int order;    /* order of expansion          */\n  double a;     /* lower interval point        */\n  double b;     /* upper interval point        */\n  int order_sp; /* effective single precision order */\n};\ntypedef struct cheb_series_struct cheb_series;\n\nstatic inline int cheb_eval_e(const cheb_series * cs, const double x, gsl_sf_result * result)\n{\n  int j;\n  double d  = 0.0;\n  double dd = 0.0;\n\n  double y  = (2.0*x - cs->a - cs->b) / (cs->b - cs->a);\n  double y2 = 2.0 * y;\n\n  double e = 0.0;\n\n  for(j = cs->order; j>=1; j--) {\n    double temp = d;\n    d = y2*d - dd + cs->c[j];\n    e += fabs(y2*temp) + fabs(dd) + fabs(cs->c[j]);\n    dd = temp;\n  }\n\n  { \n    double temp = d;\n    d = y*d - dd + 0.5 * cs->c[0];\n    e += fabs(y*temp) + fabs(dd) + 0.5 * fabs(cs->c[0]);\n  }\n\n  result->val = d;\n  result->err = GSL_DBL_EPSILON * e + fabs(cs->c[cs->order]);\n\n  return GSL_SUCCESS;\n}\n\n/*-*-*-*-*-*-*-*-*-*-*-* Private Section *-*-*-*-*-*-*-*-*-*-*-*/\n\n/* Chebyshev expansion for log(1 + x(t))/x(t)\n *\n * x(t) = (4t-1)/(2(4-t))\n * t(x) = (8x+1)/(2(x+2))\n * -1/2 < x < 1/2\n * -1 < t < 1\n */\nstatic double lopx_data[21] = {\n  2.16647910664395270521272590407,\n -0.28565398551049742084877469679,\n  0.01517767255690553732382488171,\n -0.00200215904941415466274422081,\n  0.00019211375164056698287947962,\n -0.00002553258886105542567601400,\n  2.9004512660400621301999384544e-06,\n -3.8873813517057343800270917900e-07,\n  4.7743678729400456026672697926e-08,\n -6.4501969776090319441714445454e-09,\n  8.2751976628812389601561347296e-10,\n -1.1260499376492049411710290413e-10,\n  1.4844576692270934446023686322e-11,\n -2.0328515972462118942821556033e-12,\n  2.7291231220549214896095654769e-13,\n -3.7581977830387938294437434651e-14,\n  5.1107345870861673561462339876e-15,\n -7.0722150011433276578323272272e-16,\n  9.7089758328248469219003866867e-17,\n -1.3492637457521938883731579510e-17,\n  1.8657327910677296608121390705e-18\n};\nstatic cheb_series lopx_cs = {\n  lopx_data,\n  20,\n  -1, 1,\n  10\n};\n\n/* Chebyshev expansion for (log(1 + x(t)) - x(t))/x(t)^2\n *\n * x(t) = (4t-1)/(2(4-t))\n * t(x) = (8x+1)/(2(x+2))\n * -1/2 < x < 1/2\n * -1 < t < 1\n */\nstatic double lopxmx_data[20] = {\n -1.12100231323744103373737274541,\n  0.19553462773379386241549597019,\n -0.01467470453808083971825344956,\n  0.00166678250474365477643629067,\n -0.00018543356147700369785746902,\n  0.00002280154021771635036301071,\n -2.8031253116633521699214134172e-06,\n  3.5936568872522162983669541401e-07,\n -4.6241857041062060284381167925e-08,\n  6.0822637459403991012451054971e-09,\n -8.0339824424815790302621320732e-10,\n  1.0751718277499375044851551587e-10,\n -1.4445310914224613448759230882e-11,\n  1.9573912180610336168921438426e-12,\n -2.6614436796793061741564104510e-13,\n  3.6402634315269586532158344584e-14,\n -4.9937495922755006545809120531e-15,\n  6.8802890218846809524646902703e-16,\n -9.5034129794804273611403251480e-17,\n  1.3170135013050997157326965813e-17\n};\nstatic cheb_series lopxmx_cs = {\n  lopxmx_data,\n  19,\n  -1, 1,\n  9\n};\n\n\n/*-*-*-*-*-*-*-*-*-*-*-* Functions with Error Codes *-*-*-*-*-*-*-*-*-*-*-*/\n\n\n\n\nint\ngsl_sf_log_1plusx_e(const double x, gsl_sf_result * result)\n{\n  /* CHECK_POINTER(result) */\n\n  // if(x <= -1.0) {\n  //   DOMAIN_ERROR(result);\n  // }\nif(fabs(x) < GSL_ROOT6_DBL_EPSILON) {\n    const double c1 = -0.5;\n    const double c2 =  1.0/3.0;\n    const double c3 = -1.0/4.0;\n    const double c4 =  1.0/5.0;\n    const double c5 = -1.0/6.0;\n    const double c6 =  1.0/7.0;\n    const double c7 = -1.0/8.0;\n    const double c8 =  1.0/9.0;\n    const double c9 = -1.0/10.0;\n    const double t  =  c5 + x*(c6 + x*(c7 + x*(c8 + x*c9)));\n    result->val = x * (1.0 + x*(c1 + x*(c2 + x*(c3 + x*(c4 + x*t)))));\n    result->err = GSL_DBL_EPSILON * fabs(result->val);\n    return GSL_SUCCESS;\n  }\n  else if(fabs(x) < 0.5) {\n    double t = 0.5*(8.0*x + 1.0)/(x+2.0);\n    gsl_sf_result c;\n    cheb_eval_e(&lopx_cs, t, &c);\n    result->val = x * c.val;\n    result->err = fabs(x * c.err);\n    return GSL_SUCCESS;\n  }\n  else {\n    result->val = log(1.0 + x);\n    result->err = GSL_DBL_EPSILON * fabs(result->val);\n    return GSL_SUCCESS;\n  }\n}\n\n\n/*-*-*-*-*-*-*-*-*-* Functions w/ Natural Prototypes *-*-*-*-*-*-*-*-*-*-*/\n\n#include \"eval.h\"\n\nint main() {\n\n    // 测试不同的 x 值\n    double x = -0.9;\n\n    // 创建 gsl_sf_result 结构体，用于存储计算结果和误差\n    gsl_sf_result result;\n        \n    // 调用 gsl_sf_log_1plusx_e 函数\n    int status = 99;\n    int count = 10000000;\n\n    while (count--)\n    {\n      /* code */\n      status = gsl_sf_log_1plusx_e(x, &result);\n    }\n        \n    // 根据返回状态判断是否计算成功\n    if (status == GSL_SUCCESS) {\n        // 输出计算结果和误差\n        printf(\"%.13e\\n\", result.val);\n      } else {\n        // 输出错误信息\n      }\n\n    return 0;\n}\n\n",
+  "candidates": [
+    {
+      "id": "E_113c5d298641",
+      "kind": "call",
+      "func": "gsl_sf_log_1plusx_e",
+      "symbol": "cheb_eval_e",
+      "anchor": "cheb_eval_e(&lopx_cs, t,"
+    },
+    {
+      "id": "E_cdc243c3e20c",
+      "kind": "call",
+      "func": "gsl_sf_log_1plusx_e",
+      "symbol": "log",
+      "anchor": "result->val = log(1.0 + x);"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "gsl_sf_log_1plusx_e",
+      "anchor": "status = gsl_sf_log_1plusx_e(x, &"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", result"
+    },
+    {
+      "id": "E_6e0515e49bdb",
+      "kind": "var",
+      "func": null,
+      "symbol": "lopx_cs",
+      "anchor": "static cheb_series lopx_cs = {"
+    },
+    {
+      "id": "E_e38adde9bc60",
+      "kind": "var",
+      "func": null,
+      "symbol": "lopx_data",
+      "anchor": "static double lopx_data[21] = {"
+    },
+    {
+      "id": "E_a0759c27d2b2",
+      "kind": "var",
+      "func": "cheb_eval_e",
+      "symbol": "cs",
+      "anchor": "l_e(const cheb_series * cs, const double x, gsl_"
+    },
+    {
+      "id": "E_4f69897cfa7d",
+      "kind": "var",
+      "func": "cheb_eval_e",
+      "symbol": "x",
+      "anchor": "ries * cs, const double x, gsl_sf_result * resul"
+    },
+    {
+      "id": "E_b551db27db2c",
+      "kind": "var",
+      "func": "cheb_eval_e",
+      "symbol": "result",
+      "anchor": "uble x, gsl_sf_result * result)"
+    },
+    {
+      "id": "E_385b89964c8a",
+      "kind": "var",
+      "func": "cheb_eval_e",
+      "symbol": "d",
+      "anchor": "double d  = 0.0;"
+    },
+    {
+      "id": "E_4c43f143841a",
+      "kind": "var",
+      "func": "cheb_eval_e",
+      "symbol": "dd",
+      "anchor": "double dd = 0.0;"
+    },
+    {
+      "id": "E_828c891ab4f7",
+      "kind": "var",
+      "func": "cheb_eval_e",
+      "symbol": "y",
+      "anchor": "double y  = (2.0*x - cs->a - cs"
+    },
+    {
+      "id": "E_6d97dd7eb643",
+      "kind": "var",
+      "func": "cheb_eval_e",
+      "symbol": "y2",
+      "anchor": "double y2 = 2.0 * y;"
+    },
+    {
+      "id": "E_daf6db6b24d1",
+      "kind": "var",
+      "func": "cheb_eval_e",
+      "symbol": "e",
+      "anchor": "double e = 0.0;"
+    },
+    {
+      "id": "E_35998fab9977",
+      "kind": "var",
+      "func": "cheb_eval_e",
+      "symbol": "temp",
+      "anchor": "double temp = d;"
+    },
+    {
+      "id": "E_2f12304ba3fd",
+      "kind": "var",
+      "func": "cheb_eval_e",
+      "symbol": "temp",
+      "anchor": "double temp = d;"
+    },
+    {
+      "id": "E_aeec48d29b8c",
+      "kind": "var",
+      "func": "gsl_sf_log_1plusx_e",
+      "symbol": "x",
+      "anchor": "g_1plusx_e(const double x, gsl_sf_result * resul"
+    },
+    {
+      "id": "E_9a506448def4",
+      "kind": "var",
+      "func": "gsl_sf_log_1plusx_e",
+      "symbol": "c9",
+      "anchor": "const double c9 = -1.0/10.0;"
+    },
+    {
+      "id": "E_9321b0fa45cf",
+      "kind": "var",
+      "func": "gsl_sf_log_1plusx_e",
+      "symbol": "t",
+      "anchor": "const double t  =  c5 + x*(c6 + x*(c7"
+    },
+    {
+      "id": "E_9588f9eca473",
+      "kind": "var",
+      "func": "gsl_sf_log_1plusx_e",
+      "symbol": "t",
+      "anchor": "double t = 0.5*(8.0*x + 1.0)/(x"
+    },
+    {
+      "id": "E_2de2ebfd7569",
+      "kind": "var",
+      "func": "gsl_sf_log_1plusx_e",
+      "symbol": "c",
+      "anchor": "gsl_sf_result c;"
+    },
+    {
+      "id": "E_cb98162afdc9",
+      "kind": "var",
+      "func": "gsl_sf_log_1plusx_e",
+      "symbol": "result",
+      "anchor": "uble x, gsl_sf_result * result)"
+    },
+    {
+      "id": "E_28971a4f98f6",
+      "kind": "var",
+      "func": "gsl_sf_log_1plusx_e",
+      "symbol": "c1",
+      "anchor": "const double c1 = -0.5;"
+    },
+    {
+      "id": "E_555373ec302a",
+      "kind": "var",
+      "func": "gsl_sf_log_1plusx_e",
+      "symbol": "c2",
+      "anchor": "const double c2 =  1.0/3.0;"
+    },
+    {
+      "id": "E_8b0d2b9e82ca",
+      "kind": "var",
+      "func": "gsl_sf_log_1plusx_e",
+      "symbol": "c3",
+      "anchor": "const double c3 = -1.0/4.0;"
+    },
+    {
+      "id": "E_c2b88033325e",
+      "kind": "var",
+      "func": "gsl_sf_log_1plusx_e",
+      "symbol": "c4",
+      "anchor": "const double c4 =  1.0/5.0;"
+    },
+    {
+      "id": "E_1d41cf982866",
+      "kind": "var",
+      "func": "gsl_sf_log_1plusx_e",
+      "symbol": "c5",
+      "anchor": "const double c5 = -1.0/6.0;"
+    },
+    {
+      "id": "E_22814df870d3",
+      "kind": "var",
+      "func": "gsl_sf_log_1plusx_e",
+      "symbol": "c6",
+      "anchor": "const double c6 =  1.0/7.0;"
+    },
+    {
+      "id": "E_afc3ffa2f8e2",
+      "kind": "var",
+      "func": "gsl_sf_log_1plusx_e",
+      "symbol": "c7",
+      "anchor": "const double c7 = -1.0/8.0;"
+    },
+    {
+      "id": "E_bb1775fcf142",
+      "kind": "var",
+      "func": "gsl_sf_log_1plusx_e",
+      "symbol": "c8",
+      "anchor": "const double c8 =  1.0/9.0;"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "x",
+      "anchor": "double x = -0.9;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "result",
+      "anchor": "gsl_sf_result result;"
+    },
+    {
+      "id": "E_1bfa1a5eb99a",
+      "kind": "var",
+      "func": null,
+      "symbol": null,
+      "anchor": null
+    },
+    {
+      "id": "E_0d45b32e0bb3",
+      "kind": "var",
+      "func": null,
+      "symbol": null,
+      "anchor": null
+    },
+    {
+      "id": "E_1289ae0fdda1",
+      "kind": "var",
+      "func": null,
+      "symbol": null,
+      "anchor": null
+    },
+    {
+      "id": "E_18842697c9a2",
+      "kind": "var",
+      "func": null,
+      "symbol": null,
+      "anchor": null
+    },
+    {
+      "id": "E_36827675b092",
+      "kind": "var",
+      "func": null,
+      "symbol": null,
+      "anchor": null
+    },
+    {
+      "id": "E_2575d61ac6e6",
+      "kind": "var",
+      "func": null,
+      "symbol": null,
+      "anchor": null
+    },
+    {
+      "id": "E_b35cf0fe2501",
+      "kind": "var",
+      "func": null,
+      "symbol": null,
+      "anchor": null
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

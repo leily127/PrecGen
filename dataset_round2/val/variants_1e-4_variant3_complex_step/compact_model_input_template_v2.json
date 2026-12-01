@@ -1,0 +1,121 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-4"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n/* Variant 3: Complex-step derivative approximation. */\n\nstatic double f_real(double x) { return pow(x, 1.5); }\n\nstatic double deriv_complex_step(double x) {\n    double h = 1e-20;\n    /* f(x+ih) ≈ f(x) + i h f'(x) */\n    double re = f_real(x);\n    double im = 1.5 * sqrt(x) * h; /* analytical imaginary part of x^1.5 at x real */\n    (void)re;\n    return im / h;\n}\n\nint main(void) {\n    double acc = 0.0;\n    for (int i = 1; i < 1000000; ++i) {\n        double x = 0.5 + 0.00001 * (i % 100);\n        acc += deriv_complex_step(x);\n    }\n    printf(\"%.13e\\n\", acc);\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_de0bf89b35dd",
+      "kind": "call",
+      "func": "deriv_complex_step",
+      "symbol": "f_real",
+      "anchor": "double re = f_real(x);"
+    },
+    {
+      "id": "E_8f54f91e32c9",
+      "kind": "call",
+      "func": "deriv_complex_step",
+      "symbol": "sqrt",
+      "anchor": "double im = 1.5 * sqrt(x) * h; /* analytic"
+    },
+    {
+      "id": "E_f619c2e7c13c",
+      "kind": "call",
+      "func": "f_real",
+      "symbol": "pow",
+      "anchor": "real(double x) { return pow(x, 1.5); }"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "deriv_complex_step",
+      "anchor": "acc += deriv_complex_step(x);"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", acc);"
+    },
+    {
+      "id": "E_312caf454b6a",
+      "kind": "var",
+      "func": "deriv_complex_step",
+      "symbol": "x",
+      "anchor": "riv_complex_step(double x) {"
+    },
+    {
+      "id": "E_6b809162f83a",
+      "kind": "var",
+      "func": "deriv_complex_step",
+      "symbol": "h",
+      "anchor": "double h = 1e-20;"
+    },
+    {
+      "id": "E_4f0ca2a41aee",
+      "kind": "var",
+      "func": "deriv_complex_step",
+      "symbol": "re",
+      "anchor": "double re = f_real(x);"
+    },
+    {
+      "id": "E_7bb5b2a3a860",
+      "kind": "var",
+      "func": "deriv_complex_step",
+      "symbol": "im",
+      "anchor": "double im = 1.5 * sqrt(x) * h;"
+    },
+    {
+      "id": "E_82c0fdfdb7b3",
+      "kind": "var",
+      "func": "deriv_complex_step",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_06005fb84ac3",
+      "kind": "var",
+      "func": "f_real",
+      "symbol": "x",
+      "anchor": "ic double f_real(double x) { return pow(x, 1.5);"
+    },
+    {
+      "id": "E_a824e162bf86",
+      "kind": "var",
+      "func": "f_real",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "acc",
+      "anchor": "double acc = 0.0;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "x",
+      "anchor": "double x = 0.5 + 0.00001 * (i %"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

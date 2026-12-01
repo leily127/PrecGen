@@ -1,0 +1,86 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-6"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n/* Variant 7: Proxy Hankel transform kernel accumulation for stress. */\n\nstatic double kernel(double k, double r) {\n    return cos(k * r) / (1.0 + r * r);\n}\n\nint main(void) {\n    double acc = 0.0;\n    for (int i = 0; i < 20000; ++i) {\n        double k = 0.01 * (i % 1000);\n        for (int j = 0; j < 100; ++j) {\n            double r = 0.001 * j;\n            acc += kernel(k, r);\n        }\n    }\n    printf(\"%.13e\\n\", acc);\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_856ead9d4c27",
+      "kind": "call",
+      "func": "kernel",
+      "symbol": "cos",
+      "anchor": "return cos(k * r) / (1.0 + r *"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "kernel",
+      "anchor": "acc += kernel(k, r);"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", acc);"
+    },
+    {
+      "id": "E_9765e08b7ebb",
+      "kind": "var",
+      "func": "kernel",
+      "symbol": "k",
+      "anchor": "ic double kernel(double k, double r) {"
+    },
+    {
+      "id": "E_a91138045f37",
+      "kind": "var",
+      "func": "kernel",
+      "symbol": "r",
+      "anchor": "kernel(double k, double r) {"
+    },
+    {
+      "id": "E_f2860d156cdd",
+      "kind": "var",
+      "func": "kernel",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "acc",
+      "anchor": "double acc = 0.0;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "k",
+      "anchor": "double k = 0.01 * (i % 1000);"
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "kind": "var",
+      "func": "main",
+      "symbol": "r",
+      "anchor": "double r = 0.001 * j;"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

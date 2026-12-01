@@ -1,0 +1,394 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-4"
+  },
+  "source_code": "#include <fenv.h>\n#include <math.h>\n#include <stdint.h>\n#include <stdio.h>\n\n#include <inttypes.h>\n#include <time.h>\n#include <stdbool.h>\n\n#define TRUE 1\n#define FALSE 0\n\ndouble ex0(double x0, double y0, double z0, double vx0, double vy0, double vz0)\n{\n    double dt = 0.1;\n    double solarMass = 39.47841760435743;\n    double x = x0;\n    double y = y0;\n    double z = z0;\n    double vx = vx0;\n    double vy = vy0;\n    double vz = vz0;\n    double i = 0.0;\n    int tmp = i < 100.0;\n    while (tmp)\n    {\n        double distance = sqrt(((x * x) + (y * y) + (z * z)));\n        double mag = dt / ((distance * distance) * distance);\n        double vxNew = vx - ((x * solarMass) * mag);\n        double x_1 = x + (dt * vxNew);\n        double distance_2 = sqrt(((x * x) + (y * y) + (z * z)));\n        double mag_3 = dt / ((distance_2 * distance_2) * distance_2);\n        double vyNew = vy - ((y * solarMass) * mag_3);\n        double y_4 = y + (dt * vyNew);\n        double distance_5 = sqrt(((x * x) + (y * y) + (z * z)));\n        double mag_6 = dt / ((distance_5 * distance_5) * distance_5);\n        double vzNew = vz - ((z * solarMass) * mag_6);\n        double z_7 = z + (dt * vzNew);\n        double distance_8 = sqrt(((x * x) + (y * y) + (z * z)));\n        double mag_9 = dt / ((distance_8 * distance_8) * distance_8);\n        double vx_10 = vx - ((x * solarMass) * mag_9);\n        double distance_11 = sqrt(((x * x) + (y * y) + (z * z)));\n        double mag_12 = dt / ((distance_11 * distance_11) * distance_11);\n        double vy_13 = vy - ((y * solarMass) * mag_12);\n        double distance_14 = sqrt(((x * x) + (y * y) + (z * z)));\n        double mag_15 = dt / ((distance_14 * distance_14) * distance_14);\n        double vz_16 = vz - ((z * solarMass) * mag_15);\n        double i_17 = i + 1.0;\n        x = x_1;\n        y = y_4;\n        z = z_7;\n        vx = vx_10;\n        vy = vy_13;\n        vz = vz_16;\n        i = i_17;\n        tmp = i < 100.0;\n    }\n    return x;\n}\n\nint main()\n{\n    double x0 = 1.0;\n    double y0 = 0.0;\n    double z0 = 0.0;\n    double vx0 = 0.0;\n    double vy0 = 1.0;\n    double vz0 = 0.0;\n    double result = 0.0;\n    int count = 50000;\n    while (count--)\n    {\n        result = (double)ex0(x0, y0, z0, vx0, vy0, vz0); // MIXED_PRECISION_CANDIDATE\n    }\n    printf(\"%.13e\", result);\n    return 0;\n}",
+  "candidates": [
+    {
+      "id": "E_56d3e2e0603e",
+      "kind": "call",
+      "func": "ex0",
+      "symbol": "sqrt",
+      "anchor": "double distance = sqrt(((x * x) + (y * y)"
+    },
+    {
+      "id": "E_7f802c6a6a15",
+      "kind": "call",
+      "func": "ex0",
+      "symbol": "sqrt",
+      "anchor": "double distance_2 = sqrt(((x * x) + (y * y)"
+    },
+    {
+      "id": "E_eda7e50ac546",
+      "kind": "call",
+      "func": "ex0",
+      "symbol": "sqrt",
+      "anchor": "double distance_5 = sqrt(((x * x) + (y * y)"
+    },
+    {
+      "id": "E_08598c93485c",
+      "kind": "call",
+      "func": "ex0",
+      "symbol": "sqrt",
+      "anchor": "double distance_8 = sqrt(((x * x) + (y * y)"
+    },
+    {
+      "id": "E_a38f19034e25",
+      "kind": "call",
+      "func": "ex0",
+      "symbol": "sqrt",
+      "anchor": "double distance_11 = sqrt(((x * x) + (y * y)"
+    },
+    {
+      "id": "E_965b09a58a74",
+      "kind": "call",
+      "func": "ex0",
+      "symbol": "sqrt",
+      "anchor": "double distance_14 = sqrt(((x * x) + (y * y)"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "ex0",
+      "anchor": "result = (double)ex0(x0, y0, z0, vx0, vy0"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\", result);"
+    },
+    {
+      "id": "E_022b7319c4e8",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "x0",
+      "anchor": "double ex0(double x0, double y0, double z0"
+    },
+    {
+      "id": "E_5a0fc8fc8676",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "z",
+      "anchor": "double z = z0;"
+    },
+    {
+      "id": "E_c5b1e8668b41",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "vx",
+      "anchor": "double vx = vx0;"
+    },
+    {
+      "id": "E_7d05dbcf6bb4",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "vy",
+      "anchor": "double vy = vy0;"
+    },
+    {
+      "id": "E_96af93e20a84",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "vz",
+      "anchor": "double vz = vz0;"
+    },
+    {
+      "id": "E_b14895a75288",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "i",
+      "anchor": "double i = 0.0;"
+    },
+    {
+      "id": "E_5cdb1357955f",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "distance",
+      "anchor": "double distance = sqrt(((x * x)"
+    },
+    {
+      "id": "E_a26a3ae12f69",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "mag",
+      "anchor": "double mag = dt / ((distance *"
+    },
+    {
+      "id": "E_1a19a480b9a6",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "vxNew",
+      "anchor": "double vxNew = vx - ((x * solar"
+    },
+    {
+      "id": "E_08e3dca862c7",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "x_1",
+      "anchor": "double x_1 = x + (dt * vxNew);"
+    },
+    {
+      "id": "E_a695d26eb828",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "distance_2",
+      "anchor": "double distance_2 = sqrt(((x *"
+    },
+    {
+      "id": "E_bd50bbea1fc9",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "y0",
+      "anchor": "e ex0(double x0, double y0, double z0, double vx"
+    },
+    {
+      "id": "E_300dda200851",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "mag_3",
+      "anchor": "double mag_3 = dt / ((distance_"
+    },
+    {
+      "id": "E_8c5bcc15863a",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "vyNew",
+      "anchor": "double vyNew = vy - ((y * solar"
+    },
+    {
+      "id": "E_c82a183c606c",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "y_4",
+      "anchor": "double y_4 = y + (dt * vyNew);"
+    },
+    {
+      "id": "E_031f54b57202",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "distance_5",
+      "anchor": "double distance_5 = sqrt(((x *"
+    },
+    {
+      "id": "E_cdd9fccb48df",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "mag_6",
+      "anchor": "double mag_6 = dt / ((distance_"
+    },
+    {
+      "id": "E_48bdbeff6539",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "vzNew",
+      "anchor": "double vzNew = vz - ((z * solar"
+    },
+    {
+      "id": "E_d65610ba7efd",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "z_7",
+      "anchor": "double z_7 = z + (dt * vzNew);"
+    },
+    {
+      "id": "E_bf9bdae12ee4",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "distance_8",
+      "anchor": "double distance_8 = sqrt(((x *"
+    },
+    {
+      "id": "E_e49f9cc6de12",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "mag_9",
+      "anchor": "double mag_9 = dt / ((distance_"
+    },
+    {
+      "id": "E_82bcec175a2e",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "vx_10",
+      "anchor": "double vx_10 = vx - ((x * solar"
+    },
+    {
+      "id": "E_e7e457d769c6",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "z0",
+      "anchor": "e x0, double y0, double z0, double vx0, double v"
+    },
+    {
+      "id": "E_8b63cc3f9e69",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "distance_11",
+      "anchor": "double distance_11 = sqrt(((x *"
+    },
+    {
+      "id": "E_f384bed72448",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "mag_12",
+      "anchor": "double mag_12 = dt / ((distance"
+    },
+    {
+      "id": "E_9a0c6f290256",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "vy_13",
+      "anchor": "double vy_13 = vy - ((y * solar"
+    },
+    {
+      "id": "E_45e505eb47ce",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "distance_14",
+      "anchor": "double distance_14 = sqrt(((x *"
+    },
+    {
+      "id": "E_a269074b8585",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "mag_15",
+      "anchor": "double mag_15 = dt / ((distance"
+    },
+    {
+      "id": "E_f33f142cd305",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "vz_16",
+      "anchor": "double vz_16 = vz - ((z * solar"
+    },
+    {
+      "id": "E_337a519002f6",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "i_17",
+      "anchor": "double i_17 = i + 1.0;"
+    },
+    {
+      "id": "E_384abbb1a63c",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_168d512a5b11",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "vx0",
+      "anchor": "e y0, double z0, double vx0, double vy0, double"
+    },
+    {
+      "id": "E_dc873e249653",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "vy0",
+      "anchor": "z0, double vx0, double vy0, double vz0)"
+    },
+    {
+      "id": "E_73f343a9da59",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "vz0",
+      "anchor": "vx0, double vy0, double vz0)"
+    },
+    {
+      "id": "E_494d5c3e58f9",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "dt",
+      "anchor": "double dt = 0.1;"
+    },
+    {
+      "id": "E_082569c784af",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "solarMass",
+      "anchor": "double solarMass = 39.478417604"
+    },
+    {
+      "id": "E_3e2123396f8e",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "x",
+      "anchor": "double x = x0;"
+    },
+    {
+      "id": "E_2312b26d875e",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "y",
+      "anchor": "double y = y0;"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "x0",
+      "anchor": "double x0 = 1.0;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "y0",
+      "anchor": "double y0 = 0.0;"
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "kind": "var",
+      "func": "main",
+      "symbol": "z0",
+      "anchor": "double z0 = 0.0;"
+    },
+    {
+      "id": "E_f45078fb94f0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "vx0",
+      "anchor": "double vx0 = 0.0;"
+    },
+    {
+      "id": "E_c9f4727db745",
+      "kind": "var",
+      "func": "main",
+      "symbol": "vy0",
+      "anchor": "double vy0 = 1.0;"
+    },
+    {
+      "id": "E_95305e235cdb",
+      "kind": "var",
+      "func": "main",
+      "symbol": "vz0",
+      "anchor": "double vz0 = 0.0;"
+    },
+    {
+      "id": "E_566aad0791df",
+      "kind": "var",
+      "func": "main",
+      "symbol": "result",
+      "anchor": "double result = 0.0;"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

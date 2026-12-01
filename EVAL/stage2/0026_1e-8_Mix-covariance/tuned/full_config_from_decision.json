@@ -1,0 +1,237 @@
+{
+  "calls": {
+    "init_array": null,
+    "kernel_covariance": null,
+    "main": [
+      {
+        "column": 37,
+        "file": "covariance.c",
+        "line": 108,
+        "type": "calloc"
+      },
+      {
+        "column": 36,
+        "file": "covariance.c",
+        "line": 109,
+        "type": "calloc"
+      },
+      {
+        "column": 37,
+        "file": "covariance.c",
+        "line": 110,
+        "type": "calloc"
+      },
+      {
+        "column": 3,
+        "file": "covariance.c",
+        "line": 113,
+        "type": "init_array"
+      },
+      {
+        "column": 3,
+        "file": "covariance.c",
+        "line": 116,
+        "type": "kernel_covariance"
+      },
+      {
+        "column": 3,
+        "file": "covariance.c",
+        "line": 123,
+        "type": "print_array"
+      },
+      {
+        "column": 3,
+        "file": "covariance.c",
+        "line": 126,
+        "type": "free"
+      },
+      {
+        "column": 3,
+        "file": "covariance.c",
+        "line": 127,
+        "type": "free"
+      },
+      {
+        "column": 3,
+        "file": "covariance.c",
+        "line": 128,
+        "type": "free"
+      }
+    ],
+    "print_array": [
+      {
+        "column": 22,
+        "file": "covariance.c",
+        "line": 63,
+        "type": "sqrt"
+      },
+      {
+        "column": 3,
+        "file": "covariance.c",
+        "line": 63,
+        "type": "printf"
+      }
+    ]
+  },
+  "global": null,
+  "local": {
+    "init_array": [
+      {
+        "column": 17,
+        "file": "covariance.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 30,
+        "name": "float_n",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 17,
+        "file": "covariance.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 31,
+        "name": "data",
+        "range": [],
+        "type": "double*"
+      }
+    ],
+    "kernel_covariance": [
+      {
+        "column": 16,
+        "file": "covariance.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 71,
+        "name": "float_n",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 17,
+        "file": "covariance.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 72,
+        "name": "data",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 17,
+        "file": "covariance.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 73,
+        "name": "cov",
+        "range": [],
+        "type": "long double*"
+      },
+      {
+        "column": 17,
+        "file": "covariance.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 74,
+        "name": "mean",
+        "range": [],
+        "type": "long double*"
+      }
+    ],
+    "main": [
+      {
+        "column": 15,
+        "file": "covariance.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 107,
+        "name": "float_n",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "covariance.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 108,
+        "name": "data",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 16,
+        "file": "covariance.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 109,
+        "name": "cov",
+        "range": [],
+        "type": "long double*"
+      },
+      {
+        "column": 16,
+        "file": "covariance.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 110,
+        "name": "mean",
+        "range": [],
+        "type": "double*"
+      }
+    ],
+    "print_array": [
+      {
+        "column": 17,
+        "file": "covariance.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 46,
+        "name": "cov",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 15,
+        "file": "covariance.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 50,
+        "name": "sumsq",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 15,
+        "file": "covariance.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 51,
+        "name": "count",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 15,
+        "file": "covariance.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 52,
+        "name": "diag_abs",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 23,
+        "file": "covariance.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 58,
+        "name": "v",
+        "range": [],
+        "type": "double"
+      }
+    ]
+  }
+}

@@ -1,0 +1,943 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260329/dataset_round1/train/qwen_1e-10_Mix-Airy_der_var_004/base_config.json",
+  "entity_count": 51,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_04adc3fc2401",
+      "path": "calls.airy_deriv_scaled_power_series[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 74,
+      "column": 22,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_6e42d28fba99",
+      "path": "calls.airy_deriv_scaled_power_series[10].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 104,
+      "column": 20,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_d1a98d51b42b",
+      "path": "calls.airy_deriv_scaled_power_series[11].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 106,
+      "column": 21,
+      "isParam": null,
+      "current_type": "evaluate_power_series",
+      "allowed_types": [
+        "evaluate_power_series"
+      ]
+    },
+    {
+      "id": "E_ed9e18e7510e",
+      "path": "calls.airy_deriv_scaled_power_series[12].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 110,
+      "column": 24,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_99268c6e08aa",
+      "path": "calls.airy_deriv_scaled_power_series[13].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 112,
+      "column": 20,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_ad71e51bbe8e",
+      "path": "calls.airy_deriv_scaled_power_series[14].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 114,
+      "column": 21,
+      "isParam": null,
+      "current_type": "evaluate_power_series",
+      "allowed_types": [
+        "evaluate_power_series"
+      ]
+    },
+    {
+      "id": "E_664afabde775",
+      "path": "calls.airy_deriv_scaled_power_series[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 78,
+      "column": 31,
+      "isParam": null,
+      "current_type": "evaluate_power_series",
+      "allowed_types": [
+        "evaluate_power_series"
+      ]
+    },
+    {
+      "id": "E_970fa6978060",
+      "path": "calls.airy_deriv_scaled_power_series[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 79,
+      "column": 31,
+      "isParam": null,
+      "current_type": "evaluate_power_series",
+      "allowed_types": [
+        "evaluate_power_series"
+      ]
+    },
+    {
+      "id": "E_0b57065f7012",
+      "path": "calls.airy_deriv_scaled_power_series[3].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 81,
+      "column": 23,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_6de0998172f3",
+      "path": "calls.airy_deriv_scaled_power_series[4].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 82,
+      "column": 32,
+      "isParam": null,
+      "current_type": "cos",
+      "allowed_types": [
+        "cos",
+        "cosf",
+        "cosl"
+      ]
+    },
+    {
+      "id": "E_71b8da5f928c",
+      "path": "calls.airy_deriv_scaled_power_series[5].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 90,
+      "column": 21,
+      "isParam": null,
+      "current_type": "evaluate_power_series",
+      "allowed_types": [
+        "evaluate_power_series"
+      ]
+    },
+    {
+      "id": "E_2488910bb0e1",
+      "path": "calls.airy_deriv_scaled_power_series[6].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 91,
+      "column": 21,
+      "isParam": null,
+      "current_type": "evaluate_power_series",
+      "allowed_types": [
+        "evaluate_power_series"
+      ]
+    },
+    {
+      "id": "E_6a002ad80dae",
+      "path": "calls.airy_deriv_scaled_power_series[7].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 96,
+      "column": 38,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_106f2be9e19c",
+      "path": "calls.airy_deriv_scaled_power_series[8].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 96,
+      "column": 24,
+      "isParam": null,
+      "current_type": "exp",
+      "allowed_types": [
+        "exp",
+        "expf",
+        "expl"
+      ]
+    },
+    {
+      "id": "E_ac8bf379660f",
+      "path": "calls.airy_deriv_scaled_power_series[9].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 102,
+      "column": 24,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 125,
+      "column": 18,
+      "isParam": null,
+      "current_type": "airy_deriv_scaled_power_series",
+      "allowed_types": [
+        "airy_deriv_scaled_power_series"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 128,
+      "column": 5,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_6e0515e49bdb",
+      "path": "global[0].type",
+      "scope": "global",
+      "entity_mode": "var_type",
+      "name": "an22_coeffs",
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 39,
+      "column": null,
+      "isParam": null,
+      "current_type": "double[33]",
+      "allowed_types": [
+        "__fp16[33]",
+        "float[33]",
+        "double[33]",
+        "long double[33]",
+        "double-double[33]"
+      ]
+    },
+    {
+      "id": "E_e38adde9bc60",
+      "path": "global[1].type",
+      "scope": "global",
+      "entity_mode": "var_type",
+      "name": "aph2_coeffs",
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 51,
+      "column": null,
+      "isParam": null,
+      "current_type": "double[32]",
+      "allowed_types": [
+        "__fp16[32]",
+        "float[32]",
+        "double[32]",
+        "long double[32]",
+        "double-double[32]"
+      ]
+    },
+    {
+      "id": "E_1e8ab764c456",
+      "path": "global[2].type",
+      "scope": "global",
+      "entity_mode": "var_type",
+      "name": "aif_coeffs",
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 12,
+      "column": null,
+      "isParam": null,
+      "current_type": "double[8]",
+      "allowed_types": [
+        "__fp16[8]",
+        "float[8]",
+        "double[8]",
+        "long double[8]",
+        "double-double[8]"
+      ]
+    },
+    {
+      "id": "E_390bde997b28",
+      "path": "global[3].type",
+      "scope": "global",
+      "entity_mode": "var_type",
+      "name": "aig_coeffs",
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 17,
+      "column": null,
+      "isParam": null,
+      "current_type": "double[9]",
+      "allowed_types": [
+        "__fp16[9]",
+        "float[9]",
+        "double[9]",
+        "long double[9]",
+        "double-double[9]"
+      ]
+    },
+    {
+      "id": "E_c81845aed46f",
+      "path": "global[4].type",
+      "scope": "global",
+      "entity_mode": "var_type",
+      "name": "aip1_coeffs",
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 22,
+      "column": null,
+      "isParam": null,
+      "current_type": "double[25]",
+      "allowed_types": [
+        "__fp16[25]",
+        "float[25]",
+        "double[25]",
+        "long double[25]",
+        "double-double[25]"
+      ]
+    },
+    {
+      "id": "E_e6af3ee0a975",
+      "path": "global[5].type",
+      "scope": "global",
+      "entity_mode": "var_type",
+      "name": "aip2_coeffs",
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 32,
+      "column": null,
+      "isParam": null,
+      "current_type": "double[15]",
+      "allowed_types": [
+        "__fp16[15]",
+        "float[15]",
+        "double[15]",
+        "long double[15]",
+        "double-double[15]"
+      ]
+    },
+    {
+      "id": "E_334d9ca45be9",
+      "path": "local.airy_deriv_scaled_power_series[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 71,
+      "column": 53,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_1e8a2ac659a0",
+      "path": "local.airy_deriv_scaled_power_series[10].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "c1",
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 91,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_1628013db4cd",
+      "path": "local.airy_deriv_scaled_power_series[11].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "result",
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 93,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_9594743fc8ff",
+      "path": "local.airy_deriv_scaled_power_series[12].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "s",
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 96,
+      "column": 20,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_dfc5794d2a70",
+      "path": "local.airy_deriv_scaled_power_series[13].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "sqrtx",
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 102,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_43240e263056",
+      "path": "local.airy_deriv_scaled_power_series[14].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "z",
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 103,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_c8c2cfbb3d52",
+      "path": "local.airy_deriv_scaled_power_series[15].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "s",
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 104,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_918f5f0d8274",
+      "path": "local.airy_deriv_scaled_power_series[16].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "c0",
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 106,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_86edcf3d6d45",
+      "path": "local.airy_deriv_scaled_power_series[17].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "sqrtx",
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 110,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_6e1917ffadcb",
+      "path": "local.airy_deriv_scaled_power_series[18].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "z",
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 111,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_8b9fad1ddf16",
+      "path": "local.airy_deriv_scaled_power_series[19].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "s",
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 112,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_5f49ba677757",
+      "path": "local.airy_deriv_scaled_power_series[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "sqx",
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 74,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_37f9be9c1792",
+      "path": "local.airy_deriv_scaled_power_series[20].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "c0",
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 114,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_98955afdf759",
+      "path": "local.airy_deriv_scaled_power_series[21].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_d5b96b3255d4",
+      "path": "local.airy_deriv_scaled_power_series[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "z",
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 75,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_a3acd3e62caa",
+      "path": "local.airy_deriv_scaled_power_series[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "a_n",
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 78,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_a67d2b2ee746",
+      "path": "local.airy_deriv_scaled_power_series[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "phi",
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 79,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_accae25b48fc",
+      "path": "local.airy_deriv_scaled_power_series[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ampl",
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 81,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_2014843a0cd4",
+      "path": "local.airy_deriv_scaled_power_series[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "result",
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 82,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_92063b746eae",
+      "path": "local.airy_deriv_scaled_power_series[7].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x3",
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 86,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_f6b19d07422e",
+      "path": "local.airy_deriv_scaled_power_series[8].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x2",
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 87,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_a885019bbd34",
+      "path": "local.airy_deriv_scaled_power_series[9].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "c0",
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 90,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_7d3bb98e0853",
+      "path": "local.evaluate_power_series[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "coeffs",
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 63,
+      "column": 45,
+      "isParam": true,
+      "current_type": "double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_b691e0e338e9",
+      "path": "local.evaluate_power_series[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 63,
+      "column": 67,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_80e97f151197",
+      "path": "local.evaluate_power_series[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "result",
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 64,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_2c9e5516959e",
+      "path": "local.evaluate_power_series[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 120,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "path": "local.main[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "result",
+      "file": "Mix-Airy_der_var_004.c",
+      "line": 122,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,310 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-6"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n#define M_PI 3.14159265358979323846\n\n// Vectorized version computing multiple bearing calculations simultaneously\nvoid ex0_vectorized(float* lat1_arr, float* lat2_arr, float* lon1_arr, float* lon2_arr, \n                    float* results, int n)\n{\n    for (int i = 0; i < n; i++) {\n        double dLon = lon2_arr[i] - lon1_arr[i];\n        double s_lat1 = sin(lat1_arr[i]);\n        double c_lat1 = cos(lat1_arr[i]);\n        double s_lat2 = sin(lat2_arr[i]);\n        double c_lat2 = cos(lat2_arr[i]);\n        double s_dLon = sin(dLon);\n        double c_dLon = cos(dLon);\n        // MIXED_PRECISION_CANDIDATE: Trigonometric operations could use single precision\n        double numerator = c_lat2 * s_dLon;\n        double denominator = (c_lat1 * s_lat2) - (s_lat1 * c_lat2 * c_dLon);\n        results[i] = atanf(numerator / denominator);\n    }\n}\n\nint main(int argc, char **argv)\n{\n    const int BATCH_SIZE = 1000;  // Process 1000 calculations at once\n    double lat1_arr[BATCH_SIZE], lat2_arr[BATCH_SIZE], \n          lon1_arr[BATCH_SIZE], lon2_arr[BATCH_SIZE], \n          results[BATCH_SIZE];\n    \n    // Initialize all arrays with the same values for consistency check\n    double lat1 = 40.7128 * M_PI / 180.0;\n    double lon1 = -74.0060 * M_PI / 180.0;\n    double lat2 = 34.0522 * M_PI / 180.0;\n    double lon2 = -118.2437 * M_PI / 180.0;\n    \n    for (int i = 0; i < BATCH_SIZE; i++) {\n        lat1_arr[i] = lat1;\n        lat2_arr[i] = lat2;\n        lon1_arr[i] = lon1;\n        lon2_arr[i] = lon2;\n    }\n    \n    double result = 0.0;\n    int total_count = 10000000;\n    int iterations = total_count / BATCH_SIZE;\n    \n    for (int iter = 0; iter < iterations; iter++) {\n        ex0_vectorized(lat1_arr, lat2_arr, lon1_arr, lon2_arr, results, BATCH_SIZE);\n        // Take the last result to match original behavior\n        result = (double)results[BATCH_SIZE - 1];\n    }\n    \n    // Handle remaining calculations if any\n    int remainder = total_count % BATCH_SIZE;\n    if (remainder > 0) {\n        double single_result;\n        ex0_vectorized(&lat1, &lat2, &lon1, &lon2, &single_result, 1);\n        result = (double)single_result;\n    }\n    \n    printf(\"%.13e\\n\", result);\n    return 0;\n}",
+  "candidates": [
+    {
+      "id": "E_1b57dd85d746",
+      "kind": "call",
+      "func": "ex0_vectorized",
+      "symbol": "sin",
+      "anchor": "double s_lat1 = sin(lat1_arr[i]);"
+    },
+    {
+      "id": "E_826b3ba85d59",
+      "kind": "call",
+      "func": "ex0_vectorized",
+      "symbol": "cos",
+      "anchor": "double c_lat1 = cos(lat1_arr[i]);"
+    },
+    {
+      "id": "E_1c2fbbd76408",
+      "kind": "call",
+      "func": "ex0_vectorized",
+      "symbol": "sin",
+      "anchor": "double s_lat2 = sin(lat2_arr[i]);"
+    },
+    {
+      "id": "E_197b3a183022",
+      "kind": "call",
+      "func": "ex0_vectorized",
+      "symbol": "cos",
+      "anchor": "double c_lat2 = cos(lat2_arr[i]);"
+    },
+    {
+      "id": "E_702c886be5c6",
+      "kind": "call",
+      "func": "ex0_vectorized",
+      "symbol": "sin",
+      "anchor": "double s_dLon = sin(dLon);"
+    },
+    {
+      "id": "E_7a3b1eec04f5",
+      "kind": "call",
+      "func": "ex0_vectorized",
+      "symbol": "cos",
+      "anchor": "double c_dLon = cos(dLon);"
+    },
+    {
+      "id": "E_0640a42ac653",
+      "kind": "call",
+      "func": "ex0_vectorized",
+      "symbol": "atanf",
+      "anchor": "results[i] = atanf(numerator / denomi"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "ex0_vectorized",
+      "anchor": "ex0_vectorized(lat1_arr,"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "ex0_vectorized",
+      "anchor": "ex0_vectorized(&lat1, &l"
+    },
+    {
+      "id": "E_7d93576ef17b",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", result"
+    },
+    {
+      "id": "E_ee0fd849b109",
+      "kind": "var",
+      "func": "ex0_vectorized",
+      "symbol": "lat1_arr",
+      "anchor": "d ex0_vectorized(float* lat1_arr, float* lat2_ar"
+    },
+    {
+      "id": "E_81d5160abb43",
+      "kind": "var",
+      "func": "ex0_vectorized",
+      "symbol": "s_dLon",
+      "anchor": "double s_dLon = sin(dLon);"
+    },
+    {
+      "id": "E_eeb26293e3d2",
+      "kind": "var",
+      "func": "ex0_vectorized",
+      "symbol": "c_dLon",
+      "anchor": "double c_dLon = cos(dLon);"
+    },
+    {
+      "id": "E_2ed057eef912",
+      "kind": "var",
+      "func": "ex0_vectorized",
+      "symbol": "numerator",
+      "anchor": "double numerator = c_lat2 * s_d"
+    },
+    {
+      "id": "E_7b538612c03c",
+      "kind": "var",
+      "func": "ex0_vectorized",
+      "symbol": "denominator",
+      "anchor": "double denominator = (c_lat1 *"
+    },
+    {
+      "id": "E_9e42af686f0d",
+      "kind": "var",
+      "func": "ex0_vectorized",
+      "symbol": "lat2_arr",
+      "anchor": "float* lat1_arr, float* lat2_arr, float* lon1_ar"
+    },
+    {
+      "id": "E_5c965d549ff3",
+      "kind": "var",
+      "func": "ex0_vectorized",
+      "symbol": "lon1_arr",
+      "anchor": "float* lat2_arr, float* lon1_arr, float* lon2_ar"
+    },
+    {
+      "id": "E_69bc4e3c80b5",
+      "kind": "var",
+      "func": "ex0_vectorized",
+      "symbol": "lon2_arr",
+      "anchor": "float* lon1_arr, float* lon2_arr,"
+    },
+    {
+      "id": "E_5a384ce3c886",
+      "kind": "var",
+      "func": "ex0_vectorized",
+      "symbol": "results",
+      "anchor": "float* results, int n)"
+    },
+    {
+      "id": "E_39258c96f497",
+      "kind": "var",
+      "func": "ex0_vectorized",
+      "symbol": "dLon",
+      "anchor": "double dLon = lon2_arr[i] - lon"
+    },
+    {
+      "id": "E_46c82cf7fef5",
+      "kind": "var",
+      "func": "ex0_vectorized",
+      "symbol": "s_lat1",
+      "anchor": "double s_lat1 = sin(lat1_arr[i]"
+    },
+    {
+      "id": "E_f3c97603a19e",
+      "kind": "var",
+      "func": "ex0_vectorized",
+      "symbol": "c_lat1",
+      "anchor": "double c_lat1 = cos(lat1_arr[i]"
+    },
+    {
+      "id": "E_dd075d0bcfcf",
+      "kind": "var",
+      "func": "ex0_vectorized",
+      "symbol": "s_lat2",
+      "anchor": "double s_lat2 = sin(lat2_arr[i]"
+    },
+    {
+      "id": "E_d0d56bd2055e",
+      "kind": "var",
+      "func": "ex0_vectorized",
+      "symbol": "c_lat2",
+      "anchor": "double c_lat2 = cos(lat2_arr[i]"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "argv",
+      "anchor": "t main(int argc, char **argv)"
+    },
+    {
+      "id": "E_94e5e70b7e12",
+      "kind": "var",
+      "func": "main",
+      "symbol": "results",
+      "anchor": "results[BATCH_SIZE];"
+    },
+    {
+      "id": "E_c9241acb5eae",
+      "kind": "var",
+      "func": "main",
+      "symbol": "lat1",
+      "anchor": "double lat1 = 40.7128 * M_PI /"
+    },
+    {
+      "id": "E_9e73e0e799fd",
+      "kind": "var",
+      "func": "main",
+      "symbol": "lon1",
+      "anchor": "double lon1 = -74.0060 * M_PI /"
+    },
+    {
+      "id": "E_1be008f9cd34",
+      "kind": "var",
+      "func": "main",
+      "symbol": "lat2",
+      "anchor": "double lat2 = 34.0522 * M_PI /"
+    },
+    {
+      "id": "E_1c54f050110e",
+      "kind": "var",
+      "func": "main",
+      "symbol": "lon2",
+      "anchor": "double lon2 = -118.2437 * M_PI"
+    },
+    {
+      "id": "E_75ab89c69e75",
+      "kind": "var",
+      "func": "main",
+      "symbol": "result",
+      "anchor": "double result = 0.0;"
+    },
+    {
+      "id": "E_2e1440114297",
+      "kind": "var",
+      "func": "main",
+      "symbol": "single_result",
+      "anchor": "double single_result;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "vla",
+      "anchor": "double lat1_arr[BATCH_SI"
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "kind": "var",
+      "func": "main",
+      "symbol": "lat1_arr",
+      "anchor": "double lat1_arr[BATCH_SIZE], la"
+    },
+    {
+      "id": "E_f45078fb94f0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "vla1",
+      "anchor": "double lat1_arr[BATCH_SI"
+    },
+    {
+      "id": "E_c9f4727db745",
+      "kind": "var",
+      "func": "main",
+      "symbol": "lat2_arr",
+      "anchor": "e lat1_arr[BATCH_SIZE], lat2_arr[BATCH_SIZE],"
+    },
+    {
+      "id": "E_95305e235cdb",
+      "kind": "var",
+      "func": "main",
+      "symbol": "vla2",
+      "anchor": "double lat1_arr[BATCH_SI"
+    },
+    {
+      "id": "E_566aad0791df",
+      "kind": "var",
+      "func": "main",
+      "symbol": "lon1_arr",
+      "anchor": "lon1_arr[BATCH_SIZE], lo"
+    },
+    {
+      "id": "E_b3ba977585a6",
+      "kind": "var",
+      "func": "main",
+      "symbol": "vla3",
+      "anchor": "double lat1_arr[BATCH_SI"
+    },
+    {
+      "id": "E_cf11e68d0a9d",
+      "kind": "var",
+      "func": "main",
+      "symbol": "lon2_arr",
+      "anchor": "lon1_arr[BATCH_SIZE], lon2_arr[BATCH_SIZE],"
+    },
+    {
+      "id": "E_5a2c4eb3681c",
+      "kind": "var",
+      "func": "main",
+      "symbol": "vla4",
+      "anchor": "double lat1_arr[BATCH_SI"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

@@ -1,0 +1,546 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260329/dataset_round1/train/variants_1e-6_variant7_monte_carlo_pairs/base_config.json",
+  "entity_count": 30,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_2390e4760f65",
+      "path": "calls.azimuth[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant7_monte_carlo_pairs.c",
+      "line": 11,
+      "column": 16,
+      "isParam": null,
+      "current_type": "sin",
+      "allowed_types": [
+        "sin",
+        "sinf",
+        "sinl"
+      ]
+    },
+    {
+      "id": "E_71bdcdf21d9c",
+      "path": "calls.azimuth[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant7_monte_carlo_pairs.c",
+      "line": 11,
+      "column": 28,
+      "isParam": null,
+      "current_type": "cos",
+      "allowed_types": [
+        "cos",
+        "cosf",
+        "cosl"
+      ]
+    },
+    {
+      "id": "E_d56f824e7349",
+      "path": "calls.azimuth[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant7_monte_carlo_pairs.c",
+      "line": 12,
+      "column": 16,
+      "isParam": null,
+      "current_type": "cos",
+      "allowed_types": [
+        "cos",
+        "cosf",
+        "cosl"
+      ]
+    },
+    {
+      "id": "E_1eb1ae08c971",
+      "path": "calls.azimuth[3].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant7_monte_carlo_pairs.c",
+      "line": 12,
+      "column": 28,
+      "isParam": null,
+      "current_type": "sin",
+      "allowed_types": [
+        "sin",
+        "sinf",
+        "sinl"
+      ]
+    },
+    {
+      "id": "E_274b491a6f36",
+      "path": "calls.azimuth[4].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant7_monte_carlo_pairs.c",
+      "line": 12,
+      "column": 40,
+      "isParam": null,
+      "current_type": "sin",
+      "allowed_types": [
+        "sin",
+        "sinf",
+        "sinl"
+      ]
+    },
+    {
+      "id": "E_57a763742bc9",
+      "path": "calls.azimuth[5].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant7_monte_carlo_pairs.c",
+      "line": 12,
+      "column": 52,
+      "isParam": null,
+      "current_type": "cos",
+      "allowed_types": [
+        "cos",
+        "cosf",
+        "cosl"
+      ]
+    },
+    {
+      "id": "E_bd856067c826",
+      "path": "calls.azimuth[6].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant7_monte_carlo_pairs.c",
+      "line": 12,
+      "column": 64,
+      "isParam": null,
+      "current_type": "cos",
+      "allowed_types": [
+        "cos",
+        "cosf",
+        "cosl"
+      ]
+    },
+    {
+      "id": "E_21f359c9b486",
+      "path": "calls.azimuth[7].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant7_monte_carlo_pairs.c",
+      "line": 13,
+      "column": 12,
+      "isParam": null,
+      "current_type": "atan2",
+      "allowed_types": [
+        "atan2",
+        "atan2f",
+        "atan2l"
+      ]
+    },
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant7_monte_carlo_pairs.c",
+      "line": 17,
+      "column": 5,
+      "isParam": null,
+      "current_type": "srand",
+      "allowed_types": [
+        "srand"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant7_monte_carlo_pairs.c",
+      "line": 20,
+      "column": 24,
+      "isParam": null,
+      "current_type": "rand01",
+      "allowed_types": [
+        "rand01"
+      ]
+    },
+    {
+      "id": "E_7d93576ef17b",
+      "path": "calls.main[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant7_monte_carlo_pairs.c",
+      "line": 21,
+      "column": 24,
+      "isParam": null,
+      "current_type": "rand01",
+      "allowed_types": [
+        "rand01"
+      ]
+    },
+    {
+      "id": "E_ae40a4668715",
+      "path": "calls.main[3].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant7_monte_carlo_pairs.c",
+      "line": 22,
+      "column": 24,
+      "isParam": null,
+      "current_type": "rand01",
+      "allowed_types": [
+        "rand01"
+      ]
+    },
+    {
+      "id": "E_981b54fc45b6",
+      "path": "calls.main[4].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant7_monte_carlo_pairs.c",
+      "line": 23,
+      "column": 24,
+      "isParam": null,
+      "current_type": "rand01",
+      "allowed_types": [
+        "rand01"
+      ]
+    },
+    {
+      "id": "E_1819a91568b4",
+      "path": "calls.main[5].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant7_monte_carlo_pairs.c",
+      "line": 24,
+      "column": 16,
+      "isParam": null,
+      "current_type": "azimuth",
+      "allowed_types": [
+        "azimuth"
+      ]
+    },
+    {
+      "id": "E_58a7817805af",
+      "path": "calls.main[6].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant7_monte_carlo_pairs.c",
+      "line": 26,
+      "column": 5,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_078c1085106f",
+      "path": "calls.rand01[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant7_monte_carlo_pairs.c",
+      "line": 7,
+      "column": 37,
+      "isParam": null,
+      "current_type": "rand",
+      "allowed_types": [
+        "rand"
+      ]
+    },
+    {
+      "id": "E_36c0bacae9c2",
+      "path": "local.azimuth[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "lat1",
+      "file": "variant7_monte_carlo_pairs.c",
+      "line": 9,
+      "column": 30,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_9f001d6a59f6",
+      "path": "local.azimuth[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "lat2",
+      "file": "variant7_monte_carlo_pairs.c",
+      "line": 9,
+      "column": 43,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_b28d06636da7",
+      "path": "local.azimuth[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "lon1",
+      "file": "variant7_monte_carlo_pairs.c",
+      "line": 9,
+      "column": 56,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_9e3221eaeea2",
+      "path": "local.azimuth[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "lon2",
+      "file": "variant7_monte_carlo_pairs.c",
+      "line": 9,
+      "column": 69,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_025143cf0b6d",
+      "path": "local.azimuth[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "dLon",
+      "file": "variant7_monte_carlo_pairs.c",
+      "line": 10,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_d7758d8d1210",
+      "path": "local.azimuth[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "y",
+      "file": "variant7_monte_carlo_pairs.c",
+      "line": 11,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_3034524b11c4",
+      "path": "local.azimuth[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "variant7_monte_carlo_pairs.c",
+      "line": 12,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_56488d4c5cc4",
+      "path": "local.azimuth[7].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "variant7_monte_carlo_pairs.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "acc",
+      "file": "variant7_monte_carlo_pairs.c",
+      "line": 18,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "path": "local.main[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "lat1",
+      "file": "variant7_monte_carlo_pairs.c",
+      "line": 20,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "path": "local.main[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "lat2",
+      "file": "variant7_monte_carlo_pairs.c",
+      "line": 21,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_f45078fb94f0",
+      "path": "local.main[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "lon1",
+      "file": "variant7_monte_carlo_pairs.c",
+      "line": 22,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_c9f4727db745",
+      "path": "local.main[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "lon2",
+      "file": "variant7_monte_carlo_pairs.c",
+      "line": 23,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_d818b77bbaaa",
+      "path": "local.rand01[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    }
+  ]
+}

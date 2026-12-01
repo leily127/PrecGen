@@ -1,0 +1,282 @@
+{
+    "calls": {
+        "init_array": null,
+        "kernel_correlation": [
+            {
+                "column": 19,
+                "file": "correlation.c",
+                "line": 91,
+                "type": "sqrtf"
+            },
+            {
+                "column": 45,
+                "file": "correlation.c",
+                "line": 103,
+                "type": "sqrtf"
+            }
+        ],
+        "main": [
+            {
+                "column": 37,
+                "file": "correlation.c",
+                "line": 129,
+                "type": "calloc"
+            },
+            {
+                "column": 37,
+                "file": "correlation.c",
+                "line": 130,
+                "type": "calloc"
+            },
+            {
+                "column": 37,
+                "file": "correlation.c",
+                "line": 131,
+                "type": "calloc"
+            },
+            {
+                "column": 39,
+                "file": "correlation.c",
+                "line": 132,
+                "type": "calloc"
+            },
+            {
+                "column": 3,
+                "file": "correlation.c",
+                "line": 135,
+                "type": "init_array"
+            },
+            {
+                "column": 3,
+                "file": "correlation.c",
+                "line": 138,
+                "type": "kernel_correlation"
+            },
+            {
+                "column": 3,
+                "file": "correlation.c",
+                "line": 146,
+                "type": "print_array"
+            },
+            {
+                "column": 3,
+                "file": "correlation.c",
+                "line": 149,
+                "type": "free"
+            },
+            {
+                "column": 3,
+                "file": "correlation.c",
+                "line": 150,
+                "type": "free"
+            },
+            {
+                "column": 3,
+                "file": "correlation.c",
+                "line": 151,
+                "type": "free"
+            },
+            {
+                "column": 3,
+                "file": "correlation.c",
+                "line": 152,
+                "type": "free"
+            }
+        ],
+        "print_array": [
+            {
+                "column": 22,
+                "file": "correlation.c",
+                "line": 60,
+                "type": "sqrtf"
+            },
+            {
+                "column": 3,
+                "file": "correlation.c",
+                "line": 60,
+                "type": "printf"
+            }
+        ]
+    },
+    "global": null,
+    "local": {
+        "init_array": [
+            {
+                "column": 17,
+                "file": "correlation.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 30,
+                "name": "float_n",
+                "range": [],
+                "type": "float*"
+            },
+            {
+                "column": 17,
+                "file": "correlation.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 31,
+                "name": "data",
+                "range": [],
+                "type": "float*"
+            }
+        ],
+        "kernel_correlation": [
+            {
+                "column": 16,
+                "file": "correlation.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 68,
+                "name": "float_n",
+                "range": [],
+                "type": "float"
+            },
+            {
+                "column": 17,
+                "file": "correlation.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 69,
+                "name": "data",
+                "range": [],
+                "type": "float*"
+            },
+            {
+                "column": 17,
+                "file": "correlation.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 70,
+                "name": "corr",
+                "range": [],
+                "type": "float*"
+            },
+            {
+                "column": 17,
+                "file": "correlation.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 71,
+                "name": "mean",
+                "range": [],
+                "type": "float*"
+            },
+            {
+                "column": 17,
+                "file": "correlation.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 72,
+                "name": "stddev",
+                "range": [],
+                "type": "float*"
+            },
+            {
+                "column": 15,
+                "file": "correlation.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 76,
+                "name": "eps",
+                "range": [],
+                "type": "double"
+            }
+        ],
+        "main": [
+            {
+                "column": 15,
+                "file": "correlation.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 128,
+                "name": "float_n",
+                "range": [],
+                "type": "float"
+            },
+            {
+                "column": 16,
+                "file": "correlation.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 129,
+                "name": "data",
+                "range": [],
+                "type": "float*"
+            },
+            {
+                "column": 16,
+                "file": "correlation.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 130,
+                "name": "corr",
+                "range": [],
+                "type": "float*"
+            },
+            {
+                "column": 16,
+                "file": "correlation.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 131,
+                "name": "mean",
+                "range": [],
+                "type": "float*"
+            },
+            {
+                "column": 16,
+                "file": "correlation.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 132,
+                "name": "stddev",
+                "range": [],
+                "type": "float*"
+            }
+        ],
+        "print_array": [
+            {
+                "column": 17,
+                "file": "correlation.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 47,
+                "name": "corr",
+                "range": [],
+                "type": "float*"
+            },
+            {
+                "column": 15,
+                "file": "correlation.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 51,
+                "name": "sumsq",
+                "range": [],
+                "type": "float"
+            },
+            {
+                "column": 15,
+                "file": "correlation.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 52,
+                "name": "count",
+                "range": [],
+                "type": "float"
+            },
+            {
+                "column": 21,
+                "file": "correlation.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 56,
+                "name": "v",
+                "range": [],
+                "type": "float"
+            }
+        ]
+    }
+}

@@ -1,0 +1,131 @@
+{
+    "calls": {
+        "main": [
+            {
+                "column": 16,
+                "file": "variant2_stirling.c",
+                "line": 18,
+                "type": "poch_stirling"
+            },
+            {
+                "column": 5,
+                "file": "variant2_stirling.c",
+                "line": 20,
+                "type": "printf"
+            }
+        ],
+        "poch_stirling": [
+            {
+                "column": 17,
+                "file": "variant2_stirling.c",
+                "line": 11,
+                "type": "stirling_loggamma"
+            },
+            {
+                "column": 44,
+                "file": "variant2_stirling.c",
+                "line": 11,
+                "type": "stirling_loggamma"
+            },
+            {
+                "column": 12,
+                "file": "variant2_stirling.c",
+                "line": 12,
+                "type": "exp"
+            }
+        ],
+        "stirling_loggamma": [
+            {
+                "column": 24,
+                "file": "variant2_stirling.c",
+                "line": 7,
+                "type": "log"
+            },
+            {
+                "column": 43,
+                "file": "variant2_stirling.c",
+                "line": 7,
+                "type": "log"
+            }
+        ]
+    },
+    "global": null,
+    "local": {
+        "main": [
+            {
+                "column": 12,
+                "file": "variant2_stirling.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 16,
+                "name": "acc",
+                "range": [],
+                "type": "double"
+            }
+        ],
+        "poch_stirling": [
+            {
+                "column": 36,
+                "file": "variant2_stirling.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 10,
+                "name": "a",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 46,
+                "file": "variant2_stirling.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 10,
+                "name": "x",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "variant2_stirling.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 11,
+                "name": "lg",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 0,
+                "file": "variant2_stirling.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 0,
+                "name": "ret.",
+                "range": [],
+                "type": "double"
+            }
+        ],
+        "stirling_loggamma": [
+            {
+                "column": 40,
+                "file": "variant2_stirling.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 6,
+                "name": "z",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 0,
+                "file": "variant2_stirling.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 0,
+                "name": "ret.",
+                "range": [],
+                "type": "double"
+            }
+        ]
+    }
+}

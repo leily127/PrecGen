@@ -1,0 +1,128 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-8"
+  },
+  "source_code": "#include <inttypes.h>\n#include <math.h>\n#include <stdio.h>\n#include <string.h>\n#include <time.h>\n\n#define ITERS 1\n\nlong double fun(long double x) {\n  int k, n = 5;\n  long double t1 = x;\n  long double d1 = 1.0L;\n\n  for (k = 1; k <= n; k++) {\n    d1 = 2.0 * d1;\n    t1 = t1 + sin(d1 * x) / d1;\n  }\n\n  return t1;\n}\n\nint main() {\n\n  int l;\n  long int diff = 0;\n\n  int i, j, k, n = 1000000;\n  long double h;\n  long double t1;\n  long double t2;\n  long double dppi;\n  long double ans = 5.795776322412856L;\n  long double s1;\n\n  for (l = 0; l < ITERS; l++) {\n    t1 = -1.0;\n    dppi = acos(t1);\n    s1 = 0.0;\n    t1 = 0.0;\n    h = dppi / n;\n\n    for (i = 1; i <= n; i++) {\n      t2 = fun(i * h);\n      s1 = s1 + sqrt(h * h + (t2 - t1) * (t2 - t1));\n      t1 = t2;\n    }\n  }\n\n  if (sizeof(typeof(s1)) == sizeof(long double))\n    printf(\"%.13Lf\\n\", s1);\n  else if (sizeof(typeof(s1)) == sizeof(double))\n    printf(\"%.13lf\\n\", s1);\n  else if (sizeof(typeof(s1)) == sizeof(float))\n    printf(\"%.13f\\n\", s1);\n  else\n    printf(\"%.13f\\n\", s1);\n\n  return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_3a6dee252d10",
+      "kind": "call",
+      "func": "fun",
+      "symbol": "sin",
+      "anchor": "t1 = t1 + sin(d1 * x) / d1;"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "acos",
+      "anchor": "dppi = acos(t1);"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "fun",
+      "anchor": "t2 = fun(i * h);"
+    },
+    {
+      "id": "E_7d93576ef17b",
+      "kind": "call",
+      "func": "main",
+      "symbol": "sqrt",
+      "anchor": "s1 = s1 + sqrt(h * h + (t2 - t1) *"
+    },
+    {
+      "id": "E_ae40a4668715",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13Lf\\n\", s1);"
+    },
+    {
+      "id": "E_62e12f258ddc",
+      "kind": "var",
+      "func": "fun",
+      "symbol": "x",
+      "anchor": "double fun(long double x) {"
+    },
+    {
+      "id": "E_eba5bd4d91c2",
+      "kind": "var",
+      "func": "fun",
+      "symbol": "t1",
+      "anchor": "long double t1 = x;"
+    },
+    {
+      "id": "E_810d912e2709",
+      "kind": "var",
+      "func": "fun",
+      "symbol": "d1",
+      "anchor": "long double d1 = 1.0L;"
+    },
+    {
+      "id": "E_abad4c952249",
+      "kind": "var",
+      "func": "fun",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "h",
+      "anchor": "long double h;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "t1",
+      "anchor": "long double t1;"
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "kind": "var",
+      "func": "main",
+      "symbol": "t2",
+      "anchor": "long double t2;"
+    },
+    {
+      "id": "E_f45078fb94f0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "dppi",
+      "anchor": "long double dppi;"
+    },
+    {
+      "id": "E_c9f4727db745",
+      "kind": "var",
+      "func": "main",
+      "symbol": "ans",
+      "anchor": "long double ans = 5.795776322412856L"
+    },
+    {
+      "id": "E_95305e235cdb",
+      "kind": "var",
+      "func": "main",
+      "symbol": "s1",
+      "anchor": "long double s1;"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

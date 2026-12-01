@@ -1,0 +1,171 @@
+{
+    "calls": {
+        "deriv_forward4": [
+            {
+                "column": 17,
+                "file": "variant2_forward4.c",
+                "line": 9,
+                "type": "f"
+            },
+            {
+                "column": 17,
+                "file": "variant2_forward4.c",
+                "line": 10,
+                "type": "f"
+            },
+            {
+                "column": 17,
+                "file": "variant2_forward4.c",
+                "line": 11,
+                "type": "f"
+            },
+            {
+                "column": 17,
+                "file": "variant2_forward4.c",
+                "line": 12,
+                "type": "f"
+            }
+        ],
+        "f": [
+            {
+                "column": 36,
+                "file": "variant2_forward4.c",
+                "line": 6,
+                "type": "pow"
+            }
+        ],
+        "main": [
+            {
+                "column": 16,
+                "file": "variant2_forward4.c",
+                "line": 20,
+                "type": "deriv_forward4"
+            },
+            {
+                "column": 5,
+                "file": "variant2_forward4.c",
+                "line": 22,
+                "type": "printf"
+            }
+        ]
+    },
+    "global": null,
+    "local": {
+        "deriv_forward4": [
+            {
+                "column": 37,
+                "file": "variant2_forward4.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 8,
+                "name": "x",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 47,
+                "file": "variant2_forward4.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 8,
+                "name": "h",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "variant2_forward4.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 9,
+                "name": "f1",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "variant2_forward4.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 10,
+                "name": "f2",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "variant2_forward4.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 11,
+                "name": "f3",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "variant2_forward4.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 12,
+                "name": "f4",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 0,
+                "file": "variant2_forward4.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 0,
+                "name": "ret.",
+                "range": [],
+                "type": "double"
+            }
+        ],
+        "f": [
+            {
+                "column": 24,
+                "file": "variant2_forward4.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 6,
+                "name": "x",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 0,
+                "file": "variant2_forward4.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 0,
+                "name": "ret.",
+                "range": [],
+                "type": "double"
+            }
+        ],
+        "main": [
+            {
+                "column": 12,
+                "file": "variant2_forward4.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 17,
+                "name": "acc",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "variant2_forward4.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 19,
+                "name": "x",
+                "range": [],
+                "type": "double"
+            }
+        ]
+    }
+}

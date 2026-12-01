@@ -1,0 +1,293 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260329/dataset_round1/train/qwen_1e-10_Mix-Smartroot_var_001/base_config.json",
+  "entity_count": 15,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_56d3e2e0603e",
+      "path": "calls.ex0[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Smartroot_var_001.c",
+      "line": 20,
+      "column": 30,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_7f802c6a6a15",
+      "path": "calls.ex0[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Smartroot_var_001.c",
+      "line": 22,
+      "column": 18,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_eda7e50ac546",
+      "path": "calls.ex0[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Smartroot_var_001.c",
+      "line": 24,
+      "column": 18,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_08598c93485c",
+      "path": "calls.ex0[3].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Smartroot_var_001.c",
+      "line": 28,
+      "column": 17,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Smartroot_var_001.c",
+      "line": 42,
+      "column": 12,
+      "isParam": null,
+      "current_type": "ex0",
+      "allowed_types": [
+        "ex0"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Smartroot_var_001.c",
+      "line": 46,
+      "column": 5,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_022b7319c4e8",
+      "path": "local.ex0[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "c",
+      "file": "Mix-Smartroot_var_001.c",
+      "line": 12,
+      "column": 19,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_bd50bbea1fc9",
+      "path": "local.ex0[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "a",
+      "file": "Mix-Smartroot_var_001.c",
+      "line": 13,
+      "column": 9,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e7e457d769c6",
+      "path": "local.ex0[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "b",
+      "file": "Mix-Smartroot_var_001.c",
+      "line": 14,
+      "column": 9,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_168d512a5b11",
+      "path": "local.ex0[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "discr",
+      "file": "Mix-Smartroot_var_001.c",
+      "line": 15,
+      "column": 9,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_dc873e249653",
+      "path": "local.ex0[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "tmp_1",
+      "file": "Mix-Smartroot_var_001.c",
+      "line": 16,
+      "column": 9,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_73f343a9da59",
+      "path": "local.ex0[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "tmp_2",
+      "file": "Mix-Smartroot_var_001.c",
+      "line": 18,
+      "column": 10,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_494d5c3e58f9",
+      "path": "local.ex0[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "Mix-Smartroot_var_001.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "c1",
+      "file": "Mix-Smartroot_var_001.c",
+      "line": 35,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "path": "local.main[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "result",
+      "file": "Mix-Smartroot_var_001.c",
+      "line": 38,
+      "column": 9,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    }
+  ]
+}

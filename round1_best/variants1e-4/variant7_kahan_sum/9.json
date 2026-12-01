@@ -1,0 +1,179 @@
+{
+  "calls": {
+    "deriv_multi": [
+      {
+        "column": 21,
+        "file": "variant7_kahan_sum.c",
+        "line": 13,
+        "type": "f"
+      },
+      {
+        "column": 32,
+        "file": "variant7_kahan_sum.c",
+        "line": 13,
+        "type": "f"
+      }
+    ],
+    "f": [
+      {
+        "column": 36,
+        "file": "variant7_kahan_sum.c",
+        "line": 6,
+        "type": "powf"
+      }
+    ],
+    "main": [
+      {
+        "column": 16,
+        "file": "variant7_kahan_sum.c",
+        "line": 26,
+        "type": "deriv_multi"
+      },
+      {
+        "column": 5,
+        "file": "variant7_kahan_sum.c",
+        "line": 28,
+        "type": "printf"
+      }
+    ]
+  },
+  "global": null,
+  "local": {
+    "deriv_multi": [
+      {
+        "column": 34,
+        "file": "variant7_kahan_sum.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 8,
+        "name": "x",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant7_kahan_sum.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 9,
+        "name": "hs",
+        "range": [],
+        "type": "double[4]"
+      },
+      {
+        "column": 12,
+        "file": "variant7_kahan_sum.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 10,
+        "name": "sum",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 23,
+        "file": "variant7_kahan_sum.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 10,
+        "name": "c",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 16,
+        "file": "variant7_kahan_sum.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 12,
+        "name": "h",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "variant7_kahan_sum.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 13,
+        "name": "d",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "variant7_kahan_sum.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 14,
+        "name": "y",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "variant7_kahan_sum.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 15,
+        "name": "t",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 0,
+        "file": "variant7_kahan_sum.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 0,
+        "name": "ret.",
+        "range": [],
+        "type": "float"
+      }
+    ],
+    "f": [
+      {
+        "column": 24,
+        "file": "variant7_kahan_sum.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 6,
+        "name": "x",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 0,
+        "file": "variant7_kahan_sum.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 0,
+        "name": "ret.",
+        "range": [],
+        "type": "float"
+      }
+    ],
+    "main": [
+      {
+        "column": 12,
+        "file": "variant7_kahan_sum.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 23,
+        "name": "acc",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 16,
+        "file": "variant7_kahan_sum.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 25,
+        "name": "x",
+        "range": [],
+        "type": "double"
+      }
+    ]
+  }
+}

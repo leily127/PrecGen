@@ -1,0 +1,21 @@
+{
+  "num_total": 32,
+  "num_ok": 32,
+  "num_generate_error": 0,
+  "num_invalid_json": 0,
+  "num_apply_failed": 0,
+  "num_missing_source": 0,
+  "num_missing_template_or_base": 0,
+  "generate_time_mean_s": 29.295616331308338,
+  "generate_time_max_s": 75.95293095702073,
+  "generate_time_min_s": 10.111798833007924,
+  "model_generate_elapsed_mean_s": 29.255662638592185,
+  "model_generate_elapsed_max_s": 75.90809974004515,
+  "model_generate_elapsed_min_s": 10.051644384977408,
+  "baseline_generate_time_mean_s": 5.611291899935168,
+  "baseline_generate_time_max_s": 18.488933120970614,
+  "baseline_generate_time_min_s": 0.8001431979937479,
+  "baseline_model_generate_elapsed_mean_s": 5.541172339062541,
+  "baseline_model_generate_elapsed_max_s": 18.416755601007026,
+  "baseline_model_generate_elapsed_min_s": 0.7352707409881987
+}

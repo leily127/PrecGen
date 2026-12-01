@@ -1,0 +1,317 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-4"
+  },
+  "source_code": "#include <fenv.h>\n#include <math.h>\n#include <stdint.h>\n#include <stdio.h>\n#define TRUE 1\n#define FALSE 0\n\ndouble ex35(double t0, double w0, double N) {\n    double h = 0.01;\n    double L = 2.0;\n    double m = 1.5;\n    double g = 9.80665;\n    double t = t0;\n    double w = w0;\n    double n = 0.0;\n    int tmp = n < N;\n    while (tmp) {\n        double k1w = (-g / L) * sin(t);\n        double k2t = w + ((h / 2.0) * k1w);\n        double t_1 = t + (h * k2t);\n        double k2w = (-g / L) * sin((t + ((h / 2.0) * w)));\n        double w_2 = w + (h * k2w);\n        double n_3 = n + 1.0;\n        t = t_1;\n        w = w_2;\n        n = n_3;\n        tmp = n < N;\n    }\nreturn t;\n}\n\nstatic inline uint64_t lcg_next(uint64_t *state) {\n    *state = (*state * 6364136223846793005UL) + 1442695040888963407UL;\n    return *state;\n}\nstatic double bench_ex35(uint64_t iters, uint64_t seed) {\n    uint64_t rng = seed ? seed : 1UL;\n    double acc = 0.0;\n    double t0_base = 0.2;\n    double w0_base = 0.5;\n    double N_base = 10.0;\n    for (uint64_t i = 0; i < iters; ++i) {\n        t0_base = t0_base + ((double)((int)(lcg_next(&rng) >> 33) - 1024) * 1.0e-7);\n        w0_base = w0_base + ((double)((int)(lcg_next(&rng) >> 33) - 1024) * 1.0e-7);\n        N_base = N_base + ((double)((int)(lcg_next(&rng) >> 33) - 1024) * 1.0e-7);\n        double t0_v = t0_base;\n        double w0_v = w0_base;\n        double N_v = N_base;\n        double r = ex35((double)t0_v, (double)w0_v, (double)N_v);\n        acc += (double)r;\n    }\nreturn acc;\n}\n\nint main(void) {\n    uint64_t iters = 1000ULL;\n    uint64_t seed = 1UL;\n    double total = 0.0;\n    total += bench_ex35(iters, seed + 1UL);\n    if (sizeof(total) == sizeof(float)) {\n        printf(\"%.7f\", total);\n    } else {\n        printf(\"%.15f\", total);\n    }\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_885430e915ff",
+      "kind": "call",
+      "func": "bench_ex35",
+      "symbol": "lcg_next",
+      "anchor": "_base + ((double)((int)(lcg_next(&rng) >> 33) -"
+    },
+    {
+      "id": "E_243fff16ca99",
+      "kind": "call",
+      "func": "bench_ex35",
+      "symbol": "lcg_next",
+      "anchor": "_base + ((double)((int)(lcg_next(&rng) >> 33) -"
+    },
+    {
+      "id": "E_c0b738457056",
+      "kind": "call",
+      "func": "bench_ex35",
+      "symbol": "lcg_next",
+      "anchor": "_base + ((double)((int)(lcg_next(&rng) >> 33) -"
+    },
+    {
+      "id": "E_139c6a0a1e1a",
+      "kind": "call",
+      "func": "bench_ex35",
+      "symbol": "ex35",
+      "anchor": "double r = ex35((double)t0_v, (doub"
+    },
+    {
+      "id": "E_a287b840e245",
+      "kind": "call",
+      "func": "ex35",
+      "symbol": "sin",
+      "anchor": "double k1w = (-g / L) * sin(t);"
+    },
+    {
+      "id": "E_927373f8eb78",
+      "kind": "call",
+      "func": "ex35",
+      "symbol": "sin",
+      "anchor": "double k2w = (-g / L) * sin((t + ((h / 2.0) * w)"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "bench_ex35",
+      "anchor": "total += bench_ex35(iters, seed +"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.15f\", total);"
+    },
+    {
+      "id": "E_93bb4dd9fcf6",
+      "kind": "var",
+      "func": "bench_ex35",
+      "symbol": "iters",
+      "anchor": "ble bench_ex35(uint64_t iters, uint64_t seed) {"
+    },
+    {
+      "id": "E_f3178003c179",
+      "kind": "var",
+      "func": "bench_ex35",
+      "symbol": "N_v",
+      "anchor": "double N_v = N_base;"
+    },
+    {
+      "id": "E_03125ca75bf3",
+      "kind": "var",
+      "func": "bench_ex35",
+      "symbol": "r",
+      "anchor": "double r = ex35((double)t0_v, ("
+    },
+    {
+      "id": "E_689210783414",
+      "kind": "var",
+      "func": "bench_ex35",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_3dfd08bd13e3",
+      "kind": "var",
+      "func": "bench_ex35",
+      "symbol": "seed",
+      "anchor": "int64_t iters, uint64_t seed) {"
+    },
+    {
+      "id": "E_37107c70c47f",
+      "kind": "var",
+      "func": "bench_ex35",
+      "symbol": "rng",
+      "anchor": "uint64_t rng = seed ? seed : 1UL;"
+    },
+    {
+      "id": "E_a29cfc639a06",
+      "kind": "var",
+      "func": "bench_ex35",
+      "symbol": "acc",
+      "anchor": "double acc = 0.0;"
+    },
+    {
+      "id": "E_9ff6c4fc0dc1",
+      "kind": "var",
+      "func": "bench_ex35",
+      "symbol": "t0_base",
+      "anchor": "double t0_base = 0.2;"
+    },
+    {
+      "id": "E_26ec1886b998",
+      "kind": "var",
+      "func": "bench_ex35",
+      "symbol": "w0_base",
+      "anchor": "double w0_base = 0.5;"
+    },
+    {
+      "id": "E_a5763c780b8a",
+      "kind": "var",
+      "func": "bench_ex35",
+      "symbol": "N_base",
+      "anchor": "double N_base = 10.0;"
+    },
+    {
+      "id": "E_68187705cc72",
+      "kind": "var",
+      "func": "bench_ex35",
+      "symbol": "i",
+      "anchor": "for (uint64_t i = 0; i < iters; ++i) {"
+    },
+    {
+      "id": "E_354f37d98a04",
+      "kind": "var",
+      "func": "bench_ex35",
+      "symbol": "t0_v",
+      "anchor": "double t0_v = t0_base;"
+    },
+    {
+      "id": "E_4187cd02657d",
+      "kind": "var",
+      "func": "bench_ex35",
+      "symbol": "w0_v",
+      "anchor": "double w0_v = w0_base;"
+    },
+    {
+      "id": "E_bf42e4b31ed8",
+      "kind": "var",
+      "func": "ex35",
+      "symbol": "t0",
+      "anchor": "double ex35(double t0, double w0, double N)"
+    },
+    {
+      "id": "E_ff127f1e344a",
+      "kind": "var",
+      "func": "ex35",
+      "symbol": "k1w",
+      "anchor": "double k1w = (-g / L) * sin(t);"
+    },
+    {
+      "id": "E_67574d32e311",
+      "kind": "var",
+      "func": "ex35",
+      "symbol": "k2t",
+      "anchor": "double k2t = w + ((h / 2.0) * k"
+    },
+    {
+      "id": "E_19f8609f0242",
+      "kind": "var",
+      "func": "ex35",
+      "symbol": "t_1",
+      "anchor": "double t_1 = t + (h * k2t);"
+    },
+    {
+      "id": "E_3cf6bcb694f9",
+      "kind": "var",
+      "func": "ex35",
+      "symbol": "k2w",
+      "anchor": "double k2w = (-g / L) * sin((t"
+    },
+    {
+      "id": "E_5c49b85eab3e",
+      "kind": "var",
+      "func": "ex35",
+      "symbol": "w_2",
+      "anchor": "double w_2 = w + (h * k2w);"
+    },
+    {
+      "id": "E_2a987bad7747",
+      "kind": "var",
+      "func": "ex35",
+      "symbol": "n_3",
+      "anchor": "double n_3 = n + 1.0;"
+    },
+    {
+      "id": "E_6682925692e6",
+      "kind": "var",
+      "func": "ex35",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_0e587ac03b24",
+      "kind": "var",
+      "func": "ex35",
+      "symbol": "w0",
+      "anchor": "ex35(double t0, double w0, double N) {"
+    },
+    {
+      "id": "E_8dda421aa446",
+      "kind": "var",
+      "func": "ex35",
+      "symbol": "N",
+      "anchor": "e t0, double w0, double N) {"
+    },
+    {
+      "id": "E_a584a72310d5",
+      "kind": "var",
+      "func": "ex35",
+      "symbol": "h",
+      "anchor": "double h = 0.01;"
+    },
+    {
+      "id": "E_3ec43094c448",
+      "kind": "var",
+      "func": "ex35",
+      "symbol": "L",
+      "anchor": "double L = 2.0;"
+    },
+    {
+      "id": "E_3780f36e948c",
+      "kind": "var",
+      "func": "ex35",
+      "symbol": "m",
+      "anchor": "double m = 1.5;"
+    },
+    {
+      "id": "E_d412b693cc6a",
+      "kind": "var",
+      "func": "ex35",
+      "symbol": "g",
+      "anchor": "double g = 9.80665;"
+    },
+    {
+      "id": "E_dc1afa505a73",
+      "kind": "var",
+      "func": "ex35",
+      "symbol": "t",
+      "anchor": "double t = t0;"
+    },
+    {
+      "id": "E_b9d0919c7e7e",
+      "kind": "var",
+      "func": "ex35",
+      "symbol": "w",
+      "anchor": "double w = w0;"
+    },
+    {
+      "id": "E_1bf270e230c8",
+      "kind": "var",
+      "func": "ex35",
+      "symbol": "n",
+      "anchor": "double n = 0.0;"
+    },
+    {
+      "id": "E_33f5181c8b0a",
+      "kind": "var",
+      "func": "lcg_next",
+      "symbol": "state",
+      "anchor": "64_t lcg_next(uint64_t *state) {"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "iters",
+      "anchor": "uint64_t iters = 1000ULL;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "seed",
+      "anchor": "uint64_t seed = 1UL;"
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "kind": "var",
+      "func": "main",
+      "symbol": "total",
+      "anchor": "double total = 0.0;"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

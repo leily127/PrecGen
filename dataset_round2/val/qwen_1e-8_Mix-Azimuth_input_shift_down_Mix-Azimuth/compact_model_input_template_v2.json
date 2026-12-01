@@ -1,0 +1,219 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-8"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n/* Auto-generated variant from Mix-Azimuth: input_shift_down */\n\n#define M_PI 3.14159265358979323846\n\ndouble ex0(double lat1, double lat2, double lon1, double lon2)\n{\n    double dLon = lon2 - lon1;\n    double s_lat1 = sin(lat1);\n    double c_lat1 = cos(lat1);\n    double s_lat2 = sin(lat2);\n    double c_lat2 = cos(lat2);\n    double s_dLon = sin(dLon);\n    double c_dLon = cos(dLon);\n    double r = atan((c_lat2 * s_dLon) / ((c_lat1 * s_lat2) - (s_lat1 * c_lat2 * c_dLon)));\n    return r;\n}\n\nint main(int argc, char **argv)\n{\n    double lat1 = 36.64152 * M_PI / 180.0;\n    double lon1 = -66.6054 * M_PI / 180.0;\n    double lat2 = 30.64698 * M_PI / 180.0;\n    double lon2 = -106.41933 * M_PI / 180.0;\n    double result = 0.0;\n    int count = 10000000;\n    while (count--)\n    {\n        result = ex0(lat1, lat2, lon1, lon2);\n    }\n    printf(\"%.13e\\n\", result);\n    return 0;\n}",
+  "candidates": [
+    {
+      "id": "E_56d3e2e0603e",
+      "kind": "call",
+      "func": "ex0",
+      "symbol": "sin",
+      "anchor": "double s_lat1 = sin(lat1);"
+    },
+    {
+      "id": "E_7f802c6a6a15",
+      "kind": "call",
+      "func": "ex0",
+      "symbol": "cos",
+      "anchor": "double c_lat1 = cos(lat1);"
+    },
+    {
+      "id": "E_eda7e50ac546",
+      "kind": "call",
+      "func": "ex0",
+      "symbol": "sin",
+      "anchor": "double s_lat2 = sin(lat2);"
+    },
+    {
+      "id": "E_08598c93485c",
+      "kind": "call",
+      "func": "ex0",
+      "symbol": "cos",
+      "anchor": "double c_lat2 = cos(lat2);"
+    },
+    {
+      "id": "E_a38f19034e25",
+      "kind": "call",
+      "func": "ex0",
+      "symbol": "sin",
+      "anchor": "double s_dLon = sin(dLon);"
+    },
+    {
+      "id": "E_965b09a58a74",
+      "kind": "call",
+      "func": "ex0",
+      "symbol": "cos",
+      "anchor": "double c_dLon = cos(dLon);"
+    },
+    {
+      "id": "E_9cb01402bbee",
+      "kind": "call",
+      "func": "ex0",
+      "symbol": "atan",
+      "anchor": "double r = atan((c_lat2 * s_dLon) /"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "ex0",
+      "anchor": "result = ex0(lat1, lat2, lon1, lo"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", result"
+    },
+    {
+      "id": "E_022b7319c4e8",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "lat1",
+      "anchor": "double ex0(double lat1, double lat2, doubl"
+    },
+    {
+      "id": "E_5a0fc8fc8676",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "c_dLon",
+      "anchor": "double c_dLon = cos(dLon);"
+    },
+    {
+      "id": "E_c5b1e8668b41",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "r",
+      "anchor": "double r = atan((c_lat2 * s_dLo"
+    },
+    {
+      "id": "E_7d05dbcf6bb4",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_bd50bbea1fc9",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "lat2",
+      "anchor": "ex0(double lat1, double lat2, double lon1, doubl"
+    },
+    {
+      "id": "E_e7e457d769c6",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "lon1",
+      "anchor": "t1, double lat2, double lon1, double lon2)"
+    },
+    {
+      "id": "E_168d512a5b11",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "lon2",
+      "anchor": "t2, double lon1, double lon2)"
+    },
+    {
+      "id": "E_dc873e249653",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "dLon",
+      "anchor": "double dLon = lon2 - lon1;"
+    },
+    {
+      "id": "E_73f343a9da59",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "s_lat1",
+      "anchor": "double s_lat1 = sin(lat1);"
+    },
+    {
+      "id": "E_494d5c3e58f9",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "c_lat1",
+      "anchor": "double c_lat1 = cos(lat1);"
+    },
+    {
+      "id": "E_082569c784af",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "s_lat2",
+      "anchor": "double s_lat2 = sin(lat2);"
+    },
+    {
+      "id": "E_3e2123396f8e",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "c_lat2",
+      "anchor": "double c_lat2 = cos(lat2);"
+    },
+    {
+      "id": "E_2312b26d875e",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "s_dLon",
+      "anchor": "double s_dLon = sin(dLon);"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "argv",
+      "anchor": "t main(int argc, char **argv)"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "lat1",
+      "anchor": "double lat1 = 36.64152 * M_PI /"
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "kind": "var",
+      "func": "main",
+      "symbol": "lon1",
+      "anchor": "double lon1 = -66.6054 * M_PI /"
+    },
+    {
+      "id": "E_f45078fb94f0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "lat2",
+      "anchor": "double lat2 = 30.64698 * M_PI /"
+    },
+    {
+      "id": "E_c9f4727db745",
+      "kind": "var",
+      "func": "main",
+      "symbol": "lon2",
+      "anchor": "double lon2 = -106.41933 * M_PI"
+    },
+    {
+      "id": "E_95305e235cdb",
+      "kind": "var",
+      "func": "main",
+      "symbol": "result",
+      "anchor": "double result = 0.0;"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

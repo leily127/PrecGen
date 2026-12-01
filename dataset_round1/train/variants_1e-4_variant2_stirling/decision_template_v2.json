@@ -1,0 +1,268 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260329/dataset_round1/train/variants_1e-4_variant2_stirling/base_config.json",
+  "entity_count": 14,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant2_stirling.c",
+      "line": 18,
+      "column": 16,
+      "isParam": null,
+      "current_type": "poch_stirling",
+      "allowed_types": [
+        "poch_stirling"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant2_stirling.c",
+      "line": 20,
+      "column": 5,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_71cbe602b744",
+      "path": "calls.poch_stirling[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant2_stirling.c",
+      "line": 11,
+      "column": 17,
+      "isParam": null,
+      "current_type": "stirling_loggamma",
+      "allowed_types": [
+        "stirling_loggamma"
+      ]
+    },
+    {
+      "id": "E_62530561240b",
+      "path": "calls.poch_stirling[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant2_stirling.c",
+      "line": 11,
+      "column": 44,
+      "isParam": null,
+      "current_type": "stirling_loggamma",
+      "allowed_types": [
+        "stirling_loggamma"
+      ]
+    },
+    {
+      "id": "E_514d90dfcaaa",
+      "path": "calls.poch_stirling[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant2_stirling.c",
+      "line": 12,
+      "column": 12,
+      "isParam": null,
+      "current_type": "exp",
+      "allowed_types": [
+        "exp",
+        "expf",
+        "expl"
+      ]
+    },
+    {
+      "id": "E_429bb3b36b7d",
+      "path": "calls.stirling_loggamma[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant2_stirling.c",
+      "line": 7,
+      "column": 24,
+      "isParam": null,
+      "current_type": "log",
+      "allowed_types": [
+        "log",
+        "logf",
+        "logl"
+      ]
+    },
+    {
+      "id": "E_65e8458a2c47",
+      "path": "calls.stirling_loggamma[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant2_stirling.c",
+      "line": 7,
+      "column": 43,
+      "isParam": null,
+      "current_type": "log",
+      "allowed_types": [
+        "log",
+        "logf",
+        "logl"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "acc",
+      "file": "variant2_stirling.c",
+      "line": 16,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_9180fe84f27f",
+      "path": "local.poch_stirling[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "a",
+      "file": "variant2_stirling.c",
+      "line": 10,
+      "column": 36,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_d14dfc3f866c",
+      "path": "local.poch_stirling[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "variant2_stirling.c",
+      "line": 10,
+      "column": 46,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_0f02835c31a8",
+      "path": "local.poch_stirling[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "lg",
+      "file": "variant2_stirling.c",
+      "line": 11,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_780cd5d12fc0",
+      "path": "local.poch_stirling[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "variant2_stirling.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_3a90ee218949",
+      "path": "local.stirling_loggamma[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "z",
+      "file": "variant2_stirling.c",
+      "line": 6,
+      "column": 40,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_1431c703d3ba",
+      "path": "local.stirling_loggamma[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "variant2_stirling.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    }
+  ]
+}

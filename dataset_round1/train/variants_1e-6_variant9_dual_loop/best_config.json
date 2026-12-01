@@ -1,0 +1,107 @@
+{
+  "calls": {
+    "main": [
+      {
+        "column": 5,
+        "file": "variant9_dual_loop.c",
+        "line": 19,
+        "type": "printf"
+      }
+    ]
+  },
+  "global": null,
+  "local": {
+    "main": [
+      {
+        "column": 12,
+        "file": "variant9_dual_loop.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 7,
+        "name": "pos",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 23,
+        "file": "variant9_dual_loop.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 7,
+        "name": "vel",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant9_dual_loop.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 8,
+        "name": "kp",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 22,
+        "file": "variant9_dual_loop.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 8,
+        "name": "kv",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant9_dual_loop.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 9,
+        "name": "dt",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant9_dual_loop.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 10,
+        "name": "acc",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 16,
+        "file": "variant9_dual_loop.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 12,
+        "name": "pos_err",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 16,
+        "file": "variant9_dual_loop.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 13,
+        "name": "vel_err",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 16,
+        "file": "variant9_dual_loop.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 14,
+        "name": "u",
+        "range": [],
+        "type": "float"
+      }
+    ]
+  }
+}

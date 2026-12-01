@@ -1,0 +1,311 @@
+{
+  "calls": {
+    "init_array": null,
+    "kernel_bicg": null,
+    "main": [
+      {
+        "column": 24,
+        "file": "bicg.c",
+        "line": 110,
+        "type": "calloc"
+      },
+      {
+        "column": 24,
+        "file": "bicg.c",
+        "line": 111,
+        "type": "calloc"
+      },
+      {
+        "column": 24,
+        "file": "bicg.c",
+        "line": 112,
+        "type": "calloc"
+      },
+      {
+        "column": 24,
+        "file": "bicg.c",
+        "line": 113,
+        "type": "calloc"
+      },
+      {
+        "column": 24,
+        "file": "bicg.c",
+        "line": 114,
+        "type": "calloc"
+      },
+      {
+        "column": 3,
+        "file": "bicg.c",
+        "line": 117,
+        "type": "init_array"
+      },
+      {
+        "column": 3,
+        "file": "bicg.c",
+        "line": 123,
+        "type": "kernel_bicg"
+      },
+      {
+        "column": 3,
+        "file": "bicg.c",
+        "line": 132,
+        "type": "print_array"
+      },
+      {
+        "column": 3,
+        "file": "bicg.c",
+        "line": 135,
+        "type": "free"
+      },
+      {
+        "column": 3,
+        "file": "bicg.c",
+        "line": 136,
+        "type": "free"
+      },
+      {
+        "column": 3,
+        "file": "bicg.c",
+        "line": 137,
+        "type": "free"
+      },
+      {
+        "column": 3,
+        "file": "bicg.c",
+        "line": 138,
+        "type": "free"
+      },
+      {
+        "column": 3,
+        "file": "bicg.c",
+        "line": 139,
+        "type": "free"
+      }
+    ],
+    "print_array": [
+      {
+        "column": 22,
+        "file": "bicg.c",
+        "line": 75,
+        "type": "sqrtf"
+      },
+      {
+        "column": 3,
+        "file": "bicg.c",
+        "line": 75,
+        "type": "printf"
+      }
+    ]
+  },
+  "global": null,
+  "local": {
+    "init_array": [
+      {
+        "column": 12,
+        "file": "bicg.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 31,
+        "name": "A",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 12,
+        "file": "bicg.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 32,
+        "name": "r",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 12,
+        "file": "bicg.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 33,
+        "name": "p",
+        "range": [],
+        "type": "double*"
+      }
+    ],
+    "kernel_bicg": [
+      {
+        "column": 12,
+        "file": "bicg.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 83,
+        "name": "A",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 12,
+        "file": "bicg.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 84,
+        "name": "s",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 12,
+        "file": "bicg.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 85,
+        "name": "q",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 12,
+        "file": "bicg.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 86,
+        "name": "p",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 12,
+        "file": "bicg.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 87,
+        "name": "r",
+        "range": [],
+        "type": "double*"
+      }
+    ],
+    "main": [
+      {
+        "column": 11,
+        "file": "bicg.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 110,
+        "name": "A",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 11,
+        "file": "bicg.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 111,
+        "name": "s",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 11,
+        "file": "bicg.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 112,
+        "name": "q",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 11,
+        "file": "bicg.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 113,
+        "name": "p",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 11,
+        "file": "bicg.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 114,
+        "name": "r",
+        "range": [],
+        "type": "double*"
+      }
+    ],
+    "print_array": [
+      {
+        "column": 12,
+        "file": "bicg.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 51,
+        "name": "s",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 12,
+        "file": "bicg.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 52,
+        "name": "q",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 15,
+        "file": "bicg.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 56,
+        "name": "sumsq",
+        "range": [],
+        "type": "long double"
+      },
+      {
+        "column": 15,
+        "file": "bicg.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 57,
+        "name": "maxabs",
+        "range": [],
+        "type": "long double"
+      },
+      {
+        "column": 15,
+        "file": "bicg.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 58,
+        "name": "count",
+        "range": [],
+        "type": "long double"
+      },
+      {
+        "column": 19,
+        "file": "bicg.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 61,
+        "name": "v",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 19,
+        "file": "bicg.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 69,
+        "name": "v",
+        "range": [],
+        "type": "double"
+      }
+    ]
+  }
+}

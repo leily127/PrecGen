@@ -1,0 +1,385 @@
+{
+    "calls": {
+        "ex0_vectorized": [
+            {
+                "column": 25,
+                "file": "Mix-Azimuth_var_003.c",
+                "line": 12,
+                "type": "sin"
+            },
+            {
+                "column": 25,
+                "file": "Mix-Azimuth_var_003.c",
+                "line": 13,
+                "type": "cos"
+            },
+            {
+                "column": 25,
+                "file": "Mix-Azimuth_var_003.c",
+                "line": 14,
+                "type": "sin"
+            },
+            {
+                "column": 25,
+                "file": "Mix-Azimuth_var_003.c",
+                "line": 15,
+                "type": "cos"
+            },
+            {
+                "column": 25,
+                "file": "Mix-Azimuth_var_003.c",
+                "line": 16,
+                "type": "sin"
+            },
+            {
+                "column": 25,
+                "file": "Mix-Azimuth_var_003.c",
+                "line": 17,
+                "type": "cos"
+            },
+            {
+                "column": 22,
+                "file": "Mix-Azimuth_var_003.c",
+                "line": 21,
+                "type": "atanf"
+            }
+        ],
+        "main": [
+            {
+                "column": 9,
+                "file": "Mix-Azimuth_var_003.c",
+                "line": 50,
+                "type": "ex0_vectorized"
+            },
+            {
+                "column": 9,
+                "file": "Mix-Azimuth_var_003.c",
+                "line": 59,
+                "type": "ex0_vectorized"
+            },
+            {
+                "column": 5,
+                "file": "Mix-Azimuth_var_003.c",
+                "line": 63,
+                "type": "printf"
+            }
+        ]
+    },
+    "global": null,
+    "local": {
+        "ex0_vectorized": [
+            {
+                "column": 28,
+                "file": "Mix-Azimuth_var_003.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 7,
+                "name": "lat1_arr",
+                "range": [],
+                "type": "float*"
+            },
+            {
+                "column": 45,
+                "file": "Mix-Azimuth_var_003.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 7,
+                "name": "lat2_arr",
+                "range": [],
+                "type": "float*"
+            },
+            {
+                "column": 62,
+                "file": "Mix-Azimuth_var_003.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 7,
+                "name": "lon1_arr",
+                "range": [],
+                "type": "float*"
+            },
+            {
+                "column": 79,
+                "file": "Mix-Azimuth_var_003.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 7,
+                "name": "lon2_arr",
+                "range": [],
+                "type": "float*"
+            },
+            {
+                "column": 28,
+                "file": "Mix-Azimuth_var_003.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 8,
+                "name": "results",
+                "range": [],
+                "type": "float*"
+            },
+            {
+                "column": 16,
+                "file": "Mix-Azimuth_var_003.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 11,
+                "name": "dLon",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "Mix-Azimuth_var_003.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 12,
+                "name": "s_lat1",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "Mix-Azimuth_var_003.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 13,
+                "name": "c_lat1",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "Mix-Azimuth_var_003.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 14,
+                "name": "s_lat2",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "Mix-Azimuth_var_003.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 15,
+                "name": "c_lat2",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "Mix-Azimuth_var_003.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 16,
+                "name": "s_dLon",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "Mix-Azimuth_var_003.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 17,
+                "name": "c_dLon",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "Mix-Azimuth_var_003.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 19,
+                "name": "numerator",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "Mix-Azimuth_var_003.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 20,
+                "name": "denominator",
+                "range": [],
+                "type": "double"
+            }
+        ],
+        "main": [
+            {
+                "column": 27,
+                "file": "Mix-Azimuth_var_003.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 25,
+                "name": "argv",
+                "range": [],
+                "type": "char**"
+            },
+            {
+                "column": 5,
+                "file": "Mix-Azimuth_var_003.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 28,
+                "name": "vla",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Azimuth_var_003.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 28,
+                "name": "lat1_arr",
+                "range": [],
+                "type": "double[0]"
+            },
+            {
+                "column": 5,
+                "file": "Mix-Azimuth_var_003.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 28,
+                "name": "vla1",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 34,
+                "file": "Mix-Azimuth_var_003.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 28,
+                "name": "lat2_arr",
+                "range": [],
+                "type": "double[0]"
+            },
+            {
+                "column": 5,
+                "file": "Mix-Azimuth_var_003.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 28,
+                "name": "vla2",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 11,
+                "file": "Mix-Azimuth_var_003.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 29,
+                "name": "lon1_arr",
+                "range": [],
+                "type": "double[0]"
+            },
+            {
+                "column": 5,
+                "file": "Mix-Azimuth_var_003.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 28,
+                "name": "vla3",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 33,
+                "file": "Mix-Azimuth_var_003.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 29,
+                "name": "lon2_arr",
+                "range": [],
+                "type": "double[0]"
+            },
+            {
+                "column": 5,
+                "file": "Mix-Azimuth_var_003.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 28,
+                "name": "vla4",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 11,
+                "file": "Mix-Azimuth_var_003.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 30,
+                "name": "results",
+                "range": [],
+                "type": "double[0]"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Azimuth_var_003.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 33,
+                "name": "lat1",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Azimuth_var_003.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 34,
+                "name": "lon1",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Azimuth_var_003.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 35,
+                "name": "lat2",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Azimuth_var_003.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 36,
+                "name": "lon2",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Azimuth_var_003.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 45,
+                "name": "result",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "Mix-Azimuth_var_003.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 58,
+                "name": "single_result",
+                "range": [],
+                "type": "double"
+            }
+        ]
+    }
+}

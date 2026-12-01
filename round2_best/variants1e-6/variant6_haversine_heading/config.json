@@ -1,0 +1,215 @@
+{
+    "calls": {
+        "azimuth_haversine": [
+            {
+                "column": 16,
+                "file": "variant6_haversine_heading.c",
+                "line": 8,
+                "type": "sin"
+            },
+            {
+                "column": 28,
+                "file": "variant6_haversine_heading.c",
+                "line": 8,
+                "type": "cos"
+            },
+            {
+                "column": 16,
+                "file": "variant6_haversine_heading.c",
+                "line": 9,
+                "type": "cos"
+            },
+            {
+                "column": 28,
+                "file": "variant6_haversine_heading.c",
+                "line": 9,
+                "type": "sin"
+            },
+            {
+                "column": 40,
+                "file": "variant6_haversine_heading.c",
+                "line": 9,
+                "type": "sin"
+            },
+            {
+                "column": 52,
+                "file": "variant6_haversine_heading.c",
+                "line": 9,
+                "type": "cos"
+            },
+            {
+                "column": 64,
+                "file": "variant6_haversine_heading.c",
+                "line": 9,
+                "type": "cos"
+            },
+            {
+                "column": 22,
+                "file": "variant6_haversine_heading.c",
+                "line": 10,
+                "type": "atan2"
+            }
+        ],
+        "main": [
+            {
+                "column": 16,
+                "file": "variant6_haversine_heading.c",
+                "line": 18,
+                "type": "azimuth_haversine"
+            },
+            {
+                "column": 5,
+                "file": "variant6_haversine_heading.c",
+                "line": 20,
+                "type": "printf"
+            }
+        ]
+    },
+    "global": null,
+    "local": {
+        "azimuth_haversine": [
+            {
+                "column": 40,
+                "file": "variant6_haversine_heading.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 6,
+                "name": "lat1",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 53,
+                "file": "variant6_haversine_heading.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 6,
+                "name": "lat2",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 66,
+                "file": "variant6_haversine_heading.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 6,
+                "name": "lon1",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 79,
+                "file": "variant6_haversine_heading.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 6,
+                "name": "lon2",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "variant6_haversine_heading.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 7,
+                "name": "dLon",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "variant6_haversine_heading.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 8,
+                "name": "y",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "variant6_haversine_heading.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 9,
+                "name": "x",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "variant6_haversine_heading.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 10,
+                "name": "heading",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 0,
+                "file": "variant6_haversine_heading.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 0,
+                "name": "ret.",
+                "range": [],
+                "type": "double"
+            }
+        ],
+        "main": [
+            {
+                "column": 12,
+                "file": "variant6_haversine_heading.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 15,
+                "name": "lat1",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 24,
+                "file": "variant6_haversine_heading.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 15,
+                "name": "lon1",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 37,
+                "file": "variant6_haversine_heading.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 15,
+                "name": "lat2",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 49,
+                "file": "variant6_haversine_heading.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 15,
+                "name": "lon2",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "variant6_haversine_heading.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 16,
+                "name": "acc",
+                "range": [],
+                "type": "double"
+            }
+        ]
+    }
+}

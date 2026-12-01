@@ -1,0 +1,365 @@
+{
+  "calls": {
+    "init_array": null,
+    "kernel_3mm": null,
+    "main": [
+      {
+        "column": 24,
+        "file": "3mm.c",
+        "line": 134,
+        "type": "calloc"
+      },
+      {
+        "column": 24,
+        "file": "3mm.c",
+        "line": 135,
+        "type": "calloc"
+      },
+      {
+        "column": 24,
+        "file": "3mm.c",
+        "line": 136,
+        "type": "calloc"
+      },
+      {
+        "column": 24,
+        "file": "3mm.c",
+        "line": 137,
+        "type": "calloc"
+      },
+      {
+        "column": 24,
+        "file": "3mm.c",
+        "line": 138,
+        "type": "calloc"
+      },
+      {
+        "column": 24,
+        "file": "3mm.c",
+        "line": 139,
+        "type": "calloc"
+      },
+      {
+        "column": 24,
+        "file": "3mm.c",
+        "line": 140,
+        "type": "calloc"
+      },
+      {
+        "column": 3,
+        "file": "3mm.c",
+        "line": 143,
+        "type": "init_array"
+      },
+      {
+        "column": 3,
+        "file": "3mm.c",
+        "line": 150,
+        "type": "kernel_3mm"
+      },
+      {
+        "column": 3,
+        "file": "3mm.c",
+        "line": 161,
+        "type": "print_array"
+      },
+      {
+        "column": 3,
+        "file": "3mm.c",
+        "line": 164,
+        "type": "free"
+      },
+      {
+        "column": 3,
+        "file": "3mm.c",
+        "line": 165,
+        "type": "free"
+      },
+      {
+        "column": 3,
+        "file": "3mm.c",
+        "line": 166,
+        "type": "free"
+      },
+      {
+        "column": 3,
+        "file": "3mm.c",
+        "line": 167,
+        "type": "free"
+      },
+      {
+        "column": 3,
+        "file": "3mm.c",
+        "line": 168,
+        "type": "free"
+      },
+      {
+        "column": 3,
+        "file": "3mm.c",
+        "line": 169,
+        "type": "free"
+      },
+      {
+        "column": 3,
+        "file": "3mm.c",
+        "line": 170,
+        "type": "free"
+      }
+    ],
+    "print_array": [
+      {
+        "column": 22,
+        "file": "3mm.c",
+        "line": 78,
+        "type": "sqrt"
+      },
+      {
+        "column": 3,
+        "file": "3mm.c",
+        "line": 78,
+        "type": "printf"
+      }
+    ]
+  },
+  "global": null,
+  "local": {
+    "init_array": [
+      {
+        "column": 12,
+        "file": "3mm.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 37,
+        "name": "A",
+        "range": [],
+        "type": "float*"
+      },
+      {
+        "column": 12,
+        "file": "3mm.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 38,
+        "name": "B",
+        "range": [],
+        "type": "float*"
+      },
+      {
+        "column": 12,
+        "file": "3mm.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 39,
+        "name": "C",
+        "range": [],
+        "type": "float*"
+      },
+      {
+        "column": 12,
+        "file": "3mm.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 40,
+        "name": "D",
+        "range": [],
+        "type": "float*"
+      }
+    ],
+    "kernel_3mm": [
+      {
+        "column": 12,
+        "file": "3mm.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 89,
+        "name": "E",
+        "range": [],
+        "type": "float*"
+      },
+      {
+        "column": 12,
+        "file": "3mm.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 90,
+        "name": "A",
+        "range": [],
+        "type": "float*"
+      },
+      {
+        "column": 12,
+        "file": "3mm.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 91,
+        "name": "B",
+        "range": [],
+        "type": "float*"
+      },
+      {
+        "column": 12,
+        "file": "3mm.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 92,
+        "name": "F",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 12,
+        "file": "3mm.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 93,
+        "name": "C",
+        "range": [],
+        "type": "float*"
+      },
+      {
+        "column": 12,
+        "file": "3mm.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 94,
+        "name": "D",
+        "range": [],
+        "type": "float*"
+      },
+      {
+        "column": 12,
+        "file": "3mm.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 95,
+        "name": "G",
+        "range": [],
+        "type": "float*"
+      }
+    ],
+    "main": [
+      {
+        "column": 11,
+        "file": "3mm.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 134,
+        "name": "E",
+        "range": [],
+        "type": "float*"
+      },
+      {
+        "column": 11,
+        "file": "3mm.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 135,
+        "name": "A",
+        "range": [],
+        "type": "float*"
+      },
+      {
+        "column": 11,
+        "file": "3mm.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 136,
+        "name": "B",
+        "range": [],
+        "type": "float*"
+      },
+      {
+        "column": 11,
+        "file": "3mm.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 137,
+        "name": "F",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 11,
+        "file": "3mm.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 138,
+        "name": "C",
+        "range": [],
+        "type": "float*"
+      },
+      {
+        "column": 11,
+        "file": "3mm.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 139,
+        "name": "D",
+        "range": [],
+        "type": "float*"
+      },
+      {
+        "column": 11,
+        "file": "3mm.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 140,
+        "name": "G",
+        "range": [],
+        "type": "float*"
+      }
+    ],
+    "print_array": [
+      {
+        "column": 12,
+        "file": "3mm.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 63,
+        "name": "G",
+        "range": [],
+        "type": "float*"
+      },
+      {
+        "column": 15,
+        "file": "3mm.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 67,
+        "name": "sumsq",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 15,
+        "file": "3mm.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 68,
+        "name": "sumabs",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 15,
+        "file": "3mm.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 69,
+        "name": "count",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 21,
+        "file": "3mm.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 73,
+        "name": "v",
+        "range": [],
+        "type": "double"
+      }
+    ]
+  }
+}

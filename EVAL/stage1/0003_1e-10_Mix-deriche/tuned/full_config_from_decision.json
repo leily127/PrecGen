@@ -1,0 +1,554 @@
+{
+  "calls": {
+    "init_array": null,
+    "kernel_deriche": [
+      {
+        "column": 13,
+        "file": "deriche.c",
+        "line": 85,
+        "type": "exp"
+      },
+      {
+        "column": 32,
+        "file": "deriche.c",
+        "line": 85,
+        "type": "exp"
+      },
+      {
+        "column": 61,
+        "file": "deriche.c",
+        "line": 85,
+        "type": "exp"
+      },
+      {
+        "column": 74,
+        "file": "deriche.c",
+        "line": 85,
+        "type": "exp"
+      },
+      {
+        "column": 16,
+        "file": "deriche.c",
+        "line": 87,
+        "type": "exp"
+      },
+      {
+        "column": 16,
+        "file": "deriche.c",
+        "line": 88,
+        "type": "exp"
+      },
+      {
+        "column": 17,
+        "file": "deriche.c",
+        "line": 89,
+        "type": "expl"
+      },
+      {
+        "column": 10,
+        "file": "deriche.c",
+        "line": 90,
+        "type": "powl"
+      },
+      {
+        "column": 10,
+        "file": "deriche.c",
+        "line": 91,
+        "type": "exp"
+      }
+    ],
+    "main": [
+      {
+        "column": 38,
+        "file": "deriche.c",
+        "line": 164,
+        "type": "calloc"
+      },
+      {
+        "column": 39,
+        "file": "deriche.c",
+        "line": 165,
+        "type": "calloc"
+      },
+      {
+        "column": 35,
+        "file": "deriche.c",
+        "line": 166,
+        "type": "calloc"
+      },
+      {
+        "column": 35,
+        "file": "deriche.c",
+        "line": 167,
+        "type": "calloc"
+      },
+      {
+        "column": 3,
+        "file": "deriche.c",
+        "line": 170,
+        "type": "init_array"
+      },
+      {
+        "column": 3,
+        "file": "deriche.c",
+        "line": 173,
+        "type": "kernel_deriche"
+      },
+      {
+        "column": 3,
+        "file": "deriche.c",
+        "line": 177,
+        "type": "print_array"
+      },
+      {
+        "column": 3,
+        "file": "deriche.c",
+        "line": 180,
+        "type": "free"
+      },
+      {
+        "column": 3,
+        "file": "deriche.c",
+        "line": 181,
+        "type": "free"
+      },
+      {
+        "column": 3,
+        "file": "deriche.c",
+        "line": 182,
+        "type": "free"
+      },
+      {
+        "column": 3,
+        "file": "deriche.c",
+        "line": 183,
+        "type": "free"
+      }
+    ],
+    "print_array": [
+      {
+        "column": 22,
+        "file": "deriche.c",
+        "line": 62,
+        "type": "sqrt"
+      },
+      {
+        "column": 3,
+        "file": "deriche.c",
+        "line": 62,
+        "type": "printf"
+      }
+    ]
+  },
+  "global": null,
+  "local": {
+    "init_array": [
+      {
+        "column": 17,
+        "file": "deriche.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 30,
+        "name": "alpha",
+        "range": [],
+        "type": "float*"
+      },
+      {
+        "column": 17,
+        "file": "deriche.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 31,
+        "name": "imgIn",
+        "range": [],
+        "type": "float*"
+      },
+      {
+        "column": 17,
+        "file": "deriche.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 32,
+        "name": "imgOut",
+        "range": [],
+        "type": "float*"
+      }
+    ],
+    "kernel_deriche": [
+      {
+        "column": 16,
+        "file": "deriche.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 71,
+        "name": "alpha",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 17,
+        "file": "deriche.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 72,
+        "name": "imgIn",
+        "range": [],
+        "type": "float*"
+      },
+      {
+        "column": 17,
+        "file": "deriche.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 73,
+        "name": "imgOut",
+        "range": [],
+        "type": "long double*"
+      },
+      {
+        "column": 17,
+        "file": "deriche.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 74,
+        "name": "y1",
+        "range": [],
+        "type": "float*"
+      },
+      {
+        "column": 17,
+        "file": "deriche.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 75,
+        "name": "y2",
+        "range": [],
+        "type": "float*"
+      },
+      {
+        "column": 17,
+        "file": "deriche.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 77,
+        "name": "xm1",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 22,
+        "file": "deriche.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 77,
+        "name": "tm1",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 27,
+        "file": "deriche.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 77,
+        "name": "ym1",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 32,
+        "file": "deriche.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 77,
+        "name": "ym2",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 17,
+        "file": "deriche.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 78,
+        "name": "xp1",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 22,
+        "file": "deriche.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 78,
+        "name": "xp2",
+        "range": [],
+        "type": "long double"
+      },
+      {
+        "column": 17,
+        "file": "deriche.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 79,
+        "name": "tp1",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 22,
+        "file": "deriche.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 79,
+        "name": "tp2",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 17,
+        "file": "deriche.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 80,
+        "name": "yp1",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 22,
+        "file": "deriche.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 80,
+        "name": "yp2",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 17,
+        "file": "deriche.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 82,
+        "name": "k",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 17,
+        "file": "deriche.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 83,
+        "name": "a1",
+        "range": [],
+        "type": "long double"
+      },
+      {
+        "column": 21,
+        "file": "deriche.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 83,
+        "name": "a2",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 25,
+        "file": "deriche.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 83,
+        "name": "a3",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 29,
+        "file": "deriche.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 83,
+        "name": "a4",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 33,
+        "file": "deriche.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 83,
+        "name": "a5",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 37,
+        "file": "deriche.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 83,
+        "name": "a6",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 41,
+        "file": "deriche.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 83,
+        "name": "a7",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 45,
+        "file": "deriche.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 83,
+        "name": "a8",
+        "range": [],
+        "type": "long double"
+      },
+      {
+        "column": 17,
+        "file": "deriche.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 84,
+        "name": "b1",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 21,
+        "file": "deriche.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 84,
+        "name": "b2",
+        "range": [],
+        "type": "long double"
+      },
+      {
+        "column": 25,
+        "file": "deriche.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 84,
+        "name": "c1",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 29,
+        "file": "deriche.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 84,
+        "name": "c2",
+        "range": [],
+        "type": "float"
+      }
+    ],
+    "main": [
+      {
+        "column": 15,
+        "file": "deriche.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 163,
+        "name": "alpha",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 16,
+        "file": "deriche.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 164,
+        "name": "imgIn",
+        "range": [],
+        "type": "float*"
+      },
+      {
+        "column": 16,
+        "file": "deriche.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 165,
+        "name": "imgOut",
+        "range": [],
+        "type": "float*"
+      },
+      {
+        "column": 16,
+        "file": "deriche.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 166,
+        "name": "y1",
+        "range": [],
+        "type": "float*"
+      },
+      {
+        "column": 16,
+        "file": "deriche.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 167,
+        "name": "y2",
+        "range": [],
+        "type": "long double*"
+      }
+    ],
+    "print_array": [
+      {
+        "column": 17,
+        "file": "deriche.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 49,
+        "name": "imgOut",
+        "range": [],
+        "type": "float*"
+      },
+      {
+        "column": 15,
+        "file": "deriche.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 53,
+        "name": "sumsq",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 15,
+        "file": "deriche.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 54,
+        "name": "count",
+        "range": [],
+        "type": "long double"
+      },
+      {
+        "column": 21,
+        "file": "deriche.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 58,
+        "name": "v",
+        "range": [],
+        "type": "float"
+      }
+    ]
+  }
+}

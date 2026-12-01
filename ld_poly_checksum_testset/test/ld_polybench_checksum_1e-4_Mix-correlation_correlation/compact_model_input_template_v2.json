@@ -1,0 +1,247 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-4"
+  },
+  "source_code": "/**\n * This version is stamped on May 10, 2016\n *\n * Contact:\n *   Louis-Noel Pouchet <pouchet.ohio-state.edu>\n *   Tomofumi Yuki <tomofumi.yuki.fr>\n *\n * Web address: http://polybench.sourceforge.net\n */\n/* correlation.c: this file is part of PolyBench/C */\n\n#include <stdio.h>\n#include <unistd.h>\n#include <string.h>\n#include <math.h>\n#include <stdlib.h>\n\n/* Include polybench common header. */\n/* Include benchmark-specific header. */\n/* Fixed dataset sizes (LARGE_DATASET). */\nstatic const int M = 1200;\nstatic const int N = 1400;\n/* Begin inlined benchmark parameters */\n/* End inlined benchmark parameters */\n\n/* Array initialization. */\nstatic\nvoid init_array (int m,\n\t\t int n,\n\t\t long double *float_n,\n\t\t long double *data)\n{\n  int i, j;\n\n  *float_n = (long double)N;\n\n  for (i = 0; i < N; i++)\n    for (j = 0; j < M; j++)\n      data[(((size_t)(i)) * (m) + (j))]= (long double)(i*j)/M + i;\n\n}\n\n/* DCE code. Must scan the entire live-out data.\n   Can be used also to check the correctness of the output. */\nstatic\nvoid print_array(int m,\n\t\t long double *corr)\n\n{\n  int i, j;\n  long double sumsq = 0.0L;\n  long double count = 0.0L;\n  for (i = 0; i < m; i++)\n    for (j = 0; j < m; j++)\n      {\n        long double v = corr[(((size_t)(i)) * (m) + (j))];\n        sumsq += v * v;\n        count += 1.0L;\n      }\n  printf(\"%.21Lg\\n\", sqrtl(sumsq / count));\n}\n\n/* Main computational kernel. The whole function will be timed,\n   including the call and return. */\nstatic\nvoid kernel_correlation(int m,\n\t\t int n,\n\t\t long double float_n,\n\t\t long double *data,\n\t\t long double *corr,\n\t\t long double *mean,\n\t\t long double *stddev)\n{\n  int i, j, k;\n\n  long double eps = 0.1L;\n  for (j = 0; j < m; j++)\n    {\n      mean[j] = 0.0;\n      for (i = 0; i < n; i++)\n\tmean[j] += data[(((size_t)(i)) * (m) + (j))];\n      mean[j] /= float_n;\n    }\n\n   for (j = 0; j < m; j++)\n    {\n      stddev[j] = 0.0;\n      for (i = 0; i < n; i++)\n        stddev[j] += (data[(((size_t)(i)) * (m) + (j))]- mean[j]) * (data[(((size_t)(i)) * (m) + (j))]- mean[j]);\n      stddev[j] /= float_n;\n      stddev[j] = sqrtl(stddev[j]);\n      /* The following in an inelegant but usual way to handle\n         near-zero std. dev. values, which below would cause a zero-\n         divide. */\n      stddev[j] = stddev[j] <= eps ? 1.0 : stddev[j];\n    }\n\n  /* Center and reduce the column vectors. */\n  for (i = 0; i < n; i++)\n    for (j = 0; j < m; j++)\n      {\n        data[(((size_t)(i)) * (m) + (j))]-= mean[j];\n        data[(((size_t)(i)) * (m) + (j))]/= sqrtl(float_n) * stddev[j];\n      }\n\n  /* Calculate the m * m correlation matrix. */\n  for (i = 0; i < m-1; i++)\n    {\n      corr[(((size_t)(i)) * (m) + (i))]= 1.0;\n      for (j = i+1; j < m; j++)\n        {\n          corr[(((size_t)(i)) * (m) + (j))]= 0.0;\n          for (k = 0; k < n; k++)\n            corr[(((size_t)(i)) * (m) + (j))]+= (data[(((size_t)(k)) * (m) + (i))]* data[(((size_t)(k)) * (m) + (j))]);\n          corr[(((size_t)(j)) * (m) + (i))]= corr[(((size_t)(i)) * (m) + (j))];\n        }\n    }\n  corr[(((size_t)(m-1)) * (m) + (m-1))]= 1.0;\n}\n\nint main(void)\n{\n  /* Retrieve problem size. */\n  int n = N;\n  int m = M;\n\n  /* Variable declaration/allocation. */\n  long double float_n;\n  long double *data = (long double*)calloc((size_t)(n) * (m), sizeof(long double));\n  long double *corr = (long double*)calloc((size_t)(m) * (m), sizeof(long double));\n  long double *mean = (long double*)calloc((size_t)(m), sizeof(long double));\n  long double *stddev = (long double*)calloc((size_t)(m), sizeof(long double));\n\n  /* Initialize array(s). */\n  init_array (m, n, &float_n, data);\n\n  /* Run kernel. */\n  kernel_correlation (m, n, float_n,\n\t\t      data,\n\t\t      corr,\n\t\t      mean,\n\t\t      stddev);\n\n  /* Prevent dead-code elimination. All live-out data must be printed\n     by the function call in argument. */\n  print_array(m, corr);\n\n  /* Be clean. */\n  free((void*)data);\n  free((void*)corr);\n  free((void*)mean);\n  free((void*)stddev);\n\n  return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_3cfdef39ddc9",
+      "kind": "call",
+      "func": "kernel_correlation",
+      "symbol": "sqrtl",
+      "anchor": "stddev[j] = sqrtl(stddev[j]);"
+    },
+    {
+      "id": "E_1471f7de6a3c",
+      "kind": "call",
+      "func": "kernel_correlation",
+      "symbol": "sqrtl",
+      "anchor": "_t)(i)) * (m) + (j))]/= sqrtl(float_n) * stddev["
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "calloc",
+      "anchor": "e *data = (long double*)calloc((size_t)(n) * (m)"
+    },
+    {
+      "id": "E_44717677c2c9",
+      "kind": "call",
+      "func": "main",
+      "symbol": "free",
+      "anchor": "free((void*)stddev);"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "calloc",
+      "anchor": "e *corr = (long double*)calloc((size_t)(m) * (m)"
+    },
+    {
+      "id": "E_7d93576ef17b",
+      "kind": "call",
+      "func": "main",
+      "symbol": "calloc",
+      "anchor": "e *mean = (long double*)calloc((size_t)(m), size"
+    },
+    {
+      "id": "E_ae40a4668715",
+      "kind": "call",
+      "func": "main",
+      "symbol": "calloc",
+      "anchor": "*stddev = (long double*)calloc((size_t)(m), size"
+    },
+    {
+      "id": "E_981b54fc45b6",
+      "kind": "call",
+      "func": "main",
+      "symbol": "init_array",
+      "anchor": "init_array (m, n, &float"
+    },
+    {
+      "id": "E_1819a91568b4",
+      "kind": "call",
+      "func": "main",
+      "symbol": "kernel_correlation",
+      "anchor": "kernel_correlation (m, n"
+    },
+    {
+      "id": "E_58a7817805af",
+      "kind": "call",
+      "func": "main",
+      "symbol": "print_array",
+      "anchor": "print_array(m, corr);"
+    },
+    {
+      "id": "E_fcaf91e7e5be",
+      "kind": "call",
+      "func": "main",
+      "symbol": "free",
+      "anchor": "free((void*)data);"
+    },
+    {
+      "id": "E_b9d567e6767e",
+      "kind": "call",
+      "func": "main",
+      "symbol": "free",
+      "anchor": "free((void*)corr);"
+    },
+    {
+      "id": "E_cf563fc89bf1",
+      "kind": "call",
+      "func": "main",
+      "symbol": "free",
+      "anchor": "free((void*)mean);"
+    },
+    {
+      "id": "E_01db4b0341a3",
+      "kind": "call",
+      "func": "print_array",
+      "symbol": "sqrtl",
+      "anchor": "printf(\"%.21Lg\\n\", sqrtl(sumsq / count));"
+    },
+    {
+      "id": "E_913197caa357",
+      "kind": "call",
+      "func": "print_array",
+      "symbol": "printf",
+      "anchor": "printf(\"%.21Lg\\n\", sqrtl"
+    },
+    {
+      "id": "E_9fd43118b104",
+      "kind": "var",
+      "func": "init_array",
+      "symbol": "float_n",
+      "anchor": "long double *float_n,"
+    },
+    {
+      "id": "E_38ebb37913d5",
+      "kind": "var",
+      "func": "init_array",
+      "symbol": "data",
+      "anchor": "long double *data)"
+    },
+    {
+      "id": "E_28a685a5082b",
+      "kind": "var",
+      "func": "kernel_correlation",
+      "symbol": "float_n",
+      "anchor": "long double float_n,"
+    },
+    {
+      "id": "E_088a82b97fc3",
+      "kind": "var",
+      "func": "kernel_correlation",
+      "symbol": "data",
+      "anchor": "long double *data,"
+    },
+    {
+      "id": "E_c7bc7d3e03d4",
+      "kind": "var",
+      "func": "kernel_correlation",
+      "symbol": "corr",
+      "anchor": "long double *corr,"
+    },
+    {
+      "id": "E_3142695b38c1",
+      "kind": "var",
+      "func": "kernel_correlation",
+      "symbol": "mean",
+      "anchor": "long double *mean,"
+    },
+    {
+      "id": "E_10e6b5c7e85c",
+      "kind": "var",
+      "func": "kernel_correlation",
+      "symbol": "stddev",
+      "anchor": "long double *stddev)"
+    },
+    {
+      "id": "E_03e30f6ee8a0",
+      "kind": "var",
+      "func": "kernel_correlation",
+      "symbol": "eps",
+      "anchor": "long double eps = 0.1L;"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "float_n",
+      "anchor": "long double float_n;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "data",
+      "anchor": "long double *data = (long double*)cal"
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "kind": "var",
+      "func": "main",
+      "symbol": "corr",
+      "anchor": "long double *corr = (long double*)cal"
+    },
+    {
+      "id": "E_f45078fb94f0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "mean",
+      "anchor": "long double *mean = (long double*)cal"
+    },
+    {
+      "id": "E_c9f4727db745",
+      "kind": "var",
+      "func": "main",
+      "symbol": "stddev",
+      "anchor": "long double *stddev = (long double*)c"
+    },
+    {
+      "id": "E_ef89bf1c36ab",
+      "kind": "var",
+      "func": "print_array",
+      "symbol": "corr",
+      "anchor": "long double *corr)"
+    },
+    {
+      "id": "E_e3711c41f850",
+      "kind": "var",
+      "func": "print_array",
+      "symbol": "sumsq",
+      "anchor": "long double sumsq = 0.0L;"
+    },
+    {
+      "id": "E_dd6ef8610b57",
+      "kind": "var",
+      "func": "print_array",
+      "symbol": "count",
+      "anchor": "long double count = 0.0L;"
+    },
+    {
+      "id": "E_1bd61fc55160",
+      "kind": "var",
+      "func": "print_array",
+      "symbol": "v",
+      "anchor": "long double v = corr[(((size_t)(i))"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

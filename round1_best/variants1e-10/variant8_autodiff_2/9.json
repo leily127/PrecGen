@@ -1,0 +1,101 @@
+{
+  "calls": {
+    "f_dual": [
+      {
+        "column": 19,
+        "file": "variant8_autodiff_2.c",
+        "line": 9,
+        "type": "cos"
+      },
+      {
+        "column": 40,
+        "file": "variant8_autodiff_2.c",
+        "line": 9,
+        "type": "sinf"
+      }
+    ],
+    "main": [
+      {
+        "column": 19,
+        "file": "variant8_autodiff_2.c",
+        "line": 16,
+        "type": "f_dual"
+      },
+      {
+        "column": 5,
+        "file": "variant8_autodiff_2.c",
+        "line": 20,
+        "type": "printf"
+      }
+    ]
+  },
+  "global": null,
+  "local": {
+    "f_dual": [
+      {
+        "column": 25,
+        "file": "variant8_autodiff_2.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 8,
+        "name": "x",
+        "range": [],
+        "type": "dual"
+      },
+      {
+        "column": 0,
+        "file": "variant8_autodiff_2.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 0,
+        "name": "ret.",
+        "range": [],
+        "type": "{double,double}"
+      }
+    ],
+    "main": [
+      {
+        "column": 10,
+        "file": "variant8_autodiff_2.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 13,
+        "name": "x",
+        "range": [],
+        "type": "dual"
+      },
+      {
+        "column": 12,
+        "file": "variant8_autodiff_2.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 14,
+        "name": "acc",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 14,
+        "file": "variant8_autodiff_2.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 16,
+        "name": "fx",
+        "range": [],
+        "type": "dual"
+      }
+    ]
+  },
+  "structs": {
+    "dual": [
+      {
+        "member_index": 0,
+        "type": "double"
+      },
+      {
+        "member_index": 1,
+        "type": "double"
+      }
+    ]
+  }
+}

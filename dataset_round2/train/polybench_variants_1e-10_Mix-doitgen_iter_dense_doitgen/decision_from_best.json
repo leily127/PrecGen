@@ -1,0 +1,56 @@
+{
+  "edits": [
+    {
+      "id": "E_01db4b0341a3",
+      "type": "sqrt"
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "type": "float*"
+    },
+    {
+      "id": "E_1bd61fc55160",
+      "type": "double"
+    },
+    {
+      "id": "E_23af3f754e27",
+      "type": "float*"
+    },
+    {
+      "id": "E_38ebb37913d5",
+      "type": "float*"
+    },
+    {
+      "id": "E_8afe7153e4eb",
+      "type": "float*"
+    },
+    {
+      "id": "E_9fd43118b104",
+      "type": "float*"
+    },
+    {
+      "id": "E_dd6ef8610b57",
+      "type": "double"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "type": "float*"
+    },
+    {
+      "id": "E_e3711c41f850",
+      "type": "double"
+    },
+    {
+      "id": "E_e6df9a53dfb8",
+      "type": "float*"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "type": "float*"
+    },
+    {
+      "id": "E_ef89bf1c36ab",
+      "type": "float*"
+    }
+  ]
+}

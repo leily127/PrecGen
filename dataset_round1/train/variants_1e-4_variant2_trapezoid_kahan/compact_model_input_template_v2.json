@@ -1,0 +1,198 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-4"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n/* Variant 2: Trapezoid rule with Kahan compensation for arc length. */\n\nstatic double fun(double x) {\n    double t = x;\n    double d = 1.0;\n    for (int k = 1; k <= 5; ++k) {\n        d *= 2.0;\n        t += sin(d * x) / d;\n    }\n    return t;\n}\n\nstatic double arclen_trap(int n) {\n    double a = 0.0, b = M_PI;\n    double h = (b - a) / n;\n    double sum = 0.0, c = 0.0;\n    for (int i = 0; i <= n; ++i) {\n        double x = a + i * h;\n        double fx = fun(x);\n        double fxh = fun(x + h);\n        double d = fxh - fx;\n        double term = sqrt(h * h + d * d);\n        double w = (i == 0 || i == n) ? 0.5 : 1.0;\n        double y = w * term - c;\n        double t = sum + y;\n        c = (t - sum) - y;\n        sum = t;\n    }\n    return sum * h;\n}\n\nint main(void) {\n    double acc = 0.0;\n    for (int i = 0; i < 2000; ++i) {\n        acc += arclen_trap(2000);\n    }\n    printf(\"%.13e\\n\", acc);\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_8c779ae7d8d5",
+      "kind": "call",
+      "func": "arclen_trap",
+      "symbol": "fun",
+      "anchor": "double fx = fun(x);"
+    },
+    {
+      "id": "E_159bd6bcefa4",
+      "kind": "call",
+      "func": "arclen_trap",
+      "symbol": "fun",
+      "anchor": "double fxh = fun(x + h);"
+    },
+    {
+      "id": "E_67cd424f65d6",
+      "kind": "call",
+      "func": "arclen_trap",
+      "symbol": "sqrt",
+      "anchor": "double term = sqrt(h * h + d * d);"
+    },
+    {
+      "id": "E_3a6dee252d10",
+      "kind": "call",
+      "func": "fun",
+      "symbol": "sin",
+      "anchor": "t += sin(d * x) / d;"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "arclen_trap",
+      "anchor": "acc += arclen_trap(2000);"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", acc);"
+    },
+    {
+      "id": "E_fcdf9db8a6e8",
+      "kind": "var",
+      "func": "arclen_trap",
+      "symbol": "a",
+      "anchor": "double a = 0.0, b = M_PI;"
+    },
+    {
+      "id": "E_b8803a115f23",
+      "kind": "var",
+      "func": "arclen_trap",
+      "symbol": "w",
+      "anchor": "double w = (i == 0 || i == n) ?"
+    },
+    {
+      "id": "E_de3d73018cc2",
+      "kind": "var",
+      "func": "arclen_trap",
+      "symbol": "y",
+      "anchor": "double y = w * term - c;"
+    },
+    {
+      "id": "E_0371d2214245",
+      "kind": "var",
+      "func": "arclen_trap",
+      "symbol": "t",
+      "anchor": "double t = sum + y;"
+    },
+    {
+      "id": "E_f551f13bf946",
+      "kind": "var",
+      "func": "arclen_trap",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_68d2dfc9fae3",
+      "kind": "var",
+      "func": "arclen_trap",
+      "symbol": "b",
+      "anchor": "double a = 0.0, b = M_PI;"
+    },
+    {
+      "id": "E_9a02e72bc3b1",
+      "kind": "var",
+      "func": "arclen_trap",
+      "symbol": "h",
+      "anchor": "double h = (b - a) / n;"
+    },
+    {
+      "id": "E_b75ee5bbfe31",
+      "kind": "var",
+      "func": "arclen_trap",
+      "symbol": "sum",
+      "anchor": "double sum = 0.0, c = 0.0;"
+    },
+    {
+      "id": "E_b6ccdfdddc91",
+      "kind": "var",
+      "func": "arclen_trap",
+      "symbol": "c",
+      "anchor": "double sum = 0.0, c = 0.0;"
+    },
+    {
+      "id": "E_42267ea6a1bf",
+      "kind": "var",
+      "func": "arclen_trap",
+      "symbol": "x",
+      "anchor": "double x = a + i * h;"
+    },
+    {
+      "id": "E_cb39e0584051",
+      "kind": "var",
+      "func": "arclen_trap",
+      "symbol": "fx",
+      "anchor": "double fx = fun(x);"
+    },
+    {
+      "id": "E_1d912312ab3e",
+      "kind": "var",
+      "func": "arclen_trap",
+      "symbol": "fxh",
+      "anchor": "double fxh = fun(x + h);"
+    },
+    {
+      "id": "E_db5ee1ce8904",
+      "kind": "var",
+      "func": "arclen_trap",
+      "symbol": "d",
+      "anchor": "double d = fxh - fx;"
+    },
+    {
+      "id": "E_0b4265f22f9d",
+      "kind": "var",
+      "func": "arclen_trap",
+      "symbol": "term",
+      "anchor": "double term = sqrt(h * h + d *"
+    },
+    {
+      "id": "E_62e12f258ddc",
+      "kind": "var",
+      "func": "fun",
+      "symbol": "x",
+      "anchor": "tatic double fun(double x) {"
+    },
+    {
+      "id": "E_eba5bd4d91c2",
+      "kind": "var",
+      "func": "fun",
+      "symbol": "t",
+      "anchor": "double t = x;"
+    },
+    {
+      "id": "E_810d912e2709",
+      "kind": "var",
+      "func": "fun",
+      "symbol": "d",
+      "anchor": "double d = 1.0;"
+    },
+    {
+      "id": "E_abad4c952249",
+      "kind": "var",
+      "func": "fun",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "acc",
+      "anchor": "double acc = 0.0;"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

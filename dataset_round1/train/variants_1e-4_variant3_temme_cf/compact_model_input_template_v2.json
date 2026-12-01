@@ -1,0 +1,121 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-4"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n/* Variant 3: Simple continued fraction for J1/Y1 ratio (Temme-like) and rebuild J1 magnitude. */\n\nstatic double j1_cf(double x) {\n    double tiny = 1e-12;\n    double f = 0.0, C = tiny, D = 0.0;\n    for (int k = 1; k < 50; ++k) {\n        double a = -k * k;\n        double b = 2.0 * k + 1.0;\n        D = b + a * D;\n        if (fabs(D) < tiny) D = tiny;\n        C = b + a / C;\n        if (fabs(C) < tiny) C = tiny;\n        D = 1.0 / D;\n        double delta = C * D;\n        f = (k == 1) ? delta : f * delta;\n        if (fabs(delta - 1.0) < 1e-10) break;\n    }\n    /* crude magnitude using sine envelope */\n    return f * sin(x) / x;\n}\n\nint main(void) {\n    double acc = 0.0;\n    for (int i = 0; i < 400000; ++i) {\n        double x = 0.1 + 0.0005 * (i % 2000);\n        acc += j1_cf(x);\n    }\n    printf(\"%.13e\\n\", acc);\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_b64c6c5a660e",
+      "kind": "call",
+      "func": "j1_cf",
+      "symbol": "sin",
+      "anchor": "return f * sin(x) / x;"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "j1_cf",
+      "anchor": "acc += j1_cf(x);"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", acc);"
+    },
+    {
+      "id": "E_daa8464d277c",
+      "kind": "var",
+      "func": "j1_cf",
+      "symbol": "x",
+      "anchor": "tic double j1_cf(double x) {"
+    },
+    {
+      "id": "E_c3ce98763771",
+      "kind": "var",
+      "func": "j1_cf",
+      "symbol": "tiny",
+      "anchor": "double tiny = 1e-12;"
+    },
+    {
+      "id": "E_38182d2f7bc8",
+      "kind": "var",
+      "func": "j1_cf",
+      "symbol": "f",
+      "anchor": "double f = 0.0, C = tiny, D = 0"
+    },
+    {
+      "id": "E_4afb74aa679d",
+      "kind": "var",
+      "func": "j1_cf",
+      "symbol": "C",
+      "anchor": "double f = 0.0, C = tiny, D = 0.0;"
+    },
+    {
+      "id": "E_af1b08690ece",
+      "kind": "var",
+      "func": "j1_cf",
+      "symbol": "D",
+      "anchor": "uble f = 0.0, C = tiny, D = 0.0;"
+    },
+    {
+      "id": "E_578219faa637",
+      "kind": "var",
+      "func": "j1_cf",
+      "symbol": "a",
+      "anchor": "double a = -k * k;"
+    },
+    {
+      "id": "E_02135cb2c065",
+      "kind": "var",
+      "func": "j1_cf",
+      "symbol": "b",
+      "anchor": "double b = 2.0 * k + 1.0;"
+    },
+    {
+      "id": "E_b71f7b98dcd2",
+      "kind": "var",
+      "func": "j1_cf",
+      "symbol": "delta",
+      "anchor": "double delta = C * D;"
+    },
+    {
+      "id": "E_59d5e70f3df5",
+      "kind": "var",
+      "func": "j1_cf",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "acc",
+      "anchor": "double acc = 0.0;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "x",
+      "anchor": "double x = 0.1 + 0.0005 * (i %"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

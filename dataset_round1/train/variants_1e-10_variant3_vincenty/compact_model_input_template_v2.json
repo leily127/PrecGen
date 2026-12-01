@@ -1,0 +1,387 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-10"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n/* Variant 3: Vincenty forward azimuth for WGS84 ellipsoid. */\n\nstatic double vincenty_azimuth(double lat1, double lat2, double lon1, double lon2) {\n    const double a = 6378137.0;\n    const double f = 1.0 / 298.257223563;\n    const double b = a * (1.0 - f);\n    double U1 = atan((1.0 - f) * tan(lat1));\n    double U2 = atan((1.0 - f) * tan(lat2));\n    double L = lon2 - lon1;\n    double lambda = L;\n    double sinU1 = sin(U1), cosU1 = cos(U1);\n    double sinU2 = sin(U2), cosU2 = cos(U2);\n    for (int iter = 0; iter < 20; ++iter) {\n        double sinLambda = sin(lambda);\n        double cosLambda = cos(lambda);\n        double sinSigma = sqrt((cosU2 * sinLambda) * (cosU2 * sinLambda) +\n                               (cosU1 * sinU2 - sinU1 * cosU2 * cosLambda) *\n                               (cosU1 * sinU2 - sinU1 * cosU2 * cosLambda));\n        if (sinSigma == 0.0) return 0.0;\n        double cosSigma = sinU1 * sinU2 + cosU1 * cosU2 * cosLambda;\n        double sigma = atan2(sinSigma, cosSigma);\n        double sinAlpha = cosU1 * cosU2 * sinLambda / sinSigma;\n        double cos2Alpha = 1.0 - sinAlpha * sinAlpha;\n        double cos2SigmaM = cosSigma - 2.0 * sinU1 * sinU2 / cos2Alpha;\n        double C = f / 16.0 * cos2Alpha * (4.0 + f * (4.0 - 3.0 * cos2Alpha));\n        double lambdaPrev = lambda;\n        lambda = L + (1.0 - C) * f * sinAlpha *\n                 (sigma + C * sinSigma * (cos2SigmaM + C * cosSigma *\n                 (-1.0 + 2.0 * cos2SigmaM * cos2SigmaM)));\n        if (fabs(lambda - lambdaPrev) < 1e-12) break;\n    }\n    double sinLambda = sin(lambda);\n    double cosLambda = cos(lambda);\n    double y = cosU2 * sinLambda;\n    double x = cosU1 * sinU2 - sinU1 * cosU2 * cosLambda;\n    return atan2(y, x);\n}\n\nint main(void) {\n    double lat1 = 0.7102, lon1 = -1.2916;\n    double lat2 = 0.5943, lon2 = -2.0637;\n    double acc = 0.0;\n    for (int i = 0; i < 100000; ++i) {\n        acc += vincenty_azimuth(lat1, lat2, lon1, lon2);\n    }\n    printf(\"%.13e\\n\", acc);\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "vincenty_azimuth",
+      "anchor": "acc += vincenty_azimuth(lat1, l"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", acc);"
+    },
+    {
+      "id": "E_a2bce9fca5b1",
+      "kind": "call",
+      "func": "vincenty_azimuth",
+      "symbol": "tan",
+      "anchor": "e U1 = atan((1.0 - f) * tan(lat1));"
+    },
+    {
+      "id": "E_e7fb11270673",
+      "kind": "call",
+      "func": "vincenty_azimuth",
+      "symbol": "sqrt",
+      "anchor": "double sinSigma = sqrt((cosU2 * sinLambda)"
+    },
+    {
+      "id": "E_7c07ba150c95",
+      "kind": "call",
+      "func": "vincenty_azimuth",
+      "symbol": "atan2",
+      "anchor": "double sigma = atan2(sinSigma, cosSigma"
+    },
+    {
+      "id": "E_5b60bf1d60e0",
+      "kind": "call",
+      "func": "vincenty_azimuth",
+      "symbol": "sin",
+      "anchor": "double sinLambda = sin(lambda);"
+    },
+    {
+      "id": "E_940d17788b6c",
+      "kind": "call",
+      "func": "vincenty_azimuth",
+      "symbol": "cos",
+      "anchor": "double cosLambda = cos(lambda);"
+    },
+    {
+      "id": "E_5fcdca387b90",
+      "kind": "call",
+      "func": "vincenty_azimuth",
+      "symbol": "atan2",
+      "anchor": "return atan2(y, x);"
+    },
+    {
+      "id": "E_e54a9159e6ef",
+      "kind": "call",
+      "func": "vincenty_azimuth",
+      "symbol": "atan",
+      "anchor": "double U1 = atan((1.0 - f) * tan(lat"
+    },
+    {
+      "id": "E_c99ba0af3f7d",
+      "kind": "call",
+      "func": "vincenty_azimuth",
+      "symbol": "tan",
+      "anchor": "e U2 = atan((1.0 - f) * tan(lat2));"
+    },
+    {
+      "id": "E_8d97e3d320d6",
+      "kind": "call",
+      "func": "vincenty_azimuth",
+      "symbol": "atan",
+      "anchor": "double U2 = atan((1.0 - f) * tan(lat"
+    },
+    {
+      "id": "E_2bf2c8cabcb2",
+      "kind": "call",
+      "func": "vincenty_azimuth",
+      "symbol": "sin",
+      "anchor": "double sinU1 = sin(U1), cosU1 = cos(U1)"
+    },
+    {
+      "id": "E_738d9f3ec8e8",
+      "kind": "call",
+      "func": "vincenty_azimuth",
+      "symbol": "cos",
+      "anchor": "inU1 = sin(U1), cosU1 = cos(U1);"
+    },
+    {
+      "id": "E_b0f2f99d5f7b",
+      "kind": "call",
+      "func": "vincenty_azimuth",
+      "symbol": "sin",
+      "anchor": "double sinU2 = sin(U2), cosU2 = cos(U2)"
+    },
+    {
+      "id": "E_a5657b04a2e1",
+      "kind": "call",
+      "func": "vincenty_azimuth",
+      "symbol": "cos",
+      "anchor": "inU2 = sin(U2), cosU2 = cos(U2);"
+    },
+    {
+      "id": "E_7b3191d22bd6",
+      "kind": "call",
+      "func": "vincenty_azimuth",
+      "symbol": "sin",
+      "anchor": "double sinLambda = sin(lambda);"
+    },
+    {
+      "id": "E_8a5b9f3c4269",
+      "kind": "call",
+      "func": "vincenty_azimuth",
+      "symbol": "cos",
+      "anchor": "double cosLambda = cos(lambda);"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "lat1",
+      "anchor": "double lat1 = 0.7102, lon1 = -1"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "lon1",
+      "anchor": "double lat1 = 0.7102, lon1 = -1.2916;"
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "kind": "var",
+      "func": "main",
+      "symbol": "lat2",
+      "anchor": "double lat2 = 0.5943, lon2 = -2"
+    },
+    {
+      "id": "E_f45078fb94f0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "lon2",
+      "anchor": "double lat2 = 0.5943, lon2 = -2.0637;"
+    },
+    {
+      "id": "E_c9f4727db745",
+      "kind": "var",
+      "func": "main",
+      "symbol": "acc",
+      "anchor": "double acc = 0.0;"
+    },
+    {
+      "id": "E_89ce2c961523",
+      "kind": "var",
+      "func": "vincenty_azimuth",
+      "symbol": "lat1",
+      "anchor": "vincenty_azimuth(double lat1, double lat2, doubl"
+    },
+    {
+      "id": "E_081df79c3858",
+      "kind": "var",
+      "func": "vincenty_azimuth",
+      "symbol": "lambda",
+      "anchor": "double lambda = L;"
+    },
+    {
+      "id": "E_7f4b374c09a2",
+      "kind": "var",
+      "func": "vincenty_azimuth",
+      "symbol": "sinU1",
+      "anchor": "double sinU1 = sin(U1), cosU1 ="
+    },
+    {
+      "id": "E_c66e2ed3dd33",
+      "kind": "var",
+      "func": "vincenty_azimuth",
+      "symbol": "cosU1",
+      "anchor": "double sinU1 = sin(U1), cosU1 = cos(U1);"
+    },
+    {
+      "id": "E_39f26a9c8715",
+      "kind": "var",
+      "func": "vincenty_azimuth",
+      "symbol": "sinU2",
+      "anchor": "double sinU2 = sin(U2), cosU2 ="
+    },
+    {
+      "id": "E_3fd5443a93d9",
+      "kind": "var",
+      "func": "vincenty_azimuth",
+      "symbol": "cosU2",
+      "anchor": "double sinU2 = sin(U2), cosU2 = cos(U2);"
+    },
+    {
+      "id": "E_05c740fa416f",
+      "kind": "var",
+      "func": "vincenty_azimuth",
+      "symbol": "sinLambda",
+      "anchor": "double sinLambda = sin(lambda);"
+    },
+    {
+      "id": "E_4c8d9ebd87d7",
+      "kind": "var",
+      "func": "vincenty_azimuth",
+      "symbol": "cosLambda",
+      "anchor": "double cosLambda = cos(lambda);"
+    },
+    {
+      "id": "E_bdfba5c5de00",
+      "kind": "var",
+      "func": "vincenty_azimuth",
+      "symbol": "sinSigma",
+      "anchor": "double sinSigma = sqrt((cosU2 *"
+    },
+    {
+      "id": "E_37288533c214",
+      "kind": "var",
+      "func": "vincenty_azimuth",
+      "symbol": "cosSigma",
+      "anchor": "double cosSigma = sinU1 * sinU2"
+    },
+    {
+      "id": "E_463f33735673",
+      "kind": "var",
+      "func": "vincenty_azimuth",
+      "symbol": "sigma",
+      "anchor": "double sigma = atan2(sinSigma,"
+    },
+    {
+      "id": "E_fc2cdf166f21",
+      "kind": "var",
+      "func": "vincenty_azimuth",
+      "symbol": "lat2",
+      "anchor": "uth(double lat1, double lat2, double lon1, doubl"
+    },
+    {
+      "id": "E_b0aba6662713",
+      "kind": "var",
+      "func": "vincenty_azimuth",
+      "symbol": "sinAlpha",
+      "anchor": "double sinAlpha = cosU1 * cosU2"
+    },
+    {
+      "id": "E_c04fbcc91214",
+      "kind": "var",
+      "func": "vincenty_azimuth",
+      "symbol": "cos2Alpha",
+      "anchor": "double cos2Alpha = 1.0 - sinAlp"
+    },
+    {
+      "id": "E_4d3857bdab33",
+      "kind": "var",
+      "func": "vincenty_azimuth",
+      "symbol": "cos2SigmaM",
+      "anchor": "double cos2SigmaM = cosSigma -"
+    },
+    {
+      "id": "E_1a3b03689f42",
+      "kind": "var",
+      "func": "vincenty_azimuth",
+      "symbol": "C",
+      "anchor": "double C = f / 16.0 * cos2Alpha"
+    },
+    {
+      "id": "E_74d1aeb74f56",
+      "kind": "var",
+      "func": "vincenty_azimuth",
+      "symbol": "lambdaPrev",
+      "anchor": "double lambdaPrev = lambda;"
+    },
+    {
+      "id": "E_3701b65b73d1",
+      "kind": "var",
+      "func": "vincenty_azimuth",
+      "symbol": "sinLambda",
+      "anchor": "double sinLambda = sin(lambda);"
+    },
+    {
+      "id": "E_e8c81be2b8aa",
+      "kind": "var",
+      "func": "vincenty_azimuth",
+      "symbol": "cosLambda",
+      "anchor": "double cosLambda = cos(lambda);"
+    },
+    {
+      "id": "E_65b5bc019977",
+      "kind": "var",
+      "func": "vincenty_azimuth",
+      "symbol": "y",
+      "anchor": "double y = cosU2 * sinLambda;"
+    },
+    {
+      "id": "E_638ccfd588fc",
+      "kind": "var",
+      "func": "vincenty_azimuth",
+      "symbol": "x",
+      "anchor": "double x = cosU1 * sinU2 - sinU"
+    },
+    {
+      "id": "E_d3bbe0f34239",
+      "kind": "var",
+      "func": "vincenty_azimuth",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_8fed076b1094",
+      "kind": "var",
+      "func": "vincenty_azimuth",
+      "symbol": "lon1",
+      "anchor": "t1, double lat2, double lon1, double lon2) {"
+    },
+    {
+      "id": "E_09a8c1262203",
+      "kind": "var",
+      "func": "vincenty_azimuth",
+      "symbol": "lon2",
+      "anchor": "t2, double lon1, double lon2) {"
+    },
+    {
+      "id": "E_3e3dfaaf5067",
+      "kind": "var",
+      "func": "vincenty_azimuth",
+      "symbol": "a",
+      "anchor": "const double a = 6378137.0;"
+    },
+    {
+      "id": "E_06b28000e9d5",
+      "kind": "var",
+      "func": "vincenty_azimuth",
+      "symbol": "f",
+      "anchor": "const double f = 1.0 / 298.257223563;"
+    },
+    {
+      "id": "E_9f2527136ab1",
+      "kind": "var",
+      "func": "vincenty_azimuth",
+      "symbol": "b",
+      "anchor": "const double b = a * (1.0 - f);"
+    },
+    {
+      "id": "E_2934d56ef328",
+      "kind": "var",
+      "func": "vincenty_azimuth",
+      "symbol": "U1",
+      "anchor": "double U1 = atan((1.0 - f) * ta"
+    },
+    {
+      "id": "E_eca25af9bc8b",
+      "kind": "var",
+      "func": "vincenty_azimuth",
+      "symbol": "U2",
+      "anchor": "double U2 = atan((1.0 - f) * ta"
+    },
+    {
+      "id": "E_34a4dc3b9480",
+      "kind": "var",
+      "func": "vincenty_azimuth",
+      "symbol": "L",
+      "anchor": "double L = lon2 - lon1;"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

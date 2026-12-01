@@ -1,0 +1,316 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260329/dataset_round1/val/variants_1e-8_variant5_small_angle_series/base_config.json",
+  "entity_count": 16,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_3cdde713a71a",
+      "path": "calls.azimuth_small[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant5_small_angle_series.c",
+      "line": 9,
+      "column": 25,
+      "isParam": null,
+      "current_type": "cos",
+      "allowed_types": [
+        "cos",
+        "cosf",
+        "cosl"
+      ]
+    },
+    {
+      "id": "E_406434ff259e",
+      "path": "calls.azimuth_small[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant5_small_angle_series.c",
+      "line": 9,
+      "column": 12,
+      "isParam": null,
+      "current_type": "atan2",
+      "allowed_types": [
+        "atan2",
+        "atan2f",
+        "atan2l"
+      ]
+    },
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant5_small_angle_series.c",
+      "line": 16,
+      "column": 16,
+      "isParam": null,
+      "current_type": "azimuth_small",
+      "allowed_types": [
+        "azimuth_small"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant5_small_angle_series.c",
+      "line": 18,
+      "column": 5,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_f93a4d16c71e",
+      "path": "local.azimuth_small[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "lat1",
+      "file": "variant5_small_angle_series.c",
+      "line": 6,
+      "column": 36,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_51f66f569e57",
+      "path": "local.azimuth_small[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "lat2",
+      "file": "variant5_small_angle_series.c",
+      "line": 6,
+      "column": 49,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_27cfd616e5b4",
+      "path": "local.azimuth_small[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "lon1",
+      "file": "variant5_small_angle_series.c",
+      "line": 6,
+      "column": 62,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_80ba25ccdd80",
+      "path": "local.azimuth_small[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "lon2",
+      "file": "variant5_small_angle_series.c",
+      "line": 6,
+      "column": 75,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_cc07a4ce3c55",
+      "path": "local.azimuth_small[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "dlat",
+      "file": "variant5_small_angle_series.c",
+      "line": 7,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_3fd56e184a02",
+      "path": "local.azimuth_small[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "dlon",
+      "file": "variant5_small_angle_series.c",
+      "line": 8,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e6ae285f5ea0",
+      "path": "local.azimuth_small[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "variant5_small_angle_series.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "lat1",
+      "file": "variant5_small_angle_series.c",
+      "line": 13,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "path": "local.main[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "lat2",
+      "file": "variant5_small_angle_series.c",
+      "line": 13,
+      "column": 24,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "path": "local.main[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "lon1",
+      "file": "variant5_small_angle_series.c",
+      "line": 13,
+      "column": 39,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_f45078fb94f0",
+      "path": "local.main[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "lon2",
+      "file": "variant5_small_angle_series.c",
+      "line": 13,
+      "column": 51,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_c9f4727db745",
+      "path": "local.main[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "acc",
+      "file": "variant5_small_angle_series.c",
+      "line": 14,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    }
+  ]
+}

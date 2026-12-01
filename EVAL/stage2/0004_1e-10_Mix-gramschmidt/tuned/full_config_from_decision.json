@@ -1,0 +1,356 @@
+{
+  "calls": {
+    "init_array": null,
+    "kernel_gramschmidt": [
+      {
+        "column": 39,
+        "file": "gramschmidt.c",
+        "line": 104,
+        "type": "sqrtl"
+      }
+    ],
+    "main": [
+      {
+        "column": 34,
+        "file": "gramschmidt.c",
+        "line": 125,
+        "type": "calloc"
+      },
+      {
+        "column": 34,
+        "file": "gramschmidt.c",
+        "line": 126,
+        "type": "calloc"
+      },
+      {
+        "column": 34,
+        "file": "gramschmidt.c",
+        "line": 127,
+        "type": "calloc"
+      },
+      {
+        "column": 3,
+        "file": "gramschmidt.c",
+        "line": 130,
+        "type": "init_array"
+      },
+      {
+        "column": 3,
+        "file": "gramschmidt.c",
+        "line": 136,
+        "type": "kernel_gramschmidt"
+      },
+      {
+        "column": 3,
+        "file": "gramschmidt.c",
+        "line": 143,
+        "type": "print_array"
+      },
+      {
+        "column": 3,
+        "file": "gramschmidt.c",
+        "line": 146,
+        "type": "free"
+      },
+      {
+        "column": 3,
+        "file": "gramschmidt.c",
+        "line": 147,
+        "type": "free"
+      },
+      {
+        "column": 3,
+        "file": "gramschmidt.c",
+        "line": 148,
+        "type": "free"
+      }
+    ],
+    "print_array": [
+      {
+        "column": 11,
+        "file": "gramschmidt.c",
+        "line": 80,
+        "type": "sqrt"
+      },
+      {
+        "column": 11,
+        "file": "gramschmidt.c",
+        "line": 81,
+        "type": "sqrt"
+      },
+      {
+        "column": 11,
+        "file": "gramschmidt.c",
+        "line": 82,
+        "type": "sqrt"
+      },
+      {
+        "column": 3,
+        "file": "gramschmidt.c",
+        "line": 79,
+        "type": "printf"
+      }
+    ]
+  },
+  "global": null,
+  "local": {
+    "init_array": [
+      {
+        "column": 17,
+        "file": "gramschmidt.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 30,
+        "name": "A",
+        "range": [],
+        "type": "long double*"
+      },
+      {
+        "column": 17,
+        "file": "gramschmidt.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 31,
+        "name": "R",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 17,
+        "file": "gramschmidt.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 32,
+        "name": "Q",
+        "range": [],
+        "type": "double*"
+      }
+    ],
+    "kernel_gramschmidt": [
+      {
+        "column": 17,
+        "file": "gramschmidt.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 92,
+        "name": "A",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 17,
+        "file": "gramschmidt.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 93,
+        "name": "R",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 17,
+        "file": "gramschmidt.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 94,
+        "name": "Q",
+        "range": [],
+        "type": "long double*"
+      },
+      {
+        "column": 15,
+        "file": "gramschmidt.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 98,
+        "name": "nrm",
+        "range": [],
+        "type": "long double"
+      }
+    ],
+    "main": [
+      {
+        "column": 16,
+        "file": "gramschmidt.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 125,
+        "name": "A",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 16,
+        "file": "gramschmidt.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 126,
+        "name": "R",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 16,
+        "file": "gramschmidt.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 127,
+        "name": "Q",
+        "range": [],
+        "type": "double*"
+      }
+    ],
+    "print_array": [
+      {
+        "column": 17,
+        "file": "gramschmidt.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 51,
+        "name": "A",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 17,
+        "file": "gramschmidt.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 52,
+        "name": "R",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 17,
+        "file": "gramschmidt.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 53,
+        "name": "Q",
+        "range": [],
+        "type": "double*"
+      },
+      {
+        "column": 15,
+        "file": "gramschmidt.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 57,
+        "name": "sumsq_a",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 31,
+        "file": "gramschmidt.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 57,
+        "name": "sumabs_a",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 48,
+        "file": "gramschmidt.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 57,
+        "name": "count_a",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 15,
+        "file": "gramschmidt.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 58,
+        "name": "sumsq_q",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 31,
+        "file": "gramschmidt.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 58,
+        "name": "sumabs_q",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 48,
+        "file": "gramschmidt.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 58,
+        "name": "count_q",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 15,
+        "file": "gramschmidt.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 59,
+        "name": "sumsq_r",
+        "range": [],
+        "type": "long double"
+      },
+      {
+        "column": 31,
+        "file": "gramschmidt.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 59,
+        "name": "sumabs_r",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 48,
+        "file": "gramschmidt.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 59,
+        "name": "count_r",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 19,
+        "file": "gramschmidt.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 62,
+        "name": "a",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 19,
+        "file": "gramschmidt.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 63,
+        "name": "q",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 21,
+        "file": "gramschmidt.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 74,
+        "name": "r",
+        "range": [],
+        "type": "float"
+      }
+    ]
+  }
+}

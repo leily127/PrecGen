@@ -1,0 +1,156 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-4"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n/* Variant 1: AGM-based Carlson RD using classic iteration (toy). */\n\nstatic double ellint_rd_agm(double x, double y, double z) {\n    double an = (x + y + 3.0 * z) / 5.0;\n    double xn = x, yn = y, zn = z;\n    for (int iter = 0; iter < 10; ++iter) {\n        double sqrtx = sqrt(xn);\n        double sqrty = sqrt(yn);\n        double sqrtz = sqrt(zn);\n        double lam = sqrtx * (sqrty + sqrtz) + sqrty * sqrtz;\n        an = (an + lam) * 0.25;\n        xn = 0.25 * (xn + lam);\n        yn = 0.25 * (yn + lam);\n        zn = 0.25 * (zn + lam);\n    }\n    return pow(an, -1.5);\n}\n\nint main(void) {\n    double acc = 0.0;\n    for (int i = 0; i < 100000; ++i) {\n        acc += ellint_rd_agm(0.1, 0.2, 0.3);\n    }\n    printf(\"%.13e\\n\", acc);\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_00a2f48b2207",
+      "kind": "call",
+      "func": "ellint_rd_agm",
+      "symbol": "sqrt",
+      "anchor": "double sqrtx = sqrt(xn);"
+    },
+    {
+      "id": "E_5f67a842f279",
+      "kind": "call",
+      "func": "ellint_rd_agm",
+      "symbol": "sqrt",
+      "anchor": "double sqrty = sqrt(yn);"
+    },
+    {
+      "id": "E_2f7094cdfb93",
+      "kind": "call",
+      "func": "ellint_rd_agm",
+      "symbol": "sqrt",
+      "anchor": "double sqrtz = sqrt(zn);"
+    },
+    {
+      "id": "E_0caf58f986e4",
+      "kind": "call",
+      "func": "ellint_rd_agm",
+      "symbol": "pow",
+      "anchor": "return pow(an, -1.5);"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "ellint_rd_agm",
+      "anchor": "acc += ellint_rd_agm(0.1, 0.2,"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", acc);"
+    },
+    {
+      "id": "E_82c61ab950f2",
+      "kind": "var",
+      "func": "ellint_rd_agm",
+      "symbol": "x",
+      "anchor": "le ellint_rd_agm(double x, double y, double z) {"
+    },
+    {
+      "id": "E_639676b1ee86",
+      "kind": "var",
+      "func": "ellint_rd_agm",
+      "symbol": "lam",
+      "anchor": "double lam = sqrtx * (sqrty + s"
+    },
+    {
+      "id": "E_eab9c52c3814",
+      "kind": "var",
+      "func": "ellint_rd_agm",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_55412b4b7707",
+      "kind": "var",
+      "func": "ellint_rd_agm",
+      "symbol": "y",
+      "anchor": "rd_agm(double x, double y, double z) {"
+    },
+    {
+      "id": "E_2456c1b6d167",
+      "kind": "var",
+      "func": "ellint_rd_agm",
+      "symbol": "z",
+      "anchor": "ble x, double y, double z) {"
+    },
+    {
+      "id": "E_6e4cfd8e057d",
+      "kind": "var",
+      "func": "ellint_rd_agm",
+      "symbol": "an",
+      "anchor": "double an = (x + y + 3.0 * z) /"
+    },
+    {
+      "id": "E_ed6ff697a9ac",
+      "kind": "var",
+      "func": "ellint_rd_agm",
+      "symbol": "xn",
+      "anchor": "double xn = x, yn = y, zn = z;"
+    },
+    {
+      "id": "E_d2417ceccbe3",
+      "kind": "var",
+      "func": "ellint_rd_agm",
+      "symbol": "yn",
+      "anchor": "double xn = x, yn = y, zn = z;"
+    },
+    {
+      "id": "E_8aa7b5ac3fb9",
+      "kind": "var",
+      "func": "ellint_rd_agm",
+      "symbol": "zn",
+      "anchor": "double xn = x, yn = y, zn = z;"
+    },
+    {
+      "id": "E_10906b41473a",
+      "kind": "var",
+      "func": "ellint_rd_agm",
+      "symbol": "sqrtx",
+      "anchor": "double sqrtx = sqrt(xn);"
+    },
+    {
+      "id": "E_184f6483f7e8",
+      "kind": "var",
+      "func": "ellint_rd_agm",
+      "symbol": "sqrty",
+      "anchor": "double sqrty = sqrt(yn);"
+    },
+    {
+      "id": "E_d51521c6e736",
+      "kind": "var",
+      "func": "ellint_rd_agm",
+      "symbol": "sqrtz",
+      "anchor": "double sqrtz = sqrt(zn);"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "acc",
+      "anchor": "double acc = 0.0;"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

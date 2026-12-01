@@ -1,0 +1,254 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-6"
+  },
+  "source_code": "#include <stdio.h>\n#include <math.h>\n\n/* Based on GSL Airy function derivatives with Chebyshev approximation */\n/* Replaced with asymptotic expansion approach for x > 1.0 */\n\ntypedef enum {\n    PREC_SINGLE,\n    PREC_DOUBLE,\n    PREC_APPROX\n} gsl_prec_t;\n\ntypedef struct {\n    double val;\n    double err;\n} sf_result;\n\n#define GSL_SUCCESS 0\n#define GSL_EDOM    2\n#define GSL_DBL_EPSILON 2.2204460492503131e-16\n#define M_PI 3.14159265358979323846\n\n/* Asymptotic expansion coefficients for Airy Ai'(x) scaled */\nstatic double ai_prime_asympt_coeff[10] = {\n    1.0,           /* k=0: 1 */\n    -0.109375,     /* k=1: -7/64 */\n    0.36962890625, /* k=2: 385/1024 */\n    -2.95660400390625, /* k=3: -15015/512 */\n    42.496490478515625, /* k=4: 85085/2048 */\n    -930.086669921875,  /* k=5: -323323/348 */\n    29429.523010253906, /* k=6: 22309287/758 */\n    -1252025.4455566406, /* k=7: -364662455/292 */\n    69490421.106567383,  /* k=8: 1027227817/148 */\n    -4.8202544555664062e+08 /* k=9: -large number */\n};\n\n/* Evaluate asymptotic series for Ai'(x) scaled when x > 1.0 */\nstatic int airy_prime_scaled_asymptotic(double x, sf_result *result) {\n    if (x <= 1.0) return -1; /* Not applicable */\n    \n    double sqrt_x = sqrt(x);\n    double arg = 2.0 * x * sqrt_x / 3.0;\n    double factor = -sqrt_x / (2.0 * M_PI);\n    \n    /* Calculate series: sum_{k=0}^{n-1} coeff[k] / (arg^k) */\n    double series_sum = ai_prime_asympt_coeff[0];\n    double term = 1.0;\n    \n    for (int k = 1; k < 10; k++) {\n        term /= arg;\n        series_sum += ai_prime_asympt_coeff[k] * term;\n    }\n    \n    result->val = factor * series_sum;\n    result->err = fabs(result->val) * GSL_DBL_EPSILON;\n    \n    return GSL_SUCCESS;\n}\n\n/* Polynomial approximations for small x */\nstatic double ai_prime_poly_small(double x) {\n    /* Taylor expansion around x=0: Ai'(x) = -0.25989... + x^2*0.16089... - x^4*0.03135... */\n    static const double c[] = {\n        -0.25881940379280680,   /* Ai'(0) */\n         0.16089370854560762,   /* coefficient for x^2 */\n        -0.03135423049340519,   /* coefficient for x^4 */\n         0.00612100498145820,   /* coefficient for x^6 */\n        -0.00119012465715363,   /* coefficient for x^8 */\n         0.00023106083050885    /* coefficient for x^10 */\n    };\n    \n    double x2 = x * x;\n    return c[0] + x2*(c[1] + x2*(c[2] + x2*(c[3] + x2*(c[4] + x2*c[5]))));\n}\n\nint gsl_sf_airy_Ai_deriv_scaled_e(double x, sf_result *result) {\n    if (x <= 1.0 && x >= -1.0) {\n        /* For small |x|, use polynomial approximation */\n        double poly_val = ai_prime_poly_small(x);\n        \n        if (x > 0) {\n            /* Apply scaling: multiply by exp(2*x^(3/2)/3) */\n            double scale_factor = exp(2.0 * x * sqrt(x) / 3.0);\n            result->val = poly_val * scale_factor;\n            result->err = fabs(result->val) * 1e-15;\n        } else {\n            result->val = poly_val;\n            result->err = fabs(result->val) * 1e-15;\n        }\n        return GSL_SUCCESS;\n    } \n    else if (x > 1.0) {\n        /* Use asymptotic expansion for large positive x */\n        return airy_prime_scaled_asymptotic(x, result);\n    } \n    else { /* x < -1.0 */\n        /* For negative x, we use the standard approach */\n        /* This is a simplified version focusing on the algorithmic change */\n        double abs_x = fabs(x);\n        double sqrt_abs_x = sqrt(abs_x);\n        double arg = 2.0 * abs_x * sqrt_abs_x / 3.0;\n        \n        /* Approximate using asymptotic form for Bi'(x) scaled */\n        double factor = sqrt_abs_x / M_PI;\n        double cos_term = cos(arg - M_PI/4);\n        \n        result->val = factor * cos_term;\n        result->err = fabs(result->val) * 1e-15;\n        return GSL_SUCCESS;\n    }\n}\n\nint main() {\n    double x = 2.0;\n    sf_result result;\n    int status = 99;\n    int count = 1000000;\n    \n    while (count--) {\n        status = gsl_sf_airy_Ai_deriv_scaled_e(x, &result);\n    }\n    \n    if (status == GSL_SUCCESS)\n        printf(\"%.13e\\n\", result.val);\n    \n    return 0;\n}",
+  "candidates": [
+    {
+      "id": "E_c7b7b502d17f",
+      "kind": "call",
+      "func": "airy_prime_scaled_asymptotic",
+      "symbol": "sqrt",
+      "anchor": "double sqrt_x = sqrt(x);"
+    },
+    {
+      "id": "E_ef0553df7684",
+      "kind": "call",
+      "func": "gsl_sf_airy_Ai_deriv_scaled_e",
+      "symbol": "ai_prime_poly_small",
+      "anchor": "double poly_val = ai_prime_poly_small(x);"
+    },
+    {
+      "id": "E_7446b360b463",
+      "kind": "call",
+      "func": "gsl_sf_airy_Ai_deriv_scaled_e",
+      "symbol": "sqrt",
+      "anchor": "_factor = exp(2.0 * x * sqrt(x) / 3.0);"
+    },
+    {
+      "id": "E_58788f928af6",
+      "kind": "call",
+      "func": "gsl_sf_airy_Ai_deriv_scaled_e",
+      "symbol": "exp",
+      "anchor": "double scale_factor = exp(2.0 * x * sqrt(x) /"
+    },
+    {
+      "id": "E_e2269da7f644",
+      "kind": "call",
+      "func": "gsl_sf_airy_Ai_deriv_scaled_e",
+      "symbol": "airy_prime_scaled_asymptotic",
+      "anchor": "return airy_prime_scaled_asympt"
+    },
+    {
+      "id": "E_435e58edb397",
+      "kind": "call",
+      "func": "gsl_sf_airy_Ai_deriv_scaled_e",
+      "symbol": "sqrt",
+      "anchor": "double sqrt_abs_x = sqrt(abs_x);"
+    },
+    {
+      "id": "E_acac45bd1585",
+      "kind": "call",
+      "func": "gsl_sf_airy_Ai_deriv_scaled_e",
+      "symbol": "cos",
+      "anchor": "double cos_term = cos(arg - M_PI/4);"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "gsl_sf_airy_Ai_deriv_scaled_e",
+      "anchor": "status = gsl_sf_airy_Ai_deriv_sca"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", result"
+    },
+    {
+      "id": "E_6e0515e49bdb",
+      "kind": "var",
+      "func": null,
+      "symbol": "ai_prime_asympt_coeff",
+      "anchor": "static double ai_prime_asympt_coeff[10] = {"
+    },
+    {
+      "id": "E_60301dda4f68",
+      "kind": "var",
+      "func": "ai_prime_poly_small",
+      "symbol": "x",
+      "anchor": "prime_poly_small(double x) {"
+    },
+    {
+      "id": "E_70f38ee8698b",
+      "kind": "var",
+      "func": "ai_prime_poly_small",
+      "symbol": "x2",
+      "anchor": "double x2 = x * x;"
+    },
+    {
+      "id": "E_0fa0159eb138",
+      "kind": "var",
+      "func": "ai_prime_poly_small",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_a03a07777207",
+      "kind": "var",
+      "func": "airy_prime_scaled_asymptotic",
+      "symbol": "x",
+      "anchor": "caled_asymptotic(double x, sf_result *result) {"
+    },
+    {
+      "id": "E_cd075462e028",
+      "kind": "var",
+      "func": "airy_prime_scaled_asymptotic",
+      "symbol": "result",
+      "anchor": "ic(double x, sf_result *result) {"
+    },
+    {
+      "id": "E_f16562ea183b",
+      "kind": "var",
+      "func": "airy_prime_scaled_asymptotic",
+      "symbol": "sqrt_x",
+      "anchor": "double sqrt_x = sqrt(x);"
+    },
+    {
+      "id": "E_901e0f0b832c",
+      "kind": "var",
+      "func": "airy_prime_scaled_asymptotic",
+      "symbol": "arg",
+      "anchor": "double arg = 2.0 * x * sqrt_x /"
+    },
+    {
+      "id": "E_927af262a02f",
+      "kind": "var",
+      "func": "airy_prime_scaled_asymptotic",
+      "symbol": "factor",
+      "anchor": "double factor = -sqrt_x / (2.0"
+    },
+    {
+      "id": "E_6f209976e11b",
+      "kind": "var",
+      "func": "airy_prime_scaled_asymptotic",
+      "symbol": "series_sum",
+      "anchor": "double series_sum = ai_prime_as"
+    },
+    {
+      "id": "E_3d49fcc8fbfd",
+      "kind": "var",
+      "func": "airy_prime_scaled_asymptotic",
+      "symbol": "term",
+      "anchor": "double term = 1.0;"
+    },
+    {
+      "id": "E_dacb9b226869",
+      "kind": "var",
+      "func": "gsl_sf_airy_Ai_deriv_scaled_e",
+      "symbol": "x",
+      "anchor": "i_deriv_scaled_e(double x, sf_result *result) {"
+    },
+    {
+      "id": "E_06782d0f0dc9",
+      "kind": "var",
+      "func": "gsl_sf_airy_Ai_deriv_scaled_e",
+      "symbol": "result",
+      "anchor": "_e(double x, sf_result *result) {"
+    },
+    {
+      "id": "E_34bfb07c2aea",
+      "kind": "var",
+      "func": "gsl_sf_airy_Ai_deriv_scaled_e",
+      "symbol": "poly_val",
+      "anchor": "double poly_val = ai_prime_poly"
+    },
+    {
+      "id": "E_a2e18a9b5f06",
+      "kind": "var",
+      "func": "gsl_sf_airy_Ai_deriv_scaled_e",
+      "symbol": "scale_factor",
+      "anchor": "double scale_factor = exp(2.0 *"
+    },
+    {
+      "id": "E_c25761ca1d06",
+      "kind": "var",
+      "func": "gsl_sf_airy_Ai_deriv_scaled_e",
+      "symbol": "abs_x",
+      "anchor": "double abs_x = fabs(x);"
+    },
+    {
+      "id": "E_6a03410e92ac",
+      "kind": "var",
+      "func": "gsl_sf_airy_Ai_deriv_scaled_e",
+      "symbol": "sqrt_abs_x",
+      "anchor": "double sqrt_abs_x = sqrt(abs_x)"
+    },
+    {
+      "id": "E_b3ae58340422",
+      "kind": "var",
+      "func": "gsl_sf_airy_Ai_deriv_scaled_e",
+      "symbol": "arg",
+      "anchor": "double arg = 2.0 * abs_x * sqrt"
+    },
+    {
+      "id": "E_9c1ef27a5b95",
+      "kind": "var",
+      "func": "gsl_sf_airy_Ai_deriv_scaled_e",
+      "symbol": "factor",
+      "anchor": "double factor = sqrt_abs_x / M_"
+    },
+    {
+      "id": "E_a044ba6ec093",
+      "kind": "var",
+      "func": "gsl_sf_airy_Ai_deriv_scaled_e",
+      "symbol": "cos_term",
+      "anchor": "double cos_term = cos(arg - M_P"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "x",
+      "anchor": "double x = 2.0;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "result",
+      "anchor": "sf_result result;"
+    },
+    {
+      "id": "E_2772014e0e62",
+      "kind": "var",
+      "func": null,
+      "symbol": null,
+      "anchor": null
+    },
+    {
+      "id": "E_06d9b1fe544d",
+      "kind": "var",
+      "func": null,
+      "symbol": null,
+      "anchor": null
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

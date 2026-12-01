@@ -1,0 +1,340 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260329/dataset_round1/train/variants_1e-4_variant2_forward4/base_config.json",
+  "entity_count": 18,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_47d549ae9d3c",
+      "path": "calls.deriv_forward4[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant2_forward4.c",
+      "line": 9,
+      "column": 17,
+      "isParam": null,
+      "current_type": "f",
+      "allowed_types": [
+        "f"
+      ]
+    },
+    {
+      "id": "E_6a56b0a3d9e1",
+      "path": "calls.deriv_forward4[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant2_forward4.c",
+      "line": 10,
+      "column": 17,
+      "isParam": null,
+      "current_type": "f",
+      "allowed_types": [
+        "f"
+      ]
+    },
+    {
+      "id": "E_fda85aa408be",
+      "path": "calls.deriv_forward4[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant2_forward4.c",
+      "line": 11,
+      "column": 17,
+      "isParam": null,
+      "current_type": "f",
+      "allowed_types": [
+        "f"
+      ]
+    },
+    {
+      "id": "E_9077816a2781",
+      "path": "calls.deriv_forward4[3].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant2_forward4.c",
+      "line": 12,
+      "column": 17,
+      "isParam": null,
+      "current_type": "f",
+      "allowed_types": [
+        "f"
+      ]
+    },
+    {
+      "id": "E_80214ee1f91b",
+      "path": "calls.f[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant2_forward4.c",
+      "line": 6,
+      "column": 36,
+      "isParam": null,
+      "current_type": "pow",
+      "allowed_types": [
+        "pow",
+        "powf",
+        "powl"
+      ]
+    },
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant2_forward4.c",
+      "line": 20,
+      "column": 16,
+      "isParam": null,
+      "current_type": "deriv_forward4",
+      "allowed_types": [
+        "deriv_forward4"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant2_forward4.c",
+      "line": 22,
+      "column": 5,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_908d2cbd7eb4",
+      "path": "local.deriv_forward4[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "variant2_forward4.c",
+      "line": 8,
+      "column": 37,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_1e5f27ee4ae6",
+      "path": "local.deriv_forward4[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "h",
+      "file": "variant2_forward4.c",
+      "line": 8,
+      "column": 47,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_5ad8bdc04eb8",
+      "path": "local.deriv_forward4[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "f1",
+      "file": "variant2_forward4.c",
+      "line": 9,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_891487a14947",
+      "path": "local.deriv_forward4[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "f2",
+      "file": "variant2_forward4.c",
+      "line": 10,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_4808def85df9",
+      "path": "local.deriv_forward4[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "f3",
+      "file": "variant2_forward4.c",
+      "line": 11,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_930380af6aaf",
+      "path": "local.deriv_forward4[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "f4",
+      "file": "variant2_forward4.c",
+      "line": 12,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_5b359d8dfa3e",
+      "path": "local.deriv_forward4[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "variant2_forward4.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_c750221853d6",
+      "path": "local.f[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "variant2_forward4.c",
+      "line": 6,
+      "column": 24,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_71dbfaaeac15",
+      "path": "local.f[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "variant2_forward4.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "acc",
+      "file": "variant2_forward4.c",
+      "line": 17,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "path": "local.main[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "variant2_forward4.c",
+      "line": 19,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    }
+  ]
+}

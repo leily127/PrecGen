@@ -1,0 +1,412 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260329/dataset_round1/train/variants_1e-4_variant5_romberg/base_config.json",
+  "entity_count": 22,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_c049d899a325",
+      "path": "calls.funp[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant5_romberg.c",
+      "line": 11,
+      "column": 14,
+      "isParam": null,
+      "current_type": "cos",
+      "allowed_types": [
+        "cos",
+        "cosf",
+        "cosl"
+      ]
+    },
+    {
+      "id": "E_6bf901597c89",
+      "path": "calls.integrand[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant5_romberg.c",
+      "line": 17,
+      "column": 17,
+      "isParam": null,
+      "current_type": "funp",
+      "allowed_types": [
+        "funp"
+      ]
+    },
+    {
+      "id": "E_35422ced83c6",
+      "path": "calls.integrand[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant5_romberg.c",
+      "line": 18,
+      "column": 12,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant5_romberg.c",
+      "line": 43,
+      "column": 43,
+      "isParam": null,
+      "current_type": "romberg",
+      "allowed_types": [
+        "romberg"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant5_romberg.c",
+      "line": 44,
+      "column": 5,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_ed514577acfe",
+      "path": "calls.romberg[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant5_romberg.c",
+      "line": 24,
+      "column": 26,
+      "isParam": null,
+      "current_type": "integrand",
+      "allowed_types": [
+        "integrand"
+      ]
+    },
+    {
+      "id": "E_f280c0edcd51",
+      "path": "calls.romberg[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant5_romberg.c",
+      "line": 24,
+      "column": 43,
+      "isParam": null,
+      "current_type": "integrand",
+      "allowed_types": [
+        "integrand"
+      ]
+    },
+    {
+      "id": "E_29f0c80d6bba",
+      "path": "calls.romberg[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant5_romberg.c",
+      "line": 30,
+      "column": 20,
+      "isParam": null,
+      "current_type": "integrand",
+      "allowed_types": [
+        "integrand"
+      ]
+    },
+    {
+      "id": "E_8bbec242ad76",
+      "path": "calls.romberg[3].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant5_romberg.c",
+      "line": 34,
+      "column": 25,
+      "isParam": null,
+      "current_type": "pow",
+      "allowed_types": [
+        "pow",
+        "powf",
+        "powl"
+      ]
+    },
+    {
+      "id": "E_3013a526bbfc",
+      "path": "local.funp[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "variant5_romberg.c",
+      "line": 6,
+      "column": 27,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_6c5b35cbfb12",
+      "path": "local.funp[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "d",
+      "file": "variant5_romberg.c",
+      "line": 7,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_92d0913d0117",
+      "path": "local.funp[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "s",
+      "file": "variant5_romberg.c",
+      "line": 8,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_f1b6aae4523a",
+      "path": "local.funp[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "variant5_romberg.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_532f39cf7ceb",
+      "path": "local.integrand[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "variant5_romberg.c",
+      "line": 16,
+      "column": 32,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_9a5e00b41643",
+      "path": "local.integrand[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "fp",
+      "file": "variant5_romberg.c",
+      "line": 17,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_c9f5b4791cbf",
+      "path": "local.integrand[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "variant5_romberg.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "acc",
+      "file": "variant5_romberg.c",
+      "line": 42,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_f01fc9bacf76",
+      "path": "local.romberg[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "h",
+      "file": "variant5_romberg.c",
+      "line": 22,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_a61de3acb400",
+      "path": "local.romberg[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "R",
+      "file": "variant5_romberg.c",
+      "line": 23,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double[25]",
+      "allowed_types": [
+        "__fp16[25]",
+        "float[25]",
+        "double[25]",
+        "long double[25]",
+        "double-double[25]"
+      ]
+    },
+    {
+      "id": "E_ac04e39266d0",
+      "path": "local.romberg[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "sum",
+      "file": "variant5_romberg.c",
+      "line": 27,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_88845540daa8",
+      "path": "local.romberg[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "p4",
+      "file": "variant5_romberg.c",
+      "line": 34,
+      "column": 20,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_1f9b40cdf8d2",
+      "path": "local.romberg[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "variant5_romberg.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "calls": {
+    "init_array": null,
+    "kernel_jacobi_1d": null,
+    "main": [
+      {
+        "column": 34,
+        "file": "jacobi-1d.c",
+        "line": 89,
+        "type": "calloc"
+      },
+      {
+        "column": 34,
+        "file": "jacobi-1d.c",
+        "line": 90,
+        "type": "calloc"
+      },
+      {
+        "column": 3,
+        "file": "jacobi-1d.c",
+        "line": 93,
+        "type": "init_array"
+      },
+      {
+        "column": 3,
+        "file": "jacobi-1d.c",
+        "line": 96,
+        "type": "kernel_jacobi_1d"
+      },
+      {
+        "column": 3,
+        "file": "jacobi-1d.c",
+        "line": 100,
+        "type": "print_array"
+      },
+      {
+        "column": 3,
+        "file": "jacobi-1d.c",
+        "line": 103,
+        "type": "free"
+      },
+      {
+        "column": 3,
+        "file": "jacobi-1d.c",
+        "line": 104,
+        "type": "free"
+      }
+    ],
+    "print_array": [
+      {
+        "column": 22,
+        "file": "jacobi-1d.c",
+        "line": 61,
+        "type": "sqrtf"
+      },
+      {
+        "column": 3,
+        "file": "jacobi-1d.c",
+        "line": 61,
+        "type": "printf"
+      }
+    ]
+  },
+  "global": null,
+  "local": {
+    "init_array": [
+      {
+        "column": 17,
+        "file": "jacobi-1d.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 30,
+        "name": "A",
+        "range": [],
+        "type": "long double*"
+      },
+      {
+        "column": 17,
+        "file": "jacobi-1d.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 31,
+        "name": "B",
+        "range": [],
+        "type": "long double*"
+      }
+    ],
+    "kernel_jacobi_1d": [
+      {
+        "column": 17,
+        "file": "jacobi-1d.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 69,
+        "name": "A",
+        "range": [],
+        "type": "long double*"
+      },
+      {
+        "column": 17,
+        "file": "jacobi-1d.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 70,
+        "name": "B",
+        "range": [],
+        "type": "long double*"
+      }
+    ],
+    "main": [
+      {
+        "column": 16,
+        "file": "jacobi-1d.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 89,
+        "name": "A",
+        "range": [],
+        "type": "long double*"
+      },
+      {
+        "column": 16,
+        "file": "jacobi-1d.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 90,
+        "name": "B",
+        "range": [],
+        "type": "long double*"
+      }
+    ],
+    "print_array": [
+      {
+        "column": 12,
+        "file": "jacobi-1d.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 46,
+        "name": "A",
+        "range": [],
+        "type": "long double*"
+      },
+      {
+        "column": 15,
+        "file": "jacobi-1d.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 50,
+        "name": "sumsq",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 15,
+        "file": "jacobi-1d.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 51,
+        "name": "maxabs",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 15,
+        "file": "jacobi-1d.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 52,
+        "name": "count",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 19,
+        "file": "jacobi-1d.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 55,
+        "name": "v",
+        "range": [],
+        "type": "float"
+      }
+    ]
+  }
+}

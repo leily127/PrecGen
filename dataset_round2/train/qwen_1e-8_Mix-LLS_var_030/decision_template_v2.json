@@ -1,0 +1,430 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260329/dataset_round2/train/qwen_1e-8_Mix-LLS_var_030/base_config.json",
+  "entity_count": 22,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-LLS_var_030.c",
+      "line": 70,
+      "column": 22,
+      "isParam": null,
+      "current_type": "ex0_batch",
+      "allowed_types": [
+        "ex0_batch"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-LLS_var_030.c",
+      "line": 74,
+      "column": 5,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_c3b7a9bec63f",
+      "path": "local.ex0_batch[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "io",
+      "file": "Mix-LLS_var_030.c",
+      "line": 14,
+      "column": 31,
+      "isParam": true,
+      "current_type": "InputOutput*",
+      "allowed_types": [
+        "InputOutput*"
+      ]
+    },
+    {
+      "id": "E_6289b7737a41",
+      "path": "local.ex0_batch[10].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "Cc1",
+      "file": "Mix-LLS_var_030.c",
+      "line": 25,
+      "column": 23,
+      "isParam": false,
+      "current_type": "const long double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_e6e0e1afd780",
+      "path": "local.ex0_batch[11].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "yc",
+      "file": "Mix-LLS_var_030.c",
+      "line": 27,
+      "column": 17,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_75a78f163e98",
+      "path": "local.ex0_batch[12].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "xc0",
+      "file": "Mix-LLS_var_030.c",
+      "line": 28,
+      "column": 17,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_1f4a48a0bd99",
+      "path": "local.ex0_batch[13].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "xc1",
+      "file": "Mix-LLS_var_030.c",
+      "line": 29,
+      "column": 17,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_290efd8bea93",
+      "path": "local.ex0_batch[14].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "e",
+      "file": "Mix-LLS_var_030.c",
+      "line": 30,
+      "column": 17,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_636473c3666d",
+      "path": "local.ex0_batch[15].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "v",
+      "file": "Mix-LLS_var_030.c",
+      "line": 34,
+      "column": 21,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_935998e8d8ec",
+      "path": "local.ex0_batch[16].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "tmp_1",
+      "file": "Mix-LLS_var_030.c",
+      "line": 35,
+      "column": 21,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_6c279d4662dc",
+      "path": "local.ex0_batch[17].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "Mix-LLS_var_030.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_9a37f8a2fdb8",
+      "path": "local.ex0_batch[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "eps",
+      "file": "Mix-LLS_var_030.c",
+      "line": 16,
+      "column": 23,
+      "isParam": false,
+      "current_type": "const long double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_30eec00e3c74",
+      "path": "local.ex0_batch[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "Dc",
+      "file": "Mix-LLS_var_030.c",
+      "line": 17,
+      "column": 23,
+      "isParam": false,
+      "current_type": "const long double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_ab98db76a74d",
+      "path": "local.ex0_batch[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "Ac00",
+      "file": "Mix-LLS_var_030.c",
+      "line": 18,
+      "column": 23,
+      "isParam": false,
+      "current_type": "const long double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_49399d55a708",
+      "path": "local.ex0_batch[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "Ac01",
+      "file": "Mix-LLS_var_030.c",
+      "line": 19,
+      "column": 23,
+      "isParam": false,
+      "current_type": "const long double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_7491f9b2dc3f",
+      "path": "local.ex0_batch[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "Ac10",
+      "file": "Mix-LLS_var_030.c",
+      "line": 20,
+      "column": 23,
+      "isParam": false,
+      "current_type": "const long double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_f8c32212a4fb",
+      "path": "local.ex0_batch[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "Ac11",
+      "file": "Mix-LLS_var_030.c",
+      "line": 21,
+      "column": 23,
+      "isParam": false,
+      "current_type": "const long double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_68639d3318f0",
+      "path": "local.ex0_batch[7].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "Bc0",
+      "file": "Mix-LLS_var_030.c",
+      "line": 22,
+      "column": 23,
+      "isParam": false,
+      "current_type": "const long double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_148fc5015810",
+      "path": "local.ex0_batch[8].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "Bc1",
+      "file": "Mix-LLS_var_030.c",
+      "line": 23,
+      "column": 23,
+      "isParam": false,
+      "current_type": "const long double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_8f9989ba49bc",
+      "path": "local.ex0_batch[9].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "Cc0",
+      "file": "Mix-LLS_var_030.c",
+      "line": 24,
+      "column": 23,
+      "isParam": false,
+      "current_type": "const long double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "vla",
+      "file": "Mix-LLS_var_030.c",
+      "line": 57,
+      "column": 5,
+      "isParam": false,
+      "current_type": "struct.InputOutput{double,double,double}",
+      "allowed_types": [
+        "struct.InputOutput{__fp16,double,double}",
+        "struct.InputOutput{float,double,double}",
+        "struct.InputOutput{double,double,double}",
+        "struct.InputOutput{long double,double,double}",
+        "struct.InputOutput{double-double,double,double}"
+      ]
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "path": "local.main[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "result",
+      "file": "Mix-LLS_var_030.c",
+      "line": 64,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-4"
+  },
+  "source_code": "/* Auto-generated variant from Mix-heat-3d: iter_sparse */\n/**\n * This version is stamped on May 10, 2016\n *\n * Contact:\n *   Louis-Noel Pouchet <pouchet.ohio-state.edu>\n *   Tomofumi Yuki <tomofumi.yuki.fr>\n *\n * Web address: http://polybench.sourceforge.net\n */\n/* heat-3d.c: this file is part of PolyBench/C */\n\n#include <stdio.h>\n#include <unistd.h>\n#include <string.h>\n#include <math.h>\n#include <stdlib.h>\n\n/* Include polybench common header. */\n/* Include benchmark-specific header. */\n/* Fixed dataset sizes (LARGE_DATASET). */\nstatic const int TSTEPS = 500;\nstatic const int N = 120;\n/* Begin inlined benchmark parameters */\n/* End inlined benchmark parameters */\n\n/* Array initialization. */\nstatic\nvoid init_array (int n,\n\t\t long double *A,\n\t\t long double *B)\n{\n  int i, j, k;\n\n  for (i = 0; i < n; i++)\n    for (j = 0; j < n; j++)\n      for (k = 0; k < n; k++)\n        A[(((((size_t)(i)) * (n) + (j))) * (n) + (k))]= B[(((((size_t)(i)) * (n) + (j))) * (n) + (k))]= (long double) (i + j + (n-k))* 10 / (n);\n}\n\n/* DCE code. Must scan the entire live-out data.\n   Can be used also to check the correctness of the output. */\nstatic\nvoid print_array(int n,\n\t\t double *A)\n\n{\n  int i, j, k;\n  long double sumsq = 0.0L;\n  long double sumabs = 0.0L;\n  long double count = 0.0L;\n  for (i = 0; i < n; i++)\n    for (j = 0; j < n; j++)\n      for (k = 0; k < n; k++)\n        {\n          long double v = (long double)A[(((size_t)(i)) * (n) * (n) + ((size_t)(j)) * (n) + (k))];\n          sumsq += v * v;\n          sumabs += fabsl(v);\n          count += 1.0L;\n        }\n  printf(\"%.21Lg\\n\", sqrtl(sumsq / count) / (sumabs / count + 1.0e-18L));\n}\n\n/* Main computational kernel. The whole function will be timed,\n   including the call and return. */\nstatic\nvoid kernel_heat_3d(int tsteps,\n\t\t int n,\n\t\t long double *A,\n\t\t long double *B)\n{\n  int t, i, j, k;\n    for (t = 1; t <= TSTEPS; t++) {\n        for (i = 1; i < n-1; i++) {\n            for (j = 1; j < n-1; j++) {\n                for (k = 1; k < n-1; k++) {\n                    B[(((((size_t)(i)) * (n) + (j))) * (n) + (k))]=   0.125 * (A[(((((size_t)(i+1)) * (n) + (j))) * (n) + (k))]- 2.0 * A[(((((size_t)(i)) * (n) + (j))) * (n) + (k))]+ A[(((((size_t)(i-1)) * (n) + (j))) * (n) + (k))])\n                                 + 0.125 * (A[(((((size_t)(i)) * (n) + (j+1))) * (n) + (k))]- 2.0 * A[(((((size_t)(i)) * (n) + (j))) * (n) + (k))]+ A[(((((size_t)(i)) * (n) + (j-1))) * (n) + (k))])\n                                 + 0.125 * (A[(((((size_t)(i)) * (n) + (j))) * (n) + (k+1))]- 2.0 * A[(((((size_t)(i)) * (n) + (j))) * (n) + (k))]+ A[(((((size_t)(i)) * (n) + (j))) * (n) + (k-1))])\n                                 + A[(((((size_t)(i)) * (n) + (j))) * (n) + (k))];\n                }\n            }\n        }\n        for (i = 1; i < n-1; i++) {\n           for (j = 1; j < n-1; j++) {\n               for (k = 1; k < n-1; k++) {\n                   A[(((((size_t)(i)) * (n) + (j))) * (n) + (k))]=   0.125 * (B[(((((size_t)(i+1)) * (n) + (j))) * (n) + (k))]- 2.0 * B[(((((size_t)(i)) * (n) + (j))) * (n) + (k))]+ B[(((((size_t)(i-1)) * (n) + (j))) * (n) + (k))])\n                                + 0.125 * (B[(((((size_t)(i)) * (n) + (j+1))) * (n) + (k))]- 2.0 * B[(((((size_t)(i)) * (n) + (j))) * (n) + (k))]+ B[(((((size_t)(i)) * (n) + (j-1))) * (n) + (k))])\n                                + 0.125 * (B[(((((size_t)(i)) * (n) + (j))) * (n) + (k+1))]- 2.0 * B[(((((size_t)(i)) * (n) + (j))) * (n) + (k))]+ B[(((((size_t)(i)) * (n) + (j))) * (n) + (k-1))])\n                                + B[(((((size_t)(i)) * (n) + (j))) * (n) + (k))];\n               }\n           }\n       }\n    }\n}\n\nint main(void)\n{\n  /* Retrieve problem size. */\n  int n = N;\n  int tsteps = TSTEPS;\n\n  /* Variable declaration/allocation. */\n  long double *A = (long double*)calloc((size_t)(n) * (n) * (n), sizeof(long double));\n  long double *B = (long double*)calloc((size_t)(n) * (n) * (n), sizeof(long double));\n\n  /* Initialize array(s). */\n  init_array (n, A, B);\n\n  /* Run kernel. */\n  kernel_heat_3d (tsteps, n, A, B);\n\n  /* Prevent dead-code elimination. All live-out data must be printed\n     by the function call in argument. */\n  print_array(n, A);\n\n  /* Be clean. */\n  free((void*)A);\n\n  return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "calloc",
+      "anchor": "uble *A = (long double*)calloc((size_t)(n) * (n)"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "calloc",
+      "anchor": "uble *B = (long double*)calloc((size_t)(n) * (n)"
+    },
+    {
+      "id": "E_7d93576ef17b",
+      "kind": "call",
+      "func": "main",
+      "symbol": "init_array",
+      "anchor": "init_array (n, A, B);"
+    },
+    {
+      "id": "E_ae40a4668715",
+      "kind": "call",
+      "func": "main",
+      "symbol": "kernel_heat_3d",
+      "anchor": "kernel_heat_3d (tsteps,"
+    },
+    {
+      "id": "E_981b54fc45b6",
+      "kind": "call",
+      "func": "main",
+      "symbol": "print_array",
+      "anchor": "print_array(n, A);"
+    },
+    {
+      "id": "E_1819a91568b4",
+      "kind": "call",
+      "func": "main",
+      "symbol": "free",
+      "anchor": "free((void*)A);"
+    },
+    {
+      "id": "E_01db4b0341a3",
+      "kind": "call",
+      "func": "print_array",
+      "symbol": "sqrtl",
+      "anchor": "printf(\"%.21Lg\\n\", sqrtl(sumsq / count) / ("
+    },
+    {
+      "id": "E_913197caa357",
+      "kind": "call",
+      "func": "print_array",
+      "symbol": "printf",
+      "anchor": "printf(\"%.21Lg\\n\", sqrtl"
+    },
+    {
+      "id": "E_9fd43118b104",
+      "kind": "var",
+      "func": "init_array",
+      "symbol": "A",
+      "anchor": "long double *A,"
+    },
+    {
+      "id": "E_38ebb37913d5",
+      "kind": "var",
+      "func": "init_array",
+      "symbol": "B",
+      "anchor": "long double *B)"
+    },
+    {
+      "id": "E_dab456a71c20",
+      "kind": "var",
+      "func": "kernel_heat_3d",
+      "symbol": "A",
+      "anchor": "long double *A,"
+    },
+    {
+      "id": "E_2ba26104061d",
+      "kind": "var",
+      "func": "kernel_heat_3d",
+      "symbol": "B",
+      "anchor": "long double *B)"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "A",
+      "anchor": "long double *A = (long double*)calloc"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "B",
+      "anchor": "long double *B = (long double*)calloc"
+    },
+    {
+      "id": "E_ef89bf1c36ab",
+      "kind": "var",
+      "func": "print_array",
+      "symbol": "A",
+      "anchor": "double *A)"
+    },
+    {
+      "id": "E_e3711c41f850",
+      "kind": "var",
+      "func": "print_array",
+      "symbol": "sumsq",
+      "anchor": "long double sumsq = 0.0L;"
+    },
+    {
+      "id": "E_dd6ef8610b57",
+      "kind": "var",
+      "func": "print_array",
+      "symbol": "sumabs",
+      "anchor": "long double sumabs = 0.0L;"
+    },
+    {
+      "id": "E_1bd61fc55160",
+      "kind": "var",
+      "func": "print_array",
+      "symbol": "count",
+      "anchor": "long double count = 0.0L;"
+    },
+    {
+      "id": "E_2b79fe1c4337",
+      "kind": "var",
+      "func": "print_array",
+      "symbol": "v",
+      "anchor": "long double v = (long double)A[(((si"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

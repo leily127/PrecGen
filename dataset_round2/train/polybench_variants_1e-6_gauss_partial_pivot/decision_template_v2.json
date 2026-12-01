@@ -1,0 +1,688 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260329/dataset_round2/train/polybench_variants_1e-6_gauss_partial_pivot/base_config.json",
+  "entity_count": 38,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_6c2b2292d151",
+      "path": "calls.init_array[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "gauss_partial_pivot.c",
+      "line": 21,
+      "column": 34,
+      "isParam": null,
+      "current_type": "calloc",
+      "allowed_types": [
+        "calloc"
+      ]
+    },
+    {
+      "id": "E_dc82006ef3ff",
+      "path": "calls.init_array[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "gauss_partial_pivot.c",
+      "line": 27,
+      "column": 3,
+      "isParam": null,
+      "current_type": "free",
+      "allowed_types": [
+        "free"
+      ]
+    },
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "gauss_partial_pivot.c",
+      "line": 74,
+      "column": 34,
+      "isParam": null,
+      "current_type": "calloc",
+      "allowed_types": [
+        "calloc"
+      ]
+    },
+    {
+      "id": "E_44717677c2c9",
+      "path": "calls.main[10].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "gauss_partial_pivot.c",
+      "line": 81,
+      "column": 51,
+      "isParam": null,
+      "current_type": "free",
+      "allowed_types": [
+        "free"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "gauss_partial_pivot.c",
+      "line": 75,
+      "column": 34,
+      "isParam": null,
+      "current_type": "calloc",
+      "allowed_types": [
+        "calloc"
+      ]
+    },
+    {
+      "id": "E_7d93576ef17b",
+      "path": "calls.main[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "gauss_partial_pivot.c",
+      "line": 76,
+      "column": 34,
+      "isParam": null,
+      "current_type": "calloc",
+      "allowed_types": [
+        "calloc"
+      ]
+    },
+    {
+      "id": "E_ae40a4668715",
+      "path": "calls.main[3].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "gauss_partial_pivot.c",
+      "line": 77,
+      "column": 34,
+      "isParam": null,
+      "current_type": "calloc",
+      "allowed_types": [
+        "calloc"
+      ]
+    },
+    {
+      "id": "E_981b54fc45b6",
+      "path": "calls.main[4].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "gauss_partial_pivot.c",
+      "line": 78,
+      "column": 3,
+      "isParam": null,
+      "current_type": "init_array",
+      "allowed_types": [
+        "init_array"
+      ]
+    },
+    {
+      "id": "E_1819a91568b4",
+      "path": "calls.main[5].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "gauss_partial_pivot.c",
+      "line": 79,
+      "column": 3,
+      "isParam": null,
+      "current_type": "kernel_ludcmp",
+      "allowed_types": [
+        "kernel_ludcmp"
+      ]
+    },
+    {
+      "id": "E_58a7817805af",
+      "path": "calls.main[6].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "gauss_partial_pivot.c",
+      "line": 80,
+      "column": 3,
+      "isParam": null,
+      "current_type": "print_array",
+      "allowed_types": [
+        "print_array"
+      ]
+    },
+    {
+      "id": "E_fcaf91e7e5be",
+      "path": "calls.main[7].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "gauss_partial_pivot.c",
+      "line": 81,
+      "column": 3,
+      "isParam": null,
+      "current_type": "free",
+      "allowed_types": [
+        "free"
+      ]
+    },
+    {
+      "id": "E_b9d567e6767e",
+      "path": "calls.main[8].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "gauss_partial_pivot.c",
+      "line": 81,
+      "column": 19,
+      "isParam": null,
+      "current_type": "free",
+      "allowed_types": [
+        "free"
+      ]
+    },
+    {
+      "id": "E_cf563fc89bf1",
+      "path": "calls.main[9].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "gauss_partial_pivot.c",
+      "line": 81,
+      "column": 35,
+      "isParam": null,
+      "current_type": "free",
+      "allowed_types": [
+        "free"
+      ]
+    },
+    {
+      "id": "E_01db4b0341a3",
+      "path": "calls.print_array[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "gauss_partial_pivot.c",
+      "line": 41,
+      "column": 22,
+      "isParam": null,
+      "current_type": "sqrtl",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_913197caa357",
+      "path": "calls.print_array[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "gauss_partial_pivot.c",
+      "line": 41,
+      "column": 3,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_9fd43118b104",
+      "path": "local.init_array[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "A",
+      "file": "gauss_partial_pivot.c",
+      "line": 9,
+      "column": 45,
+      "isParam": true,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_38ebb37913d5",
+      "path": "local.init_array[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "b",
+      "file": "gauss_partial_pivot.c",
+      "line": 9,
+      "column": 61,
+      "isParam": true,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_6d6a6a92328c",
+      "path": "local.init_array[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "gauss_partial_pivot.c",
+      "line": 9,
+      "column": 77,
+      "isParam": true,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_a90281860be2",
+      "path": "local.init_array[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "y",
+      "file": "gauss_partial_pivot.c",
+      "line": 9,
+      "column": 93,
+      "isParam": true,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_2d80a5926921",
+      "path": "local.init_array[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "fn",
+      "file": "gauss_partial_pivot.c",
+      "line": 11,
+      "column": 15,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_47e7dd53cb63",
+      "path": "local.init_array[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "B",
+      "file": "gauss_partial_pivot.c",
+      "line": 21,
+      "column": 16,
+      "isParam": false,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_ea8ecb2b99bf",
+      "path": "local.kernel_ludcmp[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "A",
+      "file": "gauss_partial_pivot.c",
+      "line": 44,
+      "column": 47,
+      "isParam": true,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_b433594e2cf1",
+      "path": "local.kernel_ludcmp[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "b",
+      "file": "gauss_partial_pivot.c",
+      "line": 44,
+      "column": 63,
+      "isParam": true,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_c1c62102cdce",
+      "path": "local.kernel_ludcmp[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "gauss_partial_pivot.c",
+      "line": 44,
+      "column": 79,
+      "isParam": true,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_e6638a5772b9",
+      "path": "local.kernel_ludcmp[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "y",
+      "file": "gauss_partial_pivot.c",
+      "line": 44,
+      "column": 95,
+      "isParam": true,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_7edb1d982563",
+      "path": "local.kernel_ludcmp[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "tmp",
+      "file": "gauss_partial_pivot.c",
+      "line": 53,
+      "column": 21,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_f874aaf4a642",
+      "path": "local.kernel_ludcmp[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "tmp_b",
+      "file": "gauss_partial_pivot.c",
+      "line": 57,
+      "column": 19,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_9184aaaf6912",
+      "path": "local.kernel_ludcmp[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "factor",
+      "file": "gauss_partial_pivot.c",
+      "line": 60,
+      "column": 19,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_0e612d24f86e",
+      "path": "local.kernel_ludcmp[7].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "sum",
+      "file": "gauss_partial_pivot.c",
+      "line": 66,
+      "column": 17,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "A",
+      "file": "gauss_partial_pivot.c",
+      "line": 74,
+      "column": 16,
+      "isParam": false,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "path": "local.main[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "b",
+      "file": "gauss_partial_pivot.c",
+      "line": 75,
+      "column": 16,
+      "isParam": false,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "path": "local.main[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "gauss_partial_pivot.c",
+      "line": 76,
+      "column": 16,
+      "isParam": false,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_f45078fb94f0",
+      "path": "local.main[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "y",
+      "file": "gauss_partial_pivot.c",
+      "line": 77,
+      "column": 16,
+      "isParam": false,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_ef89bf1c36ab",
+      "path": "local.print_array[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "gauss_partial_pivot.c",
+      "line": 30,
+      "column": 45,
+      "isParam": true,
+      "current_type": "long double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_e3711c41f850",
+      "path": "local.print_array[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "sumsq",
+      "file": "gauss_partial_pivot.c",
+      "line": 32,
+      "column": 15,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_dd6ef8610b57",
+      "path": "local.print_array[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "count",
+      "file": "gauss_partial_pivot.c",
+      "line": 33,
+      "column": 15,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_1bd61fc55160",
+      "path": "local.print_array[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "maxabs",
+      "file": "gauss_partial_pivot.c",
+      "line": 34,
+      "column": 15,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_2b79fe1c4337",
+      "path": "local.print_array[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "v",
+      "file": "gauss_partial_pivot.c",
+      "line": 36,
+      "column": 17,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    }
+  ]
+}

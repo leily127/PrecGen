@@ -1,0 +1,850 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260329/dataset_round2/train/qwen_1e-8_Mix-Simpsons_var_005/base_config.json",
+  "entity_count": 46,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_3a6dee252d10",
+      "path": "calls.fun[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Simpsons_var_005.c",
+      "line": 31,
+      "column": 12,
+      "isParam": null,
+      "current_type": "sin",
+      "allowed_types": [
+        "sin",
+        "sinf",
+        "sinl"
+      ]
+    },
+    {
+      "id": "E_c586ad24fd02",
+      "path": "calls.gauss_legendre_nodes_weights_4pt[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Simpsons_var_005.c",
+      "line": 9,
+      "column": 27,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_8147065ed7df",
+      "path": "calls.gauss_legendre_nodes_weights_4pt[10].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Simpsons_var_005.c",
+      "line": 16,
+      "column": 31,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_556bfc33d09a",
+      "path": "calls.gauss_legendre_nodes_weights_4pt[11].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Simpsons_var_005.c",
+      "line": 17,
+      "column": 31,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_76c50b291936",
+      "path": "calls.gauss_legendre_nodes_weights_4pt[12].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Simpsons_var_005.c",
+      "line": 18,
+      "column": 31,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_f9beac01d9da",
+      "path": "calls.gauss_legendre_nodes_weights_4pt[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Simpsons_var_005.c",
+      "line": 10,
+      "column": 47,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_2c5f9374e5f6",
+      "path": "calls.gauss_legendre_nodes_weights_4pt[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Simpsons_var_005.c",
+      "line": 10,
+      "column": 24,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_b847eccc0bf5",
+      "path": "calls.gauss_legendre_nodes_weights_4pt[3].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Simpsons_var_005.c",
+      "line": 11,
+      "column": 47,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_230254a4e593",
+      "path": "calls.gauss_legendre_nodes_weights_4pt[4].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Simpsons_var_005.c",
+      "line": 11,
+      "column": 24,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_be6e03462f47",
+      "path": "calls.gauss_legendre_nodes_weights_4pt[5].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Simpsons_var_005.c",
+      "line": 12,
+      "column": 46,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_ff70568eac2e",
+      "path": "calls.gauss_legendre_nodes_weights_4pt[6].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Simpsons_var_005.c",
+      "line": 12,
+      "column": 23,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_acf55a41185e",
+      "path": "calls.gauss_legendre_nodes_weights_4pt[7].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Simpsons_var_005.c",
+      "line": 13,
+      "column": 46,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_ab809dfbb03e",
+      "path": "calls.gauss_legendre_nodes_weights_4pt[8].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Simpsons_var_005.c",
+      "line": 13,
+      "column": 23,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_0dabf3dbc54d",
+      "path": "calls.gauss_legendre_nodes_weights_4pt[9].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Simpsons_var_005.c",
+      "line": 15,
+      "column": 31,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Simpsons_var_005.c",
+      "line": 42,
+      "column": 5,
+      "isParam": null,
+      "current_type": "gauss_legendre_nodes_weights_4pt",
+      "allowed_types": [
+        "gauss_legendre_nodes_weights_4pt"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Simpsons_var_005.c",
+      "line": 53,
+      "column": 13,
+      "isParam": null,
+      "current_type": "gauss_legendre_nodes_weights_4pt",
+      "allowed_types": [
+        "gauss_legendre_nodes_weights_4pt"
+      ]
+    },
+    {
+      "id": "E_7d93576ef17b",
+      "path": "calls.main[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Simpsons_var_005.c",
+      "line": 56,
+      "column": 49,
+      "isParam": null,
+      "current_type": "fun",
+      "allowed_types": [
+        "fun"
+      ]
+    },
+    {
+      "id": "E_ae40a4668715",
+      "path": "calls.main[3].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Simpsons_var_005.c",
+      "line": 61,
+      "column": 5,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_62e12f258ddc",
+      "path": "local.fun[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "Mix-Simpsons_var_005.c",
+      "line": 29,
+      "column": 19,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_eba5bd4d91c2",
+      "path": "local.fun[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "pi",
+      "file": "Mix-Simpsons_var_005.c",
+      "line": 30,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_810d912e2709",
+      "path": "local.fun[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "Mix-Simpsons_var_005.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_a54ab23b4778",
+      "path": "local.gauss_legendre_nodes_weights_4pt[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "a",
+      "file": "Mix-Simpsons_var_005.c",
+      "line": 8,
+      "column": 46,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_8bff6e34b9e1",
+      "path": "local.gauss_legendre_nodes_weights_4pt[10].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "w2",
+      "file": "Mix-Simpsons_var_005.c",
+      "line": 16,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_87eb30e23935",
+      "path": "local.gauss_legendre_nodes_weights_4pt[11].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "w3",
+      "file": "Mix-Simpsons_var_005.c",
+      "line": 17,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_2c407fb8c30c",
+      "path": "local.gauss_legendre_nodes_weights_4pt[12].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "w4",
+      "file": "Mix-Simpsons_var_005.c",
+      "line": 18,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_27a373662bd7",
+      "path": "local.gauss_legendre_nodes_weights_4pt[13].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "c1",
+      "file": "Mix-Simpsons_var_005.c",
+      "line": 20,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_8e6533a05f9a",
+      "path": "local.gauss_legendre_nodes_weights_4pt[14].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "c2",
+      "file": "Mix-Simpsons_var_005.c",
+      "line": 21,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_56b1cac0c4c5",
+      "path": "local.gauss_legendre_nodes_weights_4pt[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "b",
+      "file": "Mix-Simpsons_var_005.c",
+      "line": 8,
+      "column": 56,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_dfa2ad5e4141",
+      "path": "local.gauss_legendre_nodes_weights_4pt[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "Mix-Simpsons_var_005.c",
+      "line": 8,
+      "column": 66,
+      "isParam": true,
+      "current_type": "double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_1cccf98c4b46",
+      "path": "local.gauss_legendre_nodes_weights_4pt[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "w",
+      "file": "Mix-Simpsons_var_005.c",
+      "line": 8,
+      "column": 79,
+      "isParam": true,
+      "current_type": "double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_6fbea7574a0f",
+      "path": "local.gauss_legendre_nodes_weights_4pt[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "sqrt15",
+      "file": "Mix-Simpsons_var_005.c",
+      "line": 9,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_cb5aa53eeac1",
+      "path": "local.gauss_legendre_nodes_weights_4pt[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "t1",
+      "file": "Mix-Simpsons_var_005.c",
+      "line": 10,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_9ceeb89a1d73",
+      "path": "local.gauss_legendre_nodes_weights_4pt[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "t2",
+      "file": "Mix-Simpsons_var_005.c",
+      "line": 11,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_4f9327a1ddf6",
+      "path": "local.gauss_legendre_nodes_weights_4pt[7].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "t3",
+      "file": "Mix-Simpsons_var_005.c",
+      "line": 12,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_1bd27cf8cc38",
+      "path": "local.gauss_legendre_nodes_weights_4pt[8].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "t4",
+      "file": "Mix-Simpsons_var_005.c",
+      "line": 13,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_447762148c44",
+      "path": "local.gauss_legendre_nodes_weights_4pt[9].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "w1",
+      "file": "Mix-Simpsons_var_005.c",
+      "line": 15,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "argv",
+      "file": "Mix-Simpsons_var_005.c",
+      "line": 34,
+      "column": 27,
+      "isParam": true,
+      "current_type": "char**",
+      "allowed_types": [
+        "char**"
+      ]
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "path": "local.main[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "a",
+      "file": "Mix-Simpsons_var_005.c",
+      "line": 37,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "path": "local.main[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "b",
+      "file": "Mix-Simpsons_var_005.c",
+      "line": 37,
+      "column": 21,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_f45078fb94f0",
+      "path": "local.main[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "total_integral",
+      "file": "Mix-Simpsons_var_005.c",
+      "line": 38,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_c9f4727db745",
+      "path": "local.main[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x_local",
+      "file": "Mix-Simpsons_var_005.c",
+      "line": 41,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double[4]",
+      "allowed_types": [
+        "__fp16[4]",
+        "float[4]",
+        "double[4]",
+        "long double[4]",
+        "double-double[4]"
+      ]
+    },
+    {
+      "id": "E_95305e235cdb",
+      "path": "local.main[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "w_local",
+      "file": "Mix-Simpsons_var_005.c",
+      "line": 41,
+      "column": 24,
+      "isParam": false,
+      "current_type": "double[4]",
+      "allowed_types": [
+        "__fp16[4]",
+        "float[4]",
+        "double[4]",
+        "long double[4]",
+        "double-double[4]"
+      ]
+    },
+    {
+      "id": "E_566aad0791df",
+      "path": "local.main[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "sub_a",
+      "file": "Mix-Simpsons_var_005.c",
+      "line": 49,
+      "column": 20,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_b3ba977585a6",
+      "path": "local.main[7].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "sub_b",
+      "file": "Mix-Simpsons_var_005.c",
+      "line": 50,
+      "column": 20,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_cf11e68d0a9d",
+      "path": "local.main[8].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x_scaled",
+      "file": "Mix-Simpsons_var_005.c",
+      "line": 52,
+      "column": 20,
+      "isParam": false,
+      "current_type": "double[4]",
+      "allowed_types": [
+        "__fp16[4]",
+        "float[4]",
+        "double[4]",
+        "long double[4]",
+        "double-double[4]"
+      ]
+    },
+    {
+      "id": "E_5a2c4eb3681c",
+      "path": "local.main[9].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "w_scaled",
+      "file": "Mix-Simpsons_var_005.c",
+      "line": 52,
+      "column": 33,
+      "isParam": false,
+      "current_type": "double[4]",
+      "allowed_types": [
+        "__fp16[4]",
+        "float[4]",
+        "double[4]",
+        "long double[4]",
+        "double-double[4]"
+      ]
+    }
+  ]
+}

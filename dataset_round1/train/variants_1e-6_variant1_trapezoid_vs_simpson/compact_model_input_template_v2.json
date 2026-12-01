@@ -1,0 +1,163 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-6"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n/* Variant 1: Compare trapezoid vs Simpson for sin(x) on [0,pi]. */\n\nstatic double trap(int n) {\n    double a = 0.0, b = M_PI;\n    double h = (b - a) / n;\n    double sum = 0.5 * (sin(a) + sin(b));\n    for (int i = 1; i < n; ++i) sum += sin(a + i * h);\n    return sum * h;\n}\n\nstatic double simp(int n) {\n    double a = 0.0, b = M_PI;\n    double h = (b - a) / n;\n    double sum = 0.0;\n    for (int i = 0; i <= n; ++i) {\n        double x = a + i * h;\n        double w = (i == 0 || i == n) ? 1.0 : (i % 2 ? 4.0 : 2.0);\n        sum += w * sin(x);\n    }\n    return sum * h / 3.0;\n}\n\nint main(void) {\n    double acc = 0.0;\n    for (int i = 0; i < 1000; ++i) {\n        acc += trap(1000) + simp(1000);\n    }\n    printf(\"%.13e\\n\", acc);\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "trap",
+      "anchor": "acc += trap(1000) + simp(1000);"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "simp",
+      "anchor": "acc += trap(1000) + simp(1000);"
+    },
+    {
+      "id": "E_7d93576ef17b",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", acc);"
+    },
+    {
+      "id": "E_590558f18a66",
+      "kind": "call",
+      "func": "simp",
+      "symbol": "sin",
+      "anchor": "sum += w * sin(x);"
+    },
+    {
+      "id": "E_10444bf22152",
+      "kind": "call",
+      "func": "trap",
+      "symbol": "sin",
+      "anchor": "double sum = 0.5 * (sin(a) + sin(b));"
+    },
+    {
+      "id": "E_e1230cef6c46",
+      "kind": "call",
+      "func": "trap",
+      "symbol": "sin",
+      "anchor": "e sum = 0.5 * (sin(a) + sin(b));"
+    },
+    {
+      "id": "E_678a835c24d2",
+      "kind": "call",
+      "func": "trap",
+      "symbol": "sin",
+      "anchor": "= 1; i < n; ++i) sum += sin(a + i * h);"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "acc",
+      "anchor": "double acc = 0.0;"
+    },
+    {
+      "id": "E_fa54dc637586",
+      "kind": "var",
+      "func": "simp",
+      "symbol": "a",
+      "anchor": "double a = 0.0, b = M_PI;"
+    },
+    {
+      "id": "E_95e5efc526c5",
+      "kind": "var",
+      "func": "simp",
+      "symbol": "b",
+      "anchor": "double a = 0.0, b = M_PI;"
+    },
+    {
+      "id": "E_5a02a607a6a3",
+      "kind": "var",
+      "func": "simp",
+      "symbol": "h",
+      "anchor": "double h = (b - a) / n;"
+    },
+    {
+      "id": "E_1b29c8e3ad20",
+      "kind": "var",
+      "func": "simp",
+      "symbol": "sum",
+      "anchor": "double sum = 0.0;"
+    },
+    {
+      "id": "E_49d4300d315e",
+      "kind": "var",
+      "func": "simp",
+      "symbol": "x",
+      "anchor": "double x = a + i * h;"
+    },
+    {
+      "id": "E_4a2ed6769a41",
+      "kind": "var",
+      "func": "simp",
+      "symbol": "w",
+      "anchor": "double w = (i == 0 || i == n) ?"
+    },
+    {
+      "id": "E_7d71450502bb",
+      "kind": "var",
+      "func": "simp",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_e4436abb88d9",
+      "kind": "var",
+      "func": "trap",
+      "symbol": "a",
+      "anchor": "double a = 0.0, b = M_PI;"
+    },
+    {
+      "id": "E_e9c4418f25a4",
+      "kind": "var",
+      "func": "trap",
+      "symbol": "b",
+      "anchor": "double a = 0.0, b = M_PI;"
+    },
+    {
+      "id": "E_72a6101518a6",
+      "kind": "var",
+      "func": "trap",
+      "symbol": "h",
+      "anchor": "double h = (b - a) / n;"
+    },
+    {
+      "id": "E_4aaeb4b3242e",
+      "kind": "var",
+      "func": "trap",
+      "symbol": "sum",
+      "anchor": "double sum = 0.5 * (sin(a) + si"
+    },
+    {
+      "id": "E_c0602eb1e4da",
+      "kind": "var",
+      "func": "trap",
+      "symbol": "ret.",
+      "anchor": "ret."
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

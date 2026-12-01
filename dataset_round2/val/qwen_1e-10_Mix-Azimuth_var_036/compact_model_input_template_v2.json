@@ -1,0 +1,226 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-10"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n#define M_PI 3.14159265358979323846\n\n// Mixed-precision implementation of forward azimuth calculation\n// Using double for intermediate calculations where precision loss is acceptable\ndouble ex0_mixed(double lat1, double lat2, double lon1, double lon2)\n{\n    double dLon = lon2 - lon1;\n    // MIXED_PRECISION_CANDIDATE: These trigonometric values don't require full double precision\n    double s_lat1 = sin(lat1);\n    double c_lat1 = cos(lat1);\n    double s_lat2 = sin(lat2);\n    double c_lat2 = cos(lat2);\n    double s_dLon = sin(dLon);\n    double c_dLon = cos(dLon);\n    \n    // Critical calculation kept in higher precision context through double promotion\n    double numerator = c_lat2 * s_dLon;\n    double denominator = (c_lat1 * s_lat2) - (s_lat1 * c_lat2 * c_dLon);\n    \n    return atanf(numerator / denominator);\n}\n\nint main(int argc, char **argv)\n{\n    // Input coordinates in radians\n    double lat1 = 40.7128 * M_PI / 180.0;\n    double lon1 = -74.0060 * M_PI / 180.0;\n    double lat2 = 34.0522 * M_PI / 180.0;\n    double lon2 = -118.2437 * M_PI / 180.0;\n    \n    double result = 0.0;\n    int count = 10000000;\n    while (count--)\n    {\n        result = ex0_mixed(lat1, lat2, lon1, lon2);\n    }\n    // Cast to double for consistent output format\n    printf(\"%.13e\\n\", (double)result);\n    return 0;\n}",
+  "candidates": [
+    {
+      "id": "E_85388e817479",
+      "kind": "call",
+      "func": "ex0_mixed",
+      "symbol": "sin",
+      "anchor": "double s_lat1 = sin(lat1);"
+    },
+    {
+      "id": "E_8e9918746202",
+      "kind": "call",
+      "func": "ex0_mixed",
+      "symbol": "cos",
+      "anchor": "double c_lat1 = cos(lat1);"
+    },
+    {
+      "id": "E_09506e1f49d8",
+      "kind": "call",
+      "func": "ex0_mixed",
+      "symbol": "sin",
+      "anchor": "double s_lat2 = sin(lat2);"
+    },
+    {
+      "id": "E_131e8b2de49b",
+      "kind": "call",
+      "func": "ex0_mixed",
+      "symbol": "cos",
+      "anchor": "double c_lat2 = cos(lat2);"
+    },
+    {
+      "id": "E_5fc7867d3237",
+      "kind": "call",
+      "func": "ex0_mixed",
+      "symbol": "sin",
+      "anchor": "double s_dLon = sin(dLon);"
+    },
+    {
+      "id": "E_3e3eb136d5e7",
+      "kind": "call",
+      "func": "ex0_mixed",
+      "symbol": "cos",
+      "anchor": "double c_dLon = cos(dLon);"
+    },
+    {
+      "id": "E_c4dc391bf14b",
+      "kind": "call",
+      "func": "ex0_mixed",
+      "symbol": "atanf",
+      "anchor": "return atanf(numerator / denomi"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "ex0_mixed",
+      "anchor": "result = ex0_mixed(lat1, lat2, lo"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", (doubl"
+    },
+    {
+      "id": "E_3e0faec1e636",
+      "kind": "var",
+      "func": "ex0_mixed",
+      "symbol": "lat1",
+      "anchor": "double ex0_mixed(double lat1, double lat2, doubl"
+    },
+    {
+      "id": "E_734f99dafbf6",
+      "kind": "var",
+      "func": "ex0_mixed",
+      "symbol": "c_dLon",
+      "anchor": "double c_dLon = cos(dLon);"
+    },
+    {
+      "id": "E_a95f1a6bea8d",
+      "kind": "var",
+      "func": "ex0_mixed",
+      "symbol": "numerator",
+      "anchor": "double numerator = c_lat2 * s_d"
+    },
+    {
+      "id": "E_23d759a65c74",
+      "kind": "var",
+      "func": "ex0_mixed",
+      "symbol": "denominator",
+      "anchor": "double denominator = (c_lat1 *"
+    },
+    {
+      "id": "E_b063bc67061a",
+      "kind": "var",
+      "func": "ex0_mixed",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_49c61402ad44",
+      "kind": "var",
+      "func": "ex0_mixed",
+      "symbol": "lat2",
+      "anchor": "xed(double lat1, double lat2, double lon1, doubl"
+    },
+    {
+      "id": "E_86717216bc56",
+      "kind": "var",
+      "func": "ex0_mixed",
+      "symbol": "lon1",
+      "anchor": "t1, double lat2, double lon1, double lon2)"
+    },
+    {
+      "id": "E_4407388692a9",
+      "kind": "var",
+      "func": "ex0_mixed",
+      "symbol": "lon2",
+      "anchor": "t2, double lon1, double lon2)"
+    },
+    {
+      "id": "E_fa8ff2bde10b",
+      "kind": "var",
+      "func": "ex0_mixed",
+      "symbol": "dLon",
+      "anchor": "double dLon = lon2 - lon1;"
+    },
+    {
+      "id": "E_897b5eda8ee5",
+      "kind": "var",
+      "func": "ex0_mixed",
+      "symbol": "s_lat1",
+      "anchor": "double s_lat1 = sin(lat1);"
+    },
+    {
+      "id": "E_6c006b7a927a",
+      "kind": "var",
+      "func": "ex0_mixed",
+      "symbol": "c_lat1",
+      "anchor": "double c_lat1 = cos(lat1);"
+    },
+    {
+      "id": "E_4ecc826c6cf5",
+      "kind": "var",
+      "func": "ex0_mixed",
+      "symbol": "s_lat2",
+      "anchor": "double s_lat2 = sin(lat2);"
+    },
+    {
+      "id": "E_a17a50bd1ea7",
+      "kind": "var",
+      "func": "ex0_mixed",
+      "symbol": "c_lat2",
+      "anchor": "double c_lat2 = cos(lat2);"
+    },
+    {
+      "id": "E_77acdfeef119",
+      "kind": "var",
+      "func": "ex0_mixed",
+      "symbol": "s_dLon",
+      "anchor": "double s_dLon = sin(dLon);"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "argv",
+      "anchor": "t main(int argc, char **argv)"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "lat1",
+      "anchor": "double lat1 = 40.7128 * M_PI /"
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "kind": "var",
+      "func": "main",
+      "symbol": "lon1",
+      "anchor": "double lon1 = -74.0060 * M_PI /"
+    },
+    {
+      "id": "E_f45078fb94f0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "lat2",
+      "anchor": "double lat2 = 34.0522 * M_PI /"
+    },
+    {
+      "id": "E_c9f4727db745",
+      "kind": "var",
+      "func": "main",
+      "symbol": "lon2",
+      "anchor": "double lon2 = -118.2437 * M_PI"
+    },
+    {
+      "id": "E_95305e235cdb",
+      "kind": "var",
+      "func": "main",
+      "symbol": "result",
+      "anchor": "double result = 0.0;"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

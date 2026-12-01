@@ -1,0 +1,181 @@
+{
+  "calls": {
+    "hartmann3": [
+      {
+        "column": 19,
+        "file": "variant1_plain.c",
+        "line": 11,
+        "type": "expf"
+      },
+      {
+        "column": 19,
+        "file": "variant1_plain.c",
+        "line": 12,
+        "type": "expf"
+      },
+      {
+        "column": 19,
+        "file": "variant1_plain.c",
+        "line": 13,
+        "type": "expf"
+      },
+      {
+        "column": 19,
+        "file": "variant1_plain.c",
+        "line": 14,
+        "type": "exp"
+      }
+    ],
+    "main": [
+      {
+        "column": 16,
+        "file": "variant1_plain.c",
+        "line": 21,
+        "type": "hartmann3"
+      },
+      {
+        "column": 5,
+        "file": "variant1_plain.c",
+        "line": 23,
+        "type": "printf"
+      }
+    ]
+  },
+  "global": null,
+  "local": {
+    "hartmann3": [
+      {
+        "column": 32,
+        "file": "variant1_plain.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 6,
+        "name": "x1",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 43,
+        "file": "variant1_plain.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 6,
+        "name": "x2",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 54,
+        "file": "variant1_plain.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 6,
+        "name": "x3",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant1_plain.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 7,
+        "name": "e1",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant1_plain.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 8,
+        "name": "e2",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "variant1_plain.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 9,
+        "name": "e3",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "variant1_plain.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 10,
+        "name": "e4",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant1_plain.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 11,
+        "name": "exp1",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant1_plain.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 12,
+        "name": "exp2",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant1_plain.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 13,
+        "name": "exp3",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant1_plain.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 14,
+        "name": "exp4",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 0,
+        "file": "variant1_plain.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 0,
+        "name": "ret.",
+        "range": [],
+        "type": "double"
+      }
+    ],
+    "main": [
+      {
+        "column": 12,
+        "file": "variant1_plain.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 19,
+        "name": "acc",
+        "range": [],
+        "type": "double"
+      }
+    ]
+  }
+}

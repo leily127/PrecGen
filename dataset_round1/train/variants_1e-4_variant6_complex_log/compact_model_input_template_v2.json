@@ -1,0 +1,121 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-4"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n/* Variant 6: Complex log magnitude/phase. */\n\ntypedef struct { double re, im; } cplx;\n\nstatic cplx clog_cplx(cplx z) {\n    double r = hypot(z.re, z.im);\n    double theta = atan2(z.im, z.re);\n    return (cplx){log(r), theta};\n}\n\nint main(void) {\n    double acc = 0.0;\n    for (int i = 1; i <= 500000; ++i) {\n        cplx z = {0.1 * i, 0.2 * (i % 10)};\n        cplx l = clog_cplx(z);\n        acc += l.re + 0.1 * l.im;\n    }\n    printf(\"%.13e\\n\", acc);\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_2cd773c4a442",
+      "kind": "call",
+      "func": "clog_cplx",
+      "symbol": "hypot",
+      "anchor": "double r = hypot(z.re, z.im);"
+    },
+    {
+      "id": "E_8d7df09fa2af",
+      "kind": "call",
+      "func": "clog_cplx",
+      "symbol": "atan2",
+      "anchor": "double theta = atan2(z.im, z.re);"
+    },
+    {
+      "id": "E_126041585247",
+      "kind": "call",
+      "func": "clog_cplx",
+      "symbol": "log",
+      "anchor": "return (cplx){log(r), theta};"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "clog_cplx",
+      "anchor": "cplx l = clog_cplx(z);"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", acc);"
+    },
+    {
+      "id": "E_065307363a07",
+      "kind": "var",
+      "func": "clog_cplx",
+      "symbol": "z",
+      "anchor": "tic cplx clog_cplx(cplx z) {"
+    },
+    {
+      "id": "E_04bb8b2abc87",
+      "kind": "var",
+      "func": "clog_cplx",
+      "symbol": "r",
+      "anchor": "double r = hypot(z.re, z.im);"
+    },
+    {
+      "id": "E_d9ca441fc6d2",
+      "kind": "var",
+      "func": "clog_cplx",
+      "symbol": "theta",
+      "anchor": "double theta = atan2(z.im, z.re"
+    },
+    {
+      "id": "E_6d929ece249c",
+      "kind": "var",
+      "func": "clog_cplx",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "acc",
+      "anchor": "double acc = 0.0;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "z",
+      "anchor": "cplx z = {0.1 * i, 0.2 * (i %"
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "kind": "var",
+      "func": "main",
+      "symbol": "l",
+      "anchor": "cplx l = clog_cplx(z);"
+    },
+    {
+      "id": "E_5a9a49ff7706",
+      "kind": "var",
+      "func": null,
+      "symbol": null,
+      "anchor": null
+    },
+    {
+      "id": "E_3c18acb1f9f3",
+      "kind": "var",
+      "func": null,
+      "symbol": null,
+      "anchor": null
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

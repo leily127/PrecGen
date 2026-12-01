@@ -1,0 +1,184 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-4"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n#include <stdlib.h>\n\n/* Variant 4: Sampled noisy voltage input, discrete update. */\n\nstatic double randn(void) {\n    double u1 = rand() / (double)RAND_MAX;\n    double u2 = rand() / (double)RAND_MAX;\n    return sqrt(-2.0 * log(u1 + 1e-12)) * cos(2.0 * M_PI * u2);\n}\n\nstatic double step_current(double i, double v, double R, double L, double dt) {\n    double di = (v - R * i) / L;\n    return i + dt * di;\n}\n\nint main(void) {\n    srand(123);\n    double i = 0.0;\n    double acc = 0.0;\n    double dt = 1e-3;\n    for (int n = 0; n < 100000; ++n) {\n        double v = 220.0 + 1.0 * randn();\n        i = step_current(i, v, 10.0, 0.1, dt);\n        acc += i;\n    }\n    printf(\"%.13e\\n\", acc);\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "srand",
+      "anchor": "srand(123);"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "randn",
+      "anchor": "ouble v = 220.0 + 1.0 * randn();"
+    },
+    {
+      "id": "E_7d93576ef17b",
+      "kind": "call",
+      "func": "main",
+      "symbol": "step_current",
+      "anchor": "i = step_current(i, v, 10.0,"
+    },
+    {
+      "id": "E_ae40a4668715",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", acc);"
+    },
+    {
+      "id": "E_d6bdf2432e36",
+      "kind": "call",
+      "func": "randn",
+      "symbol": "rand",
+      "anchor": "double u1 = rand() / (double)RAND_MA"
+    },
+    {
+      "id": "E_42d390b9d571",
+      "kind": "call",
+      "func": "randn",
+      "symbol": "rand",
+      "anchor": "double u2 = rand() / (double)RAND_MA"
+    },
+    {
+      "id": "E_093982a78134",
+      "kind": "call",
+      "func": "randn",
+      "symbol": "log",
+      "anchor": "return sqrt(-2.0 * log(u1 + 1e-12)) * cos(2"
+    },
+    {
+      "id": "E_65851f5b5e6d",
+      "kind": "call",
+      "func": "randn",
+      "symbol": "sqrt",
+      "anchor": "return sqrt(-2.0 * log(u1 + 1e-"
+    },
+    {
+      "id": "E_1ccf0748e5c7",
+      "kind": "call",
+      "func": "randn",
+      "symbol": "cos",
+      "anchor": ".0 * log(u1 + 1e-12)) * cos(2.0 * M_PI * u2);"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "i",
+      "anchor": "double i = 0.0;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "acc",
+      "anchor": "double acc = 0.0;"
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "kind": "var",
+      "func": "main",
+      "symbol": "dt",
+      "anchor": "double dt = 1e-3;"
+    },
+    {
+      "id": "E_f45078fb94f0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "v",
+      "anchor": "double v = 220.0 + 1.0 * randn("
+    },
+    {
+      "id": "E_a263c6d3fb45",
+      "kind": "var",
+      "func": "randn",
+      "symbol": "u1",
+      "anchor": "double u1 = rand() / (double)RA"
+    },
+    {
+      "id": "E_91aaab439505",
+      "kind": "var",
+      "func": "randn",
+      "symbol": "u2",
+      "anchor": "double u2 = rand() / (double)RA"
+    },
+    {
+      "id": "E_c08dad8097b4",
+      "kind": "var",
+      "func": "randn",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_9fda7ecf63ce",
+      "kind": "var",
+      "func": "step_current",
+      "symbol": "i",
+      "anchor": "ble step_current(double i, double v, double R, d"
+    },
+    {
+      "id": "E_1cb0f3c26d23",
+      "kind": "var",
+      "func": "step_current",
+      "symbol": "v",
+      "anchor": "urrent(double i, double v, double R, double L, d"
+    },
+    {
+      "id": "E_96917f5b96a6",
+      "kind": "var",
+      "func": "step_current",
+      "symbol": "R",
+      "anchor": "ble i, double v, double R, double L, double dt)"
+    },
+    {
+      "id": "E_e7ef18ee13f8",
+      "kind": "var",
+      "func": "step_current",
+      "symbol": "L",
+      "anchor": "ble v, double R, double L, double dt) {"
+    },
+    {
+      "id": "E_3eb9b6d8d41d",
+      "kind": "var",
+      "func": "step_current",
+      "symbol": "dt",
+      "anchor": "ble R, double L, double dt) {"
+    },
+    {
+      "id": "E_9300ab3fe8d6",
+      "kind": "var",
+      "func": "step_current",
+      "symbol": "di",
+      "anchor": "double di = (v - R * i) / L;"
+    },
+    {
+      "id": "E_b9643daadf25",
+      "kind": "var",
+      "func": "step_current",
+      "symbol": "ret.",
+      "anchor": "ret."
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

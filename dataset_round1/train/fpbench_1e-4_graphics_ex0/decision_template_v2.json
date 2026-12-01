@@ -1,0 +1,659 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260329/dataset_round1/train/fpbench_1e-4_graphics_ex0/base_config.json",
+  "entity_count": 37,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_f0d2641aa354",
+      "path": "calls.bench_fun[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "graphics_ex0.c",
+      "line": 24,
+      "column": 43,
+      "isParam": null,
+      "current_type": "lcg_next",
+      "allowed_types": [
+        "lcg_next"
+      ]
+    },
+    {
+      "id": "E_4e42fdea55bf",
+      "path": "calls.bench_fun[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "graphics_ex0.c",
+      "line": 25,
+      "column": 43,
+      "isParam": null,
+      "current_type": "lcg_next",
+      "allowed_types": [
+        "lcg_next"
+      ]
+    },
+    {
+      "id": "E_7d0082e686eb",
+      "path": "calls.bench_fun[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "graphics_ex0.c",
+      "line": 26,
+      "column": 43,
+      "isParam": null,
+      "current_type": "lcg_next",
+      "allowed_types": [
+        "lcg_next"
+      ]
+    },
+    {
+      "id": "E_7b624d01c8d3",
+      "path": "calls.bench_fun[3].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "graphics_ex0.c",
+      "line": 27,
+      "column": 43,
+      "isParam": null,
+      "current_type": "lcg_next",
+      "allowed_types": [
+        "lcg_next"
+      ]
+    },
+    {
+      "id": "E_8dbb33fa8893",
+      "path": "calls.bench_fun[4].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "graphics_ex0.c",
+      "line": 32,
+      "column": 20,
+      "isParam": null,
+      "current_type": "fun",
+      "allowed_types": [
+        "fun"
+      ]
+    },
+    {
+      "id": "E_3a6dee252d10",
+      "path": "calls.fun[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "graphics_ex0.c",
+      "line": 9,
+      "column": 18,
+      "isParam": null,
+      "current_type": "pow",
+      "allowed_types": [
+        "pow",
+        "powf",
+        "powl"
+      ]
+    },
+    {
+      "id": "E_1b7e5f4ce89e",
+      "path": "calls.fun[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "graphics_ex0.c",
+      "line": 9,
+      "column": 38,
+      "isParam": null,
+      "current_type": "pow",
+      "allowed_types": [
+        "pow",
+        "powf",
+        "powl"
+      ]
+    },
+    {
+      "id": "E_6675d98c2c42",
+      "path": "calls.fun[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "graphics_ex0.c",
+      "line": 9,
+      "column": 12,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_68eb128bf4a2",
+      "path": "calls.fun[3].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "graphics_ex0.c",
+      "line": 9,
+      "column": 66,
+      "isParam": null,
+      "current_type": "pow",
+      "allowed_types": [
+        "pow",
+        "powf",
+        "powl"
+      ]
+    },
+    {
+      "id": "E_cf935cc30f8b",
+      "path": "calls.fun[4].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "graphics_ex0.c",
+      "line": 9,
+      "column": 86,
+      "isParam": null,
+      "current_type": "pow",
+      "allowed_types": [
+        "pow",
+        "powf",
+        "powl"
+      ]
+    },
+    {
+      "id": "E_d385295523cd",
+      "path": "calls.fun[5].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "graphics_ex0.c",
+      "line": 9,
+      "column": 60,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "graphics_ex0.c",
+      "line": 42,
+      "column": 14,
+      "isParam": null,
+      "current_type": "bench_fun",
+      "allowed_types": [
+        "bench_fun"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "graphics_ex0.c",
+      "line": 46,
+      "column": 9,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_af7e1a958cc6",
+      "path": "local.bench_fun[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "iters",
+      "file": "graphics_ex0.c",
+      "line": 16,
+      "column": 34,
+      "isParam": true,
+      "current_type": "uint64_t",
+      "allowed_types": [
+        "uint64_t"
+      ]
+    },
+    {
+      "id": "E_7e2c3c428c3b",
+      "path": "local.bench_fun[10].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "b_v",
+      "file": "graphics_ex0.c",
+      "line": 29,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_99970f7d7498",
+      "path": "local.bench_fun[11].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "c_v",
+      "file": "graphics_ex0.c",
+      "line": 30,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_109660fadfc8",
+      "path": "local.bench_fun[12].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "d_v",
+      "file": "graphics_ex0.c",
+      "line": 31,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_0e580ba54f68",
+      "path": "local.bench_fun[13].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "r",
+      "file": "graphics_ex0.c",
+      "line": 32,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_b91752ff6790",
+      "path": "local.bench_fun[14].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "graphics_ex0.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_276089715ff7",
+      "path": "local.bench_fun[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "seed",
+      "file": "graphics_ex0.c",
+      "line": 16,
+      "column": 50,
+      "isParam": true,
+      "current_type": "uint64_t",
+      "allowed_types": [
+        "uint64_t"
+      ]
+    },
+    {
+      "id": "E_8d696a64a206",
+      "path": "local.bench_fun[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "rng",
+      "file": "graphics_ex0.c",
+      "line": 17,
+      "column": 14,
+      "isParam": false,
+      "current_type": "uint64_t",
+      "allowed_types": [
+        "uint64_t"
+      ]
+    },
+    {
+      "id": "E_40b14b120a7d",
+      "path": "local.bench_fun[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "acc",
+      "file": "graphics_ex0.c",
+      "line": 18,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_f94e72487d61",
+      "path": "local.bench_fun[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "a_base",
+      "file": "graphics_ex0.c",
+      "line": 19,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e32764742605",
+      "path": "local.bench_fun[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "b_base",
+      "file": "graphics_ex0.c",
+      "line": 20,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_d7fd8ec60128",
+      "path": "local.bench_fun[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "c_base",
+      "file": "graphics_ex0.c",
+      "line": 21,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_17f1047c99c8",
+      "path": "local.bench_fun[7].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "d_base",
+      "file": "graphics_ex0.c",
+      "line": 22,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_b5f304df91bb",
+      "path": "local.bench_fun[8].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "i",
+      "file": "graphics_ex0.c",
+      "line": 23,
+      "column": 19,
+      "isParam": false,
+      "current_type": "uint64_t",
+      "allowed_types": [
+        "uint64_t"
+      ]
+    },
+    {
+      "id": "E_15cd911b4c65",
+      "path": "local.bench_fun[9].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "a_v",
+      "file": "graphics_ex0.c",
+      "line": 28,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_62e12f258ddc",
+      "path": "local.fun[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "a",
+      "file": "graphics_ex0.c",
+      "line": 8,
+      "column": 19,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_eba5bd4d91c2",
+      "path": "local.fun[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "b",
+      "file": "graphics_ex0.c",
+      "line": 8,
+      "column": 29,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_810d912e2709",
+      "path": "local.fun[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "c",
+      "file": "graphics_ex0.c",
+      "line": 8,
+      "column": 39,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_abad4c952249",
+      "path": "local.fun[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "d",
+      "file": "graphics_ex0.c",
+      "line": 8,
+      "column": 49,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_3bed2480818f",
+      "path": "local.fun[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "graphics_ex0.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_33f5181c8b0a",
+      "path": "local.lcg_next[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "state",
+      "file": "graphics_ex0.c",
+      "line": 12,
+      "column": 43,
+      "isParam": true,
+      "current_type": "uint64_t*",
+      "allowed_types": [
+        "uint64_t*"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "iters",
+      "file": "graphics_ex0.c",
+      "line": 39,
+      "column": 14,
+      "isParam": false,
+      "current_type": "uint64_t",
+      "allowed_types": [
+        "uint64_t"
+      ]
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "path": "local.main[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "seed",
+      "file": "graphics_ex0.c",
+      "line": 40,
+      "column": 14,
+      "isParam": false,
+      "current_type": "uint64_t",
+      "allowed_types": [
+        "uint64_t"
+      ]
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "path": "local.main[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "total",
+      "file": "graphics_ex0.c",
+      "line": 41,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    }
+  ]
+}

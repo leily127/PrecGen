@@ -1,0 +1,492 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260329/dataset_round1/train/variants_1e-10_variant2_logsumexp/base_config.json",
+  "entity_count": 26,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_c404422b69eb",
+      "path": "calls.hartmann3_lse[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant2_logsumexp.c",
+      "line": 11,
+      "column": 23,
+      "isParam": null,
+      "current_type": "log",
+      "allowed_types": [
+        "log",
+        "logf",
+        "logl"
+      ]
+    },
+    {
+      "id": "E_06fa4c81b145",
+      "path": "calls.hartmann3_lse[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant2_logsumexp.c",
+      "line": 12,
+      "column": 23,
+      "isParam": null,
+      "current_type": "log",
+      "allowed_types": [
+        "log",
+        "logf",
+        "logl"
+      ]
+    },
+    {
+      "id": "E_f614cc929a89",
+      "path": "calls.hartmann3_lse[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant2_logsumexp.c",
+      "line": 13,
+      "column": 23,
+      "isParam": null,
+      "current_type": "log",
+      "allowed_types": [
+        "log",
+        "logf",
+        "logl"
+      ]
+    },
+    {
+      "id": "E_21ab318f922c",
+      "path": "calls.hartmann3_lse[3].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant2_logsumexp.c",
+      "line": 14,
+      "column": 23,
+      "isParam": null,
+      "current_type": "log",
+      "allowed_types": [
+        "log",
+        "logf",
+        "logl"
+      ]
+    },
+    {
+      "id": "E_8dc548009412",
+      "path": "calls.hartmann3_lse[4].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant2_logsumexp.c",
+      "line": 16,
+      "column": 16,
+      "isParam": null,
+      "current_type": "exp",
+      "allowed_types": [
+        "exp",
+        "expf",
+        "expl"
+      ]
+    },
+    {
+      "id": "E_65aac454d1ee",
+      "path": "calls.hartmann3_lse[5].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant2_logsumexp.c",
+      "line": 16,
+      "column": 30,
+      "isParam": null,
+      "current_type": "exp",
+      "allowed_types": [
+        "exp",
+        "expf",
+        "expl"
+      ]
+    },
+    {
+      "id": "E_961fff83d42d",
+      "path": "calls.hartmann3_lse[6].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant2_logsumexp.c",
+      "line": 16,
+      "column": 44,
+      "isParam": null,
+      "current_type": "exp",
+      "allowed_types": [
+        "exp",
+        "expf",
+        "expl"
+      ]
+    },
+    {
+      "id": "E_514e5aed8062",
+      "path": "calls.hartmann3_lse[7].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant2_logsumexp.c",
+      "line": 16,
+      "column": 58,
+      "isParam": null,
+      "current_type": "exp",
+      "allowed_types": [
+        "exp",
+        "expf",
+        "expl"
+      ]
+    },
+    {
+      "id": "E_52feeb6a07eb",
+      "path": "calls.hartmann3_lse[8].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant2_logsumexp.c",
+      "line": 17,
+      "column": 13,
+      "isParam": null,
+      "current_type": "exp",
+      "allowed_types": [
+        "exp",
+        "expf",
+        "expl"
+      ]
+    },
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant2_logsumexp.c",
+      "line": 23,
+      "column": 16,
+      "isParam": null,
+      "current_type": "hartmann3_lse",
+      "allowed_types": [
+        "hartmann3_lse"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant2_logsumexp.c",
+      "line": 25,
+      "column": 5,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_e1a340fe7228",
+      "path": "local.hartmann3_lse[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x1",
+      "file": "variant2_logsumexp.c",
+      "line": 6,
+      "column": 36,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_4a2a46cdc5ee",
+      "path": "local.hartmann3_lse[10].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "t4",
+      "file": "variant2_logsumexp.c",
+      "line": 14,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_b617e1a803c3",
+      "path": "local.hartmann3_lse[11].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "m",
+      "file": "variant2_logsumexp.c",
+      "line": 15,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_f1f4eadd5c9e",
+      "path": "local.hartmann3_lse[12].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "s",
+      "file": "variant2_logsumexp.c",
+      "line": 16,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_b63bb009703f",
+      "path": "local.hartmann3_lse[13].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "variant2_logsumexp.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ef986ab22daf",
+      "path": "local.hartmann3_lse[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x2",
+      "file": "variant2_logsumexp.c",
+      "line": 6,
+      "column": 47,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_c702a94b77b0",
+      "path": "local.hartmann3_lse[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x3",
+      "file": "variant2_logsumexp.c",
+      "line": 6,
+      "column": 58,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_a65242fa3c07",
+      "path": "local.hartmann3_lse[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "e1",
+      "file": "variant2_logsumexp.c",
+      "line": 7,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_5a8cb0c12dcf",
+      "path": "local.hartmann3_lse[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "e2",
+      "file": "variant2_logsumexp.c",
+      "line": 8,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_af1ad0ae01ae",
+      "path": "local.hartmann3_lse[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "e3",
+      "file": "variant2_logsumexp.c",
+      "line": 9,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_2ce5d21f8319",
+      "path": "local.hartmann3_lse[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "e4",
+      "file": "variant2_logsumexp.c",
+      "line": 10,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_d49d92179ab6",
+      "path": "local.hartmann3_lse[7].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "t1",
+      "file": "variant2_logsumexp.c",
+      "line": 11,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_8614051d5eb6",
+      "path": "local.hartmann3_lse[8].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "t2",
+      "file": "variant2_logsumexp.c",
+      "line": 12,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_4106d0585498",
+      "path": "local.hartmann3_lse[9].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "t3",
+      "file": "variant2_logsumexp.c",
+      "line": 13,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "acc",
+      "file": "variant2_logsumexp.c",
+      "line": 21,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    }
+  ]
+}

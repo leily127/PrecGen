@@ -1,0 +1,167 @@
+{
+  "calls": {
+    "fun": [
+      {
+        "column": 20,
+        "file": "Mix-Simpsons.c",
+        "line": 9,
+        "type": "acos"
+      },
+      {
+        "column": 12,
+        "file": "Mix-Simpsons.c",
+        "line": 11,
+        "type": "sinf"
+      }
+    ],
+    "main": [
+      {
+        "column": 10,
+        "file": "Mix-Simpsons.c",
+        "line": 34,
+        "type": "fun"
+      },
+      {
+        "column": 21,
+        "file": "Mix-Simpsons.c",
+        "line": 38,
+        "type": "fun"
+      },
+      {
+        "column": 21,
+        "file": "Mix-Simpsons.c",
+        "line": 42,
+        "type": "fun"
+      },
+      {
+        "column": 15,
+        "file": "Mix-Simpsons.c",
+        "line": 46,
+        "type": "fun"
+      },
+      {
+        "column": 3,
+        "file": "Mix-Simpsons.c",
+        "line": 49,
+        "type": "printf"
+      }
+    ]
+  },
+  "global": null,
+  "local": {
+    "fun": [
+      {
+        "column": 29,
+        "file": "Mix-Simpsons.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 7,
+        "name": "x",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 15,
+        "file": "Mix-Simpsons.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 9,
+        "name": "pi",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 15,
+        "file": "Mix-Simpsons.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 10,
+        "name": "result",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 0,
+        "file": "Mix-Simpsons.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 0,
+        "name": "ret.",
+        "range": [],
+        "type": "x86_fp80"
+      }
+    ],
+    "main": [
+      {
+        "column": 27,
+        "file": "Mix-Simpsons.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 15,
+        "name": "argv",
+        "range": [],
+        "type": "char**"
+      },
+      {
+        "column": 15,
+        "file": "Mix-Simpsons.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 20,
+        "name": "a",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 15,
+        "file": "Mix-Simpsons.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 21,
+        "name": "b",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 15,
+        "file": "Mix-Simpsons.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 22,
+        "name": "h",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 15,
+        "file": "Mix-Simpsons.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 23,
+        "name": "s1",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 15,
+        "file": "Mix-Simpsons.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 24,
+        "name": "x",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 15,
+        "file": "Mix-Simpsons.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 25,
+        "name": "fuzz",
+        "range": [],
+        "type": "double"
+      }
+    ]
+  }
+}

@@ -1,0 +1,256 @@
+{
+  "calls": {
+    "bench_fun": [
+      {
+        "column": 45,
+        "file": "Sine_Newton.c",
+        "line": 32,
+        "type": "lcg_next"
+      },
+      {
+        "column": 20,
+        "file": "Sine_Newton.c",
+        "line": 33,
+        "type": "fun"
+      }
+    ],
+    "fun": [
+      {
+        "column": 29,
+        "file": "Sine_Newton.c",
+        "line": 13,
+        "type": "powf"
+      },
+      {
+        "column": 52,
+        "file": "Sine_Newton.c",
+        "line": 13,
+        "type": "powf"
+      },
+      {
+        "column": 77,
+        "file": "Sine_Newton.c",
+        "line": 13,
+        "type": "powf"
+      },
+      {
+        "column": 131,
+        "file": "Sine_Newton.c",
+        "line": 13,
+        "type": "powf"
+      },
+      {
+        "column": 155,
+        "file": "Sine_Newton.c",
+        "line": 13,
+        "type": "powf"
+      }
+    ],
+    "lcg_next": null,
+    "main": [
+      {
+        "column": 14,
+        "file": "Sine_Newton.c",
+        "line": 43,
+        "type": "bench_fun"
+      },
+      {
+        "column": 9,
+        "file": "Sine_Newton.c",
+        "line": 47,
+        "type": "printf"
+      }
+    ]
+  },
+  "global": null,
+  "local": {
+    "bench_fun": [
+      {
+        "column": 34,
+        "file": "Sine_Newton.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 27,
+        "name": "iters",
+        "range": [],
+        "type": "uint64_t"
+      },
+      {
+        "column": 50,
+        "file": "Sine_Newton.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 27,
+        "name": "seed",
+        "range": [],
+        "type": "uint64_t"
+      },
+      {
+        "column": 14,
+        "file": "Sine_Newton.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 28,
+        "name": "rng",
+        "range": [],
+        "type": "uint64_t"
+      },
+      {
+        "column": 12,
+        "file": "Sine_Newton.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 29,
+        "name": "acc",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "Sine_Newton.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 30,
+        "name": "x0_base",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 19,
+        "file": "Sine_Newton.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 31,
+        "name": "i",
+        "range": [],
+        "type": "uint64_t"
+      },
+      {
+        "column": 16,
+        "file": "Sine_Newton.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 33,
+        "name": "r",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 0,
+        "file": "Sine_Newton.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 0,
+        "name": "ret.",
+        "range": [],
+        "type": "float"
+      }
+    ],
+    "fun": [
+      {
+        "column": 19,
+        "file": "Sine_Newton.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 8,
+        "name": "x0",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 9,
+        "file": "Sine_Newton.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 9,
+        "name": "x",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 9,
+        "file": "Sine_Newton.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 10,
+        "name": "i",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 10,
+        "file": "Sine_Newton.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 13,
+        "name": "x_1",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 10,
+        "file": "Sine_Newton.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 14,
+        "name": "i_2",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 0,
+        "file": "Sine_Newton.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 0,
+        "name": "ret.",
+        "range": [],
+        "type": "float"
+      }
+    ],
+    "lcg_next": [
+      {
+        "column": 43,
+        "file": "Sine_Newton.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 22,
+        "name": "state",
+        "range": [],
+        "type": "uint64_t*"
+      }
+    ],
+    "main": [
+      {
+        "column": 14,
+        "file": "Sine_Newton.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 40,
+        "name": "iters",
+        "range": [],
+        "type": "uint64_t"
+      },
+      {
+        "column": 14,
+        "file": "Sine_Newton.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 41,
+        "name": "seed",
+        "range": [],
+        "type": "uint64_t"
+      },
+      {
+        "column": 12,
+        "file": "Sine_Newton.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 42,
+        "name": "total",
+        "range": [],
+        "type": "float"
+      }
+    ]
+  }
+}

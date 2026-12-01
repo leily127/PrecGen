@@ -1,0 +1,149 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-6"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n#include <stdlib.h>\n\n/* Variant 4: Monte Carlo arc length estimate. */\n\nstatic double funp(double x) {\n    double d = 1.0;\n    double s = 1.0;\n    for (int k = 1; k <= 5; ++k) {\n        d *= 2.0;\n        s += cos(d * x);\n    }\n    return s;\n}\n\nstatic double rand01(void) { return rand() / (double)RAND_MAX; }\n\nstatic double arclen_mc(int n) {\n    double sum = 0.0;\n    for (int i = 0; i < n; ++i) {\n        double x = rand01() * M_PI;\n        double fp = funp(x);\n        sum += sqrt(1.0 + fp * fp);\n    }\n    return M_PI * sum / n;\n}\n\nint main(void) {\n    srand(123);\n    double acc = 0.0;\n    for (int i = 0; i < 1000; ++i) acc += arclen_mc(10000);\n    printf(\"%.13e\\n\", acc);\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_e3da3caa4f6c",
+      "kind": "call",
+      "func": "arclen_mc",
+      "symbol": "rand01",
+      "anchor": "double x = rand01() * M_PI;"
+    },
+    {
+      "id": "E_56981b5f2b89",
+      "kind": "call",
+      "func": "arclen_mc",
+      "symbol": "funp",
+      "anchor": "double fp = funp(x);"
+    },
+    {
+      "id": "E_0306ca70abb2",
+      "kind": "call",
+      "func": "arclen_mc",
+      "symbol": "sqrt",
+      "anchor": "sum += sqrt(1.0 + fp * fp);"
+    },
+    {
+      "id": "E_c049d899a325",
+      "kind": "call",
+      "func": "funp",
+      "symbol": "cos",
+      "anchor": "s += cos(d * x);"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "srand",
+      "anchor": "srand(123);"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "arclen_mc",
+      "anchor": "; i < 1000; ++i) acc += arclen_mc(10000);"
+    },
+    {
+      "id": "E_7d93576ef17b",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", acc);"
+    },
+    {
+      "id": "E_078c1085106f",
+      "kind": "call",
+      "func": "rand01",
+      "symbol": "rand",
+      "anchor": "e rand01(void) { return rand() / (double)RAND_MA"
+    },
+    {
+      "id": "E_87dd9f0733e5",
+      "kind": "var",
+      "func": "arclen_mc",
+      "symbol": "sum",
+      "anchor": "double sum = 0.0;"
+    },
+    {
+      "id": "E_0832df94290b",
+      "kind": "var",
+      "func": "arclen_mc",
+      "symbol": "x",
+      "anchor": "double x = rand01() * M_PI;"
+    },
+    {
+      "id": "E_29d6a5beda44",
+      "kind": "var",
+      "func": "arclen_mc",
+      "symbol": "fp",
+      "anchor": "double fp = funp(x);"
+    },
+    {
+      "id": "E_2ff746544546",
+      "kind": "var",
+      "func": "arclen_mc",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_3013a526bbfc",
+      "kind": "var",
+      "func": "funp",
+      "symbol": "x",
+      "anchor": "atic double funp(double x) {"
+    },
+    {
+      "id": "E_6c5b35cbfb12",
+      "kind": "var",
+      "func": "funp",
+      "symbol": "d",
+      "anchor": "double d = 1.0;"
+    },
+    {
+      "id": "E_92d0913d0117",
+      "kind": "var",
+      "func": "funp",
+      "symbol": "s",
+      "anchor": "double s = 1.0;"
+    },
+    {
+      "id": "E_f1b6aae4523a",
+      "kind": "var",
+      "func": "funp",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "acc",
+      "anchor": "double acc = 0.0;"
+    },
+    {
+      "id": "E_d818b77bbaaa",
+      "kind": "var",
+      "func": "rand01",
+      "symbol": "ret.",
+      "anchor": "ret."
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

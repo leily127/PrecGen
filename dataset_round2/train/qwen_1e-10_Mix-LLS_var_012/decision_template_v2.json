@@ -1,0 +1,468 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260329/dataset_round2/train/qwen_1e-10_Mix-LLS_var_012/base_config.json",
+  "entity_count": 24,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-LLS_var_012.c",
+      "line": 60,
+      "column": 18,
+      "isParam": null,
+      "current_type": "ex0",
+      "allowed_types": [
+        "ex0"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-LLS_var_012.c",
+      "line": 62,
+      "column": 5,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_022b7319c4e8",
+      "path": "local.ex0[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "y",
+      "file": "Mix-LLS_var_012.c",
+      "line": 11,
+      "column": 29,
+      "isParam": true,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_5a0fc8fc8676",
+      "path": "local.ex0[10].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "v",
+      "file": "Mix-LLS_var_012.c",
+      "line": 23,
+      "column": 17,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_c5b1e8668b41",
+      "path": "local.ex0[11].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "yc",
+      "file": "Mix-LLS_var_012.c",
+      "line": 24,
+      "column": 17,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_7d05dbcf6bb4",
+      "path": "local.ex0[12].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "det",
+      "file": "Mix-LLS_var_012.c",
+      "line": 36,
+      "column": 17,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_96af93e20a84",
+      "path": "local.ex0[13].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "inv_I_minus_A_00",
+      "file": "Mix-LLS_var_012.c",
+      "line": 42,
+      "column": 17,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_b14895a75288",
+      "path": "local.ex0[14].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "inv_I_minus_A_01",
+      "file": "Mix-LLS_var_012.c",
+      "line": 43,
+      "column": 17,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_5cdb1357955f",
+      "path": "local.ex0[15].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "inv_I_minus_A_10",
+      "file": "Mix-LLS_var_012.c",
+      "line": 44,
+      "column": 17,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_a26a3ae12f69",
+      "path": "local.ex0[16].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "inv_I_minus_A_11",
+      "file": "Mix-LLS_var_012.c",
+      "line": 45,
+      "column": 17,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_1a19a480b9a6",
+      "path": "local.ex0[17].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "xc1",
+      "file": "Mix-LLS_var_012.c",
+      "line": 48,
+      "column": 17,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_08e3dca862c7",
+      "path": "local.ex0[18].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "Mix-LLS_var_012.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "x86_fp80",
+      "allowed_types": [
+        "x86_fp80"
+      ]
+    },
+    {
+      "id": "E_bd50bbea1fc9",
+      "path": "local.ex0[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "yd",
+      "file": "Mix-LLS_var_012.c",
+      "line": 11,
+      "column": 44,
+      "isParam": true,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e7e457d769c6",
+      "path": "local.ex0[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "eps",
+      "file": "Mix-LLS_var_012.c",
+      "line": 13,
+      "column": 23,
+      "isParam": false,
+      "current_type": "const long double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_168d512a5b11",
+      "path": "local.ex0[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "Ac00",
+      "file": "Mix-LLS_var_012.c",
+      "line": 14,
+      "column": 23,
+      "isParam": false,
+      "current_type": "const long double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_dc873e249653",
+      "path": "local.ex0[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "Ac01",
+      "file": "Mix-LLS_var_012.c",
+      "line": 15,
+      "column": 23,
+      "isParam": false,
+      "current_type": "const long double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_73f343a9da59",
+      "path": "local.ex0[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "Ac10",
+      "file": "Mix-LLS_var_012.c",
+      "line": 16,
+      "column": 23,
+      "isParam": false,
+      "current_type": "const long double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_494d5c3e58f9",
+      "path": "local.ex0[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "Ac11",
+      "file": "Mix-LLS_var_012.c",
+      "line": 17,
+      "column": 23,
+      "isParam": false,
+      "current_type": "const long double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_082569c784af",
+      "path": "local.ex0[7].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "Bc0",
+      "file": "Mix-LLS_var_012.c",
+      "line": 18,
+      "column": 23,
+      "isParam": false,
+      "current_type": "const long double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_3e2123396f8e",
+      "path": "local.ex0[8].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "Bc1",
+      "file": "Mix-LLS_var_012.c",
+      "line": 19,
+      "column": 23,
+      "isParam": false,
+      "current_type": "const long double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_2312b26d875e",
+      "path": "local.ex0[9].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "Cc0",
+      "file": "Mix-LLS_var_012.c",
+      "line": 20,
+      "column": 23,
+      "isParam": false,
+      "current_type": "const long double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "y",
+      "file": "Mix-LLS_var_012.c",
+      "line": 55,
+      "column": 17,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "path": "local.main[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "yd",
+      "file": "Mix-LLS_var_012.c",
+      "line": 56,
+      "column": 17,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "path": "local.main[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "result",
+      "file": "Mix-LLS_var_012.c",
+      "line": 57,
+      "column": 17,
+      "isParam": false,
+      "current_type": "long double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    }
+  ]
+}

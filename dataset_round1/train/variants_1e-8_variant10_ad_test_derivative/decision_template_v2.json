@@ -1,0 +1,616 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260329/dataset_round1/train/variants_1e-8_variant10_ad_test_derivative/base_config.json",
+  "entity_count": 36,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_0fc14cac0628",
+      "path": "calls.airy_ai_prime_dual[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant10_ad_test_derivative.c",
+      "line": 34,
+      "column": 14,
+      "isParam": null,
+      "current_type": "airy_ai_proxy",
+      "allowed_types": [
+        "airy_ai_proxy"
+      ]
+    },
+    {
+      "id": "E_1f30bc4c9cf3",
+      "path": "calls.airy_ai_proxy[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant10_ad_test_derivative.c",
+      "line": 26,
+      "column": 15,
+      "isParam": null,
+      "current_type": "dual_mul",
+      "allowed_types": [
+        "dual_mul"
+      ]
+    },
+    {
+      "id": "E_b7e9dfac9560",
+      "path": "calls.airy_ai_proxy[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant10_ad_test_derivative.c",
+      "line": 28,
+      "column": 46,
+      "isParam": null,
+      "current_type": "dual_sin",
+      "allowed_types": [
+        "dual_sin"
+      ]
+    },
+    {
+      "id": "E_91c18b1a9cf9",
+      "path": "calls.airy_ai_proxy[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant10_ad_test_derivative.c",
+      "line": 28,
+      "column": 33,
+      "isParam": null,
+      "current_type": "dual_mul",
+      "allowed_types": [
+        "dual_mul"
+      ]
+    },
+    {
+      "id": "E_cd1cedb32bd5",
+      "path": "calls.airy_ai_proxy[3].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant10_ad_test_derivative.c",
+      "line": 28,
+      "column": 18,
+      "isParam": null,
+      "current_type": "dual_mul",
+      "allowed_types": [
+        "dual_mul"
+      ]
+    },
+    {
+      "id": "E_898ce3244b91",
+      "path": "calls.airy_ai_proxy[4].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant10_ad_test_derivative.c",
+      "line": 29,
+      "column": 28,
+      "isParam": null,
+      "current_type": "dual_add",
+      "allowed_types": [
+        "dual_add"
+      ]
+    },
+    {
+      "id": "E_36b9e4bfa09c",
+      "path": "calls.airy_ai_proxy[5].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant10_ad_test_derivative.c",
+      "line": 29,
+      "column": 12,
+      "isParam": null,
+      "current_type": "dual_add",
+      "allowed_types": [
+        "dual_add"
+      ]
+    },
+    {
+      "id": "E_e952c1201086",
+      "path": "calls.dual_sin[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant10_ad_test_derivative.c",
+      "line": 13,
+      "column": 19,
+      "isParam": null,
+      "current_type": "sin",
+      "allowed_types": [
+        "sin",
+        "sinf",
+        "sinl"
+      ]
+    },
+    {
+      "id": "E_94db8653d018",
+      "path": "calls.dual_sin[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant10_ad_test_derivative.c",
+      "line": 13,
+      "column": 31,
+      "isParam": null,
+      "current_type": "cos",
+      "allowed_types": [
+        "cos",
+        "cosf",
+        "cosl"
+      ]
+    },
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant10_ad_test_derivative.c",
+      "line": 42,
+      "column": 16,
+      "isParam": null,
+      "current_type": "airy_ai_prime_dual",
+      "allowed_types": [
+        "airy_ai_prime_dual"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant10_ad_test_derivative.c",
+      "line": 44,
+      "column": 5,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_1d5d8e6a6ad0",
+      "path": "local.airy_ai_prime_dual[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "variant10_ad_test_derivative.c",
+      "line": 32,
+      "column": 41,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_24c33c844077",
+      "path": "local.airy_ai_prime_dual[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "xd",
+      "file": "variant10_ad_test_derivative.c",
+      "line": 33,
+      "column": 10,
+      "isParam": false,
+      "current_type": "dual",
+      "allowed_types": [
+        "dual"
+      ]
+    },
+    {
+      "id": "E_1bcda8194e19",
+      "path": "local.airy_ai_prime_dual[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "y",
+      "file": "variant10_ad_test_derivative.c",
+      "line": 34,
+      "column": 10,
+      "isParam": false,
+      "current_type": "dual",
+      "allowed_types": [
+        "dual"
+      ]
+    },
+    {
+      "id": "E_8bc49a08a996",
+      "path": "local.airy_ai_prime_dual[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "variant10_ad_test_derivative.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_6f235ab1d949",
+      "path": "local.airy_ai_proxy[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "variant10_ad_test_derivative.c",
+      "line": 20,
+      "column": 32,
+      "isParam": true,
+      "current_type": "dual",
+      "allowed_types": [
+        "dual"
+      ]
+    },
+    {
+      "id": "E_cc7ccec1be32",
+      "path": "local.airy_ai_proxy[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "c0",
+      "file": "variant10_ad_test_derivative.c",
+      "line": 22,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_5a1d756167fa",
+      "path": "local.airy_ai_proxy[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "c1",
+      "file": "variant10_ad_test_derivative.c",
+      "line": 23,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_27c97330e350",
+      "path": "local.airy_ai_proxy[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "term1",
+      "file": "variant10_ad_test_derivative.c",
+      "line": 24,
+      "column": 10,
+      "isParam": false,
+      "current_type": "dual",
+      "allowed_types": [
+        "dual"
+      ]
+    },
+    {
+      "id": "E_8a78baa880c9",
+      "path": "local.airy_ai_proxy[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "term2",
+      "file": "variant10_ad_test_derivative.c",
+      "line": 25,
+      "column": 10,
+      "isParam": false,
+      "current_type": "dual",
+      "allowed_types": [
+        "dual"
+      ]
+    },
+    {
+      "id": "E_d06d54fcd504",
+      "path": "local.airy_ai_proxy[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x2",
+      "file": "variant10_ad_test_derivative.c",
+      "line": 26,
+      "column": 10,
+      "isParam": false,
+      "current_type": "dual",
+      "allowed_types": [
+        "dual"
+      ]
+    },
+    {
+      "id": "E_b7b6fc52f04e",
+      "path": "local.airy_ai_proxy[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "half",
+      "file": "variant10_ad_test_derivative.c",
+      "line": 27,
+      "column": 10,
+      "isParam": false,
+      "current_type": "dual",
+      "allowed_types": [
+        "dual"
+      ]
+    },
+    {
+      "id": "E_ba8c7f09f55b",
+      "path": "local.airy_ai_proxy[7].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "term3",
+      "file": "variant10_ad_test_derivative.c",
+      "line": 28,
+      "column": 10,
+      "isParam": false,
+      "current_type": "dual",
+      "allowed_types": [
+        "dual"
+      ]
+    },
+    {
+      "id": "E_a55933328a29",
+      "path": "local.airy_ai_proxy[8].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "variant10_ad_test_derivative.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "{double,double}",
+      "allowed_types": [
+        "{__fp16,double}",
+        "{float,double}",
+        "{double,double}",
+        "{long double,double}",
+        "{double-double,double}"
+      ]
+    },
+    {
+      "id": "E_393c7740c88d",
+      "path": "local.dual_add[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "a",
+      "file": "variant10_ad_test_derivative.c",
+      "line": 8,
+      "column": 27,
+      "isParam": true,
+      "current_type": "dual",
+      "allowed_types": [
+        "dual"
+      ]
+    },
+    {
+      "id": "E_1b2bc8d17b57",
+      "path": "local.dual_add[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "b",
+      "file": "variant10_ad_test_derivative.c",
+      "line": 8,
+      "column": 35,
+      "isParam": true,
+      "current_type": "dual",
+      "allowed_types": [
+        "dual"
+      ]
+    },
+    {
+      "id": "E_9a5149652582",
+      "path": "local.dual_add[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "variant10_ad_test_derivative.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "{double,double}",
+      "allowed_types": [
+        "{__fp16,double}",
+        "{float,double}",
+        "{double,double}",
+        "{long double,double}",
+        "{double-double,double}"
+      ]
+    },
+    {
+      "id": "E_87879e55dbd5",
+      "path": "local.dual_mul[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "a",
+      "file": "variant10_ad_test_derivative.c",
+      "line": 9,
+      "column": 27,
+      "isParam": true,
+      "current_type": "dual",
+      "allowed_types": [
+        "dual"
+      ]
+    },
+    {
+      "id": "E_fcfb7fe4ea5e",
+      "path": "local.dual_mul[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "b",
+      "file": "variant10_ad_test_derivative.c",
+      "line": 9,
+      "column": 35,
+      "isParam": true,
+      "current_type": "dual",
+      "allowed_types": [
+        "dual"
+      ]
+    },
+    {
+      "id": "E_2607f2fe999f",
+      "path": "local.dual_mul[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "variant10_ad_test_derivative.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "{double,double}",
+      "allowed_types": [
+        "{__fp16,double}",
+        "{float,double}",
+        "{double,double}",
+        "{long double,double}",
+        "{double-double,double}"
+      ]
+    },
+    {
+      "id": "E_15b17c566449",
+      "path": "local.dual_sin[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "a",
+      "file": "variant10_ad_test_derivative.c",
+      "line": 12,
+      "column": 27,
+      "isParam": true,
+      "current_type": "dual",
+      "allowed_types": [
+        "dual"
+      ]
+    },
+    {
+      "id": "E_bda2fc5b4800",
+      "path": "local.dual_sin[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "variant10_ad_test_derivative.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "{double,double}",
+      "allowed_types": [
+        "{__fp16,double}",
+        "{float,double}",
+        "{double,double}",
+        "{long double,double}",
+        "{double-double,double}"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "acc",
+      "file": "variant10_ad_test_derivative.c",
+      "line": 39,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "path": "local.main[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "variant10_ad_test_derivative.c",
+      "line": 41,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_22ffa65cfa5f",
+      "path": "structs.dual[0].type",
+      "scope": "structs",
+      "entity_mode": "var_type",
+      "name": null,
+      "file": null,
+      "line": null,
+      "column": null,
+      "isParam": null,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_4b09c5a90a3d",
+      "path": "structs.dual[1].type",
+      "scope": "structs",
+      "entity_mode": "var_type",
+      "name": null,
+      "file": null,
+      "line": null,
+      "column": null,
+      "isParam": null,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-4"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n/* Variant 5: Small-angle planar approximation azimuth. */\n\nstatic double azimuth_small(double lat1, double lat2, double lon1, double lon2) {\n    double dlat = lat2 - lat1;\n    double dlon = lon2 - lon1;\n    return atan2(dlon * cos(lat1), dlat);\n}\n\nint main(void) {\n    double lat1 = 0.1, lat2 = 0.1001, lon1 = 1.0, lon2 = 1.0003;\n    double acc = 0.0;\n    for (int i = 0; i < 5000000; ++i) {\n        acc += azimuth_small(lat1, lat2, lon1, lon2);\n    }\n    printf(\"%.13e\\n\", acc);\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_3cdde713a71a",
+      "kind": "call",
+      "func": "azimuth_small",
+      "symbol": "cos",
+      "anchor": "return atan2(dlon * cos(lat1), dlat);"
+    },
+    {
+      "id": "E_406434ff259e",
+      "kind": "call",
+      "func": "azimuth_small",
+      "symbol": "atan2",
+      "anchor": "return atan2(dlon * cos(lat1),"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "azimuth_small",
+      "anchor": "acc += azimuth_small(lat1, lat2"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", acc);"
+    },
+    {
+      "id": "E_f93a4d16c71e",
+      "kind": "var",
+      "func": "azimuth_small",
+      "symbol": "lat1",
+      "anchor": "le azimuth_small(double lat1, double lat2, doubl"
+    },
+    {
+      "id": "E_51f66f569e57",
+      "kind": "var",
+      "func": "azimuth_small",
+      "symbol": "lat2",
+      "anchor": "all(double lat1, double lat2, double lon1, doubl"
+    },
+    {
+      "id": "E_27cfd616e5b4",
+      "kind": "var",
+      "func": "azimuth_small",
+      "symbol": "lon1",
+      "anchor": "t1, double lat2, double lon1, double lon2) {"
+    },
+    {
+      "id": "E_80ba25ccdd80",
+      "kind": "var",
+      "func": "azimuth_small",
+      "symbol": "lon2",
+      "anchor": "t2, double lon1, double lon2) {"
+    },
+    {
+      "id": "E_cc07a4ce3c55",
+      "kind": "var",
+      "func": "azimuth_small",
+      "symbol": "dlat",
+      "anchor": "double dlat = lat2 - lat1;"
+    },
+    {
+      "id": "E_3fd56e184a02",
+      "kind": "var",
+      "func": "azimuth_small",
+      "symbol": "dlon",
+      "anchor": "double dlon = lon2 - lon1;"
+    },
+    {
+      "id": "E_e6ae285f5ea0",
+      "kind": "var",
+      "func": "azimuth_small",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "lat1",
+      "anchor": "double lat1 = 0.1, lat2 = 0.100"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "lat2",
+      "anchor": "double lat1 = 0.1, lat2 = 0.1001, lon1 = 1."
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "kind": "var",
+      "func": "main",
+      "symbol": "lon1",
+      "anchor": "1 = 0.1, lat2 = 0.1001, lon1 = 1.0, lon2 = 1.000"
+    },
+    {
+      "id": "E_f45078fb94f0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "lon2",
+      "anchor": "2 = 0.1001, lon1 = 1.0, lon2 = 1.0003;"
+    },
+    {
+      "id": "E_c9f4727db745",
+      "kind": "var",
+      "func": "main",
+      "symbol": "acc",
+      "anchor": "double acc = 0.0;"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

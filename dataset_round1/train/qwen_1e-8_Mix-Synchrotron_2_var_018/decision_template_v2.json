@@ -1,0 +1,585 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260329/dataset_round1/train/qwen_1e-8_Mix-Synchrotron_2_var_018/base_config.json",
+  "entity_count": 31,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_1920758a0e9e",
+      "path": "calls.gsl_sf_synchrotron_2[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Synchrotron_2_var_018.c",
+      "line": 62,
+      "column": 23,
+      "isParam": null,
+      "current_type": "powf",
+      "allowed_types": [
+        "pow",
+        "powf",
+        "powl"
+      ]
+    },
+    {
+      "id": "E_f94e2481dec0",
+      "path": "calls.gsl_sf_synchrotron_2[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Synchrotron_2_var_018.c",
+      "line": 63,
+      "column": 24,
+      "isParam": null,
+      "current_type": "powf",
+      "allowed_types": [
+        "pow",
+        "powf",
+        "powl"
+      ]
+    },
+    {
+      "id": "E_05b4fd240c6b",
+      "path": "calls.gsl_sf_synchrotron_2[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Synchrotron_2_var_018.c",
+      "line": 66,
+      "column": 5,
+      "isParam": null,
+      "current_type": "cheb_eval",
+      "allowed_types": [
+        "cheb_eval"
+      ]
+    },
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Synchrotron_2_var_018.c",
+      "line": 80,
+      "column": 14,
+      "isParam": null,
+      "current_type": "gsl_sf_synchrotron_2",
+      "allowed_types": [
+        "gsl_sf_synchrotron_2"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Synchrotron_2_var_018.c",
+      "line": 83,
+      "column": 3,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_6e0515e49bdb",
+      "path": "global[0].type",
+      "scope": "global",
+      "entity_mode": "var_type",
+      "name": "synchrotron1_cs",
+      "file": "Mix-Synchrotron_2_var_018.c",
+      "line": 26,
+      "column": null,
+      "isParam": null,
+      "current_type": "cheb_series",
+      "allowed_types": [
+        "cheb_series"
+      ]
+    },
+    {
+      "id": "E_e38adde9bc60",
+      "path": "global[1].type",
+      "scope": "global",
+      "entity_mode": "var_type",
+      "name": "synchrotron1_data",
+      "file": "Mix-Synchrotron_2_var_018.c",
+      "line": 12,
+      "column": null,
+      "isParam": null,
+      "current_type": "double[13]",
+      "allowed_types": [
+        "__fp16[13]",
+        "float[13]",
+        "double[13]",
+        "long double[13]",
+        "double-double[13]"
+      ]
+    },
+    {
+      "id": "E_586b41a92235",
+      "path": "local.cheb_eval[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "cs",
+      "file": "Mix-Synchrotron_2_var_018.c",
+      "line": 31,
+      "column": 49,
+      "isParam": true,
+      "current_type": "const cheb_series*",
+      "allowed_types": [
+        "const cheb_series*"
+      ]
+    },
+    {
+      "id": "E_8ce43764c8f2",
+      "path": "local.cheb_eval[10].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "temp",
+      "file": "Mix-Synchrotron_2_var_018.c",
+      "line": 49,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_2e54301d66ab",
+      "path": "local.cheb_eval[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "Mix-Synchrotron_2_var_018.c",
+      "line": 31,
+      "column": 66,
+      "isParam": true,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_9fdf5e036bed",
+      "path": "local.cheb_eval[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "val",
+      "file": "Mix-Synchrotron_2_var_018.c",
+      "line": 31,
+      "column": 77,
+      "isParam": true,
+      "current_type": "double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_756b5f2ae2ed",
+      "path": "local.cheb_eval[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "err",
+      "file": "Mix-Synchrotron_2_var_018.c",
+      "line": 31,
+      "column": 90,
+      "isParam": true,
+      "current_type": "double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_4797e1773767",
+      "path": "local.cheb_eval[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "d",
+      "file": "Mix-Synchrotron_2_var_018.c",
+      "line": 33,
+      "column": 10,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_722db6d559a8",
+      "path": "local.cheb_eval[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "dd",
+      "file": "Mix-Synchrotron_2_var_018.c",
+      "line": 34,
+      "column": 10,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e44949499c5e",
+      "path": "local.cheb_eval[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "y",
+      "file": "Mix-Synchrotron_2_var_018.c",
+      "line": 36,
+      "column": 10,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_6be82e471a14",
+      "path": "local.cheb_eval[7].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "y2",
+      "file": "Mix-Synchrotron_2_var_018.c",
+      "line": 37,
+      "column": 10,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ead9e3e8009b",
+      "path": "local.cheb_eval[8].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "e",
+      "file": "Mix-Synchrotron_2_var_018.c",
+      "line": 39,
+      "column": 10,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_f1442285984e",
+      "path": "local.cheb_eval[9].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "temp",
+      "file": "Mix-Synchrotron_2_var_018.c",
+      "line": 42,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_7993e58b2a78",
+      "path": "local.gsl_sf_synchrotron_2[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "Mix-Synchrotron_2_var_018.c",
+      "line": 58,
+      "column": 36,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_19ca6e9478c9",
+      "path": "local.gsl_sf_synchrotron_2[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "px",
+      "file": "Mix-Synchrotron_2_var_018.c",
+      "line": 62,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_58b9c33733f2",
+      "path": "local.gsl_sf_synchrotron_2[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "px5",
+      "file": "Mix-Synchrotron_2_var_018.c",
+      "line": 63,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_b1356bdc530f",
+      "path": "local.gsl_sf_synchrotron_2[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "t",
+      "file": "Mix-Synchrotron_2_var_018.c",
+      "line": 64,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_fe0a6302e907",
+      "path": "local.gsl_sf_synchrotron_2[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "cheb1_val",
+      "file": "Mix-Synchrotron_2_var_018.c",
+      "line": 65,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_8ef3cec9c270",
+      "path": "local.gsl_sf_synchrotron_2[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "cheb1_err",
+      "file": "Mix-Synchrotron_2_var_018.c",
+      "line": 65,
+      "column": 23,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e0582ad0ac8e",
+      "path": "local.gsl_sf_synchrotron_2[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "Mix-Synchrotron_2_var_018.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "Mix-Synchrotron_2_var_018.c",
+      "line": 75,
+      "column": 10,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "path": "local.main[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "result",
+      "file": "Mix-Synchrotron_2_var_018.c",
+      "line": 76,
+      "column": 10,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_1bfa1a5eb99a",
+      "path": "structs.cheb_series_struct[0].type",
+      "scope": "structs",
+      "entity_mode": "var_type",
+      "name": null,
+      "file": null,
+      "line": null,
+      "column": null,
+      "isParam": null,
+      "current_type": "double*",
+      "allowed_types": [
+        "__fp16*",
+        "float*",
+        "double*",
+        "long double*",
+        "double-double*"
+      ]
+    },
+    {
+      "id": "E_0d45b32e0bb3",
+      "path": "structs.cheb_series_struct[1].type",
+      "scope": "structs",
+      "entity_mode": "var_type",
+      "name": null,
+      "file": null,
+      "line": null,
+      "column": null,
+      "isParam": null,
+      "current_type": "integer",
+      "allowed_types": [
+        "integer"
+      ]
+    },
+    {
+      "id": "E_1289ae0fdda1",
+      "path": "structs.cheb_series_struct[2].type",
+      "scope": "structs",
+      "entity_mode": "var_type",
+      "name": null,
+      "file": null,
+      "line": null,
+      "column": null,
+      "isParam": null,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_18842697c9a2",
+      "path": "structs.cheb_series_struct[3].type",
+      "scope": "structs",
+      "entity_mode": "var_type",
+      "name": null,
+      "file": null,
+      "line": null,
+      "column": null,
+      "isParam": null,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    }
+  ]
+}

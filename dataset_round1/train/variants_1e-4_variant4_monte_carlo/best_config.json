@@ -1,0 +1,171 @@
+{
+  "calls": {
+    "arclen_mc": [
+      {
+        "column": 20,
+        "file": "variant4_monte_carlo.c",
+        "line": 22,
+        "type": "rand01"
+      },
+      {
+        "column": 21,
+        "file": "variant4_monte_carlo.c",
+        "line": 23,
+        "type": "funp"
+      },
+      {
+        "column": 16,
+        "file": "variant4_monte_carlo.c",
+        "line": 24,
+        "type": "sqrtf"
+      }
+    ],
+    "funp": [
+      {
+        "column": 14,
+        "file": "variant4_monte_carlo.c",
+        "line": 12,
+        "type": "cosf"
+      }
+    ],
+    "main": [
+      {
+        "column": 5,
+        "file": "variant4_monte_carlo.c",
+        "line": 30,
+        "type": "srand"
+      },
+      {
+        "column": 43,
+        "file": "variant4_monte_carlo.c",
+        "line": 32,
+        "type": "arclen_mc"
+      },
+      {
+        "column": 5,
+        "file": "variant4_monte_carlo.c",
+        "line": 33,
+        "type": "printf"
+      }
+    ],
+    "rand01": [
+      {
+        "column": 37,
+        "file": "variant4_monte_carlo.c",
+        "line": 17,
+        "type": "rand"
+      }
+    ]
+  },
+  "global": null,
+  "local": {
+    "arclen_mc": [
+      {
+        "column": 12,
+        "file": "variant4_monte_carlo.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 20,
+        "name": "sum",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 16,
+        "file": "variant4_monte_carlo.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 22,
+        "name": "x",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 16,
+        "file": "variant4_monte_carlo.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 23,
+        "name": "fp",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 0,
+        "file": "variant4_monte_carlo.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 0,
+        "name": "ret.",
+        "range": [],
+        "type": "float"
+      }
+    ],
+    "funp": [
+      {
+        "column": 27,
+        "file": "variant4_monte_carlo.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 7,
+        "name": "x",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "variant4_monte_carlo.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 8,
+        "name": "d",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 12,
+        "file": "variant4_monte_carlo.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 9,
+        "name": "s",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 0,
+        "file": "variant4_monte_carlo.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 0,
+        "name": "ret.",
+        "range": [],
+        "type": "float"
+      }
+    ],
+    "main": [
+      {
+        "column": 12,
+        "file": "variant4_monte_carlo.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 31,
+        "name": "acc",
+        "range": [],
+        "type": "float"
+      }
+    ],
+    "rand01": [
+      {
+        "column": 0,
+        "file": "",
+        "isParam": false,
+        "isStatic": false,
+        "line": 0,
+        "name": "ret.",
+        "range": [],
+        "type": "float"
+      }
+    ]
+  }
+}

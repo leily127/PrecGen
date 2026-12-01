@@ -1,0 +1,149 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-4"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n/* Variant 2: 4-point forward difference derivative. */\n\nstatic double f(double x) { return pow(x, 1.5); }\n\nstatic double deriv_forward4(double x, double h) {\n    double f1 = f(x + h/4.0);\n    double f2 = f(x + h/2.0);\n    double f3 = f(x + 3.0*h/4.0);\n    double f4 = f(x + h);\n    return ( -3.0*f1 - 10.0*f2 + 18.0*f3 - 5.0*f4 ) / (12.0 * (h/4.0));\n}\n\nint main(void) {\n    double acc = 0.0;\n    for (int i = 0; i < 500000; ++i) {\n        double x = 1.0 + 0.0001 * (i % 1000);\n        acc += deriv_forward4(x, 1e-3);\n    }\n    printf(\"%.13e\\n\", acc);\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_47d549ae9d3c",
+      "kind": "call",
+      "func": "deriv_forward4",
+      "symbol": "f",
+      "anchor": "double f1 = f(x + h/4.0);"
+    },
+    {
+      "id": "E_6a56b0a3d9e1",
+      "kind": "call",
+      "func": "deriv_forward4",
+      "symbol": "f",
+      "anchor": "double f2 = f(x + h/2.0);"
+    },
+    {
+      "id": "E_fda85aa408be",
+      "kind": "call",
+      "func": "deriv_forward4",
+      "symbol": "f",
+      "anchor": "double f3 = f(x + 3.0*h/4.0);"
+    },
+    {
+      "id": "E_9077816a2781",
+      "kind": "call",
+      "func": "deriv_forward4",
+      "symbol": "f",
+      "anchor": "double f4 = f(x + h);"
+    },
+    {
+      "id": "E_80214ee1f91b",
+      "kind": "call",
+      "func": "f",
+      "symbol": "pow",
+      "anchor": "le f(double x) { return pow(x, 1.5); }"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "deriv_forward4",
+      "anchor": "acc += deriv_forward4(x, 1e-3);"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", acc);"
+    },
+    {
+      "id": "E_908d2cbd7eb4",
+      "kind": "var",
+      "func": "deriv_forward4",
+      "symbol": "x",
+      "anchor": "e deriv_forward4(double x, double h) {"
+    },
+    {
+      "id": "E_1e5f27ee4ae6",
+      "kind": "var",
+      "func": "deriv_forward4",
+      "symbol": "h",
+      "anchor": "rward4(double x, double h) {"
+    },
+    {
+      "id": "E_5ad8bdc04eb8",
+      "kind": "var",
+      "func": "deriv_forward4",
+      "symbol": "f1",
+      "anchor": "double f1 = f(x + h/4.0);"
+    },
+    {
+      "id": "E_891487a14947",
+      "kind": "var",
+      "func": "deriv_forward4",
+      "symbol": "f2",
+      "anchor": "double f2 = f(x + h/2.0);"
+    },
+    {
+      "id": "E_4808def85df9",
+      "kind": "var",
+      "func": "deriv_forward4",
+      "symbol": "f3",
+      "anchor": "double f3 = f(x + 3.0*h/4.0);"
+    },
+    {
+      "id": "E_930380af6aaf",
+      "kind": "var",
+      "func": "deriv_forward4",
+      "symbol": "f4",
+      "anchor": "double f4 = f(x + h);"
+    },
+    {
+      "id": "E_5b359d8dfa3e",
+      "kind": "var",
+      "func": "deriv_forward4",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_c750221853d6",
+      "kind": "var",
+      "func": "f",
+      "symbol": "x",
+      "anchor": "static double f(double x) { return pow(x, 1.5);"
+    },
+    {
+      "id": "E_71dbfaaeac15",
+      "kind": "var",
+      "func": "f",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "acc",
+      "anchor": "double acc = 0.0;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "x",
+      "anchor": "double x = 1.0 + 0.0001 * (i %"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

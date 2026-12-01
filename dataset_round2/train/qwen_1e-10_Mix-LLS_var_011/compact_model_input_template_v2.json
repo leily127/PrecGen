@@ -1,0 +1,142 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-10"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n// Strategy B: Algorithm Replacement\n// Replaced iterative feedback control simulation with direct analytical solution\n// based on steady-state analysis of the linear system. The original code implemented\n// a discrete-time state-space filter converging to equilibrium. At convergence:\n//   xc1 = Ac10*xc0 + Ac11*xc1 + Bc1*yc\n//   xc0 = Ac00*xc0 + Ac01*xc1 + Bc0*yc\n// and yc = clamp(y - yd, -1, 1). Since Bc1=0 and Ac11=1, we get xc1 = xc0*Ac10 + xc1 => xc0=0\n// Then solving for xc0: xc0*(1-Ac00) = Ac01*xc1 + Bc0*yc => xc1 = -Bc0*yc/Ac01\n// This eliminates iteration and provides exact steady-state result.\n\nlong double ex0(long double y, long double yd)\n{\n    const long double eps = 0.01L;\n    const long double Ac00 = 0.499L;\n    const long double Ac01 = -0.05L;\n    const long double Bc0 = 1.0L;\n    const long double clamp_low = -1.0L;\n    const long double clamp_high = 1.0L;\n    \n    // Compute clamped error (yc)\n    long double v = y - yd;\n    long double yc = v;\n    if (v < clamp_low) yc = clamp_low;\n    else if (v > clamp_high) yc = clamp_high;\n    \n    // Direct steady-state solution for xc1 from system equations\n    // Using analysis: xc1 = -Bc0 * yc / Ac01\n    long double xc1 = -(Bc0 * yc) / Ac01;\n    \n    return xc1;\n}\n\nint main()\n{\n    long double y = 50.0L;\n    long double yd = 60.0L;\n    long double result = 0.0L;\n    int count = 500000;\n    \n    // Warm-up loop with computation\n    while (count--)\n    {\n        result = ex0(y, yd);\n    }\n    \n    // Print with full long double precision\n    printf(\"%.17Le\\n\", result);\n    return 0;\n}",
+  "candidates": [
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "ex0",
+      "anchor": "result = ex0(y, yd);"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.17Le\\n\", resul"
+    },
+    {
+      "id": "E_022b7319c4e8",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "y",
+      "anchor": "double ex0(long double y, long double yd)"
+    },
+    {
+      "id": "E_5a0fc8fc8676",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "xc1",
+      "anchor": "long double xc1 = -(Bc0 * yc) / Ac01"
+    },
+    {
+      "id": "E_c5b1e8668b41",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_bd50bbea1fc9",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "yd",
+      "anchor": "g double y, long double yd)"
+    },
+    {
+      "id": "E_e7e457d769c6",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "eps",
+      "anchor": "const long double eps = 0.01L;"
+    },
+    {
+      "id": "E_168d512a5b11",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "Ac00",
+      "anchor": "const long double Ac00 = 0.499L;"
+    },
+    {
+      "id": "E_dc873e249653",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "Ac01",
+      "anchor": "const long double Ac01 = -0.05L;"
+    },
+    {
+      "id": "E_73f343a9da59",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "Bc0",
+      "anchor": "const long double Bc0 = 1.0L;"
+    },
+    {
+      "id": "E_494d5c3e58f9",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "clamp_low",
+      "anchor": "const long double clamp_low = -1.0L;"
+    },
+    {
+      "id": "E_082569c784af",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "clamp_high",
+      "anchor": "const long double clamp_high = 1.0L;"
+    },
+    {
+      "id": "E_3e2123396f8e",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "v",
+      "anchor": "long double v = y - yd;"
+    },
+    {
+      "id": "E_2312b26d875e",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "yc",
+      "anchor": "long double yc = v;"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "y",
+      "anchor": "long double y = 50.0L;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "yd",
+      "anchor": "long double yd = 60.0L;"
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "kind": "var",
+      "func": "main",
+      "symbol": "result",
+      "anchor": "long double result = 0.0L;"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

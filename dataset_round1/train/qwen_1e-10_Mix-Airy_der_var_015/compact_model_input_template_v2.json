@@ -1,0 +1,415 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-10"
+  },
+  "source_code": "#include <stdio.h>\n#include <math.h>\n\n/* Based on Airy function derivative scaled implementation using asymptotic expansions */\n\ntypedef enum {\n    PREC_SINGLE,\n    PREC_DOUBLE\n} precision_mode_t;\n\ntypedef struct {\n    double val;\n    double err;\n} sf_result;\n\n/* Asymptotic expansion coefficients for Airy Ai'(x) scaled for large x */\nstatic double aip_large_pos_coeffs[10] = {\n    1.0,\n    -0.1875,\n    0.068359375,\n    -0.026318359375,\n    0.010402679443359375,\n    -0.004200160980224609375,\n    0.0017386384308338165283203125,\n    -0.0007285515964031219482421875,\n    0.00030810050666332244873046875,\n    -0.0001316365026868879795074462890625\n};\n\nstatic double aip_large_neg_coeffs[10] = {\n    1.0,\n    0.1875,\n    0.068359375,\n    0.026318359375,\n    0.010402679443359375,\n    0.004200160980224609375,\n    0.0017386384308338165283203125,\n    0.0007285515964031219482421875,\n    0.00030810050666332244873046875,\n    0.0001316365026868879795074462890625\n};\n\nstatic double chebyshev_eval(const double *coeffs, int n, double x) {\n    double b0 = 0.0, b1 = 0.0, b2 = 0.0;\n    double y = 2.0 * x;  // Transform from [-1,1] to [a,b]\n    \n    for (int i = n - 1; i >= 0; i--) {\n        b2 = b1;\n        b1 = b0;\n        b0 = y * b1 - b2 + coeffs[i];\n    }\n    \n    return 0.5 * (b0 - b2);\n}\n\nstatic double polynomial_eval(const double *coeffs, int n, double x) {\n    double result = coeffs[n-1];\n    for (int i = n-2; i >= 0; i--) {\n        result = result * x + coeffs[i];\n    }\n    return result;\n}\n\nint airy_deriv_scaled_asymptotic(double x, precision_mode_t mode, sf_result *result) {\n    const double pi = 3.14159265358979323846;\n    const double pi_3_4 = 2.356194490192344928847;\n    \n    if (x > 10.0) {\n        // For large positive x: use asymptotic expansion\n        double sqrt_x = sqrt(x);\n        double xi = 2.0 * x * sqrt_x / 3.0;\n        double prefactor = -1.0 / (2.0 * sqrt(pi) * pow(x, 0.25));\n        \n        int terms = (mode == PREC_DOUBLE) ? 8 : 5;\n        double sum = polynomial_eval(aip_large_pos_coeffs, terms, 1.0/x);\n        \n        result->val = prefactor * exp(-xi) * sum;\n        result->err = fabs(result->val) * 1e-15;\n        return 0;\n    }\n    else if (x < -10.0) {\n        // For large negative x: use asymptotic expansion\n        double abs_x = -x;\n        double sqrt_abs_x = sqrt(abs_x);\n        double xi = 2.0 * abs_x * sqrt_abs_x / 3.0;\n        double sin_term = sin(xi + pi_3_4);\n        double cos_term = cos(xi + pi_3_4);\n        \n        int terms = (mode == PREC_DOUBLE) ? 8 : 5;\n        double sum_sin = polynomial_eval(aip_large_neg_coeffs, terms, 1.0/abs_x);\n        double sum_cos = polynomial_eval(aip_large_neg_coeffs, terms, 1.0/abs_x);\n        \n        double sin_part = sin_term * sum_sin;\n        double cos_part = cos_term * sum_cos * 1.5/sqrt_abs_x; // correction term\n        \n        result->val = (sin_part - cos_part) / sqrt(2.0 * sqrt_abs_x);\n        result->err = fabs(result->val) * 1e-15;\n        return 0;\n    }\n    else {\n        // For moderate values, use a combination approach\n        // This is a simplified polynomial approximation for demonstration\n        if (x >= -1.0 && x <= 1.0) {\n            // Use a Taylor-like expansion near zero\n            double x2 = x * x;\n            double x3 = x2 * x;\n            double x4 = x2 * x2;\n            \n            // Simplified polynomial approximation\n            result->val = -0.258819403792806 + \n                         0.173962089028913 * x + \n                         0.015028328102832 * x2 +\n                        -0.002946681930868 * x3 +\n                         0.000289830508474 * x4;\n        } \n        else if (x > 1.0) {\n            // For 1 < x < 10, interpolate between regions\n            double sqrt_x = sqrt(x);\n            double arg = 2.0 * x * sqrt_x / 3.0;\n            result->val = -exp(-arg) * sqrt(1.0/x) * (0.5 + 0.125/x);\n        }\n        else { // x < -1.0\n            // For -10 < x < -1, use oscillatory behavior\n            double abs_x = -x;\n            double sqrt_abs_x = sqrt(abs_x);\n            double phase = 2.0 * abs_x * sqrt_abs_x / 3.0 + pi_3_4;\n            result->val = cos(phase) * sqrt(1.0/sqrt_abs_x);\n        }\n        \n        result->err = fabs(result->val) * 1e-10;\n        return 0;\n    }\n}\n\nint main() {\n    double x = 2.0;\n    precision_mode_t mode = PREC_DOUBLE;\n    sf_result result;\n    int status = 99;\n    int count = 1000000;\n    \n    while (count--) {\n        status = airy_deriv_scaled_asymptotic(x, mode, &result);\n    }\n    \n    if (status == 0)\n        printf(\"%.13e\\n\", result.val);\n    \n    return 0;\n}",
+  "candidates": [
+    {
+      "id": "E_859661a3c75f",
+      "kind": "call",
+      "func": "airy_deriv_scaled_asymptotic",
+      "symbol": "sqrt",
+      "anchor": "double sqrt_x = sqrt(x);"
+    },
+    {
+      "id": "E_86c29cc4298f",
+      "kind": "call",
+      "func": "airy_deriv_scaled_asymptotic",
+      "symbol": "sqrt",
+      "anchor": "(sin_part - cos_part) / sqrt(2.0 * sqrt_abs_x);"
+    },
+    {
+      "id": "E_67d84111b376",
+      "kind": "call",
+      "func": "airy_deriv_scaled_asymptotic",
+      "symbol": "sqrt",
+      "anchor": "double sqrt_x = sqrt(x);"
+    },
+    {
+      "id": "E_28c1d30ee10b",
+      "kind": "call",
+      "func": "airy_deriv_scaled_asymptotic",
+      "symbol": "exp",
+      "anchor": "result->val = -exp(-arg) * sqrt(1.0/x)"
+    },
+    {
+      "id": "E_3e8475e3be53",
+      "kind": "call",
+      "func": "airy_deriv_scaled_asymptotic",
+      "symbol": "sqrt",
+      "anchor": "ult->val = -exp(-arg) * sqrt(1.0/x) * (0.5 + 0.1"
+    },
+    {
+      "id": "E_af5b6f54c7d8",
+      "kind": "call",
+      "func": "airy_deriv_scaled_asymptotic",
+      "symbol": "sqrt",
+      "anchor": "double sqrt_abs_x = sqrt(abs_x);"
+    },
+    {
+      "id": "E_561592562c43",
+      "kind": "call",
+      "func": "airy_deriv_scaled_asymptotic",
+      "symbol": "cos",
+      "anchor": "result->val = cos(phase) * sqrt(1.0/sq"
+    },
+    {
+      "id": "E_f79850d66a51",
+      "kind": "call",
+      "func": "airy_deriv_scaled_asymptotic",
+      "symbol": "sqrt",
+      "anchor": "ult->val = cos(phase) * sqrt(1.0/sqrt_abs_x);"
+    },
+    {
+      "id": "E_fbac009d975b",
+      "kind": "call",
+      "func": "airy_deriv_scaled_asymptotic",
+      "symbol": "sqrt",
+      "anchor": "efactor = -1.0 / (2.0 * sqrt(pi) * pow(x, 0.25))"
+    },
+    {
+      "id": "E_5a1b97186924",
+      "kind": "call",
+      "func": "airy_deriv_scaled_asymptotic",
+      "symbol": "pow",
+      "anchor": "1.0 / (2.0 * sqrt(pi) * pow(x, 0.25));"
+    },
+    {
+      "id": "E_a2cac3eee0c1",
+      "kind": "call",
+      "func": "airy_deriv_scaled_asymptotic",
+      "symbol": "polynomial_eval",
+      "anchor": "double sum = polynomial_eval(aip_larg"
+    },
+    {
+      "id": "E_c35eba180cd6",
+      "kind": "call",
+      "func": "airy_deriv_scaled_asymptotic",
+      "symbol": "exp",
+      "anchor": "sult->val = prefactor * exp(-xi) * sum;"
+    },
+    {
+      "id": "E_8305e2df535b",
+      "kind": "call",
+      "func": "airy_deriv_scaled_asymptotic",
+      "symbol": "sqrt",
+      "anchor": "double sqrt_abs_x = sqrt(abs_x);"
+    },
+    {
+      "id": "E_63c8199ca4d3",
+      "kind": "call",
+      "func": "airy_deriv_scaled_asymptotic",
+      "symbol": "sin",
+      "anchor": "double sin_term = sin(xi + pi_3_4);"
+    },
+    {
+      "id": "E_483b444716b4",
+      "kind": "call",
+      "func": "airy_deriv_scaled_asymptotic",
+      "symbol": "cos",
+      "anchor": "double cos_term = cos(xi + pi_3_4);"
+    },
+    {
+      "id": "E_a371f222b6b5",
+      "kind": "call",
+      "func": "airy_deriv_scaled_asymptotic",
+      "symbol": "polynomial_eval",
+      "anchor": "double sum_sin = polynomial_eval(aip_larg"
+    },
+    {
+      "id": "E_81905315f4e5",
+      "kind": "call",
+      "func": "airy_deriv_scaled_asymptotic",
+      "symbol": "polynomial_eval",
+      "anchor": "double sum_cos = polynomial_eval(aip_larg"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "airy_deriv_scaled_asymptotic",
+      "anchor": "status = airy_deriv_scaled_asympt"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", result"
+    },
+    {
+      "id": "E_6e0515e49bdb",
+      "kind": "var",
+      "func": null,
+      "symbol": "aip_large_pos_coeffs",
+      "anchor": "static double aip_large_pos_coeffs[10] = {"
+    },
+    {
+      "id": "E_e38adde9bc60",
+      "kind": "var",
+      "func": null,
+      "symbol": "aip_large_neg_coeffs",
+      "anchor": "static double aip_large_neg_coeffs[10] = {"
+    },
+    {
+      "id": "E_e6a920e0a447",
+      "kind": "var",
+      "func": "airy_deriv_scaled_asymptotic",
+      "symbol": "x",
+      "anchor": "caled_asymptotic(double x, precision_mode_t mode"
+    },
+    {
+      "id": "E_7a2cd45216ce",
+      "kind": "var",
+      "func": "airy_deriv_scaled_asymptotic",
+      "symbol": "sqrt_abs_x",
+      "anchor": "double sqrt_abs_x = sqrt(abs_x)"
+    },
+    {
+      "id": "E_cdbfe4c6b46e",
+      "kind": "var",
+      "func": "airy_deriv_scaled_asymptotic",
+      "symbol": "xi",
+      "anchor": "double xi = 2.0 * abs_x * sqrt_"
+    },
+    {
+      "id": "E_8ba80be2e372",
+      "kind": "var",
+      "func": "airy_deriv_scaled_asymptotic",
+      "symbol": "sin_term",
+      "anchor": "double sin_term = sin(xi + pi_3"
+    },
+    {
+      "id": "E_08b207d02c4f",
+      "kind": "var",
+      "func": "airy_deriv_scaled_asymptotic",
+      "symbol": "cos_term",
+      "anchor": "double cos_term = cos(xi + pi_3"
+    },
+    {
+      "id": "E_d296c3764804",
+      "kind": "var",
+      "func": "airy_deriv_scaled_asymptotic",
+      "symbol": "sum_sin",
+      "anchor": "double sum_sin = polynomial_eva"
+    },
+    {
+      "id": "E_75f343e04fbe",
+      "kind": "var",
+      "func": "airy_deriv_scaled_asymptotic",
+      "symbol": "sum_cos",
+      "anchor": "double sum_cos = polynomial_eva"
+    },
+    {
+      "id": "E_d6010005c716",
+      "kind": "var",
+      "func": "airy_deriv_scaled_asymptotic",
+      "symbol": "sin_part",
+      "anchor": "double sin_part = sin_term * su"
+    },
+    {
+      "id": "E_8f1faea4a0a5",
+      "kind": "var",
+      "func": "airy_deriv_scaled_asymptotic",
+      "symbol": "cos_part",
+      "anchor": "double cos_part = cos_term * su"
+    },
+    {
+      "id": "E_28adff4bf557",
+      "kind": "var",
+      "func": "airy_deriv_scaled_asymptotic",
+      "symbol": "x2",
+      "anchor": "double x2 = x * x;"
+    },
+    {
+      "id": "E_2948e107ed79",
+      "kind": "var",
+      "func": "airy_deriv_scaled_asymptotic",
+      "symbol": "x3",
+      "anchor": "double x3 = x2 * x;"
+    },
+    {
+      "id": "E_287322684186",
+      "kind": "var",
+      "func": "airy_deriv_scaled_asymptotic",
+      "symbol": "mode",
+      "anchor": "ble x, precision_mode_t mode, sf_result *result)"
+    },
+    {
+      "id": "E_f4c1e56ae738",
+      "kind": "var",
+      "func": "airy_deriv_scaled_asymptotic",
+      "symbol": "x4",
+      "anchor": "double x4 = x2 * x2;"
+    },
+    {
+      "id": "E_b56e0cc7fc8f",
+      "kind": "var",
+      "func": "airy_deriv_scaled_asymptotic",
+      "symbol": "sqrt_x",
+      "anchor": "double sqrt_x = sqrt(x);"
+    },
+    {
+      "id": "E_98b1afb5b37f",
+      "kind": "var",
+      "func": "airy_deriv_scaled_asymptotic",
+      "symbol": "arg",
+      "anchor": "double arg = 2.0 * x * sqrt_x /"
+    },
+    {
+      "id": "E_db7ed7393fd6",
+      "kind": "var",
+      "func": "airy_deriv_scaled_asymptotic",
+      "symbol": "abs_x",
+      "anchor": "double abs_x = -x;"
+    },
+    {
+      "id": "E_e588771c453e",
+      "kind": "var",
+      "func": "airy_deriv_scaled_asymptotic",
+      "symbol": "sqrt_abs_x",
+      "anchor": "double sqrt_abs_x = sqrt(abs_x)"
+    },
+    {
+      "id": "E_a3955344b6e0",
+      "kind": "var",
+      "func": "airy_deriv_scaled_asymptotic",
+      "symbol": "phase",
+      "anchor": "double phase = 2.0 * abs_x * sq"
+    },
+    {
+      "id": "E_c72c6d56d3db",
+      "kind": "var",
+      "func": "airy_deriv_scaled_asymptotic",
+      "symbol": "result",
+      "anchor": "mode_t mode, sf_result *result) {"
+    },
+    {
+      "id": "E_cae31b31d85e",
+      "kind": "var",
+      "func": "airy_deriv_scaled_asymptotic",
+      "symbol": "pi",
+      "anchor": "const double pi = 3.14159265358979323"
+    },
+    {
+      "id": "E_225a4ec295f6",
+      "kind": "var",
+      "func": "airy_deriv_scaled_asymptotic",
+      "symbol": "pi_3_4",
+      "anchor": "const double pi_3_4 = 2.3561944901923"
+    },
+    {
+      "id": "E_8f7e7445a805",
+      "kind": "var",
+      "func": "airy_deriv_scaled_asymptotic",
+      "symbol": "sqrt_x",
+      "anchor": "double sqrt_x = sqrt(x);"
+    },
+    {
+      "id": "E_191f877ad55a",
+      "kind": "var",
+      "func": "airy_deriv_scaled_asymptotic",
+      "symbol": "xi",
+      "anchor": "double xi = 2.0 * x * sqrt_x /"
+    },
+    {
+      "id": "E_04664ca75010",
+      "kind": "var",
+      "func": "airy_deriv_scaled_asymptotic",
+      "symbol": "prefactor",
+      "anchor": "double prefactor = -1.0 / (2.0"
+    },
+    {
+      "id": "E_c4303dee76f8",
+      "kind": "var",
+      "func": "airy_deriv_scaled_asymptotic",
+      "symbol": "sum",
+      "anchor": "double sum = polynomial_eval(ai"
+    },
+    {
+      "id": "E_e12fccb1c4b5",
+      "kind": "var",
+      "func": "airy_deriv_scaled_asymptotic",
+      "symbol": "abs_x",
+      "anchor": "double abs_x = -x;"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "x",
+      "anchor": "double x = 2.0;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "mode",
+      "anchor": "precision_mode_t mode = PREC_DOUBLE;"
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "kind": "var",
+      "func": "main",
+      "symbol": "result",
+      "anchor": "sf_result result;"
+    },
+    {
+      "id": "E_49772aed18ee",
+      "kind": "var",
+      "func": "polynomial_eval",
+      "symbol": "coeffs",
+      "anchor": "mial_eval(const double *coeffs, int n, double x)"
+    },
+    {
+      "id": "E_76ddd4b81b9d",
+      "kind": "var",
+      "func": "polynomial_eval",
+      "symbol": "x",
+      "anchor": "*coeffs, int n, double x) {"
+    },
+    {
+      "id": "E_00d2e9b1099e",
+      "kind": "var",
+      "func": "polynomial_eval",
+      "symbol": "result",
+      "anchor": "double result = coeffs[n-1];"
+    },
+    {
+      "id": "E_0ea4717d7a4d",
+      "kind": "var",
+      "func": "polynomial_eval",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_2772014e0e62",
+      "kind": "var",
+      "func": null,
+      "symbol": null,
+      "anchor": null
+    },
+    {
+      "id": "E_06d9b1fe544d",
+      "kind": "var",
+      "func": null,
+      "symbol": null,
+      "anchor": null
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

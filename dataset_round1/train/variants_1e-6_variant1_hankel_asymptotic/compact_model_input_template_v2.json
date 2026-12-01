@@ -1,0 +1,93 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-6"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n/* Variant 1: Hankel asymptotic for J1(x) for large x. */\n\nstatic double j1_hankel(double x) {\n    if (x < 1e-3) return 0.5 * x; /* small-x fallback */\n    double phi = x - 3.0 * M_PI / 4.0;\n    double amp = sqrt(2.0 / (M_PI * x));\n    return amp * cos(phi);\n}\n\nint main(void) {\n    double acc = 0.0;\n    for (int i = 1; i <= 2000000; ++i) {\n        double x = 10.0 + 0.0001 * (i % 10000);\n        acc += j1_hankel(x);\n    }\n    printf(\"%.13e\\n\", acc);\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_57abfce438b2",
+      "kind": "call",
+      "func": "j1_hankel",
+      "symbol": "sqrt",
+      "anchor": "double amp = sqrt(2.0 / (M_PI * x));"
+    },
+    {
+      "id": "E_94017d46b658",
+      "kind": "call",
+      "func": "j1_hankel",
+      "symbol": "cos",
+      "anchor": "return amp * cos(phi);"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "j1_hankel",
+      "anchor": "acc += j1_hankel(x);"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", acc);"
+    },
+    {
+      "id": "E_4ef2845f1b5f",
+      "kind": "var",
+      "func": "j1_hankel",
+      "symbol": "x",
+      "anchor": "double j1_hankel(double x) {"
+    },
+    {
+      "id": "E_142a2c3cb583",
+      "kind": "var",
+      "func": "j1_hankel",
+      "symbol": "phi",
+      "anchor": "double phi = x - 3.0 * M_PI / 4"
+    },
+    {
+      "id": "E_a287e4e3cff5",
+      "kind": "var",
+      "func": "j1_hankel",
+      "symbol": "amp",
+      "anchor": "double amp = sqrt(2.0 / (M_PI *"
+    },
+    {
+      "id": "E_cebd3ac742cd",
+      "kind": "var",
+      "func": "j1_hankel",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "acc",
+      "anchor": "double acc = 0.0;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "x",
+      "anchor": "double x = 10.0 + 0.0001 * (i %"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

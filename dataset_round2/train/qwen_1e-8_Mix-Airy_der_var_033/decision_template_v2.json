@@ -1,0 +1,1013 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260329/dataset_round2/train/qwen_1e-8_Mix-Airy_der_var_033/base_config.json",
+  "entity_count": 55,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_55d6b310018e",
+      "path": "calls.airy_ai_deriv_scaled[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 101,
+      "column": 16,
+      "isParam": null,
+      "current_type": "asymptotic_ai_deriv_positive",
+      "allowed_types": [
+        "asymptotic_ai_deriv_positive"
+      ]
+    },
+    {
+      "id": "E_e2ba807e279f",
+      "path": "calls.airy_ai_deriv_scaled[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 101,
+      "column": 64,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_423878cbc193",
+      "path": "calls.airy_ai_deriv_scaled[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 101,
+      "column": 50,
+      "isParam": null,
+      "current_type": "exp",
+      "allowed_types": [
+        "exp",
+        "expf",
+        "expl"
+      ]
+    },
+    {
+      "id": "E_8de6b63efbae",
+      "path": "calls.airy_ai_deriv_scaled[3].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 104,
+      "column": 16,
+      "isParam": null,
+      "current_type": "asymptotic_ai_deriv_negative",
+      "allowed_types": [
+        "asymptotic_ai_deriv_negative"
+      ]
+    },
+    {
+      "id": "E_2776234bf0d6",
+      "path": "calls.airy_ai_deriv_scaled[4].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 104,
+      "column": 58,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_2cffec48ecf7",
+      "path": "calls.airy_ai_deriv_scaled[5].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 104,
+      "column": 50,
+      "isParam": null,
+      "current_type": "exp",
+      "allowed_types": [
+        "exp",
+        "expf",
+        "expl"
+      ]
+    },
+    {
+      "id": "E_88e80da5905a",
+      "path": "calls.airy_ai_deriv_scaled[6].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 120,
+      "column": 42,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_da433047854a",
+      "path": "calls.airy_ai_deriv_scaled[7].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 120,
+      "column": 28,
+      "isParam": null,
+      "current_type": "exp",
+      "allowed_types": [
+        "exp",
+        "expf",
+        "expl"
+      ]
+    },
+    {
+      "id": "E_fd8772baad4e",
+      "path": "calls.airy_ai_deriv_scaled[8].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 124,
+      "column": 36,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_de03349f4c09",
+      "path": "calls.airy_ai_deriv_scaled[9].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 124,
+      "column": 28,
+      "isParam": null,
+      "current_type": "exp",
+      "allowed_types": [
+        "exp",
+        "expf",
+        "expl"
+      ]
+    },
+    {
+      "id": "E_dc93a1f92faf",
+      "path": "calls.asymptotic_ai_deriv_negative[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 73,
+      "column": 25,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_9271cbb01095",
+      "path": "calls.asymptotic_ai_deriv_negative[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 74,
+      "column": 22,
+      "isParam": null,
+      "current_type": "pow",
+      "allowed_types": [
+        "pow",
+        "powf",
+        "powl"
+      ]
+    },
+    {
+      "id": "E_de022eb0a9e3",
+      "path": "calls.asymptotic_ai_deriv_negative[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 76,
+      "column": 23,
+      "isParam": null,
+      "current_type": "cos",
+      "allowed_types": [
+        "cos",
+        "cosf",
+        "cosl"
+      ]
+    },
+    {
+      "id": "E_3d232ca776b7",
+      "path": "calls.asymptotic_ai_deriv_negative[3].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 77,
+      "column": 23,
+      "isParam": null,
+      "current_type": "sin",
+      "allowed_types": [
+        "sin",
+        "sinf",
+        "sinl"
+      ]
+    },
+    {
+      "id": "E_9eeca9f297fe",
+      "path": "calls.asymptotic_ai_deriv_negative[4].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 79,
+      "column": 30,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_3768e51c2ad6",
+      "path": "calls.asymptotic_ai_deriv_negative[5].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 92,
+      "column": 24,
+      "isParam": null,
+      "current_type": "pow",
+      "allowed_types": [
+        "pow",
+        "powf",
+        "powl"
+      ]
+    },
+    {
+      "id": "E_6d9901cf7fe3",
+      "path": "calls.asymptotic_ai_deriv_positive[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 56,
+      "column": 16,
+      "isParam": null,
+      "current_type": "pow",
+      "allowed_types": [
+        "pow",
+        "powf",
+        "powl"
+      ]
+    },
+    {
+      "id": "E_3c9d46aa3921",
+      "path": "calls.asymptotic_ai_deriv_positive[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 57,
+      "column": 21,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_fcbf2628cd91",
+      "path": "calls.asymptotic_ai_deriv_positive[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 58,
+      "column": 25,
+      "isParam": null,
+      "current_type": "exp",
+      "allowed_types": [
+        "exp",
+        "expf",
+        "expl"
+      ]
+    },
+    {
+      "id": "E_3c31ea4746ed",
+      "path": "calls.asymptotic_ai_deriv_positive[3].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 65,
+      "column": 52,
+      "isParam": null,
+      "current_type": "pow",
+      "allowed_types": [
+        "pow",
+        "powf",
+        "powl"
+      ]
+    },
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 137,
+      "column": 31,
+      "isParam": null,
+      "current_type": "airy_ai_deriv_scaled",
+      "allowed_types": [
+        "airy_ai_deriv_scaled"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 146,
+      "column": 9,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_6e0515e49bdb",
+      "path": "global[0].type",
+      "scope": "global",
+      "entity_mode": "var_type",
+      "name": "ai_deriv_pos_large_coeffs",
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 23,
+      "column": null,
+      "isParam": null,
+      "current_type": "",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e38adde9bc60",
+      "path": "global[1].type",
+      "scope": "global",
+      "entity_mode": "var_type",
+      "name": "ai_deriv_neg_large_coeffs",
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 35,
+      "column": null,
+      "isParam": null,
+      "current_type": "",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_801b9e45034e",
+      "path": "local.airy_ai_deriv_scaled[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 98,
+      "column": 43,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_f945ec95470e",
+      "path": "local.airy_ai_deriv_scaled[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x2",
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 108,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_45cae3e4b0cf",
+      "path": "local.airy_ai_deriv_scaled[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x3",
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 109,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_dc4bd50b3257",
+      "path": "local.airy_ai_deriv_scaled[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "result",
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 113,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_5988a533f5ac",
+      "path": "local.airy_ai_deriv_scaled[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "scale",
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 120,
+      "column": 20,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_fd6449fea7e2",
+      "path": "local.airy_ai_deriv_scaled[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "scale",
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 124,
+      "column": 20,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_7f5146fee9f5",
+      "path": "local.airy_ai_deriv_scaled[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_906b095ce8a4",
+      "path": "local.asymptotic_ai_deriv_negative[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 71,
+      "column": 51,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_8efce843ec41",
+      "path": "local.asymptotic_ai_deriv_negative[10].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "term",
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 84,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ba3a0bcdac11",
+      "path": "local.asymptotic_ai_deriv_negative[11].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_9f90e8fc008c",
+      "path": "local.asymptotic_ai_deriv_negative[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "abs_x",
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 72,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_2579bff24056",
+      "path": "local.asymptotic_ai_deriv_negative[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "sqrt_abs_x",
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 73,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_f6e3a851d862",
+      "path": "local.asymptotic_ai_deriv_negative[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "z",
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 74,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ca08ee8283fb",
+      "path": "local.asymptotic_ai_deriv_negative[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "cos_term",
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 76,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_9800142c0a56",
+      "path": "local.asymptotic_ai_deriv_negative[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "sin_term",
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 77,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_4f84a4650ce2",
+      "path": "local.asymptotic_ai_deriv_negative[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "sqrt_sqrt_abs_x",
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 79,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_a38a58463b9e",
+      "path": "local.asymptotic_ai_deriv_negative[7].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "prefactor",
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 80,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_a229cb7ccb3f",
+      "path": "local.asymptotic_ai_deriv_negative[8].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "sum_cos",
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 83,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_45d5d3dc08af",
+      "path": "local.asymptotic_ai_deriv_negative[9].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "sum_sin",
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 83,
+      "column": 27,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_85f16939d08f",
+      "path": "local.asymptotic_ai_deriv_positive[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 55,
+      "column": 51,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ae84971f59f6",
+      "path": "local.asymptotic_ai_deriv_positive[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "z",
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 56,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_f9da19f3e3a0",
+      "path": "local.asymptotic_ai_deriv_positive[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "sqrt_x",
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 57,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_37250e2af8ff",
+      "path": "local.asymptotic_ai_deriv_positive[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "prefactor",
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 58,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_4977a1889cca",
+      "path": "local.asymptotic_ai_deriv_positive[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "sum",
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 60,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_1fcca58625cc",
+      "path": "local.asymptotic_ai_deriv_positive[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "term",
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 61,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_65b25600b4a1",
+      "path": "local.asymptotic_ai_deriv_positive[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 131,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "path": "local.main[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "result",
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 132,
+      "column": 15,
+      "isParam": false,
+      "current_type": "sf_result",
+      "allowed_types": [
+        "sf_result"
+      ]
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "path": "local.main[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "unscaled_val",
+      "file": "Mix-Airy_der_var_033.c",
+      "line": 137,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_2772014e0e62",
+      "path": "structs.sf_result[0].type",
+      "scope": "structs",
+      "entity_mode": "var_type",
+      "name": null,
+      "file": null,
+      "line": null,
+      "column": null,
+      "isParam": null,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_06d9b1fe544d",
+      "path": "structs.sf_result[1].type",
+      "scope": "structs",
+      "entity_mode": "var_type",
+      "name": null,
+      "file": null,
+      "line": null,
+      "column": null,
+      "isParam": null,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "calls": {
+    "main": [
+      {
+        "column": 5,
+        "file": "variant8_long_double_ref_3.c",
+        "line": 15,
+        "type": "printf"
+      }
+    ]
+  },
+  "global": null,
+  "local": {
+    "main": [
+      {
+        "column": 17,
+        "file": "variant8_long_double_ref_3.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 7,
+        "name": "x",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 17,
+        "file": "variant8_long_double_ref_3.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 8,
+        "name": "acc",
+        "range": [],
+        "type": "long double"
+      },
+      {
+        "column": 21,
+        "file": "variant8_long_double_ref_3.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 10,
+        "name": "fx",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 21,
+        "file": "variant8_long_double_ref_3.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 11,
+        "name": "fpx",
+        "range": [],
+        "type": "double"
+      }
+    ]
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-8"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n/* Variant 7: Kahan compensated sum over multiple h to reduce rounding. */\n\nstatic double f(double x) { return pow(x, 1.5); }\n\nstatic double deriv_multi(double x) {\n    double hs[] = {1e-2, 5e-3, 1e-3, 5e-4};\n    double sum = 0.0, c = 0.0;\n    for (int i = 0; i < 4; ++i) {\n        double h = hs[i];\n        double d = (f(x + h) - f(x - h)) / (2.0 * h);\n        double y = d - c;\n        double t = sum + y;\n        c = (t - sum) - y;\n        sum = t;\n    }\n    return sum / 4.0;\n}\n\nint main(void) {\n    double acc = 0.0;\n    for (int i = 0; i < 300000; ++i) {\n        double x = 0.2 + 0.0002 * (i % 1000);\n        acc += deriv_multi(x);\n    }\n    printf(\"%.13e\\n\", acc);\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_91ba58a376e9",
+      "kind": "call",
+      "func": "deriv_multi",
+      "symbol": "f",
+      "anchor": "double d = (f(x + h) - f(x - h)) / ("
+    },
+    {
+      "id": "E_f2b6a440814a",
+      "kind": "call",
+      "func": "deriv_multi",
+      "symbol": "f",
+      "anchor": "double d = (f(x + h) - f(x - h)) / (2.0 * h);"
+    },
+    {
+      "id": "E_80214ee1f91b",
+      "kind": "call",
+      "func": "f",
+      "symbol": "pow",
+      "anchor": "le f(double x) { return pow(x, 1.5); }"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "deriv_multi",
+      "anchor": "acc += deriv_multi(x);"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", acc);"
+    },
+    {
+      "id": "E_3df3d9d3a232",
+      "kind": "var",
+      "func": "deriv_multi",
+      "symbol": "x",
+      "anchor": "uble deriv_multi(double x) {"
+    },
+    {
+      "id": "E_62f72f9c9ba5",
+      "kind": "var",
+      "func": "deriv_multi",
+      "symbol": "hs",
+      "anchor": "double hs[] = {1e-2, 5e-3, 1e-3"
+    },
+    {
+      "id": "E_b82cfae8150c",
+      "kind": "var",
+      "func": "deriv_multi",
+      "symbol": "sum",
+      "anchor": "double sum = 0.0, c = 0.0;"
+    },
+    {
+      "id": "E_cb7565d1426d",
+      "kind": "var",
+      "func": "deriv_multi",
+      "symbol": "c",
+      "anchor": "double sum = 0.0, c = 0.0;"
+    },
+    {
+      "id": "E_62bb6914e107",
+      "kind": "var",
+      "func": "deriv_multi",
+      "symbol": "h",
+      "anchor": "double h = hs[i];"
+    },
+    {
+      "id": "E_47e20d14462f",
+      "kind": "var",
+      "func": "deriv_multi",
+      "symbol": "d",
+      "anchor": "double d = (f(x + h) - f(x - h)"
+    },
+    {
+      "id": "E_b8d3fbafac4f",
+      "kind": "var",
+      "func": "deriv_multi",
+      "symbol": "y",
+      "anchor": "double y = d - c;"
+    },
+    {
+      "id": "E_506a6ca6cdb7",
+      "kind": "var",
+      "func": "deriv_multi",
+      "symbol": "t",
+      "anchor": "double t = sum + y;"
+    },
+    {
+      "id": "E_5c54bf1ff85b",
+      "kind": "var",
+      "func": "deriv_multi",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_c750221853d6",
+      "kind": "var",
+      "func": "f",
+      "symbol": "x",
+      "anchor": "static double f(double x) { return pow(x, 1.5);"
+    },
+    {
+      "id": "E_71dbfaaeac15",
+      "kind": "var",
+      "func": "f",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "acc",
+      "anchor": "double acc = 0.0;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "x",
+      "anchor": "double x = 0.2 + 0.0002 * (i %"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

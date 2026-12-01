@@ -1,0 +1,151 @@
+{
+  "calls": {
+    "fun_float": [
+      {
+        "column": 12,
+        "file": "Mix-Simpsons_var_035.c",
+        "line": 10,
+        "type": "sinf"
+      }
+    ],
+    "main": [
+      {
+        "column": 22,
+        "file": "Mix-Simpsons_var_035.c",
+        "line": 28,
+        "type": "fun_float"
+      },
+      {
+        "column": 33,
+        "file": "Mix-Simpsons_var_035.c",
+        "line": 33,
+        "type": "fun_float"
+      },
+      {
+        "column": 33,
+        "file": "Mix-Simpsons_var_035.c",
+        "line": 36,
+        "type": "fun_float"
+      },
+      {
+        "column": 23,
+        "file": "Mix-Simpsons_var_035.c",
+        "line": 40,
+        "type": "fun_float"
+      },
+      {
+        "column": 5,
+        "file": "Mix-Simpsons_var_035.c",
+        "line": 44,
+        "type": "printf"
+      }
+    ]
+  },
+  "global": null,
+  "local": {
+    "fun_float": [
+      {
+        "column": 25,
+        "file": "Mix-Simpsons_var_035.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 7,
+        "name": "x",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 18,
+        "file": "Mix-Simpsons_var_035.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 9,
+        "name": "pi",
+        "range": [],
+        "type": "const float"
+      },
+      {
+        "column": 0,
+        "file": "Mix-Simpsons_var_035.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 0,
+        "name": "ret.",
+        "range": [],
+        "type": "float"
+      }
+    ],
+    "main": [
+      {
+        "column": 27,
+        "file": "Mix-Simpsons_var_035.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 13,
+        "name": "argv",
+        "range": [],
+        "type": "char**"
+      },
+      {
+        "column": 12,
+        "file": "Mix-Simpsons_var_035.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 17,
+        "name": "a",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 15,
+        "file": "Mix-Simpsons_var_035.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 17,
+        "name": "b",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 18,
+        "file": "Mix-Simpsons_var_035.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 17,
+        "name": "h",
+        "range": [],
+        "type": "float"
+      },
+      {
+        "column": 21,
+        "file": "Mix-Simpsons_var_035.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 17,
+        "name": "s1",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 25,
+        "file": "Mix-Simpsons_var_035.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 17,
+        "name": "x",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "Mix-Simpsons_var_035.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 18,
+        "name": "fuzz",
+        "range": [],
+        "type": "double"
+      }
+    ]
+  }
+}

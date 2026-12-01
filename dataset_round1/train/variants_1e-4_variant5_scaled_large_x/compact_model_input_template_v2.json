@@ -1,0 +1,100 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-4"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n/* Variant 5: Scaled Ai' for large positive x to avoid underflow, returns Ai'(x)*exp(2/3 x^{3/2}). */\n\nstatic double airy_ai_prime_scaled(double x) {\n    double t = sqrt(x);\n    double pre = -pow(x, 0.25) / (2.0 * sqrt(M_PI));\n    /* Scaled result: Ai'(x)*exp(2/3 x^{3/2}) */\n    return pre;\n}\n\nint main(void) {\n    double acc = 0.0;\n    for (int i = 1; i <= 1000000; ++i) {\n        double x = 5.0 + 0.00001 * (i % 10000);\n        acc += airy_ai_prime_scaled(x);\n    }\n    printf(\"%.13e\\n\", acc);\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_81ad1c0d0ead",
+      "kind": "call",
+      "func": "airy_ai_prime_scaled",
+      "symbol": "sqrt",
+      "anchor": "double t = sqrt(x);"
+    },
+    {
+      "id": "E_0c673ae2ce2a",
+      "kind": "call",
+      "func": "airy_ai_prime_scaled",
+      "symbol": "pow",
+      "anchor": "double pre = -pow(x, 0.25) / (2.0 * sq"
+    },
+    {
+      "id": "E_03d29ad0cba0",
+      "kind": "call",
+      "func": "airy_ai_prime_scaled",
+      "symbol": "sqrt",
+      "anchor": "-pow(x, 0.25) / (2.0 * sqrt(M_PI));"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "airy_ai_prime_scaled",
+      "anchor": "acc += airy_ai_prime_scaled(x);"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", acc);"
+    },
+    {
+      "id": "E_3fb8f5192cdf",
+      "kind": "var",
+      "func": "airy_ai_prime_scaled",
+      "symbol": "x",
+      "anchor": "_ai_prime_scaled(double x) {"
+    },
+    {
+      "id": "E_f17feb6feb08",
+      "kind": "var",
+      "func": "airy_ai_prime_scaled",
+      "symbol": "t",
+      "anchor": "double t = sqrt(x);"
+    },
+    {
+      "id": "E_4da97cf4abde",
+      "kind": "var",
+      "func": "airy_ai_prime_scaled",
+      "symbol": "pre",
+      "anchor": "double pre = -pow(x, 0.25) / (2"
+    },
+    {
+      "id": "E_0cf347c4eb1a",
+      "kind": "var",
+      "func": "airy_ai_prime_scaled",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "acc",
+      "anchor": "double acc = 0.0;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "x",
+      "anchor": "double x = 5.0 + 0.00001 * (i %"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

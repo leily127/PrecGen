@@ -1,0 +1,375 @@
+{
+    "calls": {
+        "init_array": [
+            {
+                "column": 34,
+                "file": "gauss_complete_pivoting.c",
+                "line": 21,
+                "type": "calloc"
+            },
+            {
+                "column": 3,
+                "file": "gauss_complete_pivoting.c",
+                "line": 27,
+                "type": "free"
+            }
+        ],
+        "kernel_ludcmp": [
+            {
+                "column": 22,
+                "file": "gauss_complete_pivoting.c",
+                "line": 46,
+                "type": "malloc"
+            },
+            {
+                "column": 3,
+                "file": "gauss_complete_pivoting.c",
+                "line": 89,
+                "type": "free"
+            }
+        ],
+        "main": [
+            {
+                "column": 34,
+                "file": "gauss_complete_pivoting.c",
+                "line": 94,
+                "type": "calloc"
+            },
+            {
+                "column": 34,
+                "file": "gauss_complete_pivoting.c",
+                "line": 95,
+                "type": "calloc"
+            },
+            {
+                "column": 34,
+                "file": "gauss_complete_pivoting.c",
+                "line": 96,
+                "type": "calloc"
+            },
+            {
+                "column": 34,
+                "file": "gauss_complete_pivoting.c",
+                "line": 97,
+                "type": "calloc"
+            },
+            {
+                "column": 3,
+                "file": "gauss_complete_pivoting.c",
+                "line": 98,
+                "type": "init_array"
+            },
+            {
+                "column": 3,
+                "file": "gauss_complete_pivoting.c",
+                "line": 99,
+                "type": "kernel_ludcmp"
+            },
+            {
+                "column": 3,
+                "file": "gauss_complete_pivoting.c",
+                "line": 100,
+                "type": "print_array"
+            },
+            {
+                "column": 3,
+                "file": "gauss_complete_pivoting.c",
+                "line": 101,
+                "type": "free"
+            },
+            {
+                "column": 19,
+                "file": "gauss_complete_pivoting.c",
+                "line": 101,
+                "type": "free"
+            },
+            {
+                "column": 35,
+                "file": "gauss_complete_pivoting.c",
+                "line": 101,
+                "type": "free"
+            },
+            {
+                "column": 51,
+                "file": "gauss_complete_pivoting.c",
+                "line": 101,
+                "type": "free"
+            }
+        ],
+        "print_array": [
+            {
+                "column": 22,
+                "file": "gauss_complete_pivoting.c",
+                "line": 41,
+                "type": "sqrt"
+            },
+            {
+                "column": 3,
+                "file": "gauss_complete_pivoting.c",
+                "line": 41,
+                "type": "printf"
+            }
+        ]
+    },
+    "global": null,
+    "local": {
+        "init_array": [
+            {
+                "column": 45,
+                "file": "gauss_complete_pivoting.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 9,
+                "name": "A",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 61,
+                "file": "gauss_complete_pivoting.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 9,
+                "name": "b",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 77,
+                "file": "gauss_complete_pivoting.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 9,
+                "name": "x",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 93,
+                "file": "gauss_complete_pivoting.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 9,
+                "name": "y",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 15,
+                "file": "gauss_complete_pivoting.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 11,
+                "name": "fn",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "gauss_complete_pivoting.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 21,
+                "name": "B",
+                "range": [],
+                "type": "double*"
+            }
+        ],
+        "kernel_ludcmp": [
+            {
+                "column": 47,
+                "file": "gauss_complete_pivoting.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 44,
+                "name": "A",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 63,
+                "file": "gauss_complete_pivoting.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 44,
+                "name": "b",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 79,
+                "file": "gauss_complete_pivoting.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 44,
+                "name": "x",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 95,
+                "file": "gauss_complete_pivoting.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 44,
+                "name": "y",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 17,
+                "file": "gauss_complete_pivoting.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 51,
+                "name": "max_val",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 21,
+                "file": "gauss_complete_pivoting.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 62,
+                "name": "tmp",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 19,
+                "file": "gauss_complete_pivoting.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 66,
+                "name": "tmp_b",
+                "range": [],
+                "type": "float"
+            },
+            {
+                "column": 21,
+                "file": "gauss_complete_pivoting.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 70,
+                "name": "tmp",
+                "range": [],
+                "type": "float"
+            },
+            {
+                "column": 19,
+                "file": "gauss_complete_pivoting.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 77,
+                "name": "factor",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 17,
+                "file": "gauss_complete_pivoting.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 84,
+                "name": "sum",
+                "range": [],
+                "type": "double"
+            }
+        ],
+        "main": [
+            {
+                "column": 16,
+                "file": "gauss_complete_pivoting.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 94,
+                "name": "A",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 16,
+                "file": "gauss_complete_pivoting.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 95,
+                "name": "b",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 16,
+                "file": "gauss_complete_pivoting.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 96,
+                "name": "x",
+                "range": [],
+                "type": "long double*"
+            },
+            {
+                "column": 16,
+                "file": "gauss_complete_pivoting.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 97,
+                "name": "y",
+                "range": [],
+                "type": "long double*"
+            }
+        ],
+        "print_array": [
+            {
+                "column": 45,
+                "file": "gauss_complete_pivoting.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 30,
+                "name": "x",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 15,
+                "file": "gauss_complete_pivoting.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 32,
+                "name": "sumsq",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 15,
+                "file": "gauss_complete_pivoting.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 33,
+                "name": "count",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 15,
+                "file": "gauss_complete_pivoting.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 34,
+                "name": "maxabs",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 17,
+                "file": "gauss_complete_pivoting.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 36,
+                "name": "v",
+                "range": [],
+                "type": "double"
+            }
+        ]
+    }
+}

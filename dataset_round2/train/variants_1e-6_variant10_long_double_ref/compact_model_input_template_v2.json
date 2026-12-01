@@ -1,0 +1,79 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-6"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n/* Variant 10: long double reference for y*exp(x). */\n\nstatic long double expmult_ld(long double x, long double y) {\n    return y * expl(x);\n}\n\nint main(void) {\n    long double acc = 0.0L;\n    for (int i = 0; i < 200000; ++i) {\n        long double x = -1.0L + 0.00001L * (i % 100000);\n        acc += expmult_ld(x, 2.0L);\n    }\n    printf(\"%.13Le\\n\", acc);\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_8a5cb9dc335f",
+      "kind": "call",
+      "func": "expmult_ld",
+      "symbol": "expl",
+      "anchor": "return y * expl(x);"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "expmult_ld",
+      "anchor": "acc += expmult_ld(x, 2.0L);"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13Le\\n\", acc);"
+    },
+    {
+      "id": "E_d0464c248cbb",
+      "kind": "var",
+      "func": "expmult_ld",
+      "symbol": "x",
+      "anchor": "expmult_ld(long double x, long double y) {"
+    },
+    {
+      "id": "E_e4efb229a2e8",
+      "kind": "var",
+      "func": "expmult_ld",
+      "symbol": "y",
+      "anchor": "g double x, long double y) {"
+    },
+    {
+      "id": "E_25644ab873cb",
+      "kind": "var",
+      "func": "expmult_ld",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "acc",
+      "anchor": "long double acc = 0.0L;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "x",
+      "anchor": "long double x = -1.0L + 0.00001L * ("
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

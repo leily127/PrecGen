@@ -1,0 +1,196 @@
+{
+    "calls": {
+        "init_array": [
+            {
+                "column": 34,
+                "file": "Ilu.c",
+                "line": 45,
+                "type": "calloc"
+            },
+            {
+                "column": 3,
+                "file": "Ilu.c",
+                "line": 56,
+                "type": "free"
+            }
+        ],
+        "kernel_lu": null,
+        "main": [
+            {
+                "column": 34,
+                "file": "Ilu.c",
+                "line": 140,
+                "type": "calloc"
+            },
+            {
+                "column": 3,
+                "file": "Ilu.c",
+                "line": 143,
+                "type": "init_array"
+            },
+            {
+                "column": 3,
+                "file": "Ilu.c",
+                "line": 146,
+                "type": "kernel_lu"
+            },
+            {
+                "column": 3,
+                "file": "Ilu.c",
+                "line": 150,
+                "type": "print_array"
+            },
+            {
+                "column": 3,
+                "file": "Ilu.c",
+                "line": 153,
+                "type": "free"
+            }
+        ],
+        "print_array": [
+            {
+                "column": 22,
+                "file": "Ilu.c",
+                "line": 80,
+                "type": "sqrtf"
+            },
+            {
+                "column": 3,
+                "file": "Ilu.c",
+                "line": 80,
+                "type": "printf"
+            }
+        ]
+    },
+    "global": null,
+    "local": {
+        "init_array": [
+            {
+                "column": 17,
+                "file": "Ilu.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 28,
+                "name": "A",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 16,
+                "file": "Ilu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 45,
+                "name": "B",
+                "range": [],
+                "type": "double*"
+            }
+        ],
+        "kernel_lu": [
+            {
+                "column": 17,
+                "file": "Ilu.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 86,
+                "name": "A",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 15,
+                "file": "Ilu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 90,
+                "name": "tau",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 20,
+                "file": "Ilu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 96,
+                "name": "l_val",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 20,
+                "file": "Ilu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 115,
+                "name": "u_val",
+                "range": [],
+                "type": "double"
+            }
+        ],
+        "main": [
+            {
+                "column": 16,
+                "file": "Ilu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 140,
+                "name": "A",
+                "range": [],
+                "type": "long double*"
+            }
+        ],
+        "print_array": [
+            {
+                "column": 17,
+                "file": "Ilu.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 63,
+                "name": "A",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 15,
+                "file": "Ilu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 67,
+                "name": "sumsq",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 15,
+                "file": "Ilu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 68,
+                "name": "count",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 15,
+                "file": "Ilu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 69,
+                "name": "diag_abs",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 23,
+                "file": "Ilu.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 75,
+                "name": "v",
+                "range": [],
+                "type": "float"
+            }
+        ]
+    }
+}

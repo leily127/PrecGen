@@ -1,0 +1,613 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260329/dataset_round1/train/qwen_1e-6_Mix-Airy_der_var_028/base_config.json",
+  "entity_count": 33,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_c7b7b502d17f",
+      "path": "calls.airy_prime_scaled_asymptotic[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Airy_der_var_028.c",
+      "line": 41,
+      "column": 21,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_ef0553df7684",
+      "path": "calls.gsl_sf_airy_Ai_deriv_scaled_e[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Airy_der_var_028.c",
+      "line": 79,
+      "column": 27,
+      "isParam": null,
+      "current_type": "ai_prime_poly_small",
+      "allowed_types": [
+        "ai_prime_poly_small"
+      ]
+    },
+    {
+      "id": "E_7446b360b463",
+      "path": "calls.gsl_sf_airy_Ai_deriv_scaled_e[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Airy_der_var_028.c",
+      "line": 83,
+      "column": 49,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_58788f928af6",
+      "path": "calls.gsl_sf_airy_Ai_deriv_scaled_e[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Airy_der_var_028.c",
+      "line": 83,
+      "column": 35,
+      "isParam": null,
+      "current_type": "exp",
+      "allowed_types": [
+        "exp",
+        "expf",
+        "expl"
+      ]
+    },
+    {
+      "id": "E_e2269da7f644",
+      "path": "calls.gsl_sf_airy_Ai_deriv_scaled_e[3].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Airy_der_var_028.c",
+      "line": 94,
+      "column": 16,
+      "isParam": null,
+      "current_type": "airy_prime_scaled_asymptotic",
+      "allowed_types": [
+        "airy_prime_scaled_asymptotic"
+      ]
+    },
+    {
+      "id": "E_435e58edb397",
+      "path": "calls.gsl_sf_airy_Ai_deriv_scaled_e[4].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Airy_der_var_028.c",
+      "line": 100,
+      "column": 29,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_acac45bd1585",
+      "path": "calls.gsl_sf_airy_Ai_deriv_scaled_e[5].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Airy_der_var_028.c",
+      "line": 105,
+      "column": 27,
+      "isParam": null,
+      "current_type": "cos",
+      "allowed_types": [
+        "cos",
+        "cosf",
+        "cosl"
+      ]
+    },
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Airy_der_var_028.c",
+      "line": 120,
+      "column": 18,
+      "isParam": null,
+      "current_type": "gsl_sf_airy_Ai_deriv_scaled_e",
+      "allowed_types": [
+        "gsl_sf_airy_Ai_deriv_scaled_e"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Airy_der_var_028.c",
+      "line": 124,
+      "column": 9,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_6e0515e49bdb",
+      "path": "global[0].type",
+      "scope": "global",
+      "entity_mode": "var_type",
+      "name": "ai_prime_asympt_coeff",
+      "file": "Mix-Airy_der_var_028.c",
+      "line": 24,
+      "column": null,
+      "isParam": null,
+      "current_type": "double[10]",
+      "allowed_types": [
+        "__fp16[10]",
+        "float[10]",
+        "double[10]",
+        "long double[10]",
+        "double-double[10]"
+      ]
+    },
+    {
+      "id": "E_60301dda4f68",
+      "path": "local.ai_prime_poly_small[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "Mix-Airy_der_var_028.c",
+      "line": 61,
+      "column": 42,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_70f38ee8698b",
+      "path": "local.ai_prime_poly_small[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x2",
+      "file": "Mix-Airy_der_var_028.c",
+      "line": 72,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_0fa0159eb138",
+      "path": "local.ai_prime_poly_small[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "Mix-Airy_der_var_028.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_a03a07777207",
+      "path": "local.airy_prime_scaled_asymptotic[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "Mix-Airy_der_var_028.c",
+      "line": 38,
+      "column": 48,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_cd075462e028",
+      "path": "local.airy_prime_scaled_asymptotic[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "result",
+      "file": "Mix-Airy_der_var_028.c",
+      "line": 38,
+      "column": 62,
+      "isParam": true,
+      "current_type": "sf_result*",
+      "allowed_types": [
+        "sf_result*"
+      ]
+    },
+    {
+      "id": "E_f16562ea183b",
+      "path": "local.airy_prime_scaled_asymptotic[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "sqrt_x",
+      "file": "Mix-Airy_der_var_028.c",
+      "line": 41,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_901e0f0b832c",
+      "path": "local.airy_prime_scaled_asymptotic[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "arg",
+      "file": "Mix-Airy_der_var_028.c",
+      "line": 42,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_927af262a02f",
+      "path": "local.airy_prime_scaled_asymptotic[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "factor",
+      "file": "Mix-Airy_der_var_028.c",
+      "line": 43,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_6f209976e11b",
+      "path": "local.airy_prime_scaled_asymptotic[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "series_sum",
+      "file": "Mix-Airy_der_var_028.c",
+      "line": 46,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_3d49fcc8fbfd",
+      "path": "local.airy_prime_scaled_asymptotic[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "term",
+      "file": "Mix-Airy_der_var_028.c",
+      "line": 47,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_dacb9b226869",
+      "path": "local.gsl_sf_airy_Ai_deriv_scaled_e[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "Mix-Airy_der_var_028.c",
+      "line": 76,
+      "column": 42,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_06782d0f0dc9",
+      "path": "local.gsl_sf_airy_Ai_deriv_scaled_e[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "result",
+      "file": "Mix-Airy_der_var_028.c",
+      "line": 76,
+      "column": 56,
+      "isParam": true,
+      "current_type": "sf_result*",
+      "allowed_types": [
+        "sf_result*"
+      ]
+    },
+    {
+      "id": "E_34bfb07c2aea",
+      "path": "local.gsl_sf_airy_Ai_deriv_scaled_e[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "poly_val",
+      "file": "Mix-Airy_der_var_028.c",
+      "line": 79,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_a2e18a9b5f06",
+      "path": "local.gsl_sf_airy_Ai_deriv_scaled_e[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "scale_factor",
+      "file": "Mix-Airy_der_var_028.c",
+      "line": 83,
+      "column": 20,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_c25761ca1d06",
+      "path": "local.gsl_sf_airy_Ai_deriv_scaled_e[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "abs_x",
+      "file": "Mix-Airy_der_var_028.c",
+      "line": 99,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_6a03410e92ac",
+      "path": "local.gsl_sf_airy_Ai_deriv_scaled_e[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "sqrt_abs_x",
+      "file": "Mix-Airy_der_var_028.c",
+      "line": 100,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_b3ae58340422",
+      "path": "local.gsl_sf_airy_Ai_deriv_scaled_e[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "arg",
+      "file": "Mix-Airy_der_var_028.c",
+      "line": 101,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_9c1ef27a5b95",
+      "path": "local.gsl_sf_airy_Ai_deriv_scaled_e[7].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "factor",
+      "file": "Mix-Airy_der_var_028.c",
+      "line": 104,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_a044ba6ec093",
+      "path": "local.gsl_sf_airy_Ai_deriv_scaled_e[8].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "cos_term",
+      "file": "Mix-Airy_der_var_028.c",
+      "line": 105,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "Mix-Airy_der_var_028.c",
+      "line": 114,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "path": "local.main[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "result",
+      "file": "Mix-Airy_der_var_028.c",
+      "line": 115,
+      "column": 15,
+      "isParam": false,
+      "current_type": "sf_result",
+      "allowed_types": [
+        "sf_result"
+      ]
+    },
+    {
+      "id": "E_2772014e0e62",
+      "path": "structs.sf_result[0].type",
+      "scope": "structs",
+      "entity_mode": "var_type",
+      "name": null,
+      "file": null,
+      "line": null,
+      "column": null,
+      "isParam": null,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_06d9b1fe544d",
+      "path": "structs.sf_result[1].type",
+      "scope": "structs",
+      "entity_mode": "var_type",
+      "name": null,
+      "file": null,
+      "line": null,
+      "column": null,
+      "isParam": null,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    }
+  ]
+}

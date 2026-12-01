@@ -1,0 +1,332 @@
+{
+    "calls": {
+        "init_array": [
+            {
+                "column": 34,
+                "file": "sor_iteration.c",
+                "line": 21,
+                "type": "calloc"
+            },
+            {
+                "column": 3,
+                "file": "sor_iteration.c",
+                "line": 27,
+                "type": "free"
+            }
+        ],
+        "kernel_ludcmp": null,
+        "main": [
+            {
+                "column": 34,
+                "file": "sor_iteration.c",
+                "line": 62,
+                "type": "calloc"
+            },
+            {
+                "column": 34,
+                "file": "sor_iteration.c",
+                "line": 63,
+                "type": "calloc"
+            },
+            {
+                "column": 34,
+                "file": "sor_iteration.c",
+                "line": 64,
+                "type": "calloc"
+            },
+            {
+                "column": 34,
+                "file": "sor_iteration.c",
+                "line": 65,
+                "type": "calloc"
+            },
+            {
+                "column": 3,
+                "file": "sor_iteration.c",
+                "line": 66,
+                "type": "init_array"
+            },
+            {
+                "column": 3,
+                "file": "sor_iteration.c",
+                "line": 67,
+                "type": "kernel_ludcmp"
+            },
+            {
+                "column": 3,
+                "file": "sor_iteration.c",
+                "line": 68,
+                "type": "print_array"
+            },
+            {
+                "column": 3,
+                "file": "sor_iteration.c",
+                "line": 69,
+                "type": "free"
+            },
+            {
+                "column": 19,
+                "file": "sor_iteration.c",
+                "line": 69,
+                "type": "free"
+            },
+            {
+                "column": 35,
+                "file": "sor_iteration.c",
+                "line": 69,
+                "type": "free"
+            },
+            {
+                "column": 51,
+                "file": "sor_iteration.c",
+                "line": 69,
+                "type": "free"
+            }
+        ],
+        "print_array": [
+            {
+                "column": 22,
+                "file": "sor_iteration.c",
+                "line": 41,
+                "type": "sqrtf"
+            },
+            {
+                "column": 3,
+                "file": "sor_iteration.c",
+                "line": 41,
+                "type": "printf"
+            }
+        ]
+    },
+    "global": null,
+    "local": {
+        "init_array": [
+            {
+                "column": 45,
+                "file": "sor_iteration.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 9,
+                "name": "A",
+                "range": [],
+                "type": "float*"
+            },
+            {
+                "column": 61,
+                "file": "sor_iteration.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 9,
+                "name": "b",
+                "range": [],
+                "type": "float*"
+            },
+            {
+                "column": 77,
+                "file": "sor_iteration.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 9,
+                "name": "x",
+                "range": [],
+                "type": "float*"
+            },
+            {
+                "column": 93,
+                "file": "sor_iteration.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 9,
+                "name": "y",
+                "range": [],
+                "type": "long double*"
+            },
+            {
+                "column": 15,
+                "file": "sor_iteration.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 11,
+                "name": "fn",
+                "range": [],
+                "type": "float"
+            },
+            {
+                "column": 16,
+                "file": "sor_iteration.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 21,
+                "name": "B",
+                "range": [],
+                "type": "float*"
+            }
+        ],
+        "kernel_ludcmp": [
+            {
+                "column": 47,
+                "file": "sor_iteration.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 44,
+                "name": "A",
+                "range": [],
+                "type": "float*"
+            },
+            {
+                "column": 63,
+                "file": "sor_iteration.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 44,
+                "name": "b",
+                "range": [],
+                "type": "float*"
+            },
+            {
+                "column": 79,
+                "file": "sor_iteration.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 44,
+                "name": "x",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 95,
+                "file": "sor_iteration.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 44,
+                "name": "y",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 15,
+                "file": "sor_iteration.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 46,
+                "name": "omega",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 19,
+                "file": "sor_iteration.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 50,
+                "name": "sum",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 19,
+                "file": "sor_iteration.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 54,
+                "name": "x_gs",
+                "range": [],
+                "type": "double"
+            }
+        ],
+        "main": [
+            {
+                "column": 16,
+                "file": "sor_iteration.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 62,
+                "name": "A",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 16,
+                "file": "sor_iteration.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 63,
+                "name": "b",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 16,
+                "file": "sor_iteration.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 64,
+                "name": "x",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 16,
+                "file": "sor_iteration.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 65,
+                "name": "y",
+                "range": [],
+                "type": "double*"
+            }
+        ],
+        "print_array": [
+            {
+                "column": 45,
+                "file": "sor_iteration.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 30,
+                "name": "x",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 15,
+                "file": "sor_iteration.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 32,
+                "name": "sumsq",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 15,
+                "file": "sor_iteration.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 33,
+                "name": "count",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 15,
+                "file": "sor_iteration.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 34,
+                "name": "maxabs",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 17,
+                "file": "sor_iteration.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 36,
+                "name": "v",
+                "range": [],
+                "type": "double"
+            }
+        ]
+    }
+}

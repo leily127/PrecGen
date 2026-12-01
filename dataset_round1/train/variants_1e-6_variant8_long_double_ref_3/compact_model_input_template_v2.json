@@ -1,0 +1,58 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-6"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n/* Variant 8: long double Newton reference. */\n\nint main(void) {\n    long double x = 2.0L;\n    long double acc = 0.0L;\n    for (int i = 0; i < 50000; ++i) {\n        long double fx = x*x*x - 2.0L*x - 5.0L;\n        long double fpx = 3.0L*x*x - 2.0L;\n        x -= fx / fpx;\n        acc += x;\n    }\n    printf(\"%.13Le\\n\", acc);\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13Le\\n\", acc);"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "x",
+      "anchor": "long double x = 2.0L;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "acc",
+      "anchor": "long double acc = 0.0L;"
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "kind": "var",
+      "func": "main",
+      "symbol": "fx",
+      "anchor": "long double fx = x*x*x - 2.0L*x - 5."
+    },
+    {
+      "id": "E_f45078fb94f0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "fpx",
+      "anchor": "long double fpx = 3.0L*x*x - 2.0L;"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

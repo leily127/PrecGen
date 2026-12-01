@@ -1,0 +1,109 @@
+{
+    "calls": {
+        "main": [
+            {
+                "column": 18,
+                "file": "Mix-Exp_var_029.c",
+                "line": 28,
+                "type": "mixed_exp_mult"
+            },
+            {
+                "column": 5,
+                "file": "Mix-Exp_var_029.c",
+                "line": 31,
+                "type": "printf"
+            }
+        ],
+        "mixed_exp_mult": [
+            {
+                "column": 24,
+                "file": "Mix-Exp_var_029.c",
+                "line": 9,
+                "type": "exp"
+            },
+            {
+                "column": 25,
+                "file": "Mix-Exp_var_029.c",
+                "line": 13,
+                "type": "exp"
+            }
+        ]
+    },
+    "global": null,
+    "local": {
+        "main": [
+            {
+                "column": 12,
+                "file": "Mix-Exp_var_029.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 21,
+                "name": "x",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Exp_var_029.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 22,
+                "name": "y",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Exp_var_029.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 25,
+                "name": "result",
+                "range": [],
+                "type": "double"
+            }
+        ],
+        "mixed_exp_mult": [
+            {
+                "column": 36,
+                "file": "Mix-Exp_var_029.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 7,
+                "name": "x",
+                "range": [],
+                "type": "const double"
+            },
+            {
+                "column": 52,
+                "file": "Mix-Exp_var_029.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 7,
+                "name": "y",
+                "range": [],
+                "type": "const double"
+            },
+            {
+                "column": 12,
+                "file": "Mix-Exp_var_029.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 9,
+                "name": "ex",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 0,
+                "file": "Mix-Exp_var_029.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 0,
+                "name": "ret.",
+                "range": [],
+                "type": "double"
+            }
+        ]
+    }
+}

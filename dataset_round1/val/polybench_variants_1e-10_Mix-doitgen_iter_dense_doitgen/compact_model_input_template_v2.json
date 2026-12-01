@@ -1,0 +1,191 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-10"
+  },
+  "source_code": "/* Auto-generated variant from Mix-doitgen: iter_dense */\n/**\n * This version is stamped on May 10, 2016\n *\n * Contact:\n *   Louis-Noel Pouchet <pouchet.ohio-state.edu>\n *   Tomofumi Yuki <tomofumi.yuki.fr>\n *\n * Web address: http://polybench.sourceforge.net\n */\n/* doitgen.c: this file is part of PolyBench/C */\n\n#include <stdio.h>\n#include <unistd.h>\n#include <string.h>\n#include <math.h>\n#include <stdlib.h>\n\n/* Include polybench common header. */\n/* Include benchmark-specific header. */\n/* Fixed dataset sizes (LARGE_DATASET). */\nstatic const int NQ = 140;\nstatic const int NR = 150;\nstatic const int NP = 160;\n/* Begin inlined benchmark parameters */\n/* End inlined benchmark parameters */\n\n/* Array initialization. */\nstatic\nvoid init_array(int nr,\n\t\t int nq,\n\t\t int np,\n\t\t double *A,\n\t\t double *C4)\n{\n  int i, j, k;\n\n  for (i = 0; i < nr; i++)\n    for (j = 0; j < nq; j++)\n      for (k = 0; k < np; k++)\n\tA[(((((size_t)(i)) * (nq) + (j))) * (np) + (k))]= (double) ((i*j + k)%np) / np;\n  for (i = 0; i < np; i++)\n    for (j = 0; j < np; j++)\n      C4[(((size_t)(i)) * (np) + (j))]= (double) (i*j % np) / np;\n}\n\n/* DCE code. Must scan the entire live-out data.\n   Can be used also to check the correctness of the output. */\nstatic\nvoid print_array(int nr,\n\t\t int nq,\n\t\t int np,\n\t\t double *A)\n\n{\n  int i, j, k;\n  long double sumsq = 0.0L;\n  long double sumabs = 0.0L;\n  long double count = 0.0L;\n  for (i = 0; i < nr; i++)\n    for (j = 0; j < nq; j++)\n      for (k = 0; k < np; k++)\n        {\n          long double v = (long double)A[(((size_t)(i)) * (nq) * (np) + ((size_t)(j)) * (np) + (k))];\n          sumsq += v * v;\n          sumabs += fabsl(v);\n          count += 1.0L;\n        }\n  printf(\"%.21Lg\\n\", sqrtl(sumsq / count) / (sumabs / count + 1.0e-18L));\n}\n\n/* Main computational kernel. The whole function will be timed,\n   including the call and return. */\nvoid kernel_doitgen(int nr,\n\t\t int nq,\n\t\t int np,\n\t\t double *A,\n\t\t double *C4,\n\t\t double *sum)\n{\n  int r, q, p, s;\n  for (r = 0; r < nr; r++)\n    for (q = 0; q < nq; q++)  {\n      for (p = 0; p < np; p++)  {\n\tsum[p] = 0.0;\n\tfor (s = 0; s < np; s++)\n\t  sum[p] += A[(((((size_t)(r)) * (nq) + (q))) * (np) + (s))]* C4[(((size_t)(s)) * (np) + (p))];\n      }\n      for (p = 0; p < np; p++)\n\tA[(((((size_t)(r)) * (nq) + (q))) * (np) + (p))]= sum[p];\n    }\n}\n\nint main(void)\n{\n  /* Retrieve problem size. */\n  int nr = NR;\n  int nq = NQ;\n  int np = NP;\n\n  /* Variable declaration/allocation. */\n  double *A = (double*)calloc((size_t)(nr) * (nq) * (np), sizeof(double));\n  double *sum = (double*)calloc((size_t)(np), sizeof(double));\n  double *C4 = (double*)calloc((size_t)(np) * (np), sizeof(double));\n\n  /* Initialize array(s). */\n  init_array (nr, nq, np,\n\t      A,\n\t      C4);\n\n  /* Run kernel. */\n  kernel_doitgen (nr, nq, np,\n\t\t  A,\n\t\t  C4,\n\t\t  sum);\n\n  /* Prevent dead-code elimination. All live-out data must be printed\n     by the function call in argument. */\n  print_array(nr, nq, np,  A);\n\n  /* Be clean. */\n  free((void*)A);\n  free((void*)sum);\n  free((void*)C4);\n\n  return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "calloc",
+      "anchor": "double *A = (double*)calloc((size_t)(nr) * (n"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "calloc",
+      "anchor": "double *sum = (double*)calloc((size_t)(np), siz"
+    },
+    {
+      "id": "E_7d93576ef17b",
+      "kind": "call",
+      "func": "main",
+      "symbol": "calloc",
+      "anchor": "double *C4 = (double*)calloc((size_t)(np) * (n"
+    },
+    {
+      "id": "E_ae40a4668715",
+      "kind": "call",
+      "func": "main",
+      "symbol": "init_array",
+      "anchor": "init_array (nr, nq, np,"
+    },
+    {
+      "id": "E_981b54fc45b6",
+      "kind": "call",
+      "func": "main",
+      "symbol": "kernel_doitgen",
+      "anchor": "kernel_doitgen (nr, nq,"
+    },
+    {
+      "id": "E_1819a91568b4",
+      "kind": "call",
+      "func": "main",
+      "symbol": "print_array",
+      "anchor": "print_array(nr, nq, np,"
+    },
+    {
+      "id": "E_58a7817805af",
+      "kind": "call",
+      "func": "main",
+      "symbol": "free",
+      "anchor": "free((void*)A);"
+    },
+    {
+      "id": "E_fcaf91e7e5be",
+      "kind": "call",
+      "func": "main",
+      "symbol": "free",
+      "anchor": "free((void*)sum);"
+    },
+    {
+      "id": "E_b9d567e6767e",
+      "kind": "call",
+      "func": "main",
+      "symbol": "free",
+      "anchor": "free((void*)C4);"
+    },
+    {
+      "id": "E_01db4b0341a3",
+      "kind": "call",
+      "func": "print_array",
+      "symbol": "sqrtl",
+      "anchor": "printf(\"%.21Lg\\n\", sqrtl(sumsq / count) / ("
+    },
+    {
+      "id": "E_913197caa357",
+      "kind": "call",
+      "func": "print_array",
+      "symbol": "printf",
+      "anchor": "printf(\"%.21Lg\\n\", sqrtl"
+    },
+    {
+      "id": "E_9fd43118b104",
+      "kind": "var",
+      "func": "init_array",
+      "symbol": "A",
+      "anchor": "double *A,"
+    },
+    {
+      "id": "E_38ebb37913d5",
+      "kind": "var",
+      "func": "init_array",
+      "symbol": "C4",
+      "anchor": "double *C4)"
+    },
+    {
+      "id": "E_8afe7153e4eb",
+      "kind": "var",
+      "func": "kernel_doitgen",
+      "symbol": "A",
+      "anchor": "double *A,"
+    },
+    {
+      "id": "E_23af3f754e27",
+      "kind": "var",
+      "func": "kernel_doitgen",
+      "symbol": "C4",
+      "anchor": "double *C4,"
+    },
+    {
+      "id": "E_e6df9a53dfb8",
+      "kind": "var",
+      "func": "kernel_doitgen",
+      "symbol": "sum",
+      "anchor": "double *sum)"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "A",
+      "anchor": "double *A = (double*)calloc((siz"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "sum",
+      "anchor": "double *sum = (double*)calloc((s"
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "kind": "var",
+      "func": "main",
+      "symbol": "C4",
+      "anchor": "double *C4 = (double*)calloc((si"
+    },
+    {
+      "id": "E_ef89bf1c36ab",
+      "kind": "var",
+      "func": "print_array",
+      "symbol": "A",
+      "anchor": "double *A)"
+    },
+    {
+      "id": "E_e3711c41f850",
+      "kind": "var",
+      "func": "print_array",
+      "symbol": "sumsq",
+      "anchor": "long double sumsq = 0.0L;"
+    },
+    {
+      "id": "E_dd6ef8610b57",
+      "kind": "var",
+      "func": "print_array",
+      "symbol": "sumabs",
+      "anchor": "long double sumabs = 0.0L;"
+    },
+    {
+      "id": "E_1bd61fc55160",
+      "kind": "var",
+      "func": "print_array",
+      "symbol": "count",
+      "anchor": "long double count = 0.0L;"
+    },
+    {
+      "id": "E_2b79fe1c4337",
+      "kind": "var",
+      "func": "print_array",
+      "symbol": "v",
+      "anchor": "long double v = (long double)A[(((si"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

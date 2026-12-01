@@ -1,0 +1,500 @@
+{
+    "calls": {
+        "init_array": null,
+        "kernel_gramschmidt": [
+            {
+                "column": 34,
+                "file": "Givens-QR.c",
+                "line": 58,
+                "type": "malloc"
+            },
+            {
+                "column": 34,
+                "file": "Givens-QR.c",
+                "line": 59,
+                "type": "malloc"
+            },
+            {
+                "column": 28,
+                "file": "Givens-QR.c",
+                "line": 67,
+                "type": "sqrtl"
+            },
+            {
+                "column": 3,
+                "file": "Givens-QR.c",
+                "line": 122,
+                "type": "free"
+            },
+            {
+                "column": 3,
+                "file": "Givens-QR.c",
+                "line": 123,
+                "type": "free"
+            }
+        ],
+        "main": [
+            {
+                "column": 34,
+                "file": "Givens-QR.c",
+                "line": 128,
+                "type": "calloc"
+            },
+            {
+                "column": 34,
+                "file": "Givens-QR.c",
+                "line": 129,
+                "type": "calloc"
+            },
+            {
+                "column": 34,
+                "file": "Givens-QR.c",
+                "line": 130,
+                "type": "calloc"
+            },
+            {
+                "column": 3,
+                "file": "Givens-QR.c",
+                "line": 131,
+                "type": "init_array"
+            },
+            {
+                "column": 3,
+                "file": "Givens-QR.c",
+                "line": 132,
+                "type": "kernel_gramschmidt"
+            },
+            {
+                "column": 3,
+                "file": "Givens-QR.c",
+                "line": 133,
+                "type": "print_array"
+            },
+            {
+                "column": 3,
+                "file": "Givens-QR.c",
+                "line": 134,
+                "type": "free"
+            },
+            {
+                "column": 19,
+                "file": "Givens-QR.c",
+                "line": 134,
+                "type": "free"
+            },
+            {
+                "column": 35,
+                "file": "Givens-QR.c",
+                "line": 134,
+                "type": "free"
+            }
+        ],
+        "print_array": [
+            {
+                "column": 11,
+                "file": "Givens-QR.c",
+                "line": 46,
+                "type": "sqrt"
+            },
+            {
+                "column": 11,
+                "file": "Givens-QR.c",
+                "line": 47,
+                "type": "sqrt"
+            },
+            {
+                "column": 11,
+                "file": "Givens-QR.c",
+                "line": 48,
+                "type": "sqrt"
+            },
+            {
+                "column": 3,
+                "file": "Givens-QR.c",
+                "line": 45,
+                "type": "printf"
+            }
+        ]
+    },
+    "global": null,
+    "local": {
+        "init_array": [
+            {
+                "column": 51,
+                "file": "Givens-QR.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 16,
+                "name": "A",
+                "range": [],
+                "type": "long double*"
+            },
+            {
+                "column": 67,
+                "file": "Givens-QR.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 16,
+                "name": "R",
+                "range": [],
+                "type": "long double*"
+            },
+            {
+                "column": 83,
+                "file": "Givens-QR.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 16,
+                "name": "Q",
+                "range": [],
+                "type": "long double*"
+            }
+        ],
+        "kernel_gramschmidt": [
+            {
+                "column": 59,
+                "file": "Givens-QR.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 52,
+                "name": "A",
+                "range": [],
+                "type": "long double*"
+            },
+            {
+                "column": 75,
+                "file": "Givens-QR.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 52,
+                "name": "R",
+                "range": [],
+                "type": "long double*"
+            },
+            {
+                "column": 91,
+                "file": "Givens-QR.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 52,
+                "name": "Q",
+                "range": [],
+                "type": "long double*"
+            },
+            {
+                "column": 16,
+                "file": "Givens-QR.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 58,
+                "name": "C",
+                "range": [],
+                "type": "long double*"
+            },
+            {
+                "column": 16,
+                "file": "Givens-QR.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 59,
+                "name": "S",
+                "range": [],
+                "type": "long double*"
+            },
+            {
+                "column": 19,
+                "file": "Givens-QR.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 65,
+                "name": "a",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 19,
+                "file": "Givens-QR.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 66,
+                "name": "b",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 19,
+                "file": "Givens-QR.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 67,
+                "name": "r_norm",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 19,
+                "file": "Givens-QR.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 68,
+                "name": "c",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 29,
+                "file": "Givens-QR.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 68,
+                "name": "s",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 21,
+                "file": "Givens-QR.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 82,
+                "name": "A_im1",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 21,
+                "file": "Givens-QR.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 83,
+                "name": "A_i",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 19,
+                "file": "Givens-QR.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 108,
+                "name": "c",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 19,
+                "file": "Givens-QR.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 109,
+                "name": "s",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 21,
+                "file": "Givens-QR.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 114,
+                "name": "Q_im1",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 21,
+                "file": "Givens-QR.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 115,
+                "name": "Q_i",
+                "range": [],
+                "type": "long double"
+            }
+        ],
+        "main": [
+            {
+                "column": 16,
+                "file": "Givens-QR.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 128,
+                "name": "A",
+                "range": [],
+                "type": "long double*"
+            },
+            {
+                "column": 16,
+                "file": "Givens-QR.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 129,
+                "name": "R",
+                "range": [],
+                "type": "long double*"
+            },
+            {
+                "column": 16,
+                "file": "Givens-QR.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 130,
+                "name": "Q",
+                "range": [],
+                "type": "long double*"
+            }
+        ],
+        "print_array": [
+            {
+                "column": 52,
+                "file": "Givens-QR.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 28,
+                "name": "A",
+                "range": [],
+                "type": "long double*"
+            },
+            {
+                "column": 68,
+                "file": "Givens-QR.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 28,
+                "name": "R",
+                "range": [],
+                "type": "long double*"
+            },
+            {
+                "column": 84,
+                "file": "Givens-QR.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 28,
+                "name": "Q",
+                "range": [],
+                "type": "long double*"
+            },
+            {
+                "column": 15,
+                "file": "Givens-QR.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 30,
+                "name": "sumsq_a",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 31,
+                "file": "Givens-QR.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 30,
+                "name": "sumabs_a",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 48,
+                "file": "Givens-QR.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 30,
+                "name": "count_a",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 15,
+                "file": "Givens-QR.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 31,
+                "name": "sumsq_q",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 31,
+                "file": "Givens-QR.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 31,
+                "name": "sumabs_q",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 48,
+                "file": "Givens-QR.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 31,
+                "name": "count_q",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 15,
+                "file": "Givens-QR.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 32,
+                "name": "sumsq_r",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 31,
+                "file": "Givens-QR.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 32,
+                "name": "sumabs_r",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 48,
+                "file": "Givens-QR.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 32,
+                "name": "count_r",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 19,
+                "file": "Givens-QR.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 35,
+                "name": "a",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 19,
+                "file": "Givens-QR.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 36,
+                "name": "q",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 21,
+                "file": "Givens-QR.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 42,
+                "name": "r",
+                "range": [],
+                "type": "long double"
+            }
+        ]
+    }
+}

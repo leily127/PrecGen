@@ -1,0 +1,282 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-4"
+  },
+  "source_code": "#include <stdio.h>\n#include <math.h>\n\n/* Variant #32: Strategy B - Algorithm Replacement */\n/* Replaced Chebyshev expansion with asymptotic expansion for large arguments \n   and power series for small arguments. Removed GSL dependency entirely. */\n\n#define M_SQRT2 1.41421356237309504880\n#define GSL_DBL_EPSILON 2.2204460492503131e-16\n#define GSL_ROOT5_DBL_EPSILON 7.3890560989306502e-4\n#define GSL_SQRT_DBL_EPSILON 1.4901161193847656e-8\n#define ROOT_EIGHT (2.0 * 1.41421356237309504880)\n\ntypedef struct {\n    double val;\n    double err;\n} sf_result;\n\nstatic int\npower_series_j1(double x, sf_result * result)\n{\n    const double ax = fabs(x);\n    double term = 0.5 * ax;  /* First non-zero term */\n    double sum = term;\n    double relerr = GSL_DBL_EPSILON;\n    int k = 1;\n    \n    while (fabs(term) > relerr * fabs(sum) && k < 1000) {\n        term *= -0.25 * ax * ax / ((k + 1) * (k + 1));\n        sum += term;\n        k++;\n    }\n    \n    result->val = (x < 0.0 ? -sum : sum);\n    result->err = fabs(sum) * GSL_DBL_EPSILON * k;\n    \n    return 0;\n}\n\nstatic int\nasymptotic_bessel_j1(double x, sf_result * result)\n{\n    const double ax = fabs(x);\n    const double inv_x = 1.0 / ax;\n    const double sqrt_ax = sqrt(ax);\n    const double phase = ax - 0.78539816339744830962;  /* x - pi/4 */\n    \n    /* Amplitude expansion: sqrt(2/(pi*x)) * [ P(x) cos(phase) - Q(x) sin(phase) ] */\n    /* P(x) ~ 1 - (1*3)/(8*x)^2 + ... */\n    /* Q(x) ~ 3/(8*x) - ... */\n    \n    const double z = inv_x * inv_x;\n    const double P = 1.0 - 0.00055203125 * z;  /* 1 - (1*3)/(64 x^2) */\n    const double Q = 0.375 * inv_x;           /* 3/(8x) */\n    \n    const double cos_phase = cos(phase);\n    const double sin_phase = sin(phase);\n    \n    const double amplitude = sqrt(2.0 / (3.14159265358979323846 * ax));\n    result->val = amplitude * (P * cos_phase - Q * sin_phase);\n    if (x < 0.0) result->val = -result->val;\n    \n    /* Error estimate */\n    result->err = fabs(amplitude * (fabs(P)*fabs(sin_phase) + fabs(Q)*fabs(cos_phase))) \n                  * GSL_DBL_EPSILON * ax;\n    result->err += fabs(result->val) * GSL_DBL_EPSILON;\n    \n    return 0;\n}\n\nstatic int\ngsl_sf_bessel_J1_e(const double x, sf_result * result)\n{\n    double y = fabs(x);\n    \n    if (y == 0.0) {\n        result->val = 0.0;\n        result->err = 0.0;\n        return 0;\n    }\n    else if (y < 2.0 * 1e-308) {  /* Simulate GSL_DBL_MIN */\n        result->val = 0.0;\n        result->err = 1e-307;\n        return 0;\n    }\n    else if (y < ROOT_EIGHT * GSL_SQRT_DBL_EPSILON) {\n        result->val = 0.5 * x;\n        result->err = 0.0;\n        return 0;\n    }\n    else if (y < 8.0) {\n        /* Use power series for moderate values */\n        return power_series_j1(x, result);\n    }\n    else {\n        /* Use asymptotic expansion for large arguments */\n        return asymptotic_bessel_j1(x, result);\n    }\n}\n\ndouble gsl_sf_bessel_J1(const double x)\n{\n    sf_result result;\n    gsl_sf_bessel_J1_e(x, &result);\n    return result.val;\n}\n\nint main(void)\n{\n    double x = 5.0;\n    double result = 0.0;\n    int count = 2000000;\n    while (count--) {\n        result = gsl_sf_bessel_J1(x);\n    }\n    printf(\"%.13e\\n\", result);\n    return 0;\n}",
+  "candidates": [
+    {
+      "id": "E_6fde33c45b0a",
+      "kind": "call",
+      "func": "asymptotic_bessel_j1",
+      "symbol": "sqrt",
+      "anchor": "const double sqrt_ax = sqrt(ax);"
+    },
+    {
+      "id": "E_3d244eff370e",
+      "kind": "call",
+      "func": "asymptotic_bessel_j1",
+      "symbol": "cos",
+      "anchor": "onst double cos_phase = cos(phase);"
+    },
+    {
+      "id": "E_0b672509c993",
+      "kind": "call",
+      "func": "asymptotic_bessel_j1",
+      "symbol": "sin",
+      "anchor": "onst double sin_phase = sin(phase);"
+    },
+    {
+      "id": "E_9d3a67750486",
+      "kind": "call",
+      "func": "asymptotic_bessel_j1",
+      "symbol": "sqrt",
+      "anchor": "onst double amplitude = sqrt(2.0 / (3.1415926535"
+    },
+    {
+      "id": "E_fb4d1aa62b49",
+      "kind": "call",
+      "func": "gsl_sf_bessel_J1",
+      "symbol": "gsl_sf_bessel_J1_e",
+      "anchor": "gsl_sf_bessel_J1_e(x, &r"
+    },
+    {
+      "id": "E_2ac17c316b02",
+      "kind": "call",
+      "func": "gsl_sf_bessel_J1_e",
+      "symbol": "power_series_j1",
+      "anchor": "return power_series_j1(x, resul"
+    },
+    {
+      "id": "E_4080b7121da1",
+      "kind": "call",
+      "func": "gsl_sf_bessel_J1_e",
+      "symbol": "asymptotic_bessel_j1",
+      "anchor": "return asymptotic_bessel_j1(x,"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "gsl_sf_bessel_J1",
+      "anchor": "result = gsl_sf_bessel_J1(x);"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", result"
+    },
+    {
+      "id": "E_95d3e84ed6f4",
+      "kind": "var",
+      "func": "asymptotic_bessel_j1",
+      "symbol": "x",
+      "anchor": "ptotic_bessel_j1(double x, sf_result * result)"
+    },
+    {
+      "id": "E_12e2d7a7c337",
+      "kind": "var",
+      "func": "asymptotic_bessel_j1",
+      "symbol": "sin_phase",
+      "anchor": "const double sin_phase = sin(phase);"
+    },
+    {
+      "id": "E_1d3966036296",
+      "kind": "var",
+      "func": "asymptotic_bessel_j1",
+      "symbol": "amplitude",
+      "anchor": "const double amplitude = sqrt(2.0 / ("
+    },
+    {
+      "id": "E_7cf1b9cde33b",
+      "kind": "var",
+      "func": "asymptotic_bessel_j1",
+      "symbol": "result",
+      "anchor": "1(double x, sf_result * result)"
+    },
+    {
+      "id": "E_6fc4c2f89e39",
+      "kind": "var",
+      "func": "asymptotic_bessel_j1",
+      "symbol": "ax",
+      "anchor": "const double ax = fabs(x);"
+    },
+    {
+      "id": "E_26d0c3cf80b2",
+      "kind": "var",
+      "func": "asymptotic_bessel_j1",
+      "symbol": "inv_x",
+      "anchor": "const double inv_x = 1.0 / ax;"
+    },
+    {
+      "id": "E_0395d927f70c",
+      "kind": "var",
+      "func": "asymptotic_bessel_j1",
+      "symbol": "sqrt_ax",
+      "anchor": "const double sqrt_ax = sqrt(ax);"
+    },
+    {
+      "id": "E_7c2bafdb117f",
+      "kind": "var",
+      "func": "asymptotic_bessel_j1",
+      "symbol": "phase",
+      "anchor": "const double phase = ax - 0.785398163"
+    },
+    {
+      "id": "E_1e856a7c95f0",
+      "kind": "var",
+      "func": "asymptotic_bessel_j1",
+      "symbol": "z",
+      "anchor": "const double z = inv_x * inv_x;"
+    },
+    {
+      "id": "E_606d1f1890b2",
+      "kind": "var",
+      "func": "asymptotic_bessel_j1",
+      "symbol": "P",
+      "anchor": "const double P = 1.0 - 0.00055203125"
+    },
+    {
+      "id": "E_36b11a5a2975",
+      "kind": "var",
+      "func": "asymptotic_bessel_j1",
+      "symbol": "Q",
+      "anchor": "const double Q = 0.375 * inv_x;"
+    },
+    {
+      "id": "E_b71d88d4cbca",
+      "kind": "var",
+      "func": "asymptotic_bessel_j1",
+      "symbol": "cos_phase",
+      "anchor": "const double cos_phase = cos(phase);"
+    },
+    {
+      "id": "E_c6d1cb585f87",
+      "kind": "var",
+      "func": "gsl_sf_bessel_J1",
+      "symbol": "x",
+      "anchor": "_bessel_J1(const double x)"
+    },
+    {
+      "id": "E_6f246c7377ab",
+      "kind": "var",
+      "func": "gsl_sf_bessel_J1",
+      "symbol": "result",
+      "anchor": "sf_result result;"
+    },
+    {
+      "id": "E_831c7156b434",
+      "kind": "var",
+      "func": "gsl_sf_bessel_J1",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_61c3501bfc94",
+      "kind": "var",
+      "func": "gsl_sf_bessel_J1_e",
+      "symbol": "x",
+      "anchor": "essel_J1_e(const double x, sf_result * result)"
+    },
+    {
+      "id": "E_07af731a2774",
+      "kind": "var",
+      "func": "gsl_sf_bessel_J1_e",
+      "symbol": "result",
+      "anchor": "t double x, sf_result * result)"
+    },
+    {
+      "id": "E_9cd31fa31451",
+      "kind": "var",
+      "func": "gsl_sf_bessel_J1_e",
+      "symbol": "y",
+      "anchor": "double y = fabs(x);"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "x",
+      "anchor": "double x = 5.0;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "result",
+      "anchor": "double result = 0.0;"
+    },
+    {
+      "id": "E_5be0da14b41a",
+      "kind": "var",
+      "func": "power_series_j1",
+      "symbol": "x",
+      "anchor": "power_series_j1(double x, sf_result * result)"
+    },
+    {
+      "id": "E_fc8be74540e1",
+      "kind": "var",
+      "func": "power_series_j1",
+      "symbol": "result",
+      "anchor": "1(double x, sf_result * result)"
+    },
+    {
+      "id": "E_deff97084f1d",
+      "kind": "var",
+      "func": "power_series_j1",
+      "symbol": "ax",
+      "anchor": "const double ax = fabs(x);"
+    },
+    {
+      "id": "E_fef0d4bdd3cc",
+      "kind": "var",
+      "func": "power_series_j1",
+      "symbol": "term",
+      "anchor": "double term = 0.5 * ax;  /* Fir"
+    },
+    {
+      "id": "E_6b02901b99b3",
+      "kind": "var",
+      "func": "power_series_j1",
+      "symbol": "sum",
+      "anchor": "double sum = term;"
+    },
+    {
+      "id": "E_32df7fefa256",
+      "kind": "var",
+      "func": "power_series_j1",
+      "symbol": "relerr",
+      "anchor": "double relerr = GSL_DBL_EPSILON"
+    },
+    {
+      "id": "E_2772014e0e62",
+      "kind": "var",
+      "func": null,
+      "symbol": null,
+      "anchor": null
+    },
+    {
+      "id": "E_06d9b1fe544d",
+      "kind": "var",
+      "func": null,
+      "symbol": null,
+      "anchor": null
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

@@ -1,0 +1,345 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-4"
+  },
+  "source_code": "/**\n * LPU Solver (A = L * P * U)\n * Based on PolyBench/C ludcmp.c framework\n * Implements Algorithm 3 logic with full forward/backward substitution\n */\n\n#include <stdio.h>\n#include <unistd.h>\n#include <string.h>\n#include <math.h>\n#include <stdlib.h>\n\nstatic const int N = 2000;\n\nstatic\nvoid init_array (int n,\n     long double *A,\n     long double *b,\n     long double *x,\n     long double *y)\n{\n  int i, j;\n  long double fn = (long double)n;\n\n  for (i = 0; i < n; i++)\n    {\n      x[i] = 0;\n      y[i] = 0;\n      b[i] = (i+1)/fn/2.0 + 4;\n    }\n\n  for (i = 0; i < n; i++)\n    {\n      for (j = 0; j <= i; j++)\n  A[(((size_t)(i)) * (n) + (j))]= (long double)(-j % n) / n + 1;\n      for (j = i+1; j < n; j++) {\n  A[(((size_t)(i)) * (n) + (j))]= 0;\n      }\n      A[(((size_t)(i)) * (n) + (i))]= 1;\n    }\n\n  int r,s,t;\n  long double *B = (long double*)calloc((size_t)(n) * (n), sizeof(long double));\n  for (r = 0; r < n; ++r)\n    for (s = 0; s < n; ++s)\n      B[(((size_t)(r)) * (n) + (s))]= 0;\n  for (t = 0; t < n; ++t)\n    for (r = 0; r < n; ++r)\n      for (s = 0; s < n; ++s)\n  B[(((size_t)(r)) * (n) + (s))]+= A[(((size_t)(r)) * (n) + (t))]* A[(((size_t)(s)) * (n) + (t))];\n    for (r = 0; r < n; ++r)\n      for (s = 0; s < n; ++s)\n  A[(((size_t)(r)) * (n) + (s))]= B[(((size_t)(r)) * (n) + (s))];\n  free((void*)B);\n}\n\nstatic\nvoid print_array(int n,\n     long double *x)\n{\n  int i;\n  long double sumsq = 0.0L;\n  long double count = 0.0L;\n  long double maxabs = 0.0L;\n  for (i = 0; i < n; i++)\n    {\n      long double v = x[i];\n      sumsq += v * v;\n      if (fabsl(v) > maxabs)\n        maxabs = fabsl(v);\n      count += 1.0L;\n    }\n  printf(\"%.21Lg\\n\", sqrtl(sumsq / count) / (maxabs + 1.0e-18L));\n}\n\nstatic\nvoid kernel_ludcmp(int n,\n     long double *A,\n     long double *b,\n     long double *x,\n     long double *y)\n{\n  int i, j, s, col, row;\n  \n  /* 动态分配 L, U 及记录置换列索引的数组 */\n  long double *L = (long double*)calloc((size_t)(n) * (n), sizeof(long double));\n  long double *U = (long double*)calloc((size_t)(n) * (n), sizeof(long double));\n  int *row_of_col = (int*)malloc((size_t)(n) * sizeof(int));\n\n  /* 初始化 L 和 U 的对角线为 1 */\n  for (i = 0; i < n; i++) {\n    L[(((size_t)(i)) * (n) + (i))] = 1.0L;\n    U[(((size_t)(i)) * (n) + (i))] = 1.0L;\n    row_of_col[i] = -1;\n  }\n\n  /* 1. LPU 分解过程 (A 原地演变为广义置换矩阵 P) */\n  for (i = 0; i < n; i++) {\n    int k = -1;\n    for (s = 0; s < n; s++) {\n      if (A[(((size_t)(s)) * (n) + (i))] != 0.0L) {\n        k = s; break;\n      }\n    }\n    if (k == -1) continue; \n    \n    row_of_col[i] = k; /* 记录 P 矩阵在第 i 列的非零元素所在的行 k */\n\n    for (j = k + 1; j < n; j++) {\n      long double l_val = A[(((size_t)(j)) * (n) + (i))] / A[(((size_t)(k)) * (n) + (i))];\n      L[(((size_t)(j)) * (n) + (i))] = l_val;\n      for (col = 0; col < n; col++) {\n         A[(((size_t)(j)) * (n) + (col))] -= l_val * A[(((size_t)(k)) * (n) + (col))];\n      }\n    }\n\n    for (j = i + 1; j < n; j++) {\n      long double u_val = A[(((size_t)(k)) * (n) + (j))] / A[(((size_t)(k)) * (n) + (i))];\n      U[(((size_t)(i)) * (n) + (j))] = u_val;\n      for (row = 0; row < n; row++) {\n         A[(((size_t)(row)) * (n) + (j))] -= u_val * A[(((size_t)(row)) * (n) + (i))];\n      }\n    }\n  }\n\n  /* 2. 解 L * z = b (结果暂存 y) */\n  for (i = 0; i < n; i++) {\n      long double sum = 0.0L;\n      for (j = 0; j < i; j++) {\n          sum += L[(((size_t)(i)) * (n) + (j))] * y[j];\n      }\n      y[i] = b[i] - sum;\n  }\n\n  /* 3. 解 P * w = z (利用置换矩阵特性，暂存 w 于 x 中)\n        对于每一列 i，非零元素位于 row_k，方程为 P_{row_k, i} * w_i = y_{row_k} */\n  for (i = 0; i < n; i++) {\n      int k = row_of_col[i];\n      x[i] = y[k] / A[(((size_t)(k)) * (n) + (i))];\n  }\n\n  /* 4. 解 U * x_final = w (其中 w 现存于 x 中) */\n  for (i = n - 1; i >= 0; i--) {\n      long double sum = 0.0L;\n      for (j = i + 1; j < n; j++) {\n          sum += U[(((size_t)(i)) * (n) + (j))] * x[j];\n      }\n      x[i] = x[i] - sum; /* x[i] 原始值就是 w_i */\n  }\n\n  /* 释放内存 */\n  free(L); free(U); free(row_of_col);\n}\n\nint main(void)\n{\n  int n = N;\n  long double *A = (long double*)calloc((size_t)(n) * (n), sizeof(long double));\n  long double *b = (long double*)calloc((size_t)(n), sizeof(long double));\n  long double *x = (long double*)calloc((size_t)(n), sizeof(long double));\n  long double *y = (long double*)calloc((size_t)(n), sizeof(long double));\n\n  init_array (n, A, b, x, y);\n  kernel_ludcmp (n, A, b, x, y);\n  print_array(n, x);\n\n  free((void*)A); free((void*)b); free((void*)x); free((void*)y);\n  return 0;\n}",
+  "candidates": [
+    {
+      "id": "E_6c2b2292d151",
+      "kind": "call",
+      "func": "init_array",
+      "symbol": "calloc",
+      "anchor": "uble *B = (long double*)calloc((size_t)(n) * (n)"
+    },
+    {
+      "id": "E_dc82006ef3ff",
+      "kind": "call",
+      "func": "init_array",
+      "symbol": "free",
+      "anchor": "free((void*)B);"
+    },
+    {
+      "id": "E_6fe745f22347",
+      "kind": "call",
+      "func": "kernel_ludcmp",
+      "symbol": "calloc",
+      "anchor": "uble *L = (long double*)calloc((size_t)(n) * (n)"
+    },
+    {
+      "id": "E_f9937adf4088",
+      "kind": "call",
+      "func": "kernel_ludcmp",
+      "symbol": "calloc",
+      "anchor": "uble *U = (long double*)calloc((size_t)(n) * (n)"
+    },
+    {
+      "id": "E_07f733d1c224",
+      "kind": "call",
+      "func": "kernel_ludcmp",
+      "symbol": "malloc",
+      "anchor": "int *row_of_col = (int*)malloc((size_t)(n) * siz"
+    },
+    {
+      "id": "E_070440cf366b",
+      "kind": "call",
+      "func": "kernel_ludcmp",
+      "symbol": "free",
+      "anchor": "free(L); free(U); free(r"
+    },
+    {
+      "id": "E_8e8327cbd81e",
+      "kind": "call",
+      "func": "kernel_ludcmp",
+      "symbol": "free",
+      "anchor": "free(L); free(U); free(row_of_col"
+    },
+    {
+      "id": "E_1c3dee5cf51d",
+      "kind": "call",
+      "func": "kernel_ludcmp",
+      "symbol": "free",
+      "anchor": "free(L); free(U); free(row_of_col);"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "calloc",
+      "anchor": "uble *A = (long double*)calloc((size_t)(n) * (n)"
+    },
+    {
+      "id": "E_44717677c2c9",
+      "kind": "call",
+      "func": "main",
+      "symbol": "free",
+      "anchor": "id*)b); free((void*)x); free((void*)y);"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "calloc",
+      "anchor": "uble *b = (long double*)calloc((size_t)(n), size"
+    },
+    {
+      "id": "E_7d93576ef17b",
+      "kind": "call",
+      "func": "main",
+      "symbol": "calloc",
+      "anchor": "uble *x = (long double*)calloc((size_t)(n), size"
+    },
+    {
+      "id": "E_ae40a4668715",
+      "kind": "call",
+      "func": "main",
+      "symbol": "calloc",
+      "anchor": "uble *y = (long double*)calloc((size_t)(n), size"
+    },
+    {
+      "id": "E_981b54fc45b6",
+      "kind": "call",
+      "func": "main",
+      "symbol": "init_array",
+      "anchor": "init_array (n, A, b, x,"
+    },
+    {
+      "id": "E_1819a91568b4",
+      "kind": "call",
+      "func": "main",
+      "symbol": "kernel_ludcmp",
+      "anchor": "kernel_ludcmp (n, A, b,"
+    },
+    {
+      "id": "E_58a7817805af",
+      "kind": "call",
+      "func": "main",
+      "symbol": "print_array",
+      "anchor": "print_array(n, x);"
+    },
+    {
+      "id": "E_fcaf91e7e5be",
+      "kind": "call",
+      "func": "main",
+      "symbol": "free",
+      "anchor": "free((void*)A); free((vo"
+    },
+    {
+      "id": "E_b9d567e6767e",
+      "kind": "call",
+      "func": "main",
+      "symbol": "free",
+      "anchor": "free((void*)A); free((void*)b); free((vo"
+    },
+    {
+      "id": "E_cf563fc89bf1",
+      "kind": "call",
+      "func": "main",
+      "symbol": "free",
+      "anchor": "id*)A); free((void*)b); free((void*)x); free((vo"
+    },
+    {
+      "id": "E_01db4b0341a3",
+      "kind": "call",
+      "func": "print_array",
+      "symbol": "sqrtl",
+      "anchor": "printf(\"%.21Lg\\n\", sqrtl(sumsq / count) / ("
+    },
+    {
+      "id": "E_913197caa357",
+      "kind": "call",
+      "func": "print_array",
+      "symbol": "printf",
+      "anchor": "printf(\"%.21Lg\\n\", sqrtl"
+    },
+    {
+      "id": "E_9fd43118b104",
+      "kind": "var",
+      "func": "init_array",
+      "symbol": "A",
+      "anchor": "long double *A,"
+    },
+    {
+      "id": "E_38ebb37913d5",
+      "kind": "var",
+      "func": "init_array",
+      "symbol": "b",
+      "anchor": "long double *b,"
+    },
+    {
+      "id": "E_6d6a6a92328c",
+      "kind": "var",
+      "func": "init_array",
+      "symbol": "x",
+      "anchor": "long double *x,"
+    },
+    {
+      "id": "E_a90281860be2",
+      "kind": "var",
+      "func": "init_array",
+      "symbol": "y",
+      "anchor": "long double *y)"
+    },
+    {
+      "id": "E_2d80a5926921",
+      "kind": "var",
+      "func": "init_array",
+      "symbol": "fn",
+      "anchor": "long double fn = (long double)n;"
+    },
+    {
+      "id": "E_47e7dd53cb63",
+      "kind": "var",
+      "func": "init_array",
+      "symbol": "B",
+      "anchor": "long double *B = (long double*)calloc"
+    },
+    {
+      "id": "E_ea8ecb2b99bf",
+      "kind": "var",
+      "func": "kernel_ludcmp",
+      "symbol": "A",
+      "anchor": "long double *A,"
+    },
+    {
+      "id": "E_b433594e2cf1",
+      "kind": "var",
+      "func": "kernel_ludcmp",
+      "symbol": "b",
+      "anchor": "long double *b,"
+    },
+    {
+      "id": "E_c1c62102cdce",
+      "kind": "var",
+      "func": "kernel_ludcmp",
+      "symbol": "x",
+      "anchor": "long double *x,"
+    },
+    {
+      "id": "E_e6638a5772b9",
+      "kind": "var",
+      "func": "kernel_ludcmp",
+      "symbol": "y",
+      "anchor": "long double *y)"
+    },
+    {
+      "id": "E_7edb1d982563",
+      "kind": "var",
+      "func": "kernel_ludcmp",
+      "symbol": "L",
+      "anchor": "long double *L = (long double*)calloc"
+    },
+    {
+      "id": "E_f874aaf4a642",
+      "kind": "var",
+      "func": "kernel_ludcmp",
+      "symbol": "U",
+      "anchor": "long double *U = (long double*)calloc"
+    },
+    {
+      "id": "E_9184aaaf6912",
+      "kind": "var",
+      "func": "kernel_ludcmp",
+      "symbol": "l_val",
+      "anchor": "long double l_val = A[(((size_t)(j))"
+    },
+    {
+      "id": "E_0e612d24f86e",
+      "kind": "var",
+      "func": "kernel_ludcmp",
+      "symbol": "u_val",
+      "anchor": "long double u_val = A[(((size_t)(k))"
+    },
+    {
+      "id": "E_fafe2f9e9996",
+      "kind": "var",
+      "func": "kernel_ludcmp",
+      "symbol": "sum",
+      "anchor": "long double sum = 0.0L;"
+    },
+    {
+      "id": "E_c869b204394d",
+      "kind": "var",
+      "func": "kernel_ludcmp",
+      "symbol": "sum",
+      "anchor": "long double sum = 0.0L;"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "A",
+      "anchor": "long double *A = (long double*)calloc"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "b",
+      "anchor": "long double *b = (long double*)calloc"
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "kind": "var",
+      "func": "main",
+      "symbol": "x",
+      "anchor": "long double *x = (long double*)calloc"
+    },
+    {
+      "id": "E_f45078fb94f0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "y",
+      "anchor": "long double *y = (long double*)calloc"
+    },
+    {
+      "id": "E_ef89bf1c36ab",
+      "kind": "var",
+      "func": "print_array",
+      "symbol": "x",
+      "anchor": "long double *x)"
+    },
+    {
+      "id": "E_e3711c41f850",
+      "kind": "var",
+      "func": "print_array",
+      "symbol": "sumsq",
+      "anchor": "long double sumsq = 0.0L;"
+    },
+    {
+      "id": "E_dd6ef8610b57",
+      "kind": "var",
+      "func": "print_array",
+      "symbol": "count",
+      "anchor": "long double count = 0.0L;"
+    },
+    {
+      "id": "E_1bd61fc55160",
+      "kind": "var",
+      "func": "print_array",
+      "symbol": "maxabs",
+      "anchor": "long double maxabs = 0.0L;"
+    },
+    {
+      "id": "E_2b79fe1c4337",
+      "kind": "var",
+      "func": "print_array",
+      "symbol": "v",
+      "anchor": "long double v = x[i];"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

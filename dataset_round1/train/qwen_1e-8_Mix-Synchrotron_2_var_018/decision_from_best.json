@@ -1,0 +1,16 @@
+{
+  "edits": [
+    {
+      "id": "E_19ca6e9478c9",
+      "type": "const float"
+    },
+    {
+      "id": "E_58b9c33733f2",
+      "type": "const float"
+    },
+    {
+      "id": "E_ead9e3e8009b",
+      "type": "float"
+    }
+  ]
+}

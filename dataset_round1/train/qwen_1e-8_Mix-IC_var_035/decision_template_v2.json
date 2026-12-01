@@ -1,0 +1,466 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260329/dataset_round1/train/qwen_1e-8_Mix-IC_var_035/base_config.json",
+  "entity_count": 24,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_56d3e2e0603e",
+      "path": "calls.ex0[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-IC_var_035.c",
+      "line": 15,
+      "column": 28,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_7f802c6a6a15",
+      "path": "calls.ex0[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-IC_var_035.c",
+      "line": 21,
+      "column": 20,
+      "isParam": null,
+      "current_type": "atan2",
+      "allowed_types": [
+        "atan2",
+        "atan2f",
+        "atan2l"
+      ]
+    },
+    {
+      "id": "E_eda7e50ac546",
+      "path": "calls.ex0[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-IC_var_035.c",
+      "line": 25,
+      "column": 25,
+      "isParam": null,
+      "current_type": "cos",
+      "allowed_types": [
+        "cos",
+        "cosf",
+        "cosl"
+      ]
+    },
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-IC_var_035.c",
+      "line": 40,
+      "column": 19,
+      "isParam": null,
+      "current_type": "ex0",
+      "allowed_types": [
+        "ex0"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-IC_var_035.c",
+      "line": 42,
+      "column": 5,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_022b7319c4e8",
+      "path": "local.ex0[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "t",
+      "file": "Mix-IC_var_035.c",
+      "line": 8,
+      "column": 19,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_5a0fc8fc8676",
+      "path": "local.ex0[10].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "phi_z",
+      "file": "Mix-IC_var_035.c",
+      "line": 21,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_c5b1e8668b41",
+      "path": "local.ex0[11].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "current_phase",
+      "file": "Mix-IC_var_035.c",
+      "line": 22,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_7d05dbcf6bb4",
+      "path": "local.ex0[12].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "Mix-IC_var_035.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_bd50bbea1fc9",
+      "path": "local.ex0[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "resistance",
+      "file": "Mix-IC_var_035.c",
+      "line": 8,
+      "column": 29,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e7e457d769c6",
+      "path": "local.ex0[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "frequency",
+      "file": "Mix-IC_var_035.c",
+      "line": 8,
+      "column": 48,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_168d512a5b11",
+      "path": "local.ex0[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "inductance",
+      "file": "Mix-IC_var_035.c",
+      "line": 8,
+      "column": 66,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_dc873e249653",
+      "path": "local.ex0[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "maxVoltage",
+      "file": "Mix-IC_var_035.c",
+      "line": 8,
+      "column": 85,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_73f343a9da59",
+      "path": "local.ex0[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "pi",
+      "file": "Mix-IC_var_035.c",
+      "line": 10,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_494d5c3e58f9",
+      "path": "local.ex0[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "omega",
+      "file": "Mix-IC_var_035.c",
+      "line": 11,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_082569c784af",
+      "path": "local.ex0[7].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "reactance",
+      "file": "Mix-IC_var_035.c",
+      "line": 14,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_3e2123396f8e",
+      "path": "local.ex0[8].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "impedance_mag",
+      "file": "Mix-IC_var_035.c",
+      "line": 15,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_2312b26d875e",
+      "path": "local.ex0[9].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "maxCurrent",
+      "file": "Mix-IC_var_035.c",
+      "line": 20,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "t",
+      "file": "Mix-IC_var_035.c",
+      "line": 30,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "path": "local.main[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "resistance",
+      "file": "Mix-IC_var_035.c",
+      "line": 31,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "path": "local.main[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "frequency",
+      "file": "Mix-IC_var_035.c",
+      "line": 32,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_f45078fb94f0",
+      "path": "local.main[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "inductance",
+      "file": "Mix-IC_var_035.c",
+      "line": 33,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_c9f4727db745",
+      "path": "local.main[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "maxVoltage",
+      "file": "Mix-IC_var_035.c",
+      "line": 34,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_95305e235cdb",
+      "path": "local.main[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "current",
+      "file": "Mix-IC_var_035.c",
+      "line": 36,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    }
+  ]
+}

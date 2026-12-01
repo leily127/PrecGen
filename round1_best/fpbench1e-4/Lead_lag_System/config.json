@@ -1,0 +1,391 @@
+{
+    "calls": {
+        "bench_fun": [
+            {
+                "column": 43,
+                "file": "Lead_lag_System.c",
+                "line": 58,
+                "type": "lcg_next"
+            },
+            {
+                "column": 45,
+                "file": "Lead_lag_System.c",
+                "line": 59,
+                "type": "lcg_next"
+            },
+            {
+                "column": 19,
+                "file": "Lead_lag_System.c",
+                "line": 60,
+                "type": "fun"
+            }
+        ],
+        "fun": null,
+        "lcg_next": null,
+        "main": [
+            {
+                "column": 14,
+                "file": "Lead_lag_System.c",
+                "line": 70,
+                "type": "bench_fun"
+            },
+            {
+                "column": 9,
+                "file": "Lead_lag_System.c",
+                "line": 74,
+                "type": "printf"
+            }
+        ]
+    },
+    "global": null,
+    "local": {
+        "bench_fun": [
+            {
+                "column": 34,
+                "file": "Lead_lag_System.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 52,
+                "name": "iters",
+                "range": [],
+                "type": "uint64_t"
+            },
+            {
+                "column": 50,
+                "file": "Lead_lag_System.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 52,
+                "name": "seed",
+                "range": [],
+                "type": "uint64_t"
+            },
+            {
+                "column": 14,
+                "file": "Lead_lag_System.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 53,
+                "name": "rng",
+                "range": [],
+                "type": "uint64_t"
+            },
+            {
+                "column": 12,
+                "file": "Lead_lag_System.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 54,
+                "name": "acc",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Lead_lag_System.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 55,
+                "name": "y_base",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "Lead_lag_System.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 56,
+                "name": "yd_base",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 19,
+                "file": "Lead_lag_System.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 57,
+                "name": "i",
+                "range": [],
+                "type": "uint64_t"
+            },
+            {
+                "column": 15,
+                "file": "Lead_lag_System.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 60,
+                "name": "r",
+                "range": [],
+                "type": "float"
+            },
+            {
+                "column": 0,
+                "file": "Lead_lag_System.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 0,
+                "name": "ret.",
+                "range": [],
+                "type": "double"
+            }
+        ],
+        "fun": [
+            {
+                "column": 17,
+                "file": "Lead_lag_System.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 8,
+                "name": "y",
+                "range": [],
+                "type": "float"
+            },
+            {
+                "column": 26,
+                "file": "Lead_lag_System.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 8,
+                "name": "yd",
+                "range": [],
+                "type": "float"
+            },
+            {
+                "column": 8,
+                "file": "Lead_lag_System.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 9,
+                "name": "eps",
+                "range": [],
+                "type": "float"
+            },
+            {
+                "column": 8,
+                "file": "Lead_lag_System.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 10,
+                "name": "Dc",
+                "range": [],
+                "type": "float"
+            },
+            {
+                "column": 8,
+                "file": "Lead_lag_System.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 11,
+                "name": "Ac00",
+                "range": [],
+                "type": "float"
+            },
+            {
+                "column": 8,
+                "file": "Lead_lag_System.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 12,
+                "name": "Ac01",
+                "range": [],
+                "type": "float"
+            },
+            {
+                "column": 8,
+                "file": "Lead_lag_System.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 13,
+                "name": "Ac10",
+                "range": [],
+                "type": "float"
+            },
+            {
+                "column": 8,
+                "file": "Lead_lag_System.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 14,
+                "name": "Ac11",
+                "range": [],
+                "type": "float"
+            },
+            {
+                "column": 8,
+                "file": "Lead_lag_System.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 15,
+                "name": "Bc0",
+                "range": [],
+                "type": "float"
+            },
+            {
+                "column": 8,
+                "file": "Lead_lag_System.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 16,
+                "name": "Bc1",
+                "range": [],
+                "type": "float"
+            },
+            {
+                "column": 8,
+                "file": "Lead_lag_System.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 17,
+                "name": "Cc0",
+                "range": [],
+                "type": "float"
+            },
+            {
+                "column": 8,
+                "file": "Lead_lag_System.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 18,
+                "name": "Cc1",
+                "range": [],
+                "type": "float"
+            },
+            {
+                "column": 8,
+                "file": "Lead_lag_System.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 19,
+                "name": "yc",
+                "range": [],
+                "type": "float"
+            },
+            {
+                "column": 8,
+                "file": "Lead_lag_System.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 20,
+                "name": "u",
+                "range": [],
+                "type": "float"
+            },
+            {
+                "column": 8,
+                "file": "Lead_lag_System.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 21,
+                "name": "xc0",
+                "range": [],
+                "type": "float"
+            },
+            {
+                "column": 8,
+                "file": "Lead_lag_System.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 22,
+                "name": "xc1",
+                "range": [],
+                "type": "float"
+            },
+            {
+                "column": 8,
+                "file": "Lead_lag_System.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 23,
+                "name": "i",
+                "range": [],
+                "type": "float"
+            },
+            {
+                "column": 8,
+                "file": "Lead_lag_System.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 24,
+                "name": "e",
+                "range": [],
+                "type": "float"
+            },
+            {
+                "column": 9,
+                "file": "Lead_lag_System.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 27,
+                "name": "v",
+                "range": [],
+                "type": "float"
+            },
+            {
+                "column": 9,
+                "file": "Lead_lag_System.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 28,
+                "name": "tmp_1",
+                "range": [],
+                "type": "float"
+            },
+            {
+                "column": 0,
+                "file": "Lead_lag_System.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 0,
+                "name": "ret.",
+                "range": [],
+                "type": "float"
+            }
+        ],
+        "lcg_next": [
+            {
+                "column": 43,
+                "file": "Lead_lag_System.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 47,
+                "name": "state",
+                "range": [],
+                "type": "uint64_t*"
+            }
+        ],
+        "main": [
+            {
+                "column": 14,
+                "file": "Lead_lag_System.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 67,
+                "name": "iters",
+                "range": [],
+                "type": "uint64_t"
+            },
+            {
+                "column": 14,
+                "file": "Lead_lag_System.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 68,
+                "name": "seed",
+                "range": [],
+                "type": "uint64_t"
+            },
+            {
+                "column": 12,
+                "file": "Lead_lag_System.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 69,
+                "name": "total",
+                "range": [],
+                "type": "double"
+            }
+        ]
+    }
+}

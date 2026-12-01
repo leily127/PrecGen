@@ -1,0 +1,327 @@
+{
+    "calls": {
+        "init_array": [
+            {
+                "column": 34,
+                "file": "eigen-jacobi.c",
+                "line": 26,
+                "type": "calloc"
+            },
+            {
+                "column": 3,
+                "file": "eigen-jacobi.c",
+                "line": 32,
+                "type": "free"
+            }
+        ],
+        "kernel_evd": [
+            {
+                "column": 34,
+                "file": "eigen-jacobi.c",
+                "line": 59,
+                "type": "calloc"
+            },
+            {
+                "column": 35,
+                "file": "eigen-jacobi.c",
+                "line": 85,
+                "type": "sqrtl"
+            },
+            {
+                "column": 37,
+                "file": "eigen-jacobi.c",
+                "line": 87,
+                "type": "sqrtl"
+            },
+            {
+                "column": 34,
+                "file": "eigen-jacobi.c",
+                "line": 90,
+                "type": "sqrtl"
+            },
+            {
+                "column": 3,
+                "file": "eigen-jacobi.c",
+                "line": 131,
+                "type": "free"
+            }
+        ],
+        "main": [
+            {
+                "column": 34,
+                "file": "eigen-jacobi.c",
+                "line": 136,
+                "type": "calloc"
+            },
+            {
+                "column": 3,
+                "file": "eigen-jacobi.c",
+                "line": 138,
+                "type": "init_array"
+            },
+            {
+                "column": 3,
+                "file": "eigen-jacobi.c",
+                "line": 141,
+                "type": "kernel_evd"
+            },
+            {
+                "column": 3,
+                "file": "eigen-jacobi.c",
+                "line": 143,
+                "type": "print_array"
+            },
+            {
+                "column": 3,
+                "file": "eigen-jacobi.c",
+                "line": 145,
+                "type": "free"
+            }
+        ],
+        "print_array": [
+            {
+                "column": 22,
+                "file": "eigen-jacobi.c",
+                "line": 49,
+                "type": "sqrtl"
+            },
+            {
+                "column": 3,
+                "file": "eigen-jacobi.c",
+                "line": 49,
+                "type": "printf"
+            }
+        ]
+    },
+    "global": null,
+    "local": {
+        "init_array": [
+            {
+                "column": 45,
+                "file": "eigen-jacobi.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 17,
+                "name": "A",
+                "range": [],
+                "type": "long double*"
+            },
+            {
+                "column": 16,
+                "file": "eigen-jacobi.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 26,
+                "name": "B",
+                "range": [],
+                "type": "long double*"
+            }
+        ],
+        "kernel_evd": [
+            {
+                "column": 44,
+                "file": "eigen-jacobi.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 53,
+                "name": "A",
+                "range": [],
+                "type": "long double*"
+            },
+            {
+                "column": 15,
+                "file": "eigen-jacobi.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 56,
+                "name": "EPS",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 16,
+                "file": "eigen-jacobi.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 59,
+                "name": "V",
+                "range": [],
+                "type": "long double*"
+            },
+            {
+                "column": 21,
+                "file": "eigen-jacobi.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 72,
+                "name": "a_ij",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 23,
+                "file": "eigen-jacobi.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 78,
+                "name": "a_ii",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 23,
+                "file": "eigen-jacobi.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 79,
+                "name": "a_jj",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 23,
+                "file": "eigen-jacobi.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 82,
+                "name": "theta",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 23,
+                "file": "eigen-jacobi.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 83,
+                "name": "t",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 23,
+                "file": "eigen-jacobi.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 90,
+                "name": "c",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 23,
+                "file": "eigen-jacobi.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 91,
+                "name": "s",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 27,
+                "file": "eigen-jacobi.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 96,
+                "name": "a_ik",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 27,
+                "file": "eigen-jacobi.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 97,
+                "name": "a_jk",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 25,
+                "file": "eigen-jacobi.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 117,
+                "name": "v_ki",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 25,
+                "file": "eigen-jacobi.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 118,
+                "name": "v_kj",
+                "range": [],
+                "type": "long double"
+            }
+        ],
+        "main": [
+            {
+                "column": 16,
+                "file": "eigen-jacobi.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 136,
+                "name": "A",
+                "range": [],
+                "type": "long double*"
+            }
+        ],
+        "print_array": [
+            {
+                "column": 45,
+                "file": "eigen-jacobi.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 36,
+                "name": "A",
+                "range": [],
+                "type": "long double*"
+            },
+            {
+                "column": 15,
+                "file": "eigen-jacobi.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 38,
+                "name": "sumsq",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 15,
+                "file": "eigen-jacobi.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 39,
+                "name": "count",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 15,
+                "file": "eigen-jacobi.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 40,
+                "name": "diag_abs",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 19,
+                "file": "eigen-jacobi.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 44,
+                "name": "v",
+                "range": [],
+                "type": "long double"
+            }
+        ]
+    }
+}

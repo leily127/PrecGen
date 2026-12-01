@@ -1,0 +1,1392 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260329/dataset_round1/train/fpbench_1e-6_rosa_ex34/base_config.json",
+  "entity_count": 76,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_dad737bca44e",
+      "path": "calls.bench_ex34[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "rosa_ex34.c",
+      "line": 68,
+      "column": 45,
+      "isParam": null,
+      "current_type": "lcg_next",
+      "allowed_types": [
+        "lcg_next"
+      ]
+    },
+    {
+      "id": "E_05dd94ac1953",
+      "path": "calls.bench_ex34[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "rosa_ex34.c",
+      "line": 69,
+      "column": 45,
+      "isParam": null,
+      "current_type": "lcg_next",
+      "allowed_types": [
+        "lcg_next"
+      ]
+    },
+    {
+      "id": "E_130958f7e854",
+      "path": "calls.bench_ex34[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "rosa_ex34.c",
+      "line": 70,
+      "column": 45,
+      "isParam": null,
+      "current_type": "lcg_next",
+      "allowed_types": [
+        "lcg_next"
+      ]
+    },
+    {
+      "id": "E_52be803a4dfd",
+      "path": "calls.bench_ex34[3].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "rosa_ex34.c",
+      "line": 71,
+      "column": 47,
+      "isParam": null,
+      "current_type": "lcg_next",
+      "allowed_types": [
+        "lcg_next"
+      ]
+    },
+    {
+      "id": "E_3a850a98f911",
+      "path": "calls.bench_ex34[4].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "rosa_ex34.c",
+      "line": 72,
+      "column": 47,
+      "isParam": null,
+      "current_type": "lcg_next",
+      "allowed_types": [
+        "lcg_next"
+      ]
+    },
+    {
+      "id": "E_64c5aa68e2ff",
+      "path": "calls.bench_ex34[5].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "rosa_ex34.c",
+      "line": 73,
+      "column": 47,
+      "isParam": null,
+      "current_type": "lcg_next",
+      "allowed_types": [
+        "lcg_next"
+      ]
+    },
+    {
+      "id": "E_0895954f563e",
+      "path": "calls.bench_ex34[6].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "rosa_ex34.c",
+      "line": 80,
+      "column": 20,
+      "isParam": null,
+      "current_type": "ex34",
+      "allowed_types": [
+        "ex34"
+      ]
+    },
+    {
+      "id": "E_24e2c6166280",
+      "path": "calls.ex34[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "rosa_ex34.c",
+      "line": 20,
+      "column": 27,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_761e639bb408",
+      "path": "calls.ex34[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "rosa_ex34.c",
+      "line": 24,
+      "column": 29,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_c1df4e1f5897",
+      "path": "calls.ex34[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "rosa_ex34.c",
+      "line": 28,
+      "column": 29,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_c1fad62077ac",
+      "path": "calls.ex34[3].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "rosa_ex34.c",
+      "line": 32,
+      "column": 29,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_f9d24a5bca7e",
+      "path": "calls.ex34[4].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "rosa_ex34.c",
+      "line": 35,
+      "column": 30,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_70179771f436",
+      "path": "calls.ex34[5].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "rosa_ex34.c",
+      "line": 38,
+      "column": 30,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "rosa_ex34.c",
+      "line": 90,
+      "column": 14,
+      "isParam": null,
+      "current_type": "bench_ex34",
+      "allowed_types": [
+        "bench_ex34"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "rosa_ex34.c",
+      "line": 94,
+      "column": 9,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_f786c03e2429",
+      "path": "local.bench_ex34[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "iters",
+      "file": "rosa_ex34.c",
+      "line": 58,
+      "column": 35,
+      "isParam": true,
+      "current_type": "uint64_t",
+      "allowed_types": [
+        "uint64_t"
+      ]
+    },
+    {
+      "id": "E_5acff7caaf55",
+      "path": "local.bench_ex34[10].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "i",
+      "file": "rosa_ex34.c",
+      "line": 67,
+      "column": 19,
+      "isParam": false,
+      "current_type": "uint64_t",
+      "allowed_types": [
+        "uint64_t"
+      ]
+    },
+    {
+      "id": "E_97a5d867a21b",
+      "path": "local.bench_ex34[11].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x0_v",
+      "file": "rosa_ex34.c",
+      "line": 74,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_2b5d56d5feff",
+      "path": "local.bench_ex34[12].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "y0_v",
+      "file": "rosa_ex34.c",
+      "line": 75,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_484b9dbeae44",
+      "path": "local.bench_ex34[13].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "z0_v",
+      "file": "rosa_ex34.c",
+      "line": 76,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_edae8d4b2424",
+      "path": "local.bench_ex34[14].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "vx0_v",
+      "file": "rosa_ex34.c",
+      "line": 77,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_de75bf105ba8",
+      "path": "local.bench_ex34[15].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "vy0_v",
+      "file": "rosa_ex34.c",
+      "line": 78,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_087416c7f8e0",
+      "path": "local.bench_ex34[16].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "vz0_v",
+      "file": "rosa_ex34.c",
+      "line": 79,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e46aa329bf49",
+      "path": "local.bench_ex34[17].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "r",
+      "file": "rosa_ex34.c",
+      "line": 80,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_db5b88fe4418",
+      "path": "local.bench_ex34[18].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "rosa_ex34.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ac1145f5b43d",
+      "path": "local.bench_ex34[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "seed",
+      "file": "rosa_ex34.c",
+      "line": 58,
+      "column": 51,
+      "isParam": true,
+      "current_type": "uint64_t",
+      "allowed_types": [
+        "uint64_t"
+      ]
+    },
+    {
+      "id": "E_2c9105d55ddc",
+      "path": "local.bench_ex34[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "rng",
+      "file": "rosa_ex34.c",
+      "line": 59,
+      "column": 14,
+      "isParam": false,
+      "current_type": "uint64_t",
+      "allowed_types": [
+        "uint64_t"
+      ]
+    },
+    {
+      "id": "E_daa67dffe7b1",
+      "path": "local.bench_ex34[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "acc",
+      "file": "rosa_ex34.c",
+      "line": 60,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e0d96f438c59",
+      "path": "local.bench_ex34[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x0_base",
+      "file": "rosa_ex34.c",
+      "line": 61,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_a55ece5b6f27",
+      "path": "local.bench_ex34[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "y0_base",
+      "file": "rosa_ex34.c",
+      "line": 62,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_a131a9235eb8",
+      "path": "local.bench_ex34[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "z0_base",
+      "file": "rosa_ex34.c",
+      "line": 63,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_836c3aba4670",
+      "path": "local.bench_ex34[7].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "vx0_base",
+      "file": "rosa_ex34.c",
+      "line": 64,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_859dced99f5a",
+      "path": "local.bench_ex34[8].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "vy0_base",
+      "file": "rosa_ex34.c",
+      "line": 65,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_1785d2fe4827",
+      "path": "local.bench_ex34[9].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "vz0_base",
+      "file": "rosa_ex34.c",
+      "line": 66,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_a7f882860580",
+      "path": "local.ex34[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x0",
+      "file": "rosa_ex34.c",
+      "line": 8,
+      "column": 20,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_258c0e5bad81",
+      "path": "local.ex34[10].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "z",
+      "file": "rosa_ex34.c",
+      "line": 13,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_295b696f912e",
+      "path": "local.ex34[11].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "vx",
+      "file": "rosa_ex34.c",
+      "line": 14,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_de25995e249b",
+      "path": "local.ex34[12].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "vy",
+      "file": "rosa_ex34.c",
+      "line": 15,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_98f890ca0aaa",
+      "path": "local.ex34[13].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "vz",
+      "file": "rosa_ex34.c",
+      "line": 16,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_cdf02e6c0e63",
+      "path": "local.ex34[14].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "i",
+      "file": "rosa_ex34.c",
+      "line": 17,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_b3f74ec6765e",
+      "path": "local.ex34[15].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "distance",
+      "file": "rosa_ex34.c",
+      "line": 20,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_64df55434998",
+      "path": "local.ex34[16].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "mag",
+      "file": "rosa_ex34.c",
+      "line": 21,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_16234007deab",
+      "path": "local.ex34[17].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "vxNew",
+      "file": "rosa_ex34.c",
+      "line": 22,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_b7bab08d07a3",
+      "path": "local.ex34[18].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x_1",
+      "file": "rosa_ex34.c",
+      "line": 23,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_67658259a50c",
+      "path": "local.ex34[19].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "distance_2",
+      "file": "rosa_ex34.c",
+      "line": 24,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_0fe07b92fbb0",
+      "path": "local.ex34[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "y0",
+      "file": "rosa_ex34.c",
+      "line": 8,
+      "column": 31,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_d950367b1c35",
+      "path": "local.ex34[20].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "mag_3",
+      "file": "rosa_ex34.c",
+      "line": 25,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_f0155cad3ae6",
+      "path": "local.ex34[21].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "vyNew",
+      "file": "rosa_ex34.c",
+      "line": 26,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_fb4833110808",
+      "path": "local.ex34[22].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "y_4",
+      "file": "rosa_ex34.c",
+      "line": 27,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_be5e553dbf65",
+      "path": "local.ex34[23].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "distance_5",
+      "file": "rosa_ex34.c",
+      "line": 28,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_70661885f77b",
+      "path": "local.ex34[24].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "mag_6",
+      "file": "rosa_ex34.c",
+      "line": 29,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_f6e97113cea0",
+      "path": "local.ex34[25].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "vzNew",
+      "file": "rosa_ex34.c",
+      "line": 30,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_046dd3d6b86b",
+      "path": "local.ex34[26].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "z_7",
+      "file": "rosa_ex34.c",
+      "line": 31,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_800b22b52dd1",
+      "path": "local.ex34[27].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "distance_8",
+      "file": "rosa_ex34.c",
+      "line": 32,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_33649cc9e29b",
+      "path": "local.ex34[28].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "mag_9",
+      "file": "rosa_ex34.c",
+      "line": 33,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_550193055e2d",
+      "path": "local.ex34[29].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "vx_10",
+      "file": "rosa_ex34.c",
+      "line": 34,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_11fac5313f33",
+      "path": "local.ex34[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "z0",
+      "file": "rosa_ex34.c",
+      "line": 8,
+      "column": 42,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_8c78cd192752",
+      "path": "local.ex34[30].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "distance_11",
+      "file": "rosa_ex34.c",
+      "line": 35,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_f449444df666",
+      "path": "local.ex34[31].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "mag_12",
+      "file": "rosa_ex34.c",
+      "line": 36,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_716a813abb0b",
+      "path": "local.ex34[32].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "vy_13",
+      "file": "rosa_ex34.c",
+      "line": 37,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_5148cccdfdf7",
+      "path": "local.ex34[33].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "distance_14",
+      "file": "rosa_ex34.c",
+      "line": 38,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_be599a234cf4",
+      "path": "local.ex34[34].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "mag_15",
+      "file": "rosa_ex34.c",
+      "line": 39,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_6cbed36489cf",
+      "path": "local.ex34[35].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "vz_16",
+      "file": "rosa_ex34.c",
+      "line": 40,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_00a231c089f4",
+      "path": "local.ex34[36].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "i_17",
+      "file": "rosa_ex34.c",
+      "line": 41,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_652561910190",
+      "path": "local.ex34[37].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "rosa_ex34.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_6e2a988a9a21",
+      "path": "local.ex34[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "vx0",
+      "file": "rosa_ex34.c",
+      "line": 8,
+      "column": 53,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_9c0f97771e6d",
+      "path": "local.ex34[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "vy0",
+      "file": "rosa_ex34.c",
+      "line": 8,
+      "column": 65,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_b834171cd2b2",
+      "path": "local.ex34[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "vz0",
+      "file": "rosa_ex34.c",
+      "line": 8,
+      "column": 77,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_7f42b4abf529",
+      "path": "local.ex34[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "dt",
+      "file": "rosa_ex34.c",
+      "line": 9,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_4fc71281a5af",
+      "path": "local.ex34[7].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "solarMass",
+      "file": "rosa_ex34.c",
+      "line": 10,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_5821ea08aa58",
+      "path": "local.ex34[8].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "rosa_ex34.c",
+      "line": 11,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_83353ee1fd6a",
+      "path": "local.ex34[9].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "y",
+      "file": "rosa_ex34.c",
+      "line": 12,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_33f5181c8b0a",
+      "path": "local.lcg_next[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "state",
+      "file": "rosa_ex34.c",
+      "line": 54,
+      "column": 43,
+      "isParam": true,
+      "current_type": "uint64_t*",
+      "allowed_types": [
+        "uint64_t*"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "iters",
+      "file": "rosa_ex34.c",
+      "line": 87,
+      "column": 14,
+      "isParam": false,
+      "current_type": "uint64_t",
+      "allowed_types": [
+        "uint64_t"
+      ]
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "path": "local.main[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "seed",
+      "file": "rosa_ex34.c",
+      "line": 88,
+      "column": 14,
+      "isParam": false,
+      "current_type": "uint64_t",
+      "allowed_types": [
+        "uint64_t"
+      ]
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "path": "local.main[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "total",
+      "file": "rosa_ex34.c",
+      "line": 89,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    }
+  ]
+}

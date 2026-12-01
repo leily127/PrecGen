@@ -1,0 +1,40 @@
+{
+  "total": 32,
+  "eval_root": "/home/lilei/workspace/20260329/EVAL/stage2",
+  "test_jsonl": "/home/lilei/workspace/20260329/ld_poly_checksum_testset/test/test.jsonl",
+  "baseline": {
+    "ok": 32,
+    "status_counts": {
+      "ok": 32
+    },
+    "meets_threshold": 32,
+    "meets_threshold_rate_among_ok": 1.0,
+    "speedup_mean": 0.0004997854810722566,
+    "speedup_max": 0.15481640512978043,
+    "speedup_min": -0.3245004326512915,
+    "relative_error_mean": 0.0,
+    "relative_error_max": 0.0,
+    "relative_error_min": 0.0,
+    "mix_time_s_mean": 31.525679817926175,
+    "mix_time_s_max": 103.10242194650345,
+    "mix_time_s_min": 0.035905577009543777
+  },
+  "tuned": {
+    "ok": 31,
+    "status_counts": {
+      "ok": 31,
+      "run_failed": 1
+    },
+    "meets_threshold": 24,
+    "meets_threshold_rate_among_ok": 0.7741935483870968,
+    "speedup_mean": 0.369659431810769,
+    "speedup_max": 0.5157217067315091,
+    "speedup_min": 0.25551765390002734,
+    "relative_error_mean": 0.09679053355004627,
+    "relative_error_max": 1.0,
+    "relative_error_min": 0.0,
+    "mix_time_s_mean": 21.15288603956334,
+    "mix_time_s_max": 71.70658331899904,
+    "mix_time_s_min": 0.022168405004777014
+  }
+}

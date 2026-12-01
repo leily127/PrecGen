@@ -1,0 +1,184 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-4"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\nstruct cheb_series_struct {\n    double *c; // coefficients\n    int order;\n    double a;\n    double b;\n};\ntypedef struct cheb_series_struct cheb_series;\n\nstatic double synchrotron1_data[13] = {\n    30.364682982501076, 17.079395277408394, 4.560132133545072, 0.54928124673041997,\n    0.372976075069301172e-01, 0.161362430201041242e-02, 0.481916772120371e-04, 0.10512425288938e-05,\n    0.174638504670e-07, 0.22815486544e-09, 0.240443082e-11, 0.2086588e-13, 0.15167e-15f\n};\nstatic cheb_series synchrotron1_cs = {synchrotron1_data, 12, -1.0, 1.0f};\n\nstatic inline void cheb_eval(const cheb_series *cs, const double x, double *val) {\n    int j;\n    double d = 0.0;\n    double dd = 0.0;\n    double y = (2.0 * x - cs->a - cs->b) / (cs->b - cs->a);\n    double y2 = 2.0 * y;\n\n    for (j = cs->order; j >= 1; j--) {\n        double temp = d;\n        d = y2 * d - dd + cs->c[j];\n        dd = temp;\n    }\n\n    d = y * d - dd + 0.5 * cs->c[0];\n    *val = d;\n}\n\ndouble compute_synchrotron_1(double x) {\n    if (x < 0.0f) return NAN;\n    if (x <= 4.0f) {\n        double t = x * x / 8.0 + 1.0;\n        double val;\n        cheb_eval(&synchrotron1_cs, t, &val);\n        return val;\n    }\n    return 0.0; // Simplified large-x case\n}\n\nint main() {\n    double x = 2.0;\n    double result = 0.0;\n    int count = 1000000;\n    while (count--) {\n        result += compute_synchrotron_1(x);\n    }\n    printf(\"%.13e\\n\", (double)result);\n    return 0;\n}",
+  "candidates": [
+    {
+      "id": "E_fb0aa48db4f6",
+      "kind": "call",
+      "func": "compute_synchrotron_1",
+      "symbol": "cheb_eval",
+      "anchor": "cheb_eval(&synchrotron1_"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "compute_synchrotron_1",
+      "anchor": "result += compute_synchrotron_1(x)"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", (doubl"
+    },
+    {
+      "id": "E_6e0515e49bdb",
+      "kind": "var",
+      "func": null,
+      "symbol": "synchrotron1_cs",
+      "anchor": "static cheb_series synchrotron1_cs = {synchrotro"
+    },
+    {
+      "id": "E_e38adde9bc60",
+      "kind": "var",
+      "func": null,
+      "symbol": "synchrotron1_data",
+      "anchor": "static double synchrotron1_data[13] = {"
+    },
+    {
+      "id": "E_586b41a92235",
+      "kind": "var",
+      "func": "cheb_eval",
+      "symbol": "cs",
+      "anchor": "eval(const cheb_series *cs, const double x, doub"
+    },
+    {
+      "id": "E_2e54301d66ab",
+      "kind": "var",
+      "func": "cheb_eval",
+      "symbol": "x",
+      "anchor": "eries *cs, const double x, double *val) {"
+    },
+    {
+      "id": "E_9fdf5e036bed",
+      "kind": "var",
+      "func": "cheb_eval",
+      "symbol": "val",
+      "anchor": "const double x, double *val) {"
+    },
+    {
+      "id": "E_756b5f2ae2ed",
+      "kind": "var",
+      "func": "cheb_eval",
+      "symbol": "d",
+      "anchor": "double d = 0.0;"
+    },
+    {
+      "id": "E_4797e1773767",
+      "kind": "var",
+      "func": "cheb_eval",
+      "symbol": "dd",
+      "anchor": "double dd = 0.0;"
+    },
+    {
+      "id": "E_722db6d559a8",
+      "kind": "var",
+      "func": "cheb_eval",
+      "symbol": "y",
+      "anchor": "double y = (2.0 * x - cs->a - c"
+    },
+    {
+      "id": "E_e44949499c5e",
+      "kind": "var",
+      "func": "cheb_eval",
+      "symbol": "y2",
+      "anchor": "double y2 = 2.0 * y;"
+    },
+    {
+      "id": "E_6be82e471a14",
+      "kind": "var",
+      "func": "cheb_eval",
+      "symbol": "temp",
+      "anchor": "double temp = d;"
+    },
+    {
+      "id": "E_5a8134574e12",
+      "kind": "var",
+      "func": "compute_synchrotron_1",
+      "symbol": "x",
+      "anchor": "te_synchrotron_1(double x) {"
+    },
+    {
+      "id": "E_45a457a6bf68",
+      "kind": "var",
+      "func": "compute_synchrotron_1",
+      "symbol": "t",
+      "anchor": "double t = x * x / 8.0 + 1.0;"
+    },
+    {
+      "id": "E_22a37785f052",
+      "kind": "var",
+      "func": "compute_synchrotron_1",
+      "symbol": "val",
+      "anchor": "double val;"
+    },
+    {
+      "id": "E_a784cac648e9",
+      "kind": "var",
+      "func": "compute_synchrotron_1",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "x",
+      "anchor": "double x = 2.0;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "result",
+      "anchor": "double result = 0.0;"
+    },
+    {
+      "id": "E_1bfa1a5eb99a",
+      "kind": "var",
+      "func": null,
+      "symbol": null,
+      "anchor": null
+    },
+    {
+      "id": "E_0d45b32e0bb3",
+      "kind": "var",
+      "func": null,
+      "symbol": null,
+      "anchor": null
+    },
+    {
+      "id": "E_1289ae0fdda1",
+      "kind": "var",
+      "func": null,
+      "symbol": null,
+      "anchor": null
+    },
+    {
+      "id": "E_18842697c9a2",
+      "kind": "var",
+      "func": null,
+      "symbol": null,
+      "anchor": null
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

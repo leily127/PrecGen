@@ -1,0 +1,184 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-8"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n/* Variant 1: Olver/Debye-style uniform asymptotic for Ai'(x) on R. */\n\nstatic double airy_ai_prime_uniform(double x) {\n    const double ax = fabs(x);\n    if (x > 5.0) {\n        /* Scaled Ai' to avoid underflow: Ai'(x) ~ -x^(1/4)/(2sqrt(pi)) * exp(-2/3 x^(3/2)) */\n        double t = sqrt(x);\n        double pre = -pow(x, 0.25) / (2.0 * sqrt(M_PI));\n        double expo = exp(-2.0 * x * t / 3.0);\n        return pre * expo;\n    } else if (x < -5.0) {\n        /* Oscillatory asymptotic for negative x */\n        double t = sqrt(ax);\n        double phi = 2.0 * x * t / 3.0 + M_PI * 0.25;\n        double amp = pow(ax, 0.25) / sqrt(M_PI);\n        return amp * sin(phi);\n    } else {\n        /* Fallback: simple series for small |x| */\n        double x2 = x * x;\n        double x3 = x2 * x;\n        return -0.2588194037928068 + 0.0 * x + 0.1294097018964034 * x2 - 0.0238095238095238 * x3;\n    }\n}\n\nint main(void) {\n    double xs[] = {-10.0, -2.0, 0.0, 2.0, 10.0};\n    double acc = 0.0;\n    for (int i = 0; i < 100000; ++i) {\n        for (int j = 0; j < 5; ++j) {\n            acc += airy_ai_prime_uniform(xs[j]);\n        }\n    }\n    printf(\"%.13e\\n\", acc);\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_c88fb5fcf4c7",
+      "kind": "call",
+      "func": "airy_ai_prime_uniform",
+      "symbol": "sqrt",
+      "anchor": "double t = sqrt(x);"
+    },
+    {
+      "id": "E_c80aa48c869a",
+      "kind": "call",
+      "func": "airy_ai_prime_uniform",
+      "symbol": "pow",
+      "anchor": "double pre = -pow(x, 0.25) / (2.0 * sq"
+    },
+    {
+      "id": "E_75d1740b388b",
+      "kind": "call",
+      "func": "airy_ai_prime_uniform",
+      "symbol": "sqrt",
+      "anchor": "-pow(x, 0.25) / (2.0 * sqrt(M_PI));"
+    },
+    {
+      "id": "E_98c978572421",
+      "kind": "call",
+      "func": "airy_ai_prime_uniform",
+      "symbol": "exp",
+      "anchor": "double expo = exp(-2.0 * x * t / 3.0);"
+    },
+    {
+      "id": "E_adc57320edcb",
+      "kind": "call",
+      "func": "airy_ai_prime_uniform",
+      "symbol": "sqrt",
+      "anchor": "double t = sqrt(ax);"
+    },
+    {
+      "id": "E_64e50d15ce75",
+      "kind": "call",
+      "func": "airy_ai_prime_uniform",
+      "symbol": "pow",
+      "anchor": "double amp = pow(ax, 0.25) / sqrt(M_P"
+    },
+    {
+      "id": "E_db06f754a4d7",
+      "kind": "call",
+      "func": "airy_ai_prime_uniform",
+      "symbol": "sqrt",
+      "anchor": "e amp = pow(ax, 0.25) / sqrt(M_PI);"
+    },
+    {
+      "id": "E_dcfb2d25c06b",
+      "kind": "call",
+      "func": "airy_ai_prime_uniform",
+      "symbol": "sin",
+      "anchor": "return amp * sin(phi);"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "airy_ai_prime_uniform",
+      "anchor": "acc += airy_ai_prime_uniform(xs"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", acc);"
+    },
+    {
+      "id": "E_91ff5ef7acfe",
+      "kind": "var",
+      "func": "airy_ai_prime_uniform",
+      "symbol": "x",
+      "anchor": "ai_prime_uniform(double x) {"
+    },
+    {
+      "id": "E_d58dbf0813cd",
+      "kind": "var",
+      "func": "airy_ai_prime_uniform",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_466dc9fcc884",
+      "kind": "var",
+      "func": "airy_ai_prime_uniform",
+      "symbol": "ax",
+      "anchor": "const double ax = fabs(x);"
+    },
+    {
+      "id": "E_d3809bc4149d",
+      "kind": "var",
+      "func": "airy_ai_prime_uniform",
+      "symbol": "t",
+      "anchor": "double t = sqrt(x);"
+    },
+    {
+      "id": "E_56d6e1ea73cd",
+      "kind": "var",
+      "func": "airy_ai_prime_uniform",
+      "symbol": "pre",
+      "anchor": "double pre = -pow(x, 0.25) / (2"
+    },
+    {
+      "id": "E_181cf6b9d0e9",
+      "kind": "var",
+      "func": "airy_ai_prime_uniform",
+      "symbol": "expo",
+      "anchor": "double expo = exp(-2.0 * x * t"
+    },
+    {
+      "id": "E_81662c44038a",
+      "kind": "var",
+      "func": "airy_ai_prime_uniform",
+      "symbol": "t",
+      "anchor": "double t = sqrt(ax);"
+    },
+    {
+      "id": "E_da4489595eb5",
+      "kind": "var",
+      "func": "airy_ai_prime_uniform",
+      "symbol": "phi",
+      "anchor": "double phi = 2.0 * x * t / 3.0"
+    },
+    {
+      "id": "E_b881844f20ae",
+      "kind": "var",
+      "func": "airy_ai_prime_uniform",
+      "symbol": "amp",
+      "anchor": "double amp = pow(ax, 0.25) / sq"
+    },
+    {
+      "id": "E_696e1a1076f7",
+      "kind": "var",
+      "func": "airy_ai_prime_uniform",
+      "symbol": "x2",
+      "anchor": "double x2 = x * x;"
+    },
+    {
+      "id": "E_05e0bd960ea4",
+      "kind": "var",
+      "func": "airy_ai_prime_uniform",
+      "symbol": "x3",
+      "anchor": "double x3 = x2 * x;"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "xs",
+      "anchor": "double xs[] = {-10.0, -2.0, 0.0"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "acc",
+      "anchor": "double acc = 0.0;"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

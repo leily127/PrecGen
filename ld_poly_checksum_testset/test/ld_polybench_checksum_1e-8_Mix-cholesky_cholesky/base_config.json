@@ -1,0 +1,173 @@
+{
+    "calls": {
+        "init_array": [
+            {
+                "column": 34,
+                "file": "cholesky.c",
+                "line": 44,
+                "type": "calloc"
+            },
+            {
+                "column": 3,
+                "file": "cholesky.c",
+                "line": 55,
+                "type": "free"
+            }
+        ],
+        "kernel_cholesky": [
+            {
+                "column": 38,
+                "file": "cholesky.c",
+                "line": 102,
+                "type": "sqrtl"
+            }
+        ],
+        "main": [
+            {
+                "column": 34,
+                "file": "cholesky.c",
+                "line": 112,
+                "type": "calloc"
+            },
+            {
+                "column": 3,
+                "file": "cholesky.c",
+                "line": 115,
+                "type": "init_array"
+            },
+            {
+                "column": 3,
+                "file": "cholesky.c",
+                "line": 118,
+                "type": "kernel_cholesky"
+            },
+            {
+                "column": 3,
+                "file": "cholesky.c",
+                "line": 122,
+                "type": "print_array"
+            },
+            {
+                "column": 3,
+                "file": "cholesky.c",
+                "line": 125,
+                "type": "free"
+            }
+        ],
+        "print_array": [
+            {
+                "column": 22,
+                "file": "cholesky.c",
+                "line": 80,
+                "type": "sqrtl"
+            },
+            {
+                "column": 3,
+                "file": "cholesky.c",
+                "line": 80,
+                "type": "printf"
+            }
+        ]
+    },
+    "global": null,
+    "local": {
+        "init_array": [
+            {
+                "column": 17,
+                "file": "cholesky.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 28,
+                "name": "A",
+                "range": [],
+                "type": "long double*"
+            },
+            {
+                "column": 16,
+                "file": "cholesky.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 44,
+                "name": "B",
+                "range": [],
+                "type": "long double*"
+            }
+        ],
+        "kernel_cholesky": [
+            {
+                "column": 17,
+                "file": "cholesky.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 87,
+                "name": "A",
+                "range": [],
+                "type": "long double*"
+            }
+        ],
+        "main": [
+            {
+                "column": 16,
+                "file": "cholesky.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 112,
+                "name": "A",
+                "range": [],
+                "type": "long double*"
+            }
+        ],
+        "print_array": [
+            {
+                "column": 17,
+                "file": "cholesky.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 63,
+                "name": "A",
+                "range": [],
+                "type": "long double*"
+            },
+            {
+                "column": 15,
+                "file": "cholesky.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 67,
+                "name": "sumsq",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 15,
+                "file": "cholesky.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 68,
+                "name": "count",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 15,
+                "file": "cholesky.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 69,
+                "name": "diag_abs",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 23,
+                "file": "cholesky.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 75,
+                "name": "v",
+                "range": [],
+                "type": "long double"
+            }
+        ]
+    }
+}

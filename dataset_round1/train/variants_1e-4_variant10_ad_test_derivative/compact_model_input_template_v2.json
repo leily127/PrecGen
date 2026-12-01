@@ -1,0 +1,275 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-4"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n/* Variant 10: Automatic-differentiation-like dual number to get Ai'(x) from proxy Ai(x). */\n\ntypedef struct { double val, der; } dual;\n\nstatic dual dual_add(dual a, dual b) { return (dual){a.val + b.val, a.der + b.der}; }\nstatic dual dual_mul(dual a, dual b) {\n    return (dual){a.val * b.val, a.der * b.val + a.val * b.der};\n}\nstatic dual dual_sin(dual a) {\n    return (dual){sin(a.val), cos(a.val) * a.der};\n}\nstatic dual dual_pow(dual a, double p) {\n    double v = pow(a.val, p);\n    return (dual){v, p * pow(a.val, p - 1.0) * a.der};\n}\n\nstatic dual airy_ai_proxy(dual x) {\n    /* Simple proxy Ai(x) ≈ c0 - c1*x + 0.5*x^2*sin(x) */\n    const double c0 = 0.3550280538878172;\n    const double c1 = 0.2588194037928068;\n    dual term1 = {c0, 0.0};\n    dual term2 = { -c1 * x.val, -c1 * x.der };\n    dual x2 = dual_mul(x, x);\n    dual half = {0.5, 0.0};\n    dual term3 = dual_mul(half, dual_mul(x2, dual_sin(x)));\n    return dual_add(term1, dual_add(term2, term3));\n}\n\nstatic double airy_ai_prime_dual(double x) {\n    dual xd = {x, 1.0};\n    dual y = airy_ai_proxy(xd);\n    return y.der;\n}\n\nint main(void) {\n    double acc = 0.0;\n    for (int i = 0; i < 1000000; ++i) {\n        double x = (i % 1000) * 1e-3;\n        acc += airy_ai_prime_dual(x);\n    }\n    printf(\"%.13e\\n\", acc);\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_0fc14cac0628",
+      "kind": "call",
+      "func": "airy_ai_prime_dual",
+      "symbol": "airy_ai_proxy",
+      "anchor": "dual y = airy_ai_proxy(xd);"
+    },
+    {
+      "id": "E_1f30bc4c9cf3",
+      "kind": "call",
+      "func": "airy_ai_proxy",
+      "symbol": "dual_mul",
+      "anchor": "dual x2 = dual_mul(x, x);"
+    },
+    {
+      "id": "E_b7e9dfac9560",
+      "kind": "call",
+      "func": "airy_ai_proxy",
+      "symbol": "dual_sin",
+      "anchor": "_mul(half, dual_mul(x2, dual_sin(x)));"
+    },
+    {
+      "id": "E_91c18b1a9cf9",
+      "kind": "call",
+      "func": "airy_ai_proxy",
+      "symbol": "dual_mul",
+      "anchor": "term3 = dual_mul(half, dual_mul(x2, dual_sin(x)"
+    },
+    {
+      "id": "E_cd1cedb32bd5",
+      "kind": "call",
+      "func": "airy_ai_proxy",
+      "symbol": "dual_mul",
+      "anchor": "dual term3 = dual_mul(half, dual_mul("
+    },
+    {
+      "id": "E_898ce3244b91",
+      "kind": "call",
+      "func": "airy_ai_proxy",
+      "symbol": "dual_add",
+      "anchor": "return dual_add(term1, dual_add(term2, term3));"
+    },
+    {
+      "id": "E_36b9e4bfa09c",
+      "kind": "call",
+      "func": "airy_ai_proxy",
+      "symbol": "dual_add",
+      "anchor": "return dual_add(term1, dual_add"
+    },
+    {
+      "id": "E_e952c1201086",
+      "kind": "call",
+      "func": "dual_sin",
+      "symbol": "sin",
+      "anchor": "return (dual){sin(a.val), cos(a.val) *"
+    },
+    {
+      "id": "E_94db8653d018",
+      "kind": "call",
+      "func": "dual_sin",
+      "symbol": "cos",
+      "anchor": "turn (dual){sin(a.val), cos(a.val) * a.der};"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "airy_ai_prime_dual",
+      "anchor": "acc += airy_ai_prime_dual(x);"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", acc);"
+    },
+    {
+      "id": "E_1d5d8e6a6ad0",
+      "kind": "var",
+      "func": "airy_ai_prime_dual",
+      "symbol": "x",
+      "anchor": "ry_ai_prime_dual(double x) {"
+    },
+    {
+      "id": "E_24c33c844077",
+      "kind": "var",
+      "func": "airy_ai_prime_dual",
+      "symbol": "xd",
+      "anchor": "dual xd = {x, 1.0};"
+    },
+    {
+      "id": "E_1bcda8194e19",
+      "kind": "var",
+      "func": "airy_ai_prime_dual",
+      "symbol": "y",
+      "anchor": "dual y = airy_ai_proxy(xd);"
+    },
+    {
+      "id": "E_8bc49a08a996",
+      "kind": "var",
+      "func": "airy_ai_prime_dual",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_6f235ab1d949",
+      "kind": "var",
+      "func": "airy_ai_proxy",
+      "symbol": "x",
+      "anchor": "dual airy_ai_proxy(dual x) {"
+    },
+    {
+      "id": "E_cc7ccec1be32",
+      "kind": "var",
+      "func": "airy_ai_proxy",
+      "symbol": "c0",
+      "anchor": "const double c0 = 0.3550280538878172;"
+    },
+    {
+      "id": "E_5a1d756167fa",
+      "kind": "var",
+      "func": "airy_ai_proxy",
+      "symbol": "c1",
+      "anchor": "const double c1 = 0.2588194037928068;"
+    },
+    {
+      "id": "E_27c97330e350",
+      "kind": "var",
+      "func": "airy_ai_proxy",
+      "symbol": "term1",
+      "anchor": "dual term1 = {c0, 0.0};"
+    },
+    {
+      "id": "E_8a78baa880c9",
+      "kind": "var",
+      "func": "airy_ai_proxy",
+      "symbol": "term2",
+      "anchor": "dual term2 = { -c1 * x.val, -"
+    },
+    {
+      "id": "E_d06d54fcd504",
+      "kind": "var",
+      "func": "airy_ai_proxy",
+      "symbol": "x2",
+      "anchor": "dual x2 = dual_mul(x, x);"
+    },
+    {
+      "id": "E_b7b6fc52f04e",
+      "kind": "var",
+      "func": "airy_ai_proxy",
+      "symbol": "half",
+      "anchor": "dual half = {0.5, 0.0};"
+    },
+    {
+      "id": "E_ba8c7f09f55b",
+      "kind": "var",
+      "func": "airy_ai_proxy",
+      "symbol": "term3",
+      "anchor": "dual term3 = dual_mul(half, d"
+    },
+    {
+      "id": "E_a55933328a29",
+      "kind": "var",
+      "func": "airy_ai_proxy",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_393c7740c88d",
+      "kind": "var",
+      "func": "dual_add",
+      "symbol": "a",
+      "anchor": "atic dual dual_add(dual a, dual b) { return (dua"
+    },
+    {
+      "id": "E_1b2bc8d17b57",
+      "kind": "var",
+      "func": "dual_add",
+      "symbol": "b",
+      "anchor": "l dual_add(dual a, dual b) { return (dual){a.val"
+    },
+    {
+      "id": "E_9a5149652582",
+      "kind": "var",
+      "func": "dual_add",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_87879e55dbd5",
+      "kind": "var",
+      "func": "dual_mul",
+      "symbol": "a",
+      "anchor": "atic dual dual_mul(dual a, dual b) {"
+    },
+    {
+      "id": "E_fcfb7fe4ea5e",
+      "kind": "var",
+      "func": "dual_mul",
+      "symbol": "b",
+      "anchor": "l dual_mul(dual a, dual b) {"
+    },
+    {
+      "id": "E_2607f2fe999f",
+      "kind": "var",
+      "func": "dual_mul",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_15b17c566449",
+      "kind": "var",
+      "func": "dual_sin",
+      "symbol": "a",
+      "anchor": "atic dual dual_sin(dual a) {"
+    },
+    {
+      "id": "E_bda2fc5b4800",
+      "kind": "var",
+      "func": "dual_sin",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "acc",
+      "anchor": "double acc = 0.0;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "x",
+      "anchor": "double x = (i % 1000) * 1e-3;"
+    },
+    {
+      "id": "E_22ffa65cfa5f",
+      "kind": "var",
+      "func": null,
+      "symbol": null,
+      "anchor": null
+    },
+    {
+      "id": "E_4b09c5a90a3d",
+      "kind": "var",
+      "func": null,
+      "symbol": null,
+      "anchor": null
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

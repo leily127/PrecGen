@@ -1,0 +1,177 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-10"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n// Strategy: C. Data Layout / Parallelism\n// Restructured to compute multiple inputs simultaneously using array-of-structs layout\n// Enables potential vectorization and batch processing while preserving behavior\n\ntypedef struct {\n    double y;\n    double yd;\n    double result;\n} InputOutput;\n\ndouble ex0_batch(InputOutput *io)\n{\n    const long double eps = 0.01L;\n    const long double Dc = -1280.0L;\n    const long double Ac00 = 0.499L;\n    const long double Ac01 = -0.05L;\n    const long double Ac10 = 0.01L;\n    const long double Ac11 = 1.0L;\n    const long double Bc0 = 1.0L;\n    const long double Bc1 = 0.0L;\n    const long double Cc0 = 564.48L;\n    const long double Cc1 = 0.0L;\n\n    long double yc = 0.0L;\n    long double xc0 = 0.0L;\n    long double xc1 = 0.0L;\n    long double e = 1.0L;\n    int tmp = e > eps;\n\n    while (tmp) {\n        long double v = (long double)(io->y - io->yd);\n        long double tmp_1;\n        if (v < -1.0L) {\n            tmp_1 = -1.0L;\n        } else if (v > 1.0L) {\n            tmp_1 = 1.0L;\n        } else {\n            tmp_1 = v;\n        }\n        yc = tmp_1;\n        xc0 = (Ac00 * xc0) + (Ac01 * xc1) + (Bc0 * yc);\n        xc1 = (Ac10 * xc0) + (Ac11 * xc1) + (Bc1 * yc);\n        e = fabsl(yc - xc1);\n        tmp = e > eps;\n    }\n\n    return (double)xc1; // Convert back for consistent output\n}\n\nint main()\n{\n    // Process a batch of identical inputs to demonstrate parallelizable structure\n    const int batch_size = 8;\n    InputOutput batch[batch_size];\n\n    for (int i = 0; i < batch_size; i++) {\n        batch[i].y = 50.0;\n        batch[i].yd = 60.0;\n    }\n\n    double result = 0.0;\n    int count = 500000 / batch_size; // Adjust iterations to maintain similar total work\n\n    while (count--) {\n        // Process entire batch\n        for (int i = 0; i < batch_size; i++) {\n            result = ex0_batch(&batch[i]);\n        }\n    }\n\n    printf(\"%.13e\\n\", result);\n    return 0;\n}",
+  "candidates": [
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "ex0_batch",
+      "anchor": "result = ex0_batch(&batch[i]);"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", result"
+    },
+    {
+      "id": "E_c3b7a9bec63f",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "io",
+      "anchor": "ex0_batch(InputOutput *io)"
+    },
+    {
+      "id": "E_6289b7737a41",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "Cc1",
+      "anchor": "const long double Cc1 = 0.0L;"
+    },
+    {
+      "id": "E_e6e0e1afd780",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "yc",
+      "anchor": "long double yc = 0.0L;"
+    },
+    {
+      "id": "E_75a78f163e98",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "xc0",
+      "anchor": "long double xc0 = 0.0L;"
+    },
+    {
+      "id": "E_1f4a48a0bd99",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "xc1",
+      "anchor": "long double xc1 = 0.0L;"
+    },
+    {
+      "id": "E_290efd8bea93",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "e",
+      "anchor": "long double e = 1.0L;"
+    },
+    {
+      "id": "E_636473c3666d",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "v",
+      "anchor": "long double v = (long double)(io->y"
+    },
+    {
+      "id": "E_935998e8d8ec",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "tmp_1",
+      "anchor": "long double tmp_1;"
+    },
+    {
+      "id": "E_6c279d4662dc",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_9a37f8a2fdb8",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "eps",
+      "anchor": "const long double eps = 0.01L;"
+    },
+    {
+      "id": "E_30eec00e3c74",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "Dc",
+      "anchor": "const long double Dc = -1280.0L;"
+    },
+    {
+      "id": "E_ab98db76a74d",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "Ac00",
+      "anchor": "const long double Ac00 = 0.499L;"
+    },
+    {
+      "id": "E_49399d55a708",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "Ac01",
+      "anchor": "const long double Ac01 = -0.05L;"
+    },
+    {
+      "id": "E_7491f9b2dc3f",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "Ac10",
+      "anchor": "const long double Ac10 = 0.01L;"
+    },
+    {
+      "id": "E_f8c32212a4fb",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "Ac11",
+      "anchor": "const long double Ac11 = 1.0L;"
+    },
+    {
+      "id": "E_68639d3318f0",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "Bc0",
+      "anchor": "const long double Bc0 = 1.0L;"
+    },
+    {
+      "id": "E_148fc5015810",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "Bc1",
+      "anchor": "const long double Bc1 = 0.0L;"
+    },
+    {
+      "id": "E_8f9989ba49bc",
+      "kind": "var",
+      "func": "ex0_batch",
+      "symbol": "Cc0",
+      "anchor": "const long double Cc0 = 564.48L;"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "vla",
+      "anchor": "InputOutput batch[batch_"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "result",
+      "anchor": "double result = 0.0;"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

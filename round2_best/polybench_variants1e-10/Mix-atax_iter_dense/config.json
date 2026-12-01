@@ -1,0 +1,259 @@
+{
+    "calls": {
+        "init_array": null,
+        "kernel_atax": null,
+        "main": [
+            {
+                "column": 24,
+                "file": "atax.c",
+                "line": 97,
+                "type": "calloc"
+            },
+            {
+                "column": 24,
+                "file": "atax.c",
+                "line": 98,
+                "type": "calloc"
+            },
+            {
+                "column": 24,
+                "file": "atax.c",
+                "line": 99,
+                "type": "calloc"
+            },
+            {
+                "column": 26,
+                "file": "atax.c",
+                "line": 100,
+                "type": "calloc"
+            },
+            {
+                "column": 3,
+                "file": "atax.c",
+                "line": 103,
+                "type": "init_array"
+            },
+            {
+                "column": 3,
+                "file": "atax.c",
+                "line": 106,
+                "type": "kernel_atax"
+            },
+            {
+                "column": 3,
+                "file": "atax.c",
+                "line": 114,
+                "type": "print_array"
+            },
+            {
+                "column": 3,
+                "file": "atax.c",
+                "line": 117,
+                "type": "free"
+            },
+            {
+                "column": 3,
+                "file": "atax.c",
+                "line": 118,
+                "type": "free"
+            },
+            {
+                "column": 3,
+                "file": "atax.c",
+                "line": 119,
+                "type": "free"
+            },
+            {
+                "column": 3,
+                "file": "atax.c",
+                "line": 120,
+                "type": "free"
+            }
+        ],
+        "print_array": [
+            {
+                "column": 22,
+                "file": "atax.c",
+                "line": 64,
+                "type": "sqrtl"
+            },
+            {
+                "column": 3,
+                "file": "atax.c",
+                "line": 64,
+                "type": "printf"
+            }
+        ]
+    },
+    "global": null,
+    "local": {
+        "init_array": [
+            {
+                "column": 12,
+                "file": "atax.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 31,
+                "name": "A",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 12,
+                "file": "atax.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 32,
+                "name": "x",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 10,
+                "file": "atax.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 35,
+                "name": "fn",
+                "range": [],
+                "type": "double"
+            }
+        ],
+        "kernel_atax": [
+            {
+                "column": 12,
+                "file": "atax.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 72,
+                "name": "A",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 12,
+                "file": "atax.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 73,
+                "name": "x",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 12,
+                "file": "atax.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 74,
+                "name": "y",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 12,
+                "file": "atax.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 75,
+                "name": "tmp",
+                "range": [],
+                "type": "double*"
+            }
+        ],
+        "main": [
+            {
+                "column": 11,
+                "file": "atax.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 97,
+                "name": "A",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 11,
+                "file": "atax.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 98,
+                "name": "x",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 11,
+                "file": "atax.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 99,
+                "name": "y",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 11,
+                "file": "atax.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 100,
+                "name": "tmp",
+                "range": [],
+                "type": "double*"
+            }
+        ],
+        "print_array": [
+            {
+                "column": 12,
+                "file": "atax.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 49,
+                "name": "y",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 15,
+                "file": "atax.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 53,
+                "name": "sumsq",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 15,
+                "file": "atax.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 54,
+                "name": "maxabs",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 15,
+                "file": "atax.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 55,
+                "name": "count",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 19,
+                "file": "atax.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 58,
+                "name": "v",
+                "range": [],
+                "type": "long double"
+            }
+        ]
+    }
+}

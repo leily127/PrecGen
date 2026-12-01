@@ -1,0 +1,191 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-4"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n// Strategy B: Algorithm Replacement\n// Replaced complex impedance calculation with phasor-based analytic solution using direct magnitude and phase\n// Instead of computing real and imaginary components separately, we compute the magnitude and phase angle directly\n// using the known formula for RL circuit current amplitude and phase lag.\n\ndouble ex0(double t, double resistance, double frequency, double inductance, double maxVoltage)\n{\n    const long double pi = 3.141592653589793238462643383279502884L;\n    long double omega = 2.0L * pi * (long double)frequency;\n    long double inductive_reactance = omega * (long double)inductance;\n    long double magnitude_Z = sqrtl((long double)(resistance * resistance) + inductive_reactance * inductive_reactance);\n    \n    // Direct computation of current amplitude\n    long double maxCurrent = (long double)maxVoltage / magnitude_Z;\n    \n    // Phase angle of current (lagging)\n    long double theta = -atanl(inductive_reactance / (long double)resistance);\n    \n    // Angular argument\n    long double phase = omega * (long double)t + theta;\n    \n    return (double)(maxCurrent * cosl(phase));\n}\n\nint main()\n{\n    double t = 0.01;\n    double resistance = 10.0;\n    double frequency = 50.0;\n    double inductance = 0.1;\n    double maxVoltage = 220.0;\n\n    double current = 0;\n    int count = 10000000;\n    while (count--)\n    {\n        current = ex0(t, resistance, frequency, inductance, maxVoltage);\n    }\n    printf(\"%.13e\\n\", current);\n\n    return 0;\n}",
+  "candidates": [
+    {
+      "id": "E_56d3e2e0603e",
+      "kind": "call",
+      "func": "ex0",
+      "symbol": "sqrtl",
+      "anchor": "ng double magnitude_Z = sqrtl((long double)(resi"
+    },
+    {
+      "id": "E_7f802c6a6a15",
+      "kind": "call",
+      "func": "ex0",
+      "symbol": "atanl",
+      "anchor": "long double theta = -atanl(inductive_reactanc"
+    },
+    {
+      "id": "E_eda7e50ac546",
+      "kind": "call",
+      "func": "ex0",
+      "symbol": "cosl",
+      "anchor": "n (double)(maxCurrent * cosl(phase));"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "ex0",
+      "anchor": "current = ex0(t, resistance, frequ"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", curren"
+    },
+    {
+      "id": "E_022b7319c4e8",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "t",
+      "anchor": "double ex0(double t, double resistance, do"
+    },
+    {
+      "id": "E_5a0fc8fc8676",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "theta",
+      "anchor": "long double theta = -atanl(inductive"
+    },
+    {
+      "id": "E_c5b1e8668b41",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "phase",
+      "anchor": "long double phase = omega * (long do"
+    },
+    {
+      "id": "E_7d05dbcf6bb4",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_bd50bbea1fc9",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "resistance",
+      "anchor": "le ex0(double t, double resistance, double frequ"
+    },
+    {
+      "id": "E_e7e457d769c6",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "frequency",
+      "anchor": "uble resistance, double frequency, double induct"
+    },
+    {
+      "id": "E_168d512a5b11",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "inductance",
+      "anchor": "ouble frequency, double inductance, double maxVo"
+    },
+    {
+      "id": "E_dc873e249653",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "maxVoltage",
+      "anchor": "uble inductance, double maxVoltage)"
+    },
+    {
+      "id": "E_73f343a9da59",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "pi",
+      "anchor": "const long double pi = 3.14159265358979323"
+    },
+    {
+      "id": "E_494d5c3e58f9",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "omega",
+      "anchor": "long double omega = 2.0L * pi * (lon"
+    },
+    {
+      "id": "E_082569c784af",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "inductive_reactance",
+      "anchor": "long double inductive_reactance = om"
+    },
+    {
+      "id": "E_3e2123396f8e",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "magnitude_Z",
+      "anchor": "long double magnitude_Z = sqrtl((lon"
+    },
+    {
+      "id": "E_2312b26d875e",
+      "kind": "var",
+      "func": "ex0",
+      "symbol": "maxCurrent",
+      "anchor": "long double maxCurrent = (long doubl"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "t",
+      "anchor": "double t = 0.01;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "resistance",
+      "anchor": "double resistance = 10.0;"
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "kind": "var",
+      "func": "main",
+      "symbol": "frequency",
+      "anchor": "double frequency = 50.0;"
+    },
+    {
+      "id": "E_f45078fb94f0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "inductance",
+      "anchor": "double inductance = 0.1;"
+    },
+    {
+      "id": "E_c9f4727db745",
+      "kind": "var",
+      "func": "main",
+      "symbol": "maxVoltage",
+      "anchor": "double maxVoltage = 220.0;"
+    },
+    {
+      "id": "E_95305e235cdb",
+      "kind": "var",
+      "func": "main",
+      "symbol": "current",
+      "anchor": "double current = 0;"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

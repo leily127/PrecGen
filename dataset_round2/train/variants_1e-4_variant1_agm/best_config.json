@@ -1,0 +1,181 @@
+{
+  "calls": {
+    "ellint_rd_agm": [
+      {
+        "column": 24,
+        "file": "variant1_agm.c",
+        "line": 10,
+        "type": "sqrt"
+      },
+      {
+        "column": 24,
+        "file": "variant1_agm.c",
+        "line": 11,
+        "type": "sqrt"
+      },
+      {
+        "column": 24,
+        "file": "variant1_agm.c",
+        "line": 12,
+        "type": "sqrtf"
+      },
+      {
+        "column": 12,
+        "file": "variant1_agm.c",
+        "line": 19,
+        "type": "powf"
+      }
+    ],
+    "main": [
+      {
+        "column": 16,
+        "file": "variant1_agm.c",
+        "line": 25,
+        "type": "ellint_rd_agm"
+      },
+      {
+        "column": 5,
+        "file": "variant1_agm.c",
+        "line": 27,
+        "type": "printf"
+      }
+    ]
+  },
+  "global": null,
+  "local": {
+    "ellint_rd_agm": [
+      {
+        "column": 36,
+        "file": "variant1_agm.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 6,
+        "name": "x",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 46,
+        "file": "variant1_agm.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 6,
+        "name": "y",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 56,
+        "file": "variant1_agm.c",
+        "isParam": true,
+        "isStatic": false,
+        "line": 6,
+        "name": "z",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant1_agm.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 7,
+        "name": "an",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 12,
+        "file": "variant1_agm.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 8,
+        "name": "xn",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 20,
+        "file": "variant1_agm.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 8,
+        "name": "yn",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 28,
+        "file": "variant1_agm.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 8,
+        "name": "zn",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "variant1_agm.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 10,
+        "name": "sqrtx",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "variant1_agm.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 11,
+        "name": "sqrty",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "variant1_agm.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 12,
+        "name": "sqrtz",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 16,
+        "file": "variant1_agm.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 13,
+        "name": "lam",
+        "range": [],
+        "type": "double"
+      },
+      {
+        "column": 0,
+        "file": "variant1_agm.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 0,
+        "name": "ret.",
+        "range": [],
+        "type": "double"
+      }
+    ],
+    "main": [
+      {
+        "column": 12,
+        "file": "variant1_agm.c",
+        "isParam": false,
+        "isStatic": false,
+        "line": 23,
+        "name": "acc",
+        "range": [],
+        "type": "double"
+      }
+    ]
+  }
+}

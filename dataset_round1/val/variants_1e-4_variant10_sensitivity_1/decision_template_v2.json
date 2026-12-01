@@ -1,0 +1,528 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260329/dataset_round1/val/variants_1e-4_variant10_sensitivity_1/base_config.json",
+  "entity_count": 28,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_44594bfa9bd5",
+      "path": "calls.arclen_sens[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant10_sensitivity_1.c",
+      "line": 22,
+      "column": 21,
+      "isParam": null,
+      "current_type": "fun_scaled",
+      "allowed_types": [
+        "fun_scaled"
+      ]
+    },
+    {
+      "id": "E_be0a470fbc1e",
+      "path": "calls.arclen_sens[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant10_sensitivity_1.c",
+      "line": 23,
+      "column": 21,
+      "isParam": null,
+      "current_type": "fun_scaled",
+      "allowed_types": [
+        "fun_scaled"
+      ]
+    },
+    {
+      "id": "E_de8a6b410c36",
+      "path": "calls.arclen_sens[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant10_sensitivity_1.c",
+      "line": 25,
+      "column": 16,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_d2238b4c4ce9",
+      "path": "calls.d_arclen_ds[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant10_sensitivity_1.c",
+      "line": 33,
+      "column": 17,
+      "isParam": null,
+      "current_type": "arclen_sens",
+      "allowed_types": [
+        "arclen_sens"
+      ]
+    },
+    {
+      "id": "E_d469db282792",
+      "path": "calls.d_arclen_ds[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant10_sensitivity_1.c",
+      "line": 34,
+      "column": 17,
+      "isParam": null,
+      "current_type": "arclen_sens",
+      "allowed_types": [
+        "arclen_sens"
+      ]
+    },
+    {
+      "id": "E_4d448c9036a0",
+      "path": "calls.fun_scaled[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant10_sensitivity_1.c",
+      "line": 11,
+      "column": 18,
+      "isParam": null,
+      "current_type": "sin",
+      "allowed_types": [
+        "sin",
+        "sinf",
+        "sinl"
+      ]
+    },
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant10_sensitivity_1.c",
+      "line": 40,
+      "column": 42,
+      "isParam": null,
+      "current_type": "d_arclen_ds",
+      "allowed_types": [
+        "d_arclen_ds"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "variant10_sensitivity_1.c",
+      "line": 41,
+      "column": 5,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_5244f368f10b",
+      "path": "local.arclen_sens[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "s",
+      "file": "variant10_sensitivity_1.c",
+      "line": 16,
+      "column": 34,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_f6210ffef58c",
+      "path": "local.arclen_sens[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "a",
+      "file": "variant10_sensitivity_1.c",
+      "line": 17,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_f04dd1b5cc0d",
+      "path": "local.arclen_sens[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "b",
+      "file": "variant10_sensitivity_1.c",
+      "line": 17,
+      "column": 21,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_910617203094",
+      "path": "local.arclen_sens[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "h",
+      "file": "variant10_sensitivity_1.c",
+      "line": 18,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e07b2048e2ae",
+      "path": "local.arclen_sens[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "variant10_sensitivity_1.c",
+      "line": 19,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_4e27b9e3d1ec",
+      "path": "local.arclen_sens[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "acc",
+      "file": "variant10_sensitivity_1.c",
+      "line": 20,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_25ebab163cf4",
+      "path": "local.arclen_sens[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "f0",
+      "file": "variant10_sensitivity_1.c",
+      "line": 22,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_3c0aefa3a962",
+      "path": "local.arclen_sens[7].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "f1",
+      "file": "variant10_sensitivity_1.c",
+      "line": 23,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_dabc69702e2c",
+      "path": "local.arclen_sens[8].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "d",
+      "file": "variant10_sensitivity_1.c",
+      "line": 24,
+      "column": 16,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_3d11bfcbbb17",
+      "path": "local.arclen_sens[9].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "variant10_sensitivity_1.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_aa2ce86707a0",
+      "path": "local.d_arclen_ds[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "h",
+      "file": "variant10_sensitivity_1.c",
+      "line": 32,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_3c4414a5facd",
+      "path": "local.d_arclen_ds[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "f1",
+      "file": "variant10_sensitivity_1.c",
+      "line": 33,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ecc0a8b5173a",
+      "path": "local.d_arclen_ds[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "f0",
+      "file": "variant10_sensitivity_1.c",
+      "line": 34,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e2edb7ec7a41",
+      "path": "local.d_arclen_ds[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "variant10_sensitivity_1.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_f0fe023375f4",
+      "path": "local.fun_scaled[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "variant10_sensitivity_1.c",
+      "line": 6,
+      "column": 33,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_83df8475f911",
+      "path": "local.fun_scaled[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "s",
+      "file": "variant10_sensitivity_1.c",
+      "line": 6,
+      "column": 43,
+      "isParam": true,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_3b6e8a58cb19",
+      "path": "local.fun_scaled[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "t",
+      "file": "variant10_sensitivity_1.c",
+      "line": 7,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_8b0ce0b54bba",
+      "path": "local.fun_scaled[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "d",
+      "file": "variant10_sensitivity_1.c",
+      "line": 8,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_2442002cd075",
+      "path": "local.fun_scaled[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ret.",
+      "file": "variant10_sensitivity_1.c",
+      "line": 0,
+      "column": 0,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "acc",
+      "file": "variant10_sensitivity_1.c",
+      "line": 39,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    }
+  ]
+}

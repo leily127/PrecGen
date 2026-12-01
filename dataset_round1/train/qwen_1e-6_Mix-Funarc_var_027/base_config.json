@@ -1,0 +1,215 @@
+{
+    "calls": {
+        "compute_arc_length": [
+            {
+                "column": 10,
+                "file": "Mix-Funarc_var_027.c",
+                "line": 28,
+                "type": "fun"
+            },
+            {
+                "column": 11,
+                "file": "Mix-Funarc_var_027.c",
+                "line": 29,
+                "type": "sqrtl"
+            }
+        ],
+        "fun": [
+            {
+                "column": 15,
+                "file": "Mix-Funarc_var_027.c",
+                "line": 16,
+                "type": "sinl"
+            }
+        ],
+        "main": [
+            {
+                "column": 12,
+                "file": "Mix-Funarc_var_027.c",
+                "line": 51,
+                "type": "acosl"
+            },
+            {
+                "column": 10,
+                "file": "Mix-Funarc_var_027.c",
+                "line": 53,
+                "type": "compute_arc_length"
+            },
+            {
+                "column": 5,
+                "file": "Mix-Funarc_var_027.c",
+                "line": 57,
+                "type": "printf"
+            }
+        ]
+    },
+    "global": null,
+    "local": {
+        "compute_arc_length": [
+            {
+                "column": 51,
+                "file": "Mix-Funarc_var_027.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 22,
+                "name": "h",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 66,
+                "file": "Mix-Funarc_var_027.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 22,
+                "name": "dppi",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 15,
+                "file": "Mix-Funarc_var_027.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 23,
+                "name": "t1",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 15,
+                "file": "Mix-Funarc_var_027.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 24,
+                "name": "t2",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 15,
+                "file": "Mix-Funarc_var_027.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 25,
+                "name": "s1",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 0,
+                "file": "Mix-Funarc_var_027.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 0,
+                "name": "ret.",
+                "range": [],
+                "type": "x86_fp80"
+            }
+        ],
+        "fun": [
+            {
+                "column": 29,
+                "file": "Mix-Funarc_var_027.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 9,
+                "name": "x",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 15,
+                "file": "Mix-Funarc_var_027.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 11,
+                "name": "t1",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 15,
+                "file": "Mix-Funarc_var_027.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 12,
+                "name": "d1",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 0,
+                "file": "Mix-Funarc_var_027.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 0,
+                "name": "ret.",
+                "range": [],
+                "type": "x86_fp80"
+            }
+        ],
+        "main": [
+            {
+                "column": 15,
+                "file": "Mix-Funarc_var_027.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 42,
+                "name": "h",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 15,
+                "file": "Mix-Funarc_var_027.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 43,
+                "name": "t1",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 15,
+                "file": "Mix-Funarc_var_027.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 44,
+                "name": "t2",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 15,
+                "file": "Mix-Funarc_var_027.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 45,
+                "name": "dppi",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 15,
+                "file": "Mix-Funarc_var_027.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 46,
+                "name": "ans",
+                "range": [],
+                "type": "long double"
+            },
+            {
+                "column": 15,
+                "file": "Mix-Funarc_var_027.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 47,
+                "name": "s1",
+                "range": [],
+                "type": "long double"
+            }
+        ]
+    }
+}

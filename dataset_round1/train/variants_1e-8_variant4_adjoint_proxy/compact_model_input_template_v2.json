@@ -1,0 +1,142 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-8"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n/* Variant 4: Dual-number AD for derivative of x^1.5. */\n\ntypedef struct { double val, der; } dual;\n\nstatic dual dual_pow(dual a, double p) {\n    double v = pow(a.val, p);\n    return (dual){v, p * pow(a.val, p - 1.0) * a.der};\n}\n\nstatic double deriv_ad(double x) {\n    dual xd = {x, 1.0};\n    dual y = dual_pow(xd, 1.5);\n    return y.der;\n}\n\nint main(void) {\n    double acc = 0.0;\n    for (int i = 0; i < 800000; ++i) {\n        double x = 0.1 + 0.0001 * (i % 1000);\n        acc += deriv_ad(x);\n    }\n    printf(\"%.13e\\n\", acc);\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_68a62a28be7e",
+      "kind": "call",
+      "func": "deriv_ad",
+      "symbol": "dual_pow",
+      "anchor": "dual y = dual_pow(xd, 1.5);"
+    },
+    {
+      "id": "E_07789bf4bae2",
+      "kind": "call",
+      "func": "dual_pow",
+      "symbol": "pow",
+      "anchor": "double v = pow(a.val, p);"
+    },
+    {
+      "id": "E_4cfac53b3a9b",
+      "kind": "call",
+      "func": "dual_pow",
+      "symbol": "pow",
+      "anchor": "return (dual){v, p * pow(a.val, p - 1.0) * a."
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "deriv_ad",
+      "anchor": "acc += deriv_ad(x);"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", acc);"
+    },
+    {
+      "id": "E_b4ed46fd99f1",
+      "kind": "var",
+      "func": "deriv_ad",
+      "symbol": "x",
+      "anchor": "double deriv_ad(double x) {"
+    },
+    {
+      "id": "E_69281fe23e6d",
+      "kind": "var",
+      "func": "deriv_ad",
+      "symbol": "xd",
+      "anchor": "dual xd = {x, 1.0};"
+    },
+    {
+      "id": "E_1f2382358bea",
+      "kind": "var",
+      "func": "deriv_ad",
+      "symbol": "y",
+      "anchor": "dual y = dual_pow(xd, 1.5);"
+    },
+    {
+      "id": "E_26455474edd3",
+      "kind": "var",
+      "func": "deriv_ad",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_0d1507dde749",
+      "kind": "var",
+      "func": "dual_pow",
+      "symbol": "a",
+      "anchor": "atic dual dual_pow(dual a, double p) {"
+    },
+    {
+      "id": "E_67b02e43fcb1",
+      "kind": "var",
+      "func": "dual_pow",
+      "symbol": "p",
+      "anchor": "dual_pow(dual a, double p) {"
+    },
+    {
+      "id": "E_9e852c3d1639",
+      "kind": "var",
+      "func": "dual_pow",
+      "symbol": "v",
+      "anchor": "double v = pow(a.val, p);"
+    },
+    {
+      "id": "E_cf8636f72b5a",
+      "kind": "var",
+      "func": "dual_pow",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "acc",
+      "anchor": "double acc = 0.0;"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "x",
+      "anchor": "double x = 0.1 + 0.0001 * (i %"
+    },
+    {
+      "id": "E_22ffa65cfa5f",
+      "kind": "var",
+      "func": null,
+      "symbol": null,
+      "anchor": null
+    },
+    {
+      "id": "E_4b09c5a90a3d",
+      "kind": "var",
+      "func": null,
+      "symbol": null,
+      "anchor": null
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

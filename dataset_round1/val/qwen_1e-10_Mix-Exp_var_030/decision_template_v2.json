@@ -1,0 +1,573 @@
+{
+  "version": "minimal-decision-template-v2",
+  "base_config_path": "/home/lilei/workspace/20260329/dataset_round1/val/qwen_1e-10_Mix-Exp_var_030/base_config.json",
+  "entity_count": 31,
+  "format": {
+    "decision_object": {
+      "edits": [
+        {
+          "id": "ENTITY_ID",
+          "type": "TARGET_TYPE"
+        }
+      ]
+    }
+  },
+  "rules": [
+    "Only output edits for entities that need type changes.",
+    "Do not output paths/line/column in model decision.",
+    "ID must come from entities[].id in this template.",
+    "type must be one of allowed_types for that entity.",
+    "entity_mode=var_type: precision data types; entity_mode=call_type: callable target variants."
+  ],
+  "entities": [
+    {
+      "id": "E_5ab64fb75145",
+      "path": "calls.custom_exp_mult_e[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Exp_var_030.c",
+      "line": 17,
+      "column": 27,
+      "isParam": null,
+      "current_type": "log",
+      "allowed_types": [
+        "log",
+        "logf",
+        "logl"
+      ]
+    },
+    {
+      "id": "E_328a5afc9a1e",
+      "path": "calls.custom_exp_mult_e[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Exp_var_030.c",
+      "line": 17,
+      "column": 53,
+      "isParam": null,
+      "current_type": "log",
+      "allowed_types": [
+        "log",
+        "logf",
+        "logl"
+      ]
+    },
+    {
+      "id": "E_6ea573a73b31",
+      "path": "calls.custom_exp_mult_e[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Exp_var_030.c",
+      "line": 18,
+      "column": 28,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_3efc711da6d2",
+      "path": "calls.custom_exp_mult_e[3].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Exp_var_030.c",
+      "line": 18,
+      "column": 56,
+      "isParam": null,
+      "current_type": "sqrt",
+      "allowed_types": [
+        "sqrt",
+        "sqrtf",
+        "sqrtl"
+      ]
+    },
+    {
+      "id": "E_1f8abc338ef0",
+      "path": "calls.custom_exp_mult_e[4].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Exp_var_030.c",
+      "line": 19,
+      "column": 27,
+      "isParam": null,
+      "current_type": "exp",
+      "allowed_types": [
+        "exp",
+        "expf",
+        "expl"
+      ]
+    },
+    {
+      "id": "E_20d1f157c1ca",
+      "path": "calls.custom_exp_mult_e[5].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Exp_var_030.c",
+      "line": 24,
+      "column": 27,
+      "isParam": null,
+      "current_type": "log",
+      "allowed_types": [
+        "log",
+        "logf",
+        "logl"
+      ]
+    },
+    {
+      "id": "E_a96ff75800ef",
+      "path": "calls.custom_exp_mult_e[6].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Exp_var_030.c",
+      "line": 27,
+      "column": 19,
+      "isParam": null,
+      "current_type": "log",
+      "allowed_types": [
+        "log",
+        "logf",
+        "logl"
+      ]
+    },
+    {
+      "id": "E_f6e537126aff",
+      "path": "calls.custom_exp_mult_e[7].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Exp_var_030.c",
+      "line": 31,
+      "column": 26,
+      "isParam": null,
+      "current_type": "log",
+      "allowed_types": [
+        "log",
+        "logf",
+        "logl"
+      ]
+    },
+    {
+      "id": "E_3c676851e52c",
+      "path": "calls.custom_exp_mult_e[8].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Exp_var_030.c",
+      "line": 42,
+      "column": 32,
+      "isParam": null,
+      "current_type": "exp",
+      "allowed_types": [
+        "exp",
+        "expf",
+        "expl"
+      ]
+    },
+    {
+      "id": "E_fb5083411d91",
+      "path": "calls.custom_exp_mult_e[9].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Exp_var_030.c",
+      "line": 42,
+      "column": 45,
+      "isParam": null,
+      "current_type": "exp",
+      "allowed_types": [
+        "exp",
+        "expf",
+        "expl"
+      ]
+    },
+    {
+      "id": "E_143008ace885",
+      "path": "calls.main[0].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Exp_var_030.c",
+      "line": 59,
+      "column": 18,
+      "isParam": null,
+      "current_type": "custom_exp_mult_e",
+      "allowed_types": [
+        "custom_exp_mult_e"
+      ]
+    },
+    {
+      "id": "E_20b01c400886",
+      "path": "calls.main[1].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Exp_var_030.c",
+      "line": 63,
+      "column": 9,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_7d93576ef17b",
+      "path": "calls.main[2].type",
+      "scope": "calls",
+      "entity_mode": "call_type",
+      "name": null,
+      "file": "Mix-Exp_var_030.c",
+      "line": 65,
+      "column": 9,
+      "isParam": null,
+      "current_type": "printf",
+      "allowed_types": [
+        "printf"
+      ]
+    },
+    {
+      "id": "E_0aa8be133f47",
+      "path": "local.custom_exp_mult_e[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "Mix-Exp_var_030.c",
+      "line": 10,
+      "column": 36,
+      "isParam": true,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_04dc67479dc2",
+      "path": "local.custom_exp_mult_e[10].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "a",
+      "file": "Mix-Exp_var_030.c",
+      "line": 39,
+      "column": 26,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_0af1cb317791",
+      "path": "local.custom_exp_mult_e[11].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "b",
+      "file": "Mix-Exp_var_030.c",
+      "line": 40,
+      "column": 26,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_648d6dec4df1",
+      "path": "local.custom_exp_mult_e[12].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "berr",
+      "file": "Mix-Exp_var_030.c",
+      "line": 41,
+      "column": 26,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_18f41f0260c2",
+      "path": "local.custom_exp_mult_e[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "y",
+      "file": "Mix-Exp_var_030.c",
+      "line": 10,
+      "column": 52,
+      "isParam": true,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_0556fda41589",
+      "path": "local.custom_exp_mult_e[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "result",
+      "file": "Mix-Exp_var_030.c",
+      "line": 10,
+      "column": 71,
+      "isParam": true,
+      "current_type": "custom_result*",
+      "allowed_types": [
+        "custom_result*"
+      ]
+    },
+    {
+      "id": "E_a984a00eff70",
+      "path": "local.custom_exp_mult_e[3].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ay",
+      "file": "Mix-Exp_var_030.c",
+      "line": 11,
+      "column": 18,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_27d01044fc47",
+      "path": "local.custom_exp_mult_e[4].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ex",
+      "file": "Mix-Exp_var_030.c",
+      "line": 19,
+      "column": 22,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_e03fe6dc2c6e",
+      "path": "local.custom_exp_mult_e[5].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "ly",
+      "file": "Mix-Exp_var_030.c",
+      "line": 24,
+      "column": 22,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_eba1fc07716c",
+      "path": "local.custom_exp_mult_e[6].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "lnr",
+      "file": "Mix-Exp_var_030.c",
+      "line": 25,
+      "column": 22,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_17588bd55185",
+      "path": "local.custom_exp_mult_e[7].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "sy",
+      "file": "Mix-Exp_var_030.c",
+      "line": 36,
+      "column": 26,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_ae032a760f07",
+      "path": "local.custom_exp_mult_e[8].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "M",
+      "file": "Mix-Exp_var_030.c",
+      "line": 37,
+      "column": 26,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_d5b1a448645e",
+      "path": "local.custom_exp_mult_e[9].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "N",
+      "file": "Mix-Exp_var_030.c",
+      "line": 38,
+      "column": 26,
+      "isParam": false,
+      "current_type": "const double",
+      "allowed_types": [
+        "const __fp16",
+        "const float",
+        "const double",
+        "const long double",
+        "const double-double"
+      ]
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "path": "local.main[0].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "x",
+      "file": "Mix-Exp_var_030.c",
+      "line": 51,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "path": "local.main[1].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "y",
+      "file": "Mix-Exp_var_030.c",
+      "line": 52,
+      "column": 12,
+      "isParam": false,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "path": "local.main[2].type",
+      "scope": "local",
+      "entity_mode": "var_type",
+      "name": "result",
+      "file": "Mix-Exp_var_030.c",
+      "line": 54,
+      "column": 19,
+      "isParam": false,
+      "current_type": "custom_result",
+      "allowed_types": [
+        "custom_result"
+      ]
+    },
+    {
+      "id": "E_dfe89dcab5e4",
+      "path": "structs.custom_result[0].type",
+      "scope": "structs",
+      "entity_mode": "var_type",
+      "name": null,
+      "file": null,
+      "line": null,
+      "column": null,
+      "isParam": null,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    },
+    {
+      "id": "E_7396ab268db1",
+      "path": "structs.custom_result[1].type",
+      "scope": "structs",
+      "entity_mode": "var_type",
+      "name": null,
+      "file": null,
+      "line": null,
+      "column": null,
+      "isParam": null,
+      "current_type": "double",
+      "allowed_types": [
+        "__fp16",
+        "float",
+        "double",
+        "long double",
+        "double-double"
+      ]
+    }
+  ]
+}

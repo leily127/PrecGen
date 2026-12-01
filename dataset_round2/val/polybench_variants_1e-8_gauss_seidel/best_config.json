@@ -1,0 +1,312 @@
+{
+    "calls": {
+        "init_array": [
+            {
+                "column": 34,
+                "file": "gauss_seidel.c",
+                "line": 21,
+                "type": "calloc"
+            },
+            {
+                "column": 3,
+                "file": "gauss_seidel.c",
+                "line": 27,
+                "type": "free"
+            }
+        ],
+        "kernel_ludcmp": null,
+        "main": [
+            {
+                "column": 34,
+                "file": "gauss_seidel.c",
+                "line": 60,
+                "type": "calloc"
+            },
+            {
+                "column": 34,
+                "file": "gauss_seidel.c",
+                "line": 61,
+                "type": "calloc"
+            },
+            {
+                "column": 34,
+                "file": "gauss_seidel.c",
+                "line": 62,
+                "type": "calloc"
+            },
+            {
+                "column": 34,
+                "file": "gauss_seidel.c",
+                "line": 63,
+                "type": "calloc"
+            },
+            {
+                "column": 3,
+                "file": "gauss_seidel.c",
+                "line": 64,
+                "type": "init_array"
+            },
+            {
+                "column": 3,
+                "file": "gauss_seidel.c",
+                "line": 65,
+                "type": "kernel_ludcmp"
+            },
+            {
+                "column": 3,
+                "file": "gauss_seidel.c",
+                "line": 66,
+                "type": "print_array"
+            },
+            {
+                "column": 3,
+                "file": "gauss_seidel.c",
+                "line": 67,
+                "type": "free"
+            },
+            {
+                "column": 19,
+                "file": "gauss_seidel.c",
+                "line": 67,
+                "type": "free"
+            },
+            {
+                "column": 35,
+                "file": "gauss_seidel.c",
+                "line": 67,
+                "type": "free"
+            },
+            {
+                "column": 51,
+                "file": "gauss_seidel.c",
+                "line": 67,
+                "type": "free"
+            }
+        ],
+        "print_array": [
+            {
+                "column": 22,
+                "file": "gauss_seidel.c",
+                "line": 41,
+                "type": "sqrt"
+            },
+            {
+                "column": 3,
+                "file": "gauss_seidel.c",
+                "line": 41,
+                "type": "printf"
+            }
+        ]
+    },
+    "global": null,
+    "local": {
+        "init_array": [
+            {
+                "column": 45,
+                "file": "gauss_seidel.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 9,
+                "name": "A",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 61,
+                "file": "gauss_seidel.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 9,
+                "name": "b",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 77,
+                "file": "gauss_seidel.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 9,
+                "name": "x",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 93,
+                "file": "gauss_seidel.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 9,
+                "name": "y",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 15,
+                "file": "gauss_seidel.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 11,
+                "name": "fn",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "gauss_seidel.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 21,
+                "name": "B",
+                "range": [],
+                "type": "float*"
+            }
+        ],
+        "kernel_ludcmp": [
+            {
+                "column": 47,
+                "file": "gauss_seidel.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 44,
+                "name": "A",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 63,
+                "file": "gauss_seidel.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 44,
+                "name": "b",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 79,
+                "file": "gauss_seidel.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 44,
+                "name": "x",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 95,
+                "file": "gauss_seidel.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 44,
+                "name": "y",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 19,
+                "file": "gauss_seidel.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 49,
+                "name": "sum",
+                "range": [],
+                "type": "double"
+            }
+        ],
+        "main": [
+            {
+                "column": 16,
+                "file": "gauss_seidel.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 60,
+                "name": "A",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 16,
+                "file": "gauss_seidel.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 61,
+                "name": "b",
+                "range": [],
+                "type": "long double*"
+            },
+            {
+                "column": 16,
+                "file": "gauss_seidel.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 62,
+                "name": "x",
+                "range": [],
+                "type": "long double*"
+            },
+            {
+                "column": 16,
+                "file": "gauss_seidel.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 63,
+                "name": "y",
+                "range": [],
+                "type": "long double*"
+            }
+        ],
+        "print_array": [
+            {
+                "column": 45,
+                "file": "gauss_seidel.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 30,
+                "name": "x",
+                "range": [],
+                "type": "double*"
+            },
+            {
+                "column": 15,
+                "file": "gauss_seidel.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 32,
+                "name": "sumsq",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 15,
+                "file": "gauss_seidel.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 33,
+                "name": "count",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 15,
+                "file": "gauss_seidel.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 34,
+                "name": "maxabs",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 17,
+                "file": "gauss_seidel.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 36,
+                "name": "v",
+                "range": [],
+                "type": "double"
+            }
+        ]
+    }
+}

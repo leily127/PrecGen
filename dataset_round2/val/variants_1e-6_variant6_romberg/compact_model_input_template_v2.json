@@ -1,0 +1,191 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-6"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n/* Variant 6: Romberg integration of integrand t^2 / ((t+x)^(1/2)(t+y)^(1/2)(t+z)^(3/2)). */\n\nstatic double integrand(double t, double x, double y, double z) {\n    double denom = sqrt(t + x) * sqrt(t + y) * pow(t + z, 1.5);\n    return t * t / denom;\n}\n\nstatic double romberg_rd(double x, double y, double z) {\n    double h = 1.0;\n    double R[5][5] = {{0}};\n    R[0][0] = 0.5 * h * (integrand(0.0, x, y, z) + integrand(1.0, x, y, z));\n    for (int i = 1; i < 5; ++i) {\n        h *= 0.5;\n        double sum = 0.0;\n        int m = 1 << (i - 1);\n        for (int k = 1; k <= m; ++k) {\n            sum += integrand((k - 0.5) * 2.0 * h, x, y, z);\n        }\n        R[i][0] = 0.5 * R[i-1][0] + h * sum;\n        for (int j = 1; j <= i; ++j) {\n            double p4 = pow(4.0, j);\n            R[i][j] = R[i][j-1] + (R[i][j-1] - R[i-1][j-1]) / (p4 - 1.0);\n        }\n    }\n    return R[4][4];\n}\n\nint main(void) {\n    double acc = 0.0;\n    for (int i = 0; i < 20000; ++i) {\n        acc += romberg_rd(0.1, 0.2, 0.3);\n    }\n    printf(\"%.13e\\n\", acc);\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_6bf901597c89",
+      "kind": "call",
+      "func": "integrand",
+      "symbol": "sqrt",
+      "anchor": "double denom = sqrt(t + x) * sqrt(t + y"
+    },
+    {
+      "id": "E_35422ced83c6",
+      "kind": "call",
+      "func": "integrand",
+      "symbol": "sqrt",
+      "anchor": "e denom = sqrt(t + x) * sqrt(t + y) * pow(t + z,"
+    },
+    {
+      "id": "E_979e30a36e9a",
+      "kind": "call",
+      "func": "integrand",
+      "symbol": "pow",
+      "anchor": "(t + x) * sqrt(t + y) * pow(t + z, 1.5);"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "romberg_rd",
+      "anchor": "acc += romberg_rd(0.1, 0.2, 0.3"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", acc);"
+    },
+    {
+      "id": "E_85b8036fc3ff",
+      "kind": "call",
+      "func": "romberg_rd",
+      "symbol": "integrand",
+      "anchor": "R[0][0] = 0.5 * h * (integrand(0.0, x, y, z)"
+    },
+    {
+      "id": "E_939f5b2e4558",
+      "kind": "call",
+      "func": "romberg_rd",
+      "symbol": "integrand",
+      "anchor": "tegrand(0.0, x, y, z) + integrand(1.0, x, y, z))"
+    },
+    {
+      "id": "E_2cecb27c3824",
+      "kind": "call",
+      "func": "romberg_rd",
+      "symbol": "integrand",
+      "anchor": "sum += integrand((k - 0.5) * 2."
+    },
+    {
+      "id": "E_26029c663c69",
+      "kind": "call",
+      "func": "romberg_rd",
+      "symbol": "pow",
+      "anchor": "double p4 = pow(4.0, j);"
+    },
+    {
+      "id": "E_532f39cf7ceb",
+      "kind": "var",
+      "func": "integrand",
+      "symbol": "t",
+      "anchor": "double integrand(double t, double x, double y, d"
+    },
+    {
+      "id": "E_9a5e00b41643",
+      "kind": "var",
+      "func": "integrand",
+      "symbol": "x",
+      "anchor": "egrand(double t, double x, double y, double z) {"
+    },
+    {
+      "id": "E_c9f5b4791cbf",
+      "kind": "var",
+      "func": "integrand",
+      "symbol": "y",
+      "anchor": "ble t, double x, double y, double z) {"
+    },
+    {
+      "id": "E_106abe7de980",
+      "kind": "var",
+      "func": "integrand",
+      "symbol": "z",
+      "anchor": "ble x, double y, double z) {"
+    },
+    {
+      "id": "E_93cb145f489b",
+      "kind": "var",
+      "func": "integrand",
+      "symbol": "denom",
+      "anchor": "double denom = sqrt(t + x) * sq"
+    },
+    {
+      "id": "E_0e2ff625ac58",
+      "kind": "var",
+      "func": "integrand",
+      "symbol": "ret.",
+      "anchor": "ret."
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "acc",
+      "anchor": "double acc = 0.0;"
+    },
+    {
+      "id": "E_b371c2e4bcfd",
+      "kind": "var",
+      "func": "romberg_rd",
+      "symbol": "x",
+      "anchor": "ouble romberg_rd(double x, double y, double z) {"
+    },
+    {
+      "id": "E_10e016068068",
+      "kind": "var",
+      "func": "romberg_rd",
+      "symbol": "y",
+      "anchor": "erg_rd(double x, double y, double z) {"
+    },
+    {
+      "id": "E_59c5b32fb66d",
+      "kind": "var",
+      "func": "romberg_rd",
+      "symbol": "z",
+      "anchor": "ble x, double y, double z) {"
+    },
+    {
+      "id": "E_46110c21bf49",
+      "kind": "var",
+      "func": "romberg_rd",
+      "symbol": "h",
+      "anchor": "double h = 1.0;"
+    },
+    {
+      "id": "E_d8775436051e",
+      "kind": "var",
+      "func": "romberg_rd",
+      "symbol": "R",
+      "anchor": "double R[5][5] = {{0}};"
+    },
+    {
+      "id": "E_d46d9dff5377",
+      "kind": "var",
+      "func": "romberg_rd",
+      "symbol": "sum",
+      "anchor": "double sum = 0.0;"
+    },
+    {
+      "id": "E_09744b3a03de",
+      "kind": "var",
+      "func": "romberg_rd",
+      "symbol": "p4",
+      "anchor": "double p4 = pow(4.0, j);"
+    },
+    {
+      "id": "E_42c13179a2a8",
+      "kind": "var",
+      "func": "romberg_rd",
+      "symbol": "ret.",
+      "anchor": "ret."
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

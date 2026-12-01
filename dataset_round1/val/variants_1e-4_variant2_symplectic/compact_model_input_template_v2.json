@@ -1,0 +1,107 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-4"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n/* Variant 2: Symplectic Euler/Verlet step for pendulum. */\n\nstatic double simulate(double t0, double w0, int N) {\n    double h = 0.01;\n    double L = 2.0;\n    double g = 9.80665;\n    double t = t0, w = w0;\n    for (int i = 0; i < N; ++i) {\n        w += h * (-(g / L) * sin(t));\n        t += h * w;\n    }\n    return t;\n}\n\nint main(void) {\n    double acc = 0.0;\n    for (int i = 0; i < 50000; ++i) acc += simulate(0.0, 1.0, 1000);\n    printf(\"%.13e\\n\", acc);\n    return 0;\n}\n",
+  "candidates": [
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "simulate",
+      "anchor": "i < 50000; ++i) acc += simulate(0.0, 1.0, 1000)"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", acc);"
+    },
+    {
+      "id": "E_9225a2ef900e",
+      "kind": "call",
+      "func": "simulate",
+      "symbol": "sin",
+      "anchor": "w += h * (-(g / L) * sin(t));"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "acc",
+      "anchor": "double acc = 0.0;"
+    },
+    {
+      "id": "E_3b811b169e4f",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "t0",
+      "anchor": "double simulate(double t0, double w0, int N) {"
+    },
+    {
+      "id": "E_432e9493e8c0",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "w0",
+      "anchor": "ulate(double t0, double w0, int N) {"
+    },
+    {
+      "id": "E_11565f5bf30c",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "h",
+      "anchor": "double h = 0.01;"
+    },
+    {
+      "id": "E_a9c2650b7f07",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "L",
+      "anchor": "double L = 2.0;"
+    },
+    {
+      "id": "E_2144807fa1f7",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "g",
+      "anchor": "double g = 9.80665;"
+    },
+    {
+      "id": "E_e01da4b49b5d",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "t",
+      "anchor": "double t = t0, w = w0;"
+    },
+    {
+      "id": "E_8e3b83259df5",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "w",
+      "anchor": "double t = t0, w = w0;"
+    },
+    {
+      "id": "E_fe0bf9a4c834",
+      "kind": "var",
+      "func": "simulate",
+      "symbol": "ret.",
+      "anchor": "ret."
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

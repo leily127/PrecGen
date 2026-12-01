@@ -1,0 +1,100 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-4"
+  },
+  "source_code": "#include <stdio.h>\n#include <math.h>\n\n#define MIXED_PRECISION_CANDIDATE\n\n// Mixed-precision implementation of exp_mult function\ndouble mixed_exp_mult(const double x, const double y) {\n    // Use single precision for exponentiation when possible\n    double ex = (float)exp((float)x); \n    #ifdef MIXED_PRECISION_CANDIDATE\n        if (ex > 1e30 || ex < 1e-30) {\n            // Switch to double precision for extreme values\n            ex = (float)exp(x);\n        }\n    #endif\n    \n    return (double)y * (double)ex;\n}\n\nint main() {\n    double x = 1.5;  // Use double for x\n    double y = 2.0;\n\n    int count = 5000000;\n    double result = 0;\n\n    while (count--) {\n        result = mixed_exp_mult(x, y);\n    }\n\n    printf(\"%.13E\\n\", result);\n    return 0;\n}",
+  "candidates": [
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "mixed_exp_mult",
+      "anchor": "result = mixed_exp_mult(x, y);"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13E\\n\", result"
+    },
+    {
+      "id": "E_1bc60737b453",
+      "kind": "call",
+      "func": "mixed_exp_mult",
+      "symbol": "exp",
+      "anchor": "double ex = (float)exp((float)x);"
+    },
+    {
+      "id": "E_4d2812c7632d",
+      "kind": "call",
+      "func": "mixed_exp_mult",
+      "symbol": "exp",
+      "anchor": "ex = (float)exp(x);"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "x",
+      "anchor": "double x = 1.5;  // Use double"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "y",
+      "anchor": "double y = 2.0;"
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "kind": "var",
+      "func": "main",
+      "symbol": "result",
+      "anchor": "double result = 0;"
+    },
+    {
+      "id": "E_1151388dd5be",
+      "kind": "var",
+      "func": "mixed_exp_mult",
+      "symbol": "x",
+      "anchor": "d_exp_mult(const double x, const double y) {"
+    },
+    {
+      "id": "E_540243fd8cf6",
+      "kind": "var",
+      "func": "mixed_exp_mult",
+      "symbol": "y",
+      "anchor": "double x, const double y) {"
+    },
+    {
+      "id": "E_5dbd736a5002",
+      "kind": "var",
+      "func": "mixed_exp_mult",
+      "symbol": "ex",
+      "anchor": "double ex = (float)exp((float)x"
+    },
+    {
+      "id": "E_d33b8798feb6",
+      "kind": "var",
+      "func": "mixed_exp_mult",
+      "symbol": "ret.",
+      "anchor": "ret."
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

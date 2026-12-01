@@ -1,0 +1,219 @@
+{
+  "task": "Output one JSON object: {\"edits\":[{\"id\":\"...\",\"type\":\"...\"}]}",
+  "constraint": {
+    "relative_error_leq": "1e-8"
+  },
+  "source_code": "#include <math.h>\n#include <stdio.h>\n\n#define M_PI 3.14159265358979323846\n\n// Vectorized implementation computing multiple bearing calculations simultaneously\nvoid ex0_vectorized(double* lat1_arr, double* lat2_arr, double* lon1_arr, double* lon2_arr, \n                   double* results, int n)\n{\n    for (int i = 0; i < n; i++) {\n        double dLon = lon2_arr[i] - lon1_arr[i];\n        double s_lat1 = sin(lat1_arr[i]);\n        double c_lat1 = cos(lat1_arr[i]);\n        double s_lat2 = sin(lat2_arr[i]);\n        double c_lat2 = cos(lat2_arr[i]);\n        double s_dLon = sin(dLon);\n        double c_dLon = cos(dLon);\n        results[i] = atan((c_lat2 * s_dLon) / ((c_lat1 * s_lat2) - (s_lat1 * c_lat2 * c_dLon)));\n    }\n}\n\nint main(int argc, char **argv)\n{\n    // Create arrays for batch processing\n    const int batch_size = 8; // Process 8 bearings at once\n    double lat1_arr[8] = {40.7128 * M_PI / 180.0};\n    double lon1_arr[8] = {-74.0060 * M_PI / 180.0};\n    double lat2_arr[8] = {34.0522 * M_PI / 180.0};\n    double lon2_arr[8] = {-118.2437 * M_PI / 180.0};\n    \n    // Add slight variations to other array positions to make batch processing meaningful\n    for (int i = 1; i < 8; i++) {\n        lat1_arr[i] = (40.7128 + i*0.1) * M_PI / 180.0;\n        lon1_arr[i] = (-74.0060 - i*0.05) * M_PI / 180.0;\n        lat2_arr[i] = (34.0522 - i*0.05) * M_PI / 180.0;\n        lon2_arr[i] = (-118.2437 + i*0.1) * M_PI / 180.0;\n    }\n    \n    double results[8];\n    double result = 0.0;\n    int count = 10000000 / 8; // Adjust iterations since we process 8 per call\n    \n    while (count--) {\n        ex0_vectorized(lat1_arr, lat2_arr, lon1_arr, lon2_arr, results, batch_size);\n        result = results[0]; // Use first result as primary output\n    }\n    \n    printf(\"%.13e\\n\", result);\n    return 0;\n}",
+  "candidates": [
+    {
+      "id": "E_1b57dd85d746",
+      "kind": "call",
+      "func": "ex0_vectorized",
+      "symbol": "sin",
+      "anchor": "double s_lat1 = sin(lat1_arr[i]);"
+    },
+    {
+      "id": "E_826b3ba85d59",
+      "kind": "call",
+      "func": "ex0_vectorized",
+      "symbol": "cos",
+      "anchor": "double c_lat1 = cos(lat1_arr[i]);"
+    },
+    {
+      "id": "E_1c2fbbd76408",
+      "kind": "call",
+      "func": "ex0_vectorized",
+      "symbol": "sin",
+      "anchor": "double s_lat2 = sin(lat2_arr[i]);"
+    },
+    {
+      "id": "E_197b3a183022",
+      "kind": "call",
+      "func": "ex0_vectorized",
+      "symbol": "cos",
+      "anchor": "double c_lat2 = cos(lat2_arr[i]);"
+    },
+    {
+      "id": "E_702c886be5c6",
+      "kind": "call",
+      "func": "ex0_vectorized",
+      "symbol": "sin",
+      "anchor": "double s_dLon = sin(dLon);"
+    },
+    {
+      "id": "E_7a3b1eec04f5",
+      "kind": "call",
+      "func": "ex0_vectorized",
+      "symbol": "cos",
+      "anchor": "double c_dLon = cos(dLon);"
+    },
+    {
+      "id": "E_0640a42ac653",
+      "kind": "call",
+      "func": "ex0_vectorized",
+      "symbol": "atan",
+      "anchor": "results[i] = atan((c_lat2 * s_dLon) /"
+    },
+    {
+      "id": "E_143008ace885",
+      "kind": "call",
+      "func": "main",
+      "symbol": "ex0_vectorized",
+      "anchor": "ex0_vectorized(lat1_arr,"
+    },
+    {
+      "id": "E_20b01c400886",
+      "kind": "call",
+      "func": "main",
+      "symbol": "printf",
+      "anchor": "printf(\"%.13e\\n\", result"
+    },
+    {
+      "id": "E_ee0fd849b109",
+      "kind": "var",
+      "func": "ex0_vectorized",
+      "symbol": "lat1_arr",
+      "anchor": "ex0_vectorized(double* lat1_arr, double* lat2_a"
+    },
+    {
+      "id": "E_81d5160abb43",
+      "kind": "var",
+      "func": "ex0_vectorized",
+      "symbol": "s_dLon",
+      "anchor": "double s_dLon = sin(dLon);"
+    },
+    {
+      "id": "E_eeb26293e3d2",
+      "kind": "var",
+      "func": "ex0_vectorized",
+      "symbol": "c_dLon",
+      "anchor": "double c_dLon = cos(dLon);"
+    },
+    {
+      "id": "E_9e42af686f0d",
+      "kind": "var",
+      "func": "ex0_vectorized",
+      "symbol": "lat2_arr",
+      "anchor": "uble* lat1_arr, double* lat2_arr, double* lon1_a"
+    },
+    {
+      "id": "E_5c965d549ff3",
+      "kind": "var",
+      "func": "ex0_vectorized",
+      "symbol": "lon1_arr",
+      "anchor": "uble* lat2_arr, double* lon1_arr, double* lon2_a"
+    },
+    {
+      "id": "E_69bc4e3c80b5",
+      "kind": "var",
+      "func": "ex0_vectorized",
+      "symbol": "lon2_arr",
+      "anchor": "uble* lon1_arr, double* lon2_arr,"
+    },
+    {
+      "id": "E_5a384ce3c886",
+      "kind": "var",
+      "func": "ex0_vectorized",
+      "symbol": "results",
+      "anchor": "double* results, int n)"
+    },
+    {
+      "id": "E_39258c96f497",
+      "kind": "var",
+      "func": "ex0_vectorized",
+      "symbol": "dLon",
+      "anchor": "double dLon = lon2_arr[i] - lon"
+    },
+    {
+      "id": "E_46c82cf7fef5",
+      "kind": "var",
+      "func": "ex0_vectorized",
+      "symbol": "s_lat1",
+      "anchor": "double s_lat1 = sin(lat1_arr[i]"
+    },
+    {
+      "id": "E_f3c97603a19e",
+      "kind": "var",
+      "func": "ex0_vectorized",
+      "symbol": "c_lat1",
+      "anchor": "double c_lat1 = cos(lat1_arr[i]"
+    },
+    {
+      "id": "E_dd075d0bcfcf",
+      "kind": "var",
+      "func": "ex0_vectorized",
+      "symbol": "s_lat2",
+      "anchor": "double s_lat2 = sin(lat2_arr[i]"
+    },
+    {
+      "id": "E_d0d56bd2055e",
+      "kind": "var",
+      "func": "ex0_vectorized",
+      "symbol": "c_lat2",
+      "anchor": "double c_lat2 = cos(lat2_arr[i]"
+    },
+    {
+      "id": "E_ef00c2ba102f",
+      "kind": "var",
+      "func": "main",
+      "symbol": "argv",
+      "anchor": "t main(int argc, char **argv)"
+    },
+    {
+      "id": "E_e07a59c487b0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "lat1_arr",
+      "anchor": "double lat1_arr[8] = {40.7128 *"
+    },
+    {
+      "id": "E_0a48ca1b8f10",
+      "kind": "var",
+      "func": "main",
+      "symbol": "lon1_arr",
+      "anchor": "double lon1_arr[8] = {-74.0060"
+    },
+    {
+      "id": "E_f45078fb94f0",
+      "kind": "var",
+      "func": "main",
+      "symbol": "lat2_arr",
+      "anchor": "double lat2_arr[8] = {34.0522 *"
+    },
+    {
+      "id": "E_c9f4727db745",
+      "kind": "var",
+      "func": "main",
+      "symbol": "lon2_arr",
+      "anchor": "double lon2_arr[8] = {-118.2437"
+    },
+    {
+      "id": "E_95305e235cdb",
+      "kind": "var",
+      "func": "main",
+      "symbol": "results",
+      "anchor": "double results[8];"
+    },
+    {
+      "id": "E_566aad0791df",
+      "kind": "var",
+      "func": "main",
+      "symbol": "result",
+      "anchor": "double result = 0.0;"
+    }
+  ],
+  "rules": [
+    "Only use ids from candidates.",
+    "For kind=var, type must be one of: __fp16, float, double, long double, double-double.",
+    "For kind=call, type must be a valid callable variant compatible with the source context.",
+    "Output only one JSON object with key edits."
+  ],
+  "output_format": {
+    "edits": [
+      {
+        "id": "ENTITY_ID",
+        "type": "TARGET_TYPE"
+      }
+    ]
+  }
+}

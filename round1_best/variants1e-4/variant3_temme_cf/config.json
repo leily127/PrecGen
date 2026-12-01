@@ -1,0 +1,143 @@
+{
+    "calls": {
+        "j1_cf": [
+            {
+                "column": 16,
+                "file": "variant3_temme_cf.c",
+                "line": 22,
+                "type": "sin"
+            }
+        ],
+        "main": [
+            {
+                "column": 16,
+                "file": "variant3_temme_cf.c",
+                "line": 29,
+                "type": "j1_cf"
+            },
+            {
+                "column": 5,
+                "file": "variant3_temme_cf.c",
+                "line": 31,
+                "type": "printf"
+            }
+        ]
+    },
+    "global": null,
+    "local": {
+        "j1_cf": [
+            {
+                "column": 28,
+                "file": "variant3_temme_cf.c",
+                "isParam": true,
+                "isStatic": false,
+                "line": 6,
+                "name": "x",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "variant3_temme_cf.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 7,
+                "name": "tiny",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 12,
+                "file": "variant3_temme_cf.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 8,
+                "name": "f",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 21,
+                "file": "variant3_temme_cf.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 8,
+                "name": "C",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 31,
+                "file": "variant3_temme_cf.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 8,
+                "name": "D",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "variant3_temme_cf.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 10,
+                "name": "a",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "variant3_temme_cf.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 11,
+                "name": "b",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "variant3_temme_cf.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 17,
+                "name": "delta",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 0,
+                "file": "variant3_temme_cf.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 0,
+                "name": "ret.",
+                "range": [],
+                "type": "double"
+            }
+        ],
+        "main": [
+            {
+                "column": 12,
+                "file": "variant3_temme_cf.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 26,
+                "name": "acc",
+                "range": [],
+                "type": "double"
+            },
+            {
+                "column": 16,
+                "file": "variant3_temme_cf.c",
+                "isParam": false,
+                "isStatic": false,
+                "line": 28,
+                "name": "x",
+                "range": [],
+                "type": "double"
+            }
+        ]
+    }
+}
